@@ -21,7 +21,18 @@ button,select,input{font:inherit}button,select{color:var(--ink);background:white
 <section class="panel"><div class="sectionHead"><h2 data-zh="俯视轨迹" data-en="Top-down paths"></h2><button id="zoom"></button></div>
 <canvas id="map" class="visual map" width="800" height="600" aria-label="Map"></canvas><div class="controls"><input type="range" id="mapStep" min="0" aria-label="Map"></div>
 <div class="layerRow"><label><input id="ref" type="checkbox" checked><i class="legend" style="background:#18844f"></i><span data-zh="参考路线" data-en="Reference"></span></label><label><input id="walk" type="checkbox" checked><i class="legend" style="background:#205da5"></i><span data-zh="实际轨迹" data-en="Actual"></span></label><label><input id="branch" type="checkbox" checked><i class="legend" style="background:#be4318"></i><span data-zh="决策到确认" data-en="Decision to confirmation"></span></label><p class="small" id="mapNote"></p></div></section>
-</div><div class="notes">
+</div><section class="panel controls" id="candidatePanel" hidden>
+<label><input id="showCandidates" type="checkbox" checked><span style="color:#9223a7">◆</span> <span data-zh="粗筛候选点" data-en="Sampler candidates"></span></label>
+<select id="candidatePicker" aria-label="Candidate frame"></select><span class="small" id="candidateCount"></span>
+</section><section class="panel" id="reviewPanel" hidden>
+<div class="sectionHead"><h2 data-zh="偏航评审" data-en="Route deviation review"></h2><strong id="reviewStatus"></strong></div>
+<div class="layerRow">
+<label><input type="checkbox" id="kept" checked><span data-zh="有效节点" data-en="Effective checkpoints"></span></label>
+<label><input type="checkbox" id="alarm" checked><span data-zh="报警区间（红线）" data-en="Flagged segment (red)"></span></label>
+<label><input type="checkbox" id="rollback" checked><span data-zh="指定回退点 R" data-en="Assigned rollback target R"></span></label>
+</div><div class="noteBody"><div class="review" id="alarmJumps"></div>
+<div class="review"><label for="reviewTurn" data-zh="评审轮次" data-en="Review turn"></label><select id="reviewTurn"></select></div>
+<div id="reviewText" style="white-space:pre-line"></div></div></section><div class="notes">
 <section class="panel"><div class="sectionHead"><h2 data-zh="错在哪里" data-en="Branch attribution"></h2><span id="type"></span></div><div class="noteBody"><dl class="labels"><dt class="expected" data-zh="应走" data-en="Expected"></dt><dd id="expected"></dd><dt class="actual" data-zh="实走" data-en="Actual"></dt><dd id="actual"></dd><dt data-zh="判据" data-en="Evidence"></dt><dd id="reason"></dd></dl><div class="review"><button class="event" id="decision"></button><button class="event" id="confirm"></button><button id="end"></button></div><div class="review"><span class="small" data-zh="审阅过的帧" data-en="Reviewed frames"></span><span id="keyframes"></span></div></div></section>
 <section class="panel"><div class="sectionHead"><h2 data-zh="任务指令" data-en="Navigation instruction"></h2><span class="small" id="instructionLang"></span></div><p class="noteBody" id="instruction"></p></section>
 </div><footer data-zh="每步画面取自同一次导航的原始 RGB 记录。决策步和确认步来自离线归因。" data-en="Every frame comes from the original RGB recording of this run. Decision and confirmation steps come from the offline review."></footer></main>
@@ -34,13 +45,39 @@ let lang=0, item=CASES[0], step=0, local=false, timer=null, floor=null, loadedRG
 const cache=new Map();
 const L=(zh,en)=>lang?en:zh;
 const set=(id,text)=>{byId(id).textContent=text};
+const reviewLabel=c=>!c.review?L("未入选","Not selected"):!c.review.target?L("终点未报警","No alarm by end"):c.review.terminal?L("终点报警","Terminal alarm"):L("途中报警","Mid-route alarm");
+let reviewIndex=0;
+function reviewPanel(){
+  const r=item.review;byId("reviewPanel").hidden=!r;if(!r)return;
+  set("reviewStatus",reviewLabel(item));
+  const jumps=[];
+  function button(label,f){const b=document.createElement("button");b.textContent=label+" F"+f;b.onclick=()=>jump(f);jumps.push(b)}
+  if(r.target){button(L("指定回退点","Rollback target"),r.from);button(L("判定区间终点","Segment end"),r.to);button(L("报警可用","Alarm available"),r.ready)}
+  else button(L("终止帧","Final frame"),r.to);
+  byId("alarmJumps").replaceChildren(...jumps);
+  byId("reviewTurn").replaceChildren(...r.turns.map((t,i)=>new Option((i+1)+" · F"+t.previous_frame+" → F"+t.current_frame+" · "+(t.answer.verdict==="deviated"?L("偏航","Deviated"):L("一致","Consistent")),String(i))));
+  byId("reviewTurn").value=String(reviewIndex);
+  const a=r.turns[reviewIndex].answer,k=lang?"en":"zh",lines=[];
+  function add(title,body){if(body)lines.push(title+"\n"+body)}
+  add(L("区间经过","Segment"),a.segment_summary[k]);add(L("判定理由","Reason"),a.reason[k]);
+  add(L("指令证据","Instruction evidence"),a.instruction_evidence.map(x=>x["quote_"+k]).join("\n"));
+  add(L("视觉证据","Visual evidence"),a.visual_evidence.map(x=>x.frames.map(f=>"F"+f).join(", ")+" · "+x.description[k]).join("\n"));
+  add(L("累计进度","Cumulative progress"),a.semantic_progress?.[k]);
+  add(L("未决事项","Uncertainties"),a.uncertainties.map(x=>x[k]).join("\n"));set("reviewText",lines.join("\n\n"));
+}
 function updateLanguage(){
   document.documentElement.lang=lang?"en":"zh-CN";
   document.querySelectorAll("[data-zh]").forEach(el=>el.textContent=lang?el.dataset.en:el.dataset.zh);
   document.title=L("RxR-CE · 错选支路回放","RxR-CE · Wrong-branch replay");
   byId("zh").setAttribute("aria-pressed",String(!lang));byId("en").setAttribute("aria-pressed",String(!!lang));
-  byId("task").replaceChildren(...CASES.map((c,i)=>new Option((i+1)+"/"+CASES.length+" · ep "+c.id+" · "+types[c.label][lang],c.id)));
+  byId("task").replaceChildren(...CASES.map((c,i)=>new Option((i+1)+"/"+CASES.length+" · ep "+c.id+" · "+types[c.label][lang]+(CASES.some(x=>x.review)?" · "+reviewLabel(c):""),c.id)));
+  reviewPanel();
   byId("task").value=item.id;
+  byId("candidatePanel").hidden=!Array.isArray(item.candidates);
+  if(item.candidates){
+    byId("candidatePicker").replaceChildren(new Option(L("跳到候选帧","Jump to candidate frame"),""),...item.candidates.map(c=>new Option(c.id+" · F"+c.index+" · "+L("确认于 ","confirmed at ")+"F"+c.emittedAt,String(c.index))));
+    set("candidateCount","v002 / active · "+item.candidates.length+L(" 个原始候选"," raw candidates"));
+  }
   const termination=item.termination==="STOP"?L("模型停止","Model STOP"):L("500 步上限","500-step limit");
   set("meta",L("场景 ","Scene ")+item.scene+" · "+termination+" · NE "+item.ne.toFixed(2)+" m");
   set("type",types[item.label][lang]);set("instructionLang",L("中文译文","Original English"));
@@ -90,6 +127,19 @@ function map(){
     marker(d,"D","#963715",-16);marker(item.pose[item.confirm],"C","#953a20",7);
   }
   if(byId("ref").checked)marker(item.goal,"G","#146f41",6);
+  if(item.candidates && byId("showCandidates").checked){
+    for(const c of item.candidates){
+      const p=item.pose[c.index],x=px(p[0]),y=pz(p[2]);
+      ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();
+      ctx.fillStyle="#9223a7";ctx.fill();ctx.strokeStyle="white";ctx.lineWidth=1.5;ctx.stroke();
+    }
+  }
+  const r=item.review;
+  if(r){
+    if(r.target && byId("alarm").checked)line(item.pose.slice(r.from,r.to+1),"#ce1236",5);
+    if(byId("kept").checked)for(const n of r.nodes)marker(item.pose[n.frame],n.id,"#006e75",7);
+    if(r.target && byId("rollback").checked)marker(item.pose[r.from],"R","#9c0625",-20);
+  }
   const pos=item.pose[step];ctx.save();ctx.translate(px(pos[0]),pz(pos[2]));ctx.rotate(-pos[3]*Math.PI/180);
   ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(8,8);ctx.lineTo(0,4);ctx.lineTo(-8,8);ctx.closePath();ctx.fillStyle="#162d3b";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="white";ctx.stroke();ctx.restore();
   ctx.fillStyle="white";ctx.fillRect(12,h-35,scale+14,26);ctx.fillStyle="#23383b";ctx.font="13px sans-serif";ctx.fillText("1 m",18,h-21);ctx.fillRect(18,h-17,scale,2);
@@ -97,6 +147,7 @@ function map(){
 function render(){
   const n=item.pose.length-1, act=item.pose[step][4];
   for(const id of ["mapStep","imageStep"]){byId(id).max=n;byId(id).value=step}
+  if(item.candidates)byId("candidatePicker").value=item.candidates.some(c=>c.index===step)?String(step):"";
   set("action",(act===null?L("初始观测","Initial observation"):actions[act][lang])+" · "+step+" / "+n);
   set("play",timer?L("暂停","Pause"):L("播放","Play"));set("readout",L("第 ","Step ")+step+" / "+n);
   set("zoom",local?L("查看全程","Show full route"):L("放大分岔","Zoom to junction"));
@@ -107,10 +158,14 @@ function render(){
 function stop(){if(timer!==null){clearInterval(timer);timer=null;set("play",L("播放","Play"))}}
 function jump(f){stop();step=Math.min(item.pose.length-1,Math.max(0,f));render()}
 function select(c,start){
-  stop();item=c;step=Number.isInteger(start)?Math.max(0,Math.min(c.pose.length-1,start)):c.decision;
+  stop();item=c;reviewIndex=c.review?c.review.turns.length-1:0;step=Number.isInteger(start)?Math.max(0,Math.min(c.pose.length-1,start)):(c.review?.ready??c.review?.to??c.decision);
   cache.clear();floor=new Image();floor.onload=map;floor.src="assets/"+c.id+"/floor.png";updateLanguage();
 }
 byId("task").onchange=e=>select(CASES.find(c=>c.id===e.target.value));
+byId("showCandidates").onchange=map;
+for(const id of ["kept","alarm","rollback"])byId(id).onchange=map;
+byId("reviewTurn").onchange=e=>{reviewIndex=Number(e.target.value);reviewPanel();jump(item.review.turns[reviewIndex].current_frame)};
+byId("candidatePicker").onchange=e=>{if(e.target.value!=="")jump(Number(e.target.value))};
 for(const [id,delta] of [["prev",-1],["next",1]])byId(id).onclick=()=>select(CASES[(CASES.indexOf(item)+delta+CASES.length)%CASES.length]);
 for(const [id,delta] of [["back",-1],["forward",1]])byId(id).onclick=()=>jump(step+delta);
 for(const id of ["mapStep","imageStep"])byId(id).oninput=e=>jump(Number(e.target.value));
@@ -121,5 +176,6 @@ byId("zoom").onclick=()=>{local=!local;render()};
 byId("play").onclick=()=>{if(timer){stop();return}if(step===item.pose.length-1)step=0;
   timer=setInterval(()=>{if(!loadedRGB)return;if(step===item.pose.length-1){stop();return}step++;render()},230);render()};
 byId("zh").onclick=()=>{lang=0;updateLanguage()};byId("en").onclick=()=>{lang=1;updateLanguage()};
-select(CASES[0]);
+if(CASES.some(c=>c.review)){byId("showCandidates").checked=false;byId("branch").checked=false}
+select(CASES.find(c=>c.review)||CASES[0]);
 </script></body></html>

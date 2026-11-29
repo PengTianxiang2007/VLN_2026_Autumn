@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxR · 偏航评审</title><style>
+[hidden]{display:none!important}
+:root{--ink:#17344e;--muted:#65788a;--line:#d9e2eb;--paper:#fff;--bg:#edf2f6;--blue:#2563eb;--teal:#13845c;--red:#b33a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:linear-gradient(115deg,#17344e,#1d5a68);color:#fff;padding:22px 26px}header h1{margin:0 0 5px;font-size:24px}.sub{font-size:12px;opacity:.82}
+.layout{display:grid;grid-template-columns:245px minmax(650px,1fr) 390px;gap:14px;padding:14px 16px 20px}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 7px}p{margin:7px 0}.muted{color:var(--muted);font-size:12px}
+button,select,input,textarea{font:inherit}button,select{border:1px solid #c5d2de;border-radius:6px;padding:6px 8px;background:#fff;color:var(--ink)}button{cursor:pointer}button:hover,button.active{background:#e6f0fb;border-color:#4f8dcc}
+#cases button{display:block;width:100%;text-align:left;white-space:pre-line;margin:7px 0;font-size:12px}#cases{max-height:610px;overflow:auto}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px 16px 0}.metric,.notice{background:#fff;border:1px solid var(--line);border-radius:10px}.metric{padding:11px 14px}.metric strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.notice{margin:12px 16px;padding:10px 14px;border-left:4px solid #c58317}
+.mapGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mapTitle{font-weight:700;margin:0 0 5px}.evidenceMap{display:block;width:100%;height:430px;background:#f3f6f9;border-radius:7px}.playback{margin:9px 0}input[type=range]{width:100%;accent-color:var(--blue)}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:7px 0}.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px}.swatch{display:inline-block;width:26px;height:5px;margin-right:5px;vertical-align:middle}
+#scorePlot{display:block;width:100%;height:220px;background:#fff}.filterBox{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:8px 0;background:#f8fafc}.filterBox strong{display:block;margin-bottom:5px}.filterOptions{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;font-size:12px}.filterOptions input[type=range]{width:180px;accent-color:#2563eb}.filterLegend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:11px;margin-top:6px}.filterLegend i{display:inline-block;width:23px;height:4px;margin-right:4px;vertical-align:middle}#rgb{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#122432;border-radius:7px}.values{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:10px 0}.value{border:1px solid var(--line);border-radius:7px;padding:8px}.value b{display:block;font-size:18px}.value span{font-size:11px;color:var(--muted)}#history{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#history button{padding:3px;font-size:11px}#history img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}pre{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;padding:10px;border-radius:6px;max-height:280px;overflow:auto;font:12px/1.55 ui-monospace,monospace}details{margin:10px 0}summary{cursor:pointer;font-weight:700}.listButton{display:block;width:100%;text-align:left;margin:5px 0;font-size:12px}textarea{width:100%;min-height:70px;border:1px solid #c5d2de;border-radius:6px;padding:8px}.footer{padding:0 18px 20px;color:var(--muted);font-size:12px}
+@media(max-width:1250px){.layout{grid-template-columns:230px 1fr}.layout>aside:last-child{grid-column:2}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.layout{display:block}.panel{margin-bottom:12px}.mapGrid{grid-template-columns:1fr}.evidenceMap{height:340px}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}h1{font-size:20px}.values{grid-template-columns:1fr}}
+
+
+.layout{grid-template-columns:210px minmax(0,1.6fr) minmax(290px,1fr)}
+.mapCanvas{display:block;width:100%;aspect-ratio:4/3;background:#bababa;touch-action:none;cursor:grab;border-radius:7px}.mapCanvas:active{cursor:grabbing}
+#rgb{width:100%;height:auto}.stats{grid-template-columns:repeat(4,1fr)}.review{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#reviewText{white-space:pre-line}.layer{white-space:nowrap}.active{font-weight:bold}select{max-width:100%}header button{float:right}
+@media(max-width:1000px){.layout{grid-template-columns:175px minmax(0,1fr)}.layout>aside:last-child{grid-column:2}}
+@media(max-width:700px){.layout{display:block}.stats{grid-template-columns:repeat(2,1fr)}#cases{max-height:150px}}
+</style></head><body><header><button id="language">English</button><h1 data-zh="RxR · 偏航评审回放" data-en="RxR · Deviation review replay"></h1><span data-zh="StreamVLN 原版轨迹 · GPT-6.2 Astra 离线评审" data-en="Original StreamVLN trajectories · GPT-6.2 Astra offline reviews"></span></header><section class="stats"><div class="metric"><strong>10</strong><span data-zh="已评审案例" data-en="Reviewed episodes"></span></div><div class="metric"><strong>5</strong><span data-zh="途中首次报警" data-en="First alarm mid-route"></span></div><div class="metric"><strong>3</strong><span data-zh="终点首次报警" data-en="First alarm at end"></span></div><div class="metric"><strong>2</strong><span data-zh="直到终点未报警" data-en="No alarm by end"></span></div></section><main class="layout"><aside class="panel"><h2 data-zh="案例" data-en="Episodes"></h2><div id="cases"></div><h3 data-zh="任务指令" data-en="Navigation instruction"></h3><p id="instruction"></p></aside><section class="panel"><h2 data-zh="俯视地图" data-en="Top-down map"></h2><fieldset class="filterBox"><legend><span data-zh="地图图层" data-en="Map layers"></span></legend><div class="filterOptions"><label class="layer"><input type="checkbox" id="showCandidates" ><i class="swatch" style="background:#9223a7"></i><span data-zh="候选回退点" data-en="Raw candidates"></span></label><label class="layer"><input type="checkbox" id="kept" checked><i class="swatch" style="background:#006e75"></i><span data-zh="筛选后保留节点" data-en="Retained checkpoints"></span></label><label class="layer"><input type="checkbox" id="alarm" checked><i class="swatch" style="background:#ce1236"></i><span data-zh="偏航节点间轨迹" data-en="Flagged node-to-node path"></span></label><label class="layer"><input type="checkbox" id="ref" checked><i class="swatch" style="background:#18844f"></i><span data-zh="参考轨迹" data-en="Reference path"></span></label><label class="layer"><input type="checkbox" id="walk" checked><i class="swatch" style="background:#205da5"></i><span data-zh="实际轨迹" data-en="Recorded path"></span></label><label class="layer"><input type="checkbox" id="rollback" checked><i class="swatch" style="background:#633786"></i><span data-zh="指定回退点 R" data-en="Assigned rollback target R"></span></label></div></fieldset><canvas class="mapCanvas" id="map" width="800" height="600"></canvas><div class="controls"><button id="reset"><span data-zh="重置视图" data-en="Reset view"></span></button><span data-zh="拖动平移，滚轮以鼠标位置为中心缩放。" data-en="Drag to pan. Scroll to zoom around the pointer."></span></div><input id="mapStep" aria-label="Map frame" type="range" min="0"><div class="controls"><button id="back">−1</button><button id="play"></button><button id="forward">+1</button><strong id="readout"></strong></div><h2 data-zh="偏航判断" data-en="Deviation review"></h2><div id="reviewPanel"><strong id="reviewStatus"></strong><div class="review" id="alarmJumps"></div><div class="review"><label for="reviewTurn"><span data-zh="评审区间" data-en="Review interval"></span></label><select id="reviewTurn"></select></div><div id="reviewText"></div></div></section><aside class="panel"><h2 data-zh="当前前视画面" data-en="Current front view"></h2><canvas id="rgb" width="640" height="480"></canvas><input aria-label="RGB frame" id="imageStep" type="range" min="0"><div id="action"></div><h3 data-zh="回退点" data-en="Checkpoints"></h3><select id="picker"></select><p class="muted"><span data-zh="R 为模型指定的回退目标。本轮仅做偏航判断。" data-en="R marks the assigned rollback target. This run evaluated deviation only."></span></p></aside></main><script src="cases.js"></script><script>"use strict";
+const byId=id=>document.getElementById(id);
+const types={wrong_door:["进错门或房间","Wrong door or room"],wrong_branch:["走错通道分支","Wrong passage"],missed_turn:["漏掉转弯或楼梯入口","Missed turn or stair entrance"]};
+const actions=[["停止","Stop"],["前进","Move forward"],["左转","Turn left"],["右转","Turn right"]];
+let lang=0, item=CASES[0], step=0, timer=null, floor=null, loadedRGB=false;
+const cache=new Map();
+const L=(zh,en)=>lang?en:zh;
+const set=(id,text)=>{byId(id).textContent=text};
+const reviewLabel=c=>!c.review?L("未入选","Not selected"):!c.review.target?L("终点未报警","No alarm by end"):c.review.terminal?L("终点报警","Terminal alarm"):L("途中报警","Mid-route alarm");
+let reviewIndex=0;
+function reviewPanel(){
+  const r=item.review;byId("reviewPanel").hidden=!r;if(!r)return;
+  set("reviewStatus",reviewLabel(item));
+  const jumps=[];
+  function button(label,f){const b=document.createElement("button");b.textContent=label+" F"+f;b.onclick=()=>jump(f);jumps.push(b)}
+  if(r.target){button(L("指定回退点","Rollback target"),r.from);button(L("判定区间终点","Segment end"),r.to);button(L("报警可用","Alarm available"),r.ready)}
+  else button(L("终止帧","Final frame"),r.to);
+  byId("alarmJumps").replaceChildren(...jumps);
+  byId("reviewTurn").replaceChildren(...r.turns.map((t,i)=>new Option((i+1)+" · F"+t.previous_frame+" → F"+t.current_frame+" · "+(t.answer.verdict==="deviated"?L("偏航","Deviated"):L("一致","Consistent")),String(i))));
+  byId("reviewTurn").value=String(reviewIndex);
+  const a=r.turns[reviewIndex].answer,k=lang?"en":"zh",lines=[];
+  function add(title,body){if(body)lines.push(title+"\n"+body)}
+  add(L("区间经过","Segment"),a.segment_summary[k]);add(L("判定理由","Reason"),a.reason[k]);
+  add(L("指令证据","Instruction evidence"),a.instruction_evidence.map(x=>x["quote_"+k]).join("\n"));
+  add(L("视觉证据","Visual evidence"),a.visual_evidence.map(x=>x.frames.map(f=>"F"+f).join(", ")+" · "+x.description[k]).join("\n"));
+  add(L("累计进度","Cumulative progress"),a.semantic_progress?.[k]);
+  add(L("未决事项","Uncertainties"),a.uncertainties.map(x=>x[k]).join("\n"));set("reviewText",lines.join("\n\n"));
+}
+function rgb(){
+  const ctx=byId("rgb").getContext("2d");
+  const url="assets/"+item.id+"/"+Math.floor(step/9)+".jpg";
+  let im=cache.get(url);
+  if(!im){
+    im=new Image();cache.set(url,im);
+    if(cache.size>5)cache.delete(cache.keys().next().value);
+    im.onload=()=>{if(url==="assets/"+item.id+"/"+Math.floor(step/9)+".jpg")rgb()};
+    im.onerror=()=>{if(url==="assets/"+item.id+"/"+Math.floor(step/9)+".jpg"){stop();rgb()}};
+    im.src=url;
+  }
+  loadedRGB=im.complete && im.naturalWidth>0;
+  if(loadedRGB){const s=step%9;ctx.drawImage(im,(s%3)*640,Math.floor(s/3)*480,640,480,0,0,640,480)}
+  else{ctx.fillStyle="#172527";ctx.fillRect(0,0,640,480);ctx.fillStyle="white";ctx.font="18px sans-serif";ctx.fillText(im.complete?L("图像读取失败","Image unavailable"):L("正在载入画面…","Loading frame…"),20,36)}
+}
+
+let view;
+const canvas=byId('map');
+function resetView(){
+ const g=item.floor;
+ view={cx:g.x+g.width/2,cz:g.z+g.height/2,scale:Math.min(canvas.width/g.width,canvas.height/g.height)};
+ view.base=view.scale;map();
+}
+function point(e){
+ const b=canvas.getBoundingClientRect();
+ return [(e.clientX-b.left)*canvas.width/b.width,(e.clientY-b.top)*canvas.height/b.height];
+}
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();const [x,y]=point(e), before=view.scale;
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.height:1);
+ view.scale=Math.max(view.base/3,Math.min(view.base*40,before*Math.exp(-delta*0.0015)));
+ view.cx+=(x-canvas.width/2)*(1/before-1/view.scale);
+ view.cz+=(y-canvas.height/2)*(1/before-1/view.scale);map();
+},{passive:false});
+let drag=null;
+canvas.onpointerdown=e=>{if(e.button!==0||drag)return;drag={id:e.pointerId,p:point(e)};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag?.id!==e.pointerId)return;const p=point(e);
+ view.cx+=(drag.p[0]-p[0])/view.scale;view.cz+=(drag.p[1]-p[1])/view.scale;drag.p=p;map()};
+canvas.onlostpointercapture=()=>{drag=null};
+function map(){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,g=item.floor;
+ const {cx,cz,scale}=view;
+  const px=x=>(x-cx)*scale+w/2, pz=z=>(z-cz)*scale+h/2;
+  ctx.fillStyle="#bababa";ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+  if(floor && floor.complete && floor.naturalWidth)ctx.drawImage(floor,px(g.x),pz(g.z),g.width*scale,g.height*scale);
+  function line(points,color,width){
+    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineCap="round";
+    for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];
+      ctx.setLineDash(Math.abs((a[1]+b[1])/2-g.floor)>.85?[3,6]:[]);
+      ctx.beginPath();ctx.moveTo(px(a[0]),pz(a[2]));ctx.lineTo(px(b[0]),pz(b[2]));ctx.stroke()}
+    ctx.setLineDash([]);
+  }
+  if(byId("ref").checked)line(item.ref,"#18844f",6);
+  if(byId("walk").checked)line(item.pose,"#205da5",3.5);
+  function marker(p,letter,color,offset){
+    const x=px(p[0]),y=pz(p[2]);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.stroke();
+    ctx.font="bold 16px sans-serif";ctx.lineWidth=4;ctx.strokeStyle="white";ctx.strokeText(letter,x+offset,y-8);ctx.fillStyle=color;ctx.fillText(letter,x+offset,y-8)
+  }
+  if(byId("ref").checked)marker(item.goal,"G","#146f41",6);
+  if(item.candidates && byId("showCandidates").checked){
+    for(const c of item.candidates){
+      const p=item.pose[c.index],x=px(p[0]),y=pz(p[2]);
+      ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();
+      ctx.fillStyle="#9223a7";ctx.fill();ctx.strokeStyle="white";ctx.lineWidth=1.5;ctx.stroke();
+    }
+  }
+  const r=item.review;
+  if(r){
+    if(r.target && byId("alarm").checked)line(item.pose.slice(r.from,r.to+1),"#ce1236",5);
+    if(byId("kept").checked)for(const n of r.nodes)marker(item.pose[n.frame],n.id,"#006e75",7);
+    if(r.target && byId("rollback").checked)marker(item.pose[r.from],"R","#633786",-20);
+  }
+  const pos=item.pose[step];ctx.save();ctx.translate(px(pos[0]),pz(pos[2]));ctx.rotate(-pos[3]*Math.PI/180);
+  ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(8,8);ctx.lineTo(0,4);ctx.lineTo(-8,8);ctx.closePath();ctx.fillStyle="#162d3b";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="white";ctx.stroke();ctx.restore();
+  ctx.fillStyle="white";ctx.fillRect(12,h-35,scale+14,26);ctx.fillStyle="#23383b";ctx.font="13px sans-serif";ctx.fillText("1 m",18,h-21);ctx.fillRect(18,h-17,scale,2);
+}
+
+function render(){
+ const n=item.pose.length-1;
+ for(const id of ['mapStep','imageStep']){byId(id).max=n;byId(id).value=step}
+ const a=item.pose[step][4];set('action','F'+step+' · '+(a==null?L('初始观测','Initial observation'):actions[a][lang]));
+ set('readout','F'+step+' / '+n);set('play',timer?L('暂停','Pause'):L('播放','Play'));rgb();map();
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;set('play',L('播放','Play'))}
+function jump(f){stop();step=Math.min(item.pose.length-1,Math.max(0,f));render()}
+function updateLanguage(){
+ document.documentElement.lang=lang?'en':'zh-CN';document.title=L('RxR · 偏航评审','RxR · Deviation review');
+ document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=lang?el.dataset.en:el.dataset.zh);
+ set('language',lang?'中文':'English');set('instruction',item.instruction[lang]);
+ byId('cases').replaceChildren(...CASES.map(c=>{const b=document.createElement('button');b.textContent='Ep '+c.id+' · '+reviewLabel(c);b.classList.toggle('active',c===item);b.onclick=()=>select(c);return b}));
+ byId('picker').replaceChildren(new Option(L('跳到筛选后的节点','Jump to retained checkpoint'),''),...item.review.nodes.map(n=>new Option(n.id+' · F'+n.frame,n.frame)));
+ reviewPanel();render();
+}
+function select(c){stop();item=c;step=c.review.ready??c.review.to;reviewIndex=c.review.turns.length-1;cache.clear();floor=new Image();floor.onload=map;floor.src='assets/'+c.id+'/floor.png';resetView();updateLanguage()}
+byId('language').onclick=()=>{lang=1-lang;updateLanguage()};
+byId('reset').onclick=resetView;
+for(const id of ['ref','walk','alarm','kept','showCandidates','rollback'])byId(id).onchange=map;
+byId('picker').onchange=e=>{if(e.target.value!=='')jump(Number(e.target.value))};
+byId('reviewTurn').onchange=e=>{reviewIndex=Number(e.target.value);reviewPanel();jump(item.review.turns[reviewIndex].current_frame)};
+for(const id of ['mapStep','imageStep'])byId(id).oninput=e=>jump(Number(e.target.value));
+byId('back').onclick=()=>jump(step-1);byId('forward').onclick=()=>jump(step+1);
+byId('play').onclick=()=>{if(timer){stop();return}if(step===item.pose.length-1)step=0;
+ timer=setInterval(()=>{if(!loadedRGB)return;if(step===item.pose.length-1){stop();return}step++;render()},230);render()};
+select(CASES[0]);
+</script></body></html>

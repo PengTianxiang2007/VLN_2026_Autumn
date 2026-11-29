@@ -1,5 +1,9 @@
 # 实验总目录
 
+[RxR 30 条 Qwen 与 Codex 三方案偏航回放](deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_02/exports/codex30_20261129_01/README.md)。
+
+[Qwen27B · RxR 30 条 Crossing 与等节点数均匀采样偏航回放](deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_02/exports/paired30_20261129_01/README.md)。两组离线评审均完成，支持在同一帧切换。
+
 2026-11-27：[0208/0240 未评分 30 条续跑](serial_recovery/codex_v001/run_20261127_02_resume30/README.md)已提交后台队列 PID 2120500，复用双 GPU 已挂起模型，自动验证 JEV；按用户要求不跟踪进度。续跑前累计当前 SR 31/43（72.09%）、平均 SPL 0.4920；配对原版 SR 21/43（48.84%）、平均 SPL 0.3867。
 
 2026-11-27：按用户要求提交 [双 GPU StreamVLN 常驻模型](../experiments/serial_recovery/codex_v001/run_20261127_01_model_hold/README.md)后台启动，GPU0/1 PID 2117878/2117879。仅挂载服务，不等待模型加载、不恢复导航；旧仿真保留。
