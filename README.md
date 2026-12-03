@@ -2,7 +2,7 @@
 
 **换服务器**　请从[新服务器安装与数据恢复](docs/NEW_SERVER.md)开始。准备好获授权的 MP3D 场景后，
 运行 `bash scripts/bootstrap_r2r.sh streamvln` 可下载 R2R-CE v1-3 和权重，重建 uv 环境并完成 CPU 检查。
-JanusVLN 使用同一入口，将参数换为 `janusvln`。[实验目录](experiments/README.md) 中的既有记录随仓库克隆。
+JanusVLN 使用同一入口，将参数换为 `janusvln`。RxR 的官方下载、解压与校验命令见[下载 RxR-CE](docs/NEW_SERVER.md#下载-rxr-ce)。[实验目录](experiments/README.md) 中的既有记录随仓库克隆。
 
 **JEV 采样版本**　v001 原版（当前默认） · v003 覆盖优先（候选） · v002 精简（候选）。[版本记录与验证指标](docs/STATUS.md#jev-sampling-selection)
 

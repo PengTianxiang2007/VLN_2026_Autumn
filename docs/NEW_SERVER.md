@@ -1,4 +1,4 @@
-# 换服务器与 R2R-CE 恢复
+# 换服务器与 R2R-CE、RxR-CE 数据恢复
 
 GitHub 的 `main` 包含模型适配代码、Habitat-Lab 源码、实验启动器、运行记录、回放模板和迁移工具。在新服务器上选择独立的代码目录和资源盘。下面的命令从新机器执行。[项目仓库](https://github.com/PengTianxiang2007/VLN_2026_Autumn)
 
@@ -16,6 +16,14 @@ mkdir -p "$VLN_RESOURCE_ROOT"
 将 `/data/Resource_Peng` 换成本人可写的共享资源盘路径，之后每个运行终端都要设置同一个绝对路径。项目把软件包、下载缓存、模型、数据分别放到这个目录的 `software/`、`cache/`、`models/`、`assets/`。两套模型共享同一份 R2R 标注和场景。旧机资源盘仍可挂载时，直接指定挂载点即可。
 
 **准备 Matterport3D 场景。** 使用已有授权的 `mp3d_habitat.zip`，或按 Matterport3D 项目说明取得下载脚本，使用其 `--task habitat` 选项获取场景包。把 ZIP 的位置传给下面的命令即可。也可以将已经解压的场景放在 `$VLN_RESOURCE_ROOT/assets/StreamVLN/mp3d/<场景ID>/`，每个场景至少需要同名的 `.glb` 和 `.navmesh`。[Matterport3D 获取方式](https://niessner.github.io/Matterport/) · [VLN-CE 官方场景与标注说明](https://github.com/jacobkrantz/VLN-CE#data)
+
+**只下载 R2R 数据**时，运行下面这条命令。它会下载并校验官方标注，解压到 `$VLN_RESOURCE_ROOT/assets/StreamVLN/r2r/`，并准备本项目 `val_unseen` 的 11 个场景。也可以用浏览器下载同一个 ZIP，放到 `$VLN_RESOURCE_ROOT/assets/StreamVLN/R2R_VLNCE_v1-3.zip` 后执行同一命令。[R2R-CE v1-3 官方下载](https://drive.google.com/file/d/1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm/view)
+
+```bash
+python3 scripts/prepare_r2r.py data --mp3d-archive /path/to/mp3d_habitat.zip
+```
+
+要同时安装模型和环境，可以直接使用完整入口。
 
 ```bash
 bash scripts/bootstrap_r2r.sh streamvln --mp3d-archive /path/to/mp3d_habitat.zip
@@ -42,11 +50,43 @@ bash scripts/setup.sh streamvln r2r
 python3 scripts/check_environment.py --backbone streamvln --benchmark r2r --output outputs/checks/streamvln_r2r.json
 ```
 
+## 下载 RxR-CE
+
+本项目的 RxR 评测使用 `RxR_VLNCE_v0.zip` 中的 `val_unseen` Guide 标注和对应的参考轨迹。运行下面的命令需要 Bash、`unzip` 和 `sha256sum`。从仓库根目录执行，沿用上面设置的 `VLN_RESOURCE_ROOT`。如果新机访问 Google Drive 受限，可以在浏览器下载后将 ZIP 放到 `$VLN_RESOURCE_ROOT/assets/StreamVLN/RxR_VLNCE_v0.zip`，再执行同一段命令。[RxR-CE v0 官方下载](https://drive.google.com/file/d/145xzLjxBaNTbVgBfQ8e9EsBAV8W-SM0t/view)
+
+```bash
+(
+  set -eu
+  assets="${VLN_RESOURCE_ROOT:?请先设置资源盘的绝对路径}/assets/StreamVLN"
+  archive="$assets/RxR_VLNCE_v0.zip"
+  sha=c6f26f084ebafd71d759472e38cea9aaa417687eb8fa8f3c7bcb65e4e670ceb0
+  mkdir -p "$assets/rxr/val_unseen"
+  if [[ ! -f "$archive" ]]; then
+    source scripts/uv_common.sh
+    ensure_uv
+    uv tool run --from gdown gdown 'https://drive.google.com/uc?id=145xzLjxBaNTbVgBfQ8e9EsBAV8W-SM0t' -O "$archive.part"
+    printf '%s  %s\n' "$sha" "$archive.part" | sha256sum -c -
+    mv -n "$archive.part" "$archive"
+  else
+    printf '%s  %s\n' "$sha" "$archive" | sha256sum -c -
+  fi
+  unzip -n -j "$archive" \
+    'RxR_VLNCE_v0/val_unseen/val_unseen_guide.json.gz' \
+    'RxR_VLNCE_v0/val_unseen/val_unseen_guide_gt.json.gz' \
+    -d "$assets/rxr/val_unseen"
+)
+```
+
+R2R 和 RxR 的 `val_unseen` 使用同一组 11 个 MP3D 场景。已完成前面 R2R 安装的机器可以直接执行下面的 CPU 检查，它会创建 RxR 数据链接并核对 **3,669 条英语 Guide 任务**和场景文件。另选 JanusVLN 时把模型名换成 `janusvln`。
+
+```bash
+python3 scripts/check_environment.py --backbone streamvln --benchmark rxr --output outputs/checks/streamvln_rxr.json
+```
+
 ## 其他实验栈
 
 | 用途 | 需要单独准备的资源与入口 |
 | --- | --- |
-| RxR-CE | 从 VLN-CE 官方数据页获取 `RxR_VLNCE_v0.zip`。将 `val_unseen_guide.json.gz` 和 `val_unseen_guide_gt.json.gz` 放在 `assets/StreamVLN/rxr/val_unseen/`，补齐对应 MP3D 场景。模型环境可复用，再运行 `python3 scripts/check_environment.py --backbone streamvln --benchmark rxr --output outputs/checks/streamvln_rxr.json`。 |
 | VLNVerse | 准备 `assets/VLNVerse/` 下的任务、场景和 Embodiments，以及 `software/VLNVerse/isaac-sim-4.5.0.zip`。运行 `bash scripts/setup.sh vlnverse` 重建 Isaac 和仿真环境。模型权重及模型环境沿用上面的对应步骤。[环境说明](ENVIRONMENT.md) · [运行指南](RUNNING.md) |
 | InternVLA-N1 | Git 中包含本项目实际采用的 `backbone/internvla_n1/vendor/` 冻结源码和注册表修改。先准备 JanusVLN 依赖，再运行 `bash scripts/setup.sh internvla_n1` 重建独立环境。另备 VLNVerse 仿真资源、N1 和 Depth-Anything-V2-Small 权重。[协议与权重获取](INTERNVLA_N1_VLNVERSE.md) |
 | Crossing / Recovery | 从分类实验 README 找到具体版本的模型、配置、prompt 与运行命令。需要外部 API 的版本在新机配置相应 `.env.*`，权限设为 0600。旧机的代理端口、PID 或运行中标记仅作历史记录。[实验目录](../experiments/README.md) · [Crossing 说明](../README_CROSSING_CHECKPOINT.md) |
