@@ -11,6 +11,8 @@
 
 采集文件共 19,751,671,736 字节，包含 62,866 张原始 PNG，以及每例的 `episode.json`、`trace.jsonl`、`qwen_supervision/events.jsonl` 和 `qwen_supervision/result.json`。每个 episode 的所有文件位于同一分卷，tar 内保留相对仓库根目录的 `outputs/...` 路径。原始 11 个 MP3D 场景由两个评测共享，另见[场景准备说明](../../../../docs/NEW_SERVER.md#下载-matterport3d-场景)。
 
+原始 PNG 由 Matterport3D 场景渲染。[Matterport 学术使用协议](https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf)
+
 ## 在新机器上还原
 
 数据分卷使用 Release 标签 `rxr-online500-20261201`，共 41 个独立 tar。附件发布后，在仓库根目录运行以下命令可下载、校验并还原整批采集。若只需要某个 case，可在分卷索引查到文件名，单独下载并解压该卷。

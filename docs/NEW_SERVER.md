@@ -15,6 +15,8 @@ mkdir -p "$VLN_RESOURCE_ROOT"
 
 将 `/data/Resource_Peng` 换成本人可写的共享资源盘路径，之后每个运行终端都要设置同一个绝对路径。项目把软件包、下载缓存、模型、数据分别放到这个目录的 `software/`、`cache/`、`models/`、`assets/`。两套模型共享同一份 R2R 标注和场景。旧机资源盘仍可挂载时，直接指定挂载点即可。
 
+魔搭迁移准备覆盖 500 例采集、R2R-CE、RxR-CE、共用场景和 StreamVLN 权重。发布后可在新机器按需下载并校验，命令见[魔搭下载与还原](../migration/modelscope/README.md)。
+
 ### 下载 Matterport3D 场景
 
 **旧服务器的下载脚本使用 Hugging Face 上的 `Believe0029/MP3D_hab`。** 其中的 `mp3d_habitat.zip`（16.1 GB）是房屋的三维场景包。R2R 和 RxR 的 `val_unseen` 共用其中 11 个场景，下载一次即可。`RxR_VLNCE_v0.zip` 则装的是 RxR 导航指令和参考轨迹。[Hugging Face 场景文件](https://huggingface.co/datasets/Believe0029/MP3D_hab/blob/main/mp3d_habitat.zip) · [旧服务器下载脚本](../backbone/streamvln/scripts/download_mp3d_r2r_unseen.sh)
