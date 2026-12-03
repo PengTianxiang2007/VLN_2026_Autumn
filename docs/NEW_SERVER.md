@@ -15,7 +15,35 @@ mkdir -p "$VLN_RESOURCE_ROOT"
 
 将 `/data/Resource_Peng` 换成本人可写的共享资源盘路径，之后每个运行终端都要设置同一个绝对路径。项目把软件包、下载缓存、模型、数据分别放到这个目录的 `software/`、`cache/`、`models/`、`assets/`。两套模型共享同一份 R2R 标注和场景。旧机资源盘仍可挂载时，直接指定挂载点即可。
 
-**准备 Matterport3D 场景。** 使用已有授权的 `mp3d_habitat.zip`，或按 Matterport3D 项目说明取得下载脚本，使用其 `--task habitat` 选项获取场景包。把 ZIP 的位置传给下面的命令即可。也可以将已经解压的场景放在 `$VLN_RESOURCE_ROOT/assets/StreamVLN/mp3d/<场景ID>/`，每个场景至少需要同名的 `.glb` 和 `.navmesh`。[Matterport3D 获取方式](https://niessner.github.io/Matterport/) · [VLN-CE 官方场景与标注说明](https://github.com/jacobkrantz/VLN-CE#data)
+### 下载 Matterport3D 场景
+
+R2R-CE 和 RxR-CE 的 `val_unseen` 在本项目中共用 11 个 MP3D 场景。**如果新机可以挂载旧资源盘**，将 `VLN_RESOURCE_ROOT` 指向挂载点即可复用现有的 `assets/StreamVLN/mp3d/`。如果手头有获授权的 `mp3d_habitat.zip`，可直接把它的路径传给下节的 `--mp3d-archive`。
+
+**首次获取场景**时，到 Matterport3D 项目页的 **Dataset Download** 下载并签署 Terms of Use，按页面说明发送至 `matterport3d@googlegroups.com` 申请访问。获批后取得官方 `download_mp.py`。[Matterport3D 官方申请入口](https://niessner.github.io/Matterport/) · [VLN-CE 官方 Habitat 下载命令](https://github.com/jacobkrantz/VLN-CE#scenes-matterport3d)
+
+从仓库根目录执行下列命令。将第一行换成收到的脚本路径。VLN-CE 文档指定用 Python 2.7 运行这份下载脚本；后续项目安装和数据准备使用 Python 3。若新机只有 Python 3，可在有 Python 2.7 的已授权机器完成下载，再将 ZIP 复制到新机资源盘。
+
+```bash
+mp_script="$HOME/Downloads/download_mp.py"
+scene_download="${VLN_RESOURCE_ROOT:?请先设置资源盘的绝对路径}/assets/StreamVLN/mp3d_download"
+mkdir -p "$scene_download"
+python2.7 "$mp_script" --task habitat -o "$scene_download"
+```
+
+下载完成后，在同一终端定位场景包并为这两个评测解压所需场景。
+
+```bash
+scene_zip=$(find "$scene_download" -type f -name 'mp3d_habitat.zip' -print -quit)
+if [[ -n "$scene_zip" ]]; then
+  python3 scripts/prepare_r2r.py data --mp3d-archive "$scene_zip"
+else
+  echo "未找到 mp3d_habitat.zip，请查看下载脚本输出和目录 $scene_download" >&2
+fi
+```
+
+成功后，每个场景位于 `$VLN_RESOURCE_ROOT/assets/StreamVLN/mp3d/<场景ID>/`，包含同名的 `.glb` 场景模型和 `.navmesh` 导航网格。准备命令同时安装 R2R 标注；RxR 标注按下文单独下载。
+
+### 准备 R2R 标注和模型
 
 **只下载 R2R 数据**时，运行下面这条命令。它会下载并校验官方标注，解压到 `$VLN_RESOURCE_ROOT/assets/StreamVLN/r2r/`，并准备本项目 `val_unseen` 的 11 个场景。也可以用浏览器下载同一个 ZIP，放到 `$VLN_RESOURCE_ROOT/assets/StreamVLN/R2R_VLNCE_v1-3.zip` 后执行同一命令。[R2R-CE v1-3 官方下载](https://drive.google.com/file/d/1T9SjqZWyR2PCLSXYkFckfDeIs6Un0Rjm/view)
 
