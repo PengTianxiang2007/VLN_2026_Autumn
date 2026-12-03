@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -8,6 +9,7 @@ import copy
 import json
 import gzip
 import random
+from time import perf_counter
 import argparse
 import itertools
 import quaternion
@@ -74,6 +76,9 @@ class VLNEvaluator:
         with habitat.config.read_write(self.config):
             # self.config.habitat.task.measurements.success.success_distance=3.0
             self.config.habitat.dataset.split = self.split
+            if args.online_full_method:
+                # Keep the original 500-step backbone horizon and allow recovery at it.
+                self.config.habitat.environment.max_episode_steps = 741
             self.config.habitat.task.measurements.update(
                 {
                     "top_down_map": TopDownMapMeasurementConfig(
@@ -117,6 +122,7 @@ class VLNEvaluator:
             "←": [2],
             "→": [3]
         })
+        self.prompt_rng = random
         self.conjunctions = [
                                 'you can see ',
                                 'in front of you is ',
@@ -241,6 +247,9 @@ class VLNEvaluator:
                 episode_id = episode.episode_id
                 if [scene_id, episode_id, episode_instruction] in done_res:
                     continue
+                timing_seed = getattr(self.args, "paired_timing_seed", None)
+                if timing_seed is not None:
+                    self.prompt_rng = random.Random(f"{timing_seed}:{episode_id}")
                 self.model.reset_for_env(idx)
                 env.current_episode = episode
                 observations = env.reset()
@@ -249,6 +258,8 @@ class VLNEvaluator:
                     capture = EpisodeCapture(self.output_path, scene_id, episode,
                                              self.gt_by_episode[str(episode_id)]["locations"])
                     capture.frame(0, None, observations, env)
+                if timing_seed is not None:
+                    episode_start = perf_counter()
                 path_locations = [env.sim.get_agent_state().position.tolist()]
                 os.makedirs(os.path.join(self.output_path, f'check_sim_{self.epoch}'), exist_ok=True)
                 Image.fromarray(observations['rgb']).save(os.path.join(self.output_path, f'check_sim_{self.epoch}', f'rgb_{idx}.jpg'))
@@ -269,116 +280,143 @@ class VLNEvaluator:
                 action_seq = []
                 past_key_values = None
                 output_ids = None
-                while not env.episode_over:
-                    self.model.eval()
-                    time_ids.append(step_id)
-                    rgb = observations["rgb"]
-                    depth = observations["depth"]
-                    x, y = observations["gps"]
-                    camera_yaw = observations["compass"][0]
-                    depth = filter_depth(depth.reshape(depth.shape[:2]), blur_type=None)
-                    depth = depth * (self._max_depth - self._min_depth) + self._min_depth
-                    depth = depth * 1000
+                hook = nullcontext()
+                if self.args.online_full_method:
+                    from scripts.rxr_online_full import LiveEpisode
+                    hook = LiveEpisode(env, capture, episode, self.output_path)
+                supervision = nullcontext()
+                if getattr(self.args, "qwen_supervision", None):
+                    from core.rxr_qwen_supervision import QwenSupervision
+                    supervision = QwenSupervision(capture.directory, self.args.qwen_supervision)
+                with hook as online, supervision as monitor:
+                    if monitor is not None:
+                        monitor.arrived(0)
+                        monitor.observed(0, bool(env.episode_over))
+                    while not env.episode_over:
+                        if online is not None and step_id == 500:
+                            online.boundary(step_id, None, observations, path_locations)
+                            step_id += online.recovery_actions
+                            break
+                        self.model.eval()
+                        time_ids.append(step_id)
+                        rgb = observations["rgb"]
+                        depth = observations["depth"]
+                        x, y = observations["gps"]
+                        camera_yaw = observations["compass"][0]
+                        depth = filter_depth(depth.reshape(depth.shape[:2]), blur_type=None)
+                        depth = depth * (self._max_depth - self._min_depth) + self._min_depth
+                        depth = depth * 1000
 
-                    agent_state = env.sim.get_agent_state()
-                    height = agent_state.position[1] - initial_height # Habitat GPS makes west negative, so flip y
-                    camera_position = np.array([x, -y, self._camera_height + height])
-                    robot_xy = camera_position[:2]
-                    tf_camera_to_episodic = self.xyz_yaw_to_tf_matrix(camera_position, camera_yaw)
+                        agent_state = env.sim.get_agent_state()
+                        height = agent_state.position[1] - initial_height # Habitat GPS makes west negative, so flip y
+                        camera_position = np.array([x, -y, self._camera_height + height])
+                        robot_xy = camera_position[:2]
+                        tf_camera_to_episodic = self.xyz_yaw_to_tf_matrix(camera_position, camera_yaw)
                     
-                    rotation = agent_state.rotation
-                    translation = agent_state.position
-                    rotation_matrix = quaternion.as_rotation_matrix(rotation)
-                    transformation_matrix = np.eye(4)
-                    transformation_matrix[:3, :3] = rotation_matrix
-                    transformation_matrix[:3, 3] = translation
+                        rotation = agent_state.rotation
+                        translation = agent_state.position
+                        rotation_matrix = quaternion.as_rotation_matrix(rotation)
+                        transformation_matrix = np.eye(4)
+                        transformation_matrix[:3, :3] = rotation_matrix
+                        transformation_matrix[:3, 3] = translation
                     
-                    image = Image.fromarray(rgb).convert('RGB')
-                    image_size = image.size
-                    # image = self.image_processor.preprocess(images=image, do_rescale=True, do_normalize=True, return_tensors='pt')['pixel_values'][0]
-                    image = self.image_processor.preprocess(images=image, return_tensors='pt')['pixel_values'][0]
-                    depth_image, resize_shape = self.preprocess_depth_image(Image.fromarray(depth.astype(np.uint16), mode='I;16'), do_depth_scale=True)
+                        image = Image.fromarray(rgb).convert('RGB')
+                        image_size = image.size
+                        # image = self.image_processor.preprocess(images=image, do_rescale=True, do_normalize=True, return_tensors='pt')['pixel_values'][0]
+                        image = self.image_processor.preprocess(images=image, return_tensors='pt')['pixel_values'][0]
+                        depth_image, resize_shape = self.preprocess_depth_image(Image.fromarray(depth.astype(np.uint16), mode='I;16'), do_depth_scale=True)
                     
-                    intrinsic = self.preprocess_instrinsic(intrinsic_matrix, image_size, resize_shape)
-                    intrinsic = torch.from_numpy(intrinsic).float()
+                        intrinsic = self.preprocess_instrinsic(intrinsic_matrix, image_size, resize_shape)
+                        intrinsic = torch.from_numpy(intrinsic).float()
     
-                    rgb_list.append(image)
-                    depth_list.append(torch.from_numpy(depth_image).float())
-                    pose_list.append(torch.from_numpy(tf_camera_to_episodic) @ self.get_axis_align_matrix())
-                    intrinsic_list.append(intrinsic)
+                        rgb_list.append(image)
+                        depth_list.append(torch.from_numpy(depth_image).float())
+                        pose_list.append(torch.from_numpy(tf_camera_to_episodic) @ self.get_axis_align_matrix())
+                        intrinsic_list.append(intrinsic)
                     
-                    info = env.get_metrics()
-                    if info['top_down_map'] is not None:
-                        frame = observations_to_image({'rgb':observations['rgb']}, info)
-                        vis_frames.append(frame)
-                    # import ipdb; ipdb.set_trace()
-                    if len(action_seq) == 0:
-                        if output_ids is None:
-                            sources = copy.deepcopy(self.conversation)
-                            sources[0]["value"] = sources[0]["value"].replace(' Where should you go next to stay on track?', f' Please devise an action sequence to follow the instruction which may include turning left or right by a certain degree, moving forward by a certain distance or stopping once the task is complete.')
-                            if step_id != 0 :
-                                sources[0]["value"] += f' These are your historical observations {DEFAULT_MEMORY_TOKEN}.'
-                            sources[0]["value"] = sources[0]["value"].replace(DEFAULT_VIDEO_TOKEN+'\n', '')
-                            sources[0]["value"] = sources[0]["value"].replace('<instruction>.', episode.instruction.instruction_text)
-                            add_system = True
-                            print(step_id, sources[0]["value"])
-                        else:
-                            sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
-                            add_system = False
-                            
-                        input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
-                        if output_ids is not None:
-                            input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
-
-                        images = rgb_list[-1:]
-                        depths = depth_list[-1:]
-                        poses = pose_list[-1:]
-                        intrinsics = intrinsic_list[-1:]
+                        info = env.get_metrics()
+                        if (online is None or self.save_video) and info['top_down_map'] is not None:
+                            frame = observations_to_image({'rgb':observations['rgb']}, info)
+                            vis_frames.append(frame)
                         # import ipdb; ipdb.set_trace()
-                        if step_id != 0 and step_id % self.num_frames == 0:
-                            if self.num_history is None:
-                                history_ids = slice(0, time_ids[0], self.num_future_steps)
+                        if len(action_seq) == 0:
+                            if output_ids is None:
+                                sources = copy.deepcopy(self.conversation)
+                                sources[0]["value"] = sources[0]["value"].replace(' Where should you go next to stay on track?', f' Please devise an action sequence to follow the instruction which may include turning left or right by a certain degree, moving forward by a certain distance or stopping once the task is complete.')
+                                if step_id != 0 :
+                                    sources[0]["value"] += f' These are your historical observations {DEFAULT_MEMORY_TOKEN}.'
+                                sources[0]["value"] = sources[0]["value"].replace(DEFAULT_VIDEO_TOKEN+'\n', '')
+                                sources[0]["value"] = sources[0]["value"].replace('<instruction>.', episode.instruction.instruction_text)
+                                add_system = True
+                                print(step_id, sources[0]["value"])
                             else:
-                                history_ids = slice(0, time_ids[0], (time_ids[0] // self.num_history))
-                            images = rgb_list[history_ids] + images
-                            depths = depth_list[history_ids] + depths
-                            poses = pose_list[history_ids] + poses
-                            intrinsics = intrinsic_list[history_ids] + intrinsics
-                                
-                        input_dict = {'images':torch.stack(images).unsqueeze(0), 'depths':torch.stack(depths).unsqueeze(0), \
-                                        'poses':torch.stack(poses).unsqueeze(0), 'intrinsics':torch.stack(intrinsics).unsqueeze(0), 'inputs':input_ids, 'env_id':idx, 'time_ids':[time_ids],'task_type':[0]}
+                                sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
+                                add_system = False
                             
-                        input_dict = dict_to_cuda(input_dict, self.device)
+                            input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
+                            if output_ids is not None:
+                                input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
+
+                            images = rgb_list[-1:]
+                            depths = depth_list[-1:]
+                            poses = pose_list[-1:]
+                            intrinsics = intrinsic_list[-1:]
+                            # import ipdb; ipdb.set_trace()
+                            if step_id != 0 and step_id % self.num_frames == 0:
+                                if self.num_history is None:
+                                    history_ids = slice(0, time_ids[0], self.num_future_steps)
+                                else:
+                                    history_ids = slice(0, time_ids[0], (time_ids[0] // self.num_history))
+                                images = rgb_list[history_ids] + images
+                                depths = depth_list[history_ids] + depths
+                                poses = pose_list[history_ids] + poses
+                                intrinsics = intrinsic_list[history_ids] + intrinsics
+                                
+                            input_dict = {'images':torch.stack(images).unsqueeze(0), 'depths':torch.stack(depths).unsqueeze(0), \
+                                            'poses':torch.stack(poses).unsqueeze(0), 'intrinsics':torch.stack(intrinsics).unsqueeze(0), 'inputs':input_ids, 'env_id':idx, 'time_ids':[time_ids],'task_type':[0]}
+                            
+                            input_dict = dict_to_cuda(input_dict, self.device)
                         
-                        for key, value in input_dict.items():
-                            if key in ['images', 'depths', 'poses', 'intrinsics']:
-                                input_dict[key] = input_dict[key].to(torch.bfloat16)
+                            for key, value in input_dict.items():
+                                if key in ['images', 'depths', 'poses', 'intrinsics']:
+                                    input_dict[key] = input_dict[key].to(torch.bfloat16)
                         
-                        outputs = self.model.generate(**input_dict, do_sample=False, num_beams=1, max_new_tokens=10000, use_cache=True, return_dict_in_generate=True, past_key_values=past_key_values)
+                            outputs = self.model.generate(**input_dict, do_sample=False, num_beams=1, max_new_tokens=10000, use_cache=True, return_dict_in_generate=True, past_key_values=past_key_values)
                         
-                        output_ids = outputs.sequences
-                        past_key_values = outputs.past_key_values
-                        llm_outputs = self.tokenizer.batch_decode(output_ids, skip_special_tokens=False)[0].strip()
-                        print(llm_outputs, flush=True)
-                        action_seq = self.parse_actions(llm_outputs)
-                        print('actions', action_seq, flush=True)
-                        if len(action_seq) == 0: ## if generated llm without Specific values
-                            action_seq = [0]
-                    action = action_seq.pop(0)
+                            output_ids = outputs.sequences
+                            past_key_values = outputs.past_key_values
+                            llm_outputs = self.tokenizer.batch_decode(output_ids, skip_special_tokens=False)[0].strip()
+                            print(llm_outputs, flush=True)
+                            action_seq = self.parse_actions(llm_outputs)
+                            print('actions', action_seq, flush=True)
+                            if len(action_seq) == 0: ## if generated llm without Specific values
+                                action_seq = [0]
+                        action = action_seq.pop(0)
                     
-                    observations = env.step(action)
-                    if capture is not None:
-                        capture.frame(step_id + 1, action, observations, env)
-                    location = env.sim.get_agent_state().position.tolist()
-                    if location != path_locations[-1]:
-                        path_locations.append(location)
-                    step_id += 1
-                    if step_id % self.num_frames == 0:
-                        self.model.reset_for_env(idx)
-                        output_ids = None
-                        past_key_values = None
-                        time_ids = []
+                        if online is not None and online.boundary(step_id, action, observations, path_locations):
+                            step_id += online.recovery_actions
+                            break
+                        if monitor is not None:
+                            monitor.before_action(step_id)
+                        observations = env.step(action)
+                        if monitor is not None:
+                            monitor.arrived(step_id + 1)
+                        if capture is not None:
+                            capture.frame(step_id + 1, action, observations, env)
+                        if monitor is not None:
+                            monitor.observed(step_id + 1, bool(env.episode_over))
+                        location = env.sim.get_agent_state().position.tolist()
+                        if location != path_locations[-1]:
+                            path_locations.append(location)
+                        step_id += 1
+                        if step_id % self.num_frames == 0:
+                            self.model.reset_for_env(idx)
+                            output_ids = None
+                            past_key_values = None
+                            time_ids = []
                         
+                if timing_seed is not None:
+                    navigation_wall_s = perf_counter() - episode_start
                 process_bar.update(1)
                 # episode_id += 1
                 metrics = env.get_metrics()
@@ -412,6 +450,8 @@ class VLNEvaluator:
                 
                 if capture is not None:
                     result.update(capture=capture.relative_path, frames=step_id + 1)
+                if timing_seed is not None:
+                    result["navigation_wall_s"] = navigation_wall_s
                 with open(os.path.join(self.output_path, f'result.json'), 'a') as f:
                     f.write(json.dumps(result) + "\n")
 
@@ -466,7 +506,7 @@ class VLNEvaluator:
         conversations = []
         input_ids = []
         for i, source in enumerate(sources):
-            prompt = random.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
+            prompt = self.prompt_rng.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
             if len(source[0]["value"]) != 0:
                 source[0]["value"] += f" {prompt}."
             else: 
@@ -542,6 +582,10 @@ def eval():
     parser.add_argument("--num_future_steps", type=int, default=4)
     parser.add_argument("--num_frames", type=int, default=32)
     parser.add_argument("--save_video", action="store_true", default=False)
+    online_mode = parser.add_mutually_exclusive_group()
+    online_mode.add_argument("--online_full_method", action="store_true", help="Causal JEV/Codex action gate on native Habitat")
+    online_mode.add_argument("--qwen_supervision", metavar="CONFIG", help="Supervise native actions asynchronously using the Qwen service")
+    parser.add_argument("--paired_timing_seed", type=int, help="Measure episode wall time and use matched per-episode prompt RNG in paired runs")
     parser.add_argument("--capture_manifest", help="Evaluate these RxR episodes and record raw RGB and poses at every action boundary")
     parser.add_argument("--num_history", type=int, default=8)
     parser.add_argument("--max_eval_episodes", type=int, default=0,
@@ -561,6 +605,8 @@ def eval():
                         help='device to use for training / testing')
     
     args = parser.parse_args()
+    if args.qwen_supervision and not args.capture_manifest:
+        parser.error("--qwen_supervision requires --capture_manifest")
     init_distributed_mode(args)
     local_rank = args.local_rank
 
@@ -574,7 +620,7 @@ def eval():
                 attn_implementation="flash_attention_2",
                 torch_dtype=torch.bfloat16,
                 config=config,
-                low_cpu_mem_usage=False,
+                low_cpu_mem_usage=args.online_full_method,
                 )
     model.model.num_history = args.num_history
     model.requires_grad_(False)

@@ -1,0 +1,8 @@
+Original navigation instruction
+{original_instruction}
+
+You are taking control of the robot at frame {handoff_frame}. Qwen has detected a possible deviation from the instructed route. The alert may be wrong. Your task is to assess the situation, recover the route if needed, and drive the robot until the original navigation instruction is complete.
+
+Begin by calling observe() to see the current front-camera view. Use the instruction and what you see to decide how to proceed. If the robot is on the correct route, continue from its current position. If it has gone off route, decide how to recover. You may be able to correct course from here, or you may need to drive back to an earlier junction and take a different branch. Make that decision yourself.
+
+Use step("forward"), step("turn_left"), or step("turn_right") to drive the robot. You have {movement_budget} movements from handoff. Each forward step or turn consumes one movement. Observing and declaring arrival are free. Each movement returns a new front-camera view. After recovering the route, keep driving toward the original destination. When you judge that the robot has reached the destination and satisfied the instruction's stopping condition, call step("finish_return") to end the episode. If the movement budget runs out first, report which part of the instruction remains unfinished.

@@ -97,12 +97,18 @@ class BoundedSession(CodexSession):
 
     def ask_checked(self, validate, *args, **kwargs):
         original = self.config
+        correction = None
 
         def call(timeout):
+            nonlocal correction
             self.config = replace(original, timeout_seconds=timeout)
             self.failed = False
             try:
-                response = super(BoundedSession, self).ask(*args, **kwargs)
+                call_args = args
+                if correction is not None:
+                    call_args = (args[0] + "\n\nYour last answer failed validation: " + correction
+                                 + ". Correct that error and return the requested JSON.", *args[1:])
+                response = super(BoundedSession, self).ask(*call_args, **kwargs)
             except CodexCallError as error:
                 # CLI errors often carry the useful provider status only in stderr/events.
                 detail = str(error)
@@ -117,7 +123,10 @@ class BoundedSession(CodexSession):
             try:
                 answer = validate(json.loads(response["text"]))
             except (ValueError, TypeError, KeyError, IndexError, AttributeError) as error:
-                (Path(response["directory"]) / "invalid_answer.json").write_text(json.dumps(type(error).__name__))
+                if original.model == "route53-qwen27b":
+                    correction = str(error)[:500]
+                (Path(response["directory"]) / "invalid_answer.json").write_text(json.dumps(
+                    {"type": type(error).__name__, "detail": str(error)} if correction is not None else type(error).__name__))
                 raise RequestFailure("invalid_answer") from error
             return response, answer
 

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxR · 回退点图集</title>
+<style>
+:root{color-scheme:light;--ink:#172e32;--muted:#52696a;--line:#cbd6ce;--paper:#f6f7f1;--card:#fffefa;--teal:#0e645b;--orange:#aa421f;font-family:"DM Sans","Noto Sans CJK SC","Microsoft Yahei",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}main,header>div{width:min(1500px,100%);margin:auto}header{background:#122f32;color:white;border-bottom:4px solid #d9a36a}header>div{padding:22px clamp(16px,3vw,54px);display:flex;align-items:center;justify-content:space-between;gap:1em}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(23px,2.4vw,38px);font-weight:660;line-height:1.1}header small{font:12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.04em;color:#b6d0cc}header small+h1{margin-top:6px}button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 11px}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc742b;outline-offset:2px}#langs{display:flex;gap:0;border:1px solid #63817f;border-radius:7px;padding:2px}#langs button{border:0;color:#dbe9e7;font-size:13px}#langs button[aria-pressed=true]{color:var(--ink);background:#f2f5ec}main{padding:0 clamp(12px,3vw,54px) 36px}.stats{display:flex;gap:clamp(14px,4vw,65px);flex-wrap:wrap;border-bottom:1px solid var(--line);padding:17px 0;margin-bottom:18px}.stat{display:flex;align-items:baseline;gap:8px;color:var(--muted);font-size:14px}.stat b{font:600 25px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink)}.layout{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.pad{padding:16px 19px}.bar{display:flex;justify-content:space-between;gap:10px;align-items:center}.bar h2{font-size:18px;font-weight:680}.bar button{font-size:13px}.stack{display:grid;gap:14px}.mapstage{position:relative;height:clamp(340px,32vw,490px);width:100%;background:#f0f4ea;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}.mapstage canvas{width:100%;height:100%;display:block}#pins{position:absolute;inset:0;pointer-events:none}.pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);height:23px;width:37px;padding:0;border:0;border-radius:20px;background:transparent;color:transparent}.pin:hover{box-shadow:0 0 0 2px var(--orange)}.filters,.key,.tabs{display:flex;gap:9px 17px;flex-wrap:wrap;align-items:center}.filters label{cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px}.filters input{accent-color:var(--teal)}.key,.helper,.caption,.quality{font-size:13px;line-height:1.55;color:var(--muted)}.key{gap:6px 14px;margin-bottom:8px}.sw{width:11px;height:11px;display:inline-block;border-radius:3px;margin-right:4px;vertical-align:-1px}.key span{white-space:nowrap}.key .line{height:3px;vertical-align:3px}.soft{background:#d1e1d6;border:1px solid #81988d}.mark{background:var(--teal)}.cam{background:#b84f27}.line{background:#7293a9}.nodehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nodehead select{background:var(--card);border-radius:5px;border:1px solid var(--line);padding:6px 7px;min-width:72px}.nodehead h2{font-size:20px}.land{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}.branches{margin:13px 0 0;padding:0;list-style:none;display:grid;gap:0}.branches li+li{border-top:1px solid #e5eae3}.branches button{display:flex;text-align:left;align-items:baseline;gap:9px;border:0;border-radius:4px;width:100%;padding:7px 2px;font-size:14px;line-height:1.45}.branches button:hover,.branches button.on{background:#e8f0e7}.bid{font:600 12px/1.6 "IBM Plex Mono",monospace;color:var(--teal);background:#edf3ea;border:1px solid var(--line);border-radius:4px;padding:0 5px}.viewer{background:#182e30;position:relative;display:grid;place-items:center}.viewer img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;max-height:clamp(245px,27vw,405px)}.viewer button{position:absolute;bottom:9px;right:9px;color:#fff;background:#112d31cc;border-color:#899998}.tabs{gap:5px;padding:10px 0}.tabs button{font-size:13px;padding:6px 9px}.tabs button.on{background:var(--teal);color:white;border-color:var(--teal)}.navrow{display:flex;gap:8px;align-items:center;justify-content:space-between}.navrow button{padding:2px 9px}.count,.meta{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}.caption{color:var(--ink);margin-top:4px;min-height:1.6em}.thumbs{display:flex;overflow-x:auto;gap:6px;padding:8px 1px;scrollbar-width:thin}.thumbs button{flex:0 0 63px;position:relative;overflow:hidden;padding:0;background:#152e30;border:2px solid transparent}.thumbs button.on{border-color:#eb8b45}.thumbs img{display:block;width:100%;height:44px;object-fit:cover}.thumbs i{position:absolute;left:1px;bottom:0;color:white;background:#132d30b9;font:10px/1.3 monospace;padding:0 2px}.quality{margin:10px 0 0;padding:7px 9px;border-left:3px solid #b77a37;background:#fcf2df}.quality[hidden]{display:none}.notes{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.notes summary{cursor:pointer;color:var(--ink)}.notes p{margin:.5em 0}dialog{background:#102124;color:white;border:none;border-radius:8px;padding:10px;max-width:95vw}dialog img{display:block;width:min(80vw,960px);height:auto;max-height:80vh;object-fit:contain}dialog button{display:block;margin:8px 0 0 auto;color:white}dialog::backdrop{background:#071517b8}.btnsm{min-width:30px}.legendtext{font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.mapstage{height:clamp(260px,48vw,410px)}.viewer img{max-height:440px}.stats{gap:12px 23px}.stack{gap:10px}.pad{padding:13px}.stat b{font-size:21px}}
+</style>
+<header><div><div><small>RxR · zsNo4HB9uLZ</small><h1 data-l="回退点图集 · 路口多支路同框|Checkpoint atlas · Junction views"></h1></div><div id="langs"><button id="zh">中文</button><button id="en">English</button></div></div></header>
+<main><section class="stats" id="stats"></section>
+<div class="layout"><div class="stack"><section class="card">
+<div class="bar pad"><h2 data-l="俯视地图|Top-down map"></h2><button id="png" data-l="导出地图 PNG|Save map PNG"></button></div>
+<div class="mapstage" id="stage"><canvas id="map"></canvas><div id="pins"></div></div>
+<div class="pad"><div class="key"><span><i class="sw soft"></i><span data-l="可通行区域|Walkable area"></span></span><span><i class="sw mark"></i><span data-l="节点代表站位|Checkpoint position"></span></span><span><i class="sw cam"></i><span data-l="照片位置与朝向|Photo pose"></span></span></div>
+<div class="filters"><label><input id="trace" type="checkbox" checked><span data-l="探索轨迹|Exploration path"></span></label><label><input id="sites" type="checkbox"><span data-l="所选节点的采集站位|Capture positions at selected point"></span></label></div></div></section>
+<section class="card pad"><div class="nodehead"><select id="node" aria-label="选择节点 / Select checkpoint"></select><h2 id="name"></h2></div><p id="land" class="land"></p><p class="helper" data-l="选择支路，查看从该支路进入或拍到该入口的照片。|Select a branch to see arrivals from it or photos showing its entrance."></p><ul class="branches" id="branches"></ul><p id="coverage" class="helper"></p></section></div>
+<section class="card"><div class="bar pad"><h2 data-l="节点观测|Checkpoint observations"></h2><span id="photoCount" class="count"></span></div>
+<div class="viewer"><img id="photo" alt=""><button id="open" data-l="放大|Enlarge"></button></div>
+<div class="pad"><div class="tabs" id="kinds"></div><p id="branchmeta" class="caption" style="font-weight:650"></p><div id="nav" class="navrow"><span id="meta" class="meta"></span><div><button id="prev" class="btnsm" aria-label="上一张 / Previous">‹</button> <span id="position" class="count"></span> <button id="next" class="btnsm" aria-label="下一张 / Next">›</button></div></div><div class="thumbs" id="thumbs"></div><p id="caption" class="caption"></p><p class="quality" id="quality" hidden></p></div></section>
+</div><details class="notes"><summary data-l="地图定位与采集覆盖|Map alignment and capture coverage"></summary>
+<p data-l="底图来自本场景同楼层的 Habitat 导航网格。每个节点用一个实际拍摄站位标记，选择的是与本节点所有拍摄站位的水平距离总和最小的位置。橙色扇形指示当前照片的实际位置与朝向。原地转向在轨迹上重合。|The basemap is a floor slice of the Habitat navigation mesh. Each marker is a recorded camera position chosen to minimize the sum of horizontal distances to the checkpoint’s capture positions. The orange wedge shows the current photo’s position and heading. In-place turns overlap on the path."></p>
+<p data-l="按归档标注，31 张照片同框可见两条支路，2 张可见三条。30 个来向中有 25 个拍到了至少两个其他入口。其余是 P01/B1、P02/B3、P04/B1、P06/B2 和 P07/B3；这些来向的照片中有一个入口是来路自身。|According to the recorded annotations, 31 photos show two entrances and two photos show three. Of 30 arrival directions, 25 have a photo showing at least two other entrances. For P01/B1, P02/B3, P04/B1, P06/B2 and P07/B3, one of the entrances in the photos from that direction is the arrival branch itself."></p></details></main>
+<dialog id="zoom"><img id="large" alt=""><button id="close" data-l="关闭|Close"></button></dialog>
+<script id="catalog" type="application/json">/*__CATALOG__*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#catalog').textContent), $=id=>document.getElementById(id);
+function matches(g, filter, b) {
+ if (filter==='arrivals') return g.branch===b;
+ if (filter==='visible') return g.visible.includes(b);
+ return true;
+}
+let lang=0,idx=0,kind='all',branch=0,photoIndex=0,items=[],positions=[];
+const tr=(zh,en)=>[zh,en][lang], txt=(id,value)=>$(id).textContent=value;
+const node=()=>data.nodes[idx];
+const flat=n=>n.groups.flatMap(g=>g.images.map(im=>({g,im})));
+const floor=new Image(); floor.onload=draw; floor.src=data.floor.image;
+const makeButton=(text,action)=>{let b=document.createElement('button');b.textContent=text;b.onclick=action;return b;};
+function setNode(i){idx=i;kind='all';branch=0;photoIndex=0;render();}
+function mode(k,b=0){kind=k;branch=b;photoIndex=0;render();}
+function render(){
+ document.documentElement.lang=lang?'en':'zh-CN';document.title=tr('RxR · 回退点图集 · 路口多支路同框','RxR · Checkpoint atlas · Junction views');
+ document.querySelectorAll('[data-l]').forEach(el=>el.textContent=el.dataset.l.split('|')[lang]);
+ $('zh').setAttribute('aria-pressed',String(!lang));$('en').setAttribute('aria-pressed',String(!!lang));
+ const n=node(),all=flat(n);
+ const totals=[data.nodes.length,data.nodes.reduce((a,n)=>a+n.branches.length,0),data.nodes.reduce((a,n)=>a+flat(n).length,0),data.moves];
+ $('stats').replaceChildren(...[tr('回退点','checkpoints'),tr('支路','branches'),tr('归档图像','archived views'),tr('原生动作','native actions')].map((s,i)=>{let el=document.createElement('span');el.className='stat';let b=document.createElement('b');b.textContent=totals[i].toLocaleString('en-US');el.append(b,s);return el;}));
+ $('node').replaceChildren(...data.nodes.map((v,i)=>new Option(v.id,String(i))));$('node').value=idx;
+ txt('name',n.name[lang]);txt('land',n.landmark[lang]);txt('photoCount',n.id+' · '+all.length+tr(' 张',' views'));
+ $('branches').replaceChildren(...n.branches.map((v,i)=>{let li=document.createElement('li'),b=makeButton('',()=>mode('arrivals',i+1));b.classList.toggle('on',branch===i+1);let id=document.createElement('span');id.className='bid';id.textContent='B'+(i+1);b.append(id, v[lang]);li.append(b);return li;}));
+ const filters=[['all',tr('全部照片','All photos')]];
+ if(branch)filters.push(['arrivals',tr('从 B'+branch+' 进入','Arriving from B'+branch)],['visible',tr('可见 B'+branch,'Showing B'+branch)]);
+ $('kinds').replaceChildren(...filters.map(([k,label])=>{
+   const count=all.filter(v=>matches(v.g,k,branch)).length;
+   const b=makeButton(label+' · '+count,()=>mode(k,k==='all'?0:branch));
+   b.classList.toggle('on',k===kind);b.setAttribute('aria-pressed',String(k===kind));return b;
+ }));
+ const gaps=n.branches.map((v,i)=>i+1).filter(b=>!n.groups.some(g=>g.branch===b&&g.visible.filter(id=>id!==b).length>=2));
+ txt('coverage',gaps.length?tr('尚未从这些来向拍到两个其他入口：','Arrivals without a view of two other entrances: ')+gaps.map(b=>'B'+b).join(', '):tr('每个来向都拍到了至少两个其他入口。','Every arrival has a photo of at least two other entrances.'));
+ items=all.filter(v=>matches(v.g,kind,branch));
+ $('thumbs').replaceChildren(...items.map(({g,im},i)=>{let b=makeButton('',()=>selectPhoto(i));b.setAttribute('aria-label',n.id+' · '+g.step+' · B'+g.branch+' → '+g.visible.map(b=>'B'+b).join('+'));let image=new Image();image.loading='lazy';image.alt='';image.src=data.media[im.media];let v=document.createElement('i');v.textContent=tr('来自 ','From ')+'B'+g.branch;b.append(image,v);return b;}));
+ $('pins').replaceChildren(...data.nodes.map((v,i)=>{let b=makeButton(v.id,()=>setNode(i));b.className='pin';b.setAttribute('aria-label',v.id+' '+v.name[lang]);b.setAttribute('aria-pressed',String(i===idx));return b;}));
+ selectPhoto(photoIndex,false);
+}
+function selectPhoto(i,scroll=true){
+ photoIndex=(i+items.length)%items.length;
+ const {g,im}=items[photoIndex],n=node(),note=g.note[lang];
+ $('photo').src=data.media[im.media];$('photo').alt=n.id+' · '+note;txt('caption',note);
+ txt('branchmeta',tr('从 B','From B')+g.branch+tr(' 进入　·　同框可见 ','　·　In view ')+g.visible.map(b=>'B'+b).join(' + '));
+ txt('meta',tr('动作 ','Action ')+g.step);
+ txt('position',(photoIndex+1)+' / '+items.length);$('thumbs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===photoIndex));
+ const active=$('thumbs').children[photoIndex];if(active){let t=$('thumbs');if(scroll)t.scrollLeft+=active.getBoundingClientRect().left-t.getBoundingClientRect().left-t.clientWidth/2+active.offsetWidth/2;else t.scrollLeft=active.offsetLeft-t.firstElementChild.offsetLeft;}
+ const caution=g.visible.includes(g.branch);
+ $('quality').hidden=!caution;if(caution)txt('quality',tr('来路 B','The arrival entrance B')+g.branch+tr(' 自身也出现在这张照片里。',' is also visible in this photo.'));
+ draw();
+}
+function draw(){
+ const canvas=$('map'),box=$('stage'),w=box.clientWidth,h=box.clientHeight;if(!w||!items.length)return;
+ const dpr=Math.max(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const f=data.floor,pad=w<500?19:32,s=Math.min((w-2*pad)/f.width,(h-50)/f.height);
+ const ox=(w-f.width*s)/2,oz=(h-f.height*s)/2-3;
+ const xy=(x,z)=>[ox+(x-f.x)*s,oz+(z-f.z)*s],loc=p=>xy(p[0],p[2]);
+ ctx.fillStyle='#f0f4eb';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ccd8ca';
+ for(let x=8;x<w;x+=14)for(let y=8;y<h;y+=14)ctx.fillRect(x,y,1,1);
+ if(floor.complete&&floor.naturalWidth)ctx.drawImage(floor,ox,oz,f.width*s,f.height*s);
+ if($('trace').checked){ctx.beginPath();data.trace.forEach(([x,z],i)=>{const a=xy(x,z);if(!i)ctx.moveTo(...a);else ctx.lineTo(...a);});ctx.strokeStyle='rgba(54,101,136,.53)';ctx.lineWidth=1.4;ctx.lineJoin='round';ctx.stroke();}
+ if($('sites').checked){node().groups.forEach(g=>{let [x,y]=loc(g.xyz);ctx.fillStyle='#995627';ctx.fillRect(x-2.3,y-2.3,4.6,4.6);});}
+ const {g,im}=items[photoIndex], [px,py]=loc(g.xyz),ang=Math.atan2(im.direction[1],im.direction[0]);
+ ctx.beginPath();ctx.moveTo(px,py);ctx.arc(px,py,22,ang-.56,ang+.56);ctx.closePath();ctx.fillStyle='rgba(205,98,34,.48)';ctx.fill();
+ ctx.beginPath();ctx.arc(px,py,3.8,0,Math.PI*2);ctx.fillStyle='#b34e25';ctx.fill();
+ positions=[];const opts=[[0,-18],[0,18],[25,-13],[-25,-13],[25,13],[-25,13],[0,-35],[0,35],[43,0],[-43,0]];
+ const centers=data.nodes.map(n=>loc(n.xyz));const buttons=$('pins').children;
+ data.nodes.forEach((n,i)=>{const [x,y]=centers[i];let best,score=Infinity;
+   opts.forEach(([dx,dy],rank)=>{const a=Math.max(21,Math.min(w-21,x+dx)),b=Math.max(13,Math.min(h-14,y+dy));
+     const hit=positions.reduce((p,[u,v])=>p+Math.max(0,39-Math.abs(a-u))*Math.max(0,24-Math.abs(b-v)),0);
+     const over=centers.reduce((p,[u,v])=>p+Number(Math.abs(a-u)<21&&Math.abs(b-v)<13),0);
+     const cost=hit+over*30+rank*.3;if(cost<score){score=cost;best=[a,b];}
+   });const [a,b]=best;positions.push(best);let color=i===idx?'#a94b25':'#115d54';ctx.strokeStyle=color;ctx.lineWidth=1.3;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,i===idx?4.5:3,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(a-17,b-9.5,34,19,7);ctx.fill();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';ctx.font='bold 11px monospace';ctx.fillText(n.id,a,b+.5);
+   if(buttons[i]){buttons[i].style.left=a+'px';buttons[i].style.top=b+'px';}
+ });
+ ctx.strokeStyle='#294442';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(15,h-17);ctx.lineTo(15,h-12);ctx.lineTo(15+2*s,h-12);ctx.lineTo(15+2*s,h-17);ctx.stroke();ctx.fillStyle='#294442';ctx.font='11px monospace';ctx.textAlign='left';ctx.fillText('2 m',18,h-23);
+}
+$('node').onchange=e=>setNode(Number(e.target.value));$('zh').onclick=()=>{lang=0;render()};$('en').onclick=()=>{lang=1;render()};
+$('trace').onchange=draw;$('sites').onchange=draw;
+$('prev').onclick=()=>selectPhoto(photoIndex-1);$('next').onclick=()=>selectPhoto(photoIndex+1);
+$('open').onclick=()=>{$('large').src=$('photo').src;$('large').alt=$('photo').alt;$('zoom').showModal()};$('close').onclick=()=>$('zoom').close();
+$('png').onclick=()=>{const a=document.createElement('a');a.download=data.scene+'-checkpoints.png';a.href=$('map').toDataURL('image/png');a.click()};
+render();new ResizeObserver(draw).observe($('stage'));
+</script></html>

@@ -1,0 +1,11 @@
+按上述规则判断截至 B 的通行情况。只输出一个合法 JSON 对象，包含 verdict 和 semantic_progress 两个字段。
+
+verdict 只能取 consistent、deviated 或 uncertain。
+
+当 verdict 为 consistent 时，semantic_progress 用简短中文写截至 B 的累计任务进度：保留此前可靠完成的内容，补充本段新确认的进展，说明当前执行到哪里。若本段没有新确认的进展，沿用此前可靠进度。
+
+当 verdict 为 deviated 或 uncertain 时，semantic_progress 为 null。
+
+当 mode 为 initialization 时，verdict 返回 consistent。semantic_progress 只写首帧可见的当前状态，并注明此前路线进度尚未确认。
+
+仍须依据指令和图像核对通行行为、具体冲突及不确定之处。最终 JSON 只返回上述两个字段。

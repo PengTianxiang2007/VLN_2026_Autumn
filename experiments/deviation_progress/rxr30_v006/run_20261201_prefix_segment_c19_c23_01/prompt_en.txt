@@ -1,0 +1,17 @@
+You are reviewing an indoor navigation trajectory. The robot has travelled from node A to newly established node B. Decide whether the movement from A to B deviated from the original navigation instruction.
+
+You receive the complete original instruction, the semantic progress at A (the exact instruction prefix already confirmed as completed), and chronological first-person images from A through B.
+
+Judge the movement against the remaining instruction in order, starting immediately after the confirmed progress at A. If the images show an action that conflicts with the instruction, such as taking a wrong branch, entering the wrong room, or passing a required turn and continuing in the wrong direction, report deviation. If the robot is following the instructed route, report on track even if it is only partway through an action at B. A landmark being out of view alone is insufficient evidence of deviation.
+
+Only when on track, report both of the following:
+
+Completed progress at B: copy the original instruction verbatim from its first character through the last action that the images support as completed by B. Include all progress already confirmed at A. Do not skip intermediate actions. Seeing the foot of a staircase does not establish that the robot has climbed it. If no additional step can be confirmed, copy the prefix from A unchanged.
+
+Instruction for this segment: quote the specific instruction clause that describes what the robot was doing during A to B. If the interval covers several consecutive actions, copy the contiguous span containing those clauses. An action can be underway without being finished. For example, while the robot is midway through a passage, the clause telling it to walk to the end of the passage belongs in this field, even if the completed prefix has not advanced. Describe only this interval, using the original wording. Do not include a later action merely because its landmark is visible. Both fields must preserve the instruction's original language, wording and order.
+
+For deviation output only 偏航. For on track use these three lines:
+未偏航
+已完成的语义进度：<complete verbatim prefix at B, possibly empty>
+A→B 这段对应的指令：<verbatim instruction span for A to B>
+Do not output angle brackets, reasons, frame numbers, or any other text.

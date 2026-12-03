@@ -1,0 +1,363 @@
+{
+  "cases": {
+    "1504": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "1504",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C03:S04:F39",
+      "interval": [
+        39,
+        49
+      ],
+      "alarm_available_frame": 54,
+      "reason": {
+        "zh": "机器人已到达第二处楼梯，指令要求沿楼梯一直下到底，之后才右转走向关闭的门。第41至49帧中，走廊入口逐渐移到近旁，卫生间门口也越来越近，表明机器人实际选择了上层走廊，绕过了应下行的楼梯口。",
+        "en": "Having reached the second staircase, the robot was required to descend all the way before turning right toward a closed door. From frame 41 to frame 49, the hallway entrance came alongside the robot and the bathroom doorway drew closer. This forward movement establishes that the robot took the upper hallway and bypassed the required descent."
+      },
+      "finished_at": "2026-11-27T14:21:07.628013+00:00",
+      "scene": "TbHJrupSAjP",
+      "pose": {
+        "xyz": [
+          5.166452884674072,
+          0.024399995803833008,
+          -3.812274694442749
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.7332867383956909,
+          0.0,
+          -0.6799196004867554
+        ],
+        "yaw_deg": -94.32528419307039
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/TbHJrupSAjP/1504/attempt_8r1qn5w8/0054.png",
+      "parent": "01a21d5b-74bc-7a33-9943-55361f6247b0",
+      "last_turn": "01a21d61-29e9-7a61-9f00-aac761d45591",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74bc-7a33-9943-55361f6247b0.jsonl"
+    },
+    "6858": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "6858",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C04:S09:F86",
+      "interval": [
+        86,
+        99
+      ],
+      "alarm_available_frame": 99,
+      "reason": {
+        "zh": "机器人在此路口实际选择了直行，并最终停在前方卧室内。指令要求在直走后取第一个左转，并以站在门边的蓝色垫子前结束。此前进度不足以确定这个左侧门口就是指定的第一个左转，但第94至99帧明确显示，机器人穿过门口后继续向床头柜和圆盘隔墙靠近，并在那里结束了轨迹。偏离判断依据是这次实际通行和终点位置。",
+        "en": "The robot took the forward branch and ended its route inside the bedroom. The instruction calls for a first left after walking straight and ultimately requires stopping in front of a blue mat near a door. Earlier progress does not establish that this particular side doorway was the required first left. The concrete conflict is the terminal action: frames 94–99 show the robot advancing beyond the doorway toward the nightstand and disc-decorated partition, where the trajectory ends."
+      },
+      "finished_at": "2026-11-27T14:28:13.453214+00:00",
+      "scene": "zsNo4HB9uLZ",
+      "pose": {
+        "xyz": [
+          6.805243968963623,
+          0.17162801325321198,
+          -4.318630218505859
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.735498309135437,
+          0.0,
+          -0.6775266528129578
+        ],
+        "yaw_deg": -94.69867075874375
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/zsNo4HB9uLZ/6858/attempt_krd00ith/0099.png",
+      "parent": "01a21d5b-74c3-7a42-a6bc-18b2ba8614d9",
+      "last_turn": "01a21d67-9608-7773-a3a4-fa6d92944df4",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74c3-7a42-a6bc-18b2ba8614d9.jsonl"
+    },
+    "10847": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "10847",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C28:S04:F27",
+      "interval": [
+        27,
+        36
+      ],
+      "alarm_available_frame": 36,
+      "reason": {
+        "zh": "第27至29帧的右转与椅子旁稍向右转的要求相符。偏离发生在随后的前进和停车位置：餐桌一直在行进路线左侧，机器人越过桌端，停在窗下柜子前，右侧是玻璃门。这个位置与“再走一步，停在木架与餐桌之间，餐桌在右”的要求冲突。",
+        "en": "The rightward shift from frames 27 to 29 is compatible with the instructed turn at a chair. The conflict is the subsequent advance and stop. The robot kept the table to the left of its path, passed its end, and stopped at the window-side cabinets with the glazed doors on its right. The instruction required a stop one step after the turn, between the rack and the dining table with the table on the right."
+      },
+      "finished_at": "2026-11-27T14:21:37.581417+00:00",
+      "scene": "EU6Fwq7SyZv",
+      "pose": {
+        "xyz": [
+          0.7109107971191406,
+          0.018061161041259766,
+          2.525758743286133
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          -0.061063628643751144,
+          0.0,
+          0.9981338977813721
+        ],
+        "yaw_deg": -7.001732159946016
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/EU6Fwq7SyZv/10847/attempt_vq_gpxat/0036.png",
+      "parent": "01a21d5b-74c2-73e3-bb2c-427996f32fb3",
+      "last_turn": "01a21d61-7270-76c0-9c44-1e3c99be781d",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74c2-73e3-bb2c-427996f32fb3.jsonl"
+    },
+    "8427": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "8427",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C18:S07:F54",
+      "interval": [
+        54,
+        90
+      ],
+      "alarm_available_frame": 90,
+      "reason": {
+        "zh": "指令要求在棕色椅子处向右进门。第54和56帧可区分近处的右侧入口与通道尽头的暖光门口。到第62至72帧，机器人已走到后者的垂帘前，说明它在该岔口选择了直行。后续画面显示它最终停在池边，未到达房内水槽右置的终点。",
+        "en": "The instruction required entering the right-hand doorway by the brown chair. Frames 54 and 56 distinguish that nearby entrance from the warm-lit doorway at the end of the aisle. By frames 62–72, the robot had reached the hanging strands at the farther doorway, establishing that it took the straight branch. The final frames place it poolside, short of the required endpoint inside the room."
+      },
+      "finished_at": "2026-11-27T14:26:36.165035+00:00",
+      "scene": "x8F5xyUWy9e",
+      "pose": {
+        "xyz": [
+          -0.4527025818824768,
+          0.04610800743103027,
+          5.146506309509277
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.7769984602928162,
+          0.0,
+          -0.6295025944709778
+        ],
+        "yaw_deg": -101.97313697337232
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/x8F5xyUWy9e/8427/attempt_2bzk9pug/0090.png",
+      "parent": "01a21d5b-74c5-7041-b270-709a095b29d3",
+      "last_turn": "01a21d66-10ce-7480-9fc9-fabaa2d9bd22",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74c5-7041-b270-709a095b29d3.jsonl"
+    },
+    "3420": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "3420",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C08:S03:F17",
+      "interval": [
+        17,
+        27
+      ],
+      "alarm_available_frame": 32,
+      "reason": {
+        "zh": "穿门离开起始房间并朝前方敞开的房间直走，符合指令的前半段。随后应在平台右转下楼，停在第三级台阶。第19帧将楼梯扶手定位在平台右侧，第25和27帧则显示机器人已沿另一条分支进入走廊。因此可以确定，它在平台处错过了右转。",
+        "en": "Exiting the starting room and walking toward the open room ahead matched the instruction. The next action was to turn right at the landing, descend the staircase, and stop on the third step. Frame 19 places the stair railing on the right of the landing. Frames 25 and 27 show the robot inside the forward corridor beyond that turn, establishing that it passed the required branch."
+      },
+      "finished_at": "2026-11-27T14:19:42.685186+00:00",
+      "scene": "oLBMNvg9in8",
+      "pose": {
+        "xyz": [
+          0.036166638135910034,
+          3.009996175765991,
+          1.9284889698028564
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.9993215203285217,
+          0.0,
+          -0.03683026134967804
+        ],
+        "yaw_deg": -175.7786081364692
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/oLBMNvg9in8/3420/attempt_ow6vvypa/0032.png",
+      "parent": "01a21d5b-74bc-7d93-85ac-8365a3045751",
+      "last_turn": "01a21d5f-c1e1-74c2-a3c1-2776df6690e3",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74bc-7d93-85ac-8365a3045751.jsonl"
+    },
+    "7076": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "7076",
+      "stop_reason": "terminal_reviewed",
+      "rollback_target": null,
+      "interval": [
+        102,
+        108
+      ],
+      "alarm_available_frame": null,
+      "reason": {
+        "zh": "机器人已进入房间，停止时的朝向符合终点描述。窗帘遮住了玻璃门的滑动构件，右墙上的两幅画像也未得到确认。这些细节限制了对终点的核实，但没有证据表明机器人已错过指定入口或走错分支。",
+        "en": "The robot entered a room and stopped facing the curtained glazing, an orientation compatible with the endpoint description. The curtains obscure whether the glazing is a sliding door, and the two right-wall portraits remain unverified. The sequence establishes no missed entrance or conflicting branch choice."
+      },
+      "finished_at": "2026-11-27T14:30:49.543567+00:00"
+    },
+    "7267": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "7267",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C12:S06:F46",
+      "interval": [
+        46,
+        56
+      ],
+      "alarm_available_frame": 61,
+      "reason": {
+        "zh": "根据A点保存的进度，机器人下一步应向右沿走廊前进，沿途楼梯在右、镜子在左，之后才进入正前方的房间。第46至48帧只显示它朝左侧卧室内看，第54至56帧则证实它已穿过该门口。偏航发生在它从分岔处进入左侧卧室时。",
+        "en": "The progress saved at A placed the robot at the junction with the right-hand hallway still to follow, keeping the stairs on its right and the mirror on its left before entering the room ahead. Frames 46–48 show it looking into the left-side bedroom. Frames 54–56 establish that it crossed that doorway, committing to the side room before the required hallway traversal."
+      },
+      "finished_at": "2026-11-27T14:23:36.482736+00:00",
+      "scene": "TbHJrupSAjP",
+      "pose": {
+        "xyz": [
+          1.7938554286956787,
+          3.4454405307769775,
+          -9.20699691772461
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          -0.029684752225875854,
+          0.0,
+          0.9995593428611755
+        ],
+        "yaw_deg": -3.4021217015741945
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/TbHJrupSAjP/7267/attempt_7seyj8o1/0061.png",
+      "parent": "01a21d5b-74c2-7553-81aa-9f3ce22b5dfd",
+      "last_turn": "01a21d63-5230-7e81-8c88-9219def82b6a",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74c2-7553-81aa-9f3ce22b5dfd.jsonl"
+    },
+    "2828": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "2828",
+      "stop_reason": "terminal_reviewed",
+      "rollback_target": null,
+      "interval": [
+        45,
+        66
+      ],
+      "alarm_available_frame": null,
+      "reason": {
+        "zh": "在 A 点尚待完成的是靠近床并在那里结束。第51帧同时显示近处的床角和床头柜，第61帧和第66帧又显示同一盏床头灯逐渐靠近。这些地标表明机器人留在卧室内并到达了终点。",
+        "en": "The remaining instruction at A was to go near the bed and finish there. Frame 51 places the bed corner and nightstand together, and frames 61 and 66 show the same bedside lamp at closer range. These landmarks place the robot in the bedroom’s bedside area at the end."
+      },
+      "finished_at": "2026-11-27T14:23:24.129504+00:00"
+    },
+    "10243": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "10243",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C24:S03:F33",
+      "interval": [
+        33,
+        65
+      ],
+      "alarm_available_frame": 70,
+      "reason": {
+        "zh": "从面向桌子的起始朝向右转仍未确认。指令要求继续前进后左转走向架子，面向沙发时再右转朝房门走。具体偏离发生在架子旁：机器人进入了通往厨房的支路，并越过架子，一直走到远端的长桌。第41至65帧的位置变化确认了它实际沿这条支路行进。",
+        "en": "The initial right turn from the table-facing position remains unconfirmed. After the forward stretch, the instruction calls for a left approach to the racks, followed by a right turn from a sofa-facing position toward the doors. The conflicting choice was at the racks: the robot took the kitchen passage and continued beyond the shelving to the distant table. Its changing position in frames 41–65 confirms that it followed that branch."
+      },
+      "finished_at": "2026-11-27T14:21:00.604251+00:00",
+      "scene": "zsNo4HB9uLZ",
+      "pose": {
+        "xyz": [
+          11.820273399353027,
+          0.17162801325321198,
+          -2.7974319458007812
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.48697832226753235,
+          0.0,
+          -0.8734140992164612
+        ],
+        "yaw_deg": -58.284334007016255
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/zsNo4HB9uLZ/10243/attempt__nag2lux/0070.png",
+      "parent": "01a21d5b-74c2-7f32-9a55-730936c6ceda",
+      "last_turn": "01a21d60-e536-7550-a4f1-8ac7b3b8dbe5",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74c2-7f32-9a55-730936c6ceda.jsonl"
+    },
+    "837": {
+      "original": {
+        "success": 0.0,
+        "spl": 0.0
+      },
+      "episode_id": "837",
+      "stop_reason": "first_deviation",
+      "rollback_target": "C01:S02:F7",
+      "interval": [
+        7,
+        17
+      ],
+      "alarm_available_frame": 22,
+      "reason": {
+        "zh": "当前指令要求在厨房起点右转，踏上桌椅下的红地毯。第 7 至 9 帧显示机器人对准左侧起居室入口，第 15 至 17 帧中长桌已近在眼前，说明机器人沿该分支实际前进。选择左侧起居室与指令纠正后的右转方向冲突。",
+        "en": "The applicable instruction was to turn right from the kitchen starting position and step onto the red carpet under the table and chair. Frames 7 and 9 show the robot aligning with the left-hand sitting-room entrance. The close view of the console in frames 15 and 17 establishes that it advanced along that branch. Taking the left-hand branch conflicts with the corrected right turn."
+      },
+      "finished_at": "2026-11-27T14:19:11.770436+00:00",
+      "scene": "QUCTc6BB5sX",
+      "pose": {
+        "xyz": [
+          -8.506763458251953,
+          0.056565433740615845,
+          -17.693443298339844
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.4927576184272766,
+          0.0,
+          -0.8701666593551636
+        ],
+        "yaw_deg": -59.04398432278758
+      },
+      "image": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/reproduction/streamvln_rxr/run_20261123_01/capture/QUCTc6BB5sX/837/attempt_6mxdqdj6/0022.png",
+      "parent": "01a21d5b-74bd-7bc1-ab60-0051c102263a",
+      "last_turn": "01a21d5f-5947-7053-9292-3f70c92d8057",
+      "rollout": "/mnt/nas/gezuhao/PengTianxiang/.codex/sessions/2026/11/27/rollout-2026-11-27T14-14-22-01a21d5b-74bd-7bc1-ab60-0051c102263a.jsonl"
+    }
+  },
+  "lanes": [
+    [
+      "1504",
+      "7267",
+      "10847",
+      "3420"
+    ],
+    [
+      "6858",
+      "10243",
+      "8427",
+      "837"
+    ]
+  ],
+  "seed": 100,
+  "cap": 240,
+  "git": "27abd48839c66f95605d59451c5bfbc19d2cb737"
+}

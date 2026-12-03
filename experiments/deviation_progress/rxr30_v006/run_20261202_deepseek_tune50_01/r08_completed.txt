@@ -1,0 +1,7 @@
+The supplied progress equals the whole instruction. That is an earlier visual estimate, not ground truth. Check where the robot actually is in this sequence. First identify the final destination and its defining spatial relationship in the original instruction. Look at the route leading there and use the middle and last views to locate the robot.
+
+Keep ON_ROUTE if the robot is at the intended destination, is making a small adjustment there, or is still following the correct approach even though the earlier estimate was premature. The camera can face away from the final landmark without leaving its location.
+
+Use OFF_ROUTE if the sequence instead places the robot on an incompatible branch, in the wrong room or on the wrong floor, returning to an earlier place, passing and moving away from the intended stop, or stalled somewhere inconsistent with the route. Match scene layout and movement, not a single generic object. You may detect a wrong location even when the entry into it happened before this clip. Do not accept the prior completion claim as evidence for the verdict.
+
+If off route return OFF_ROUTE alone. Otherwise return ON_ROUTE on line one and copy the supplied completed_instruction_at_start verbatim on line two. It is already the entire instruction, so its text stays exactly the same. No reasoning or additional text.

@@ -20,7 +20,7 @@ DIRECTIONAL_PROMPT = CORE / "codex_checkpoint_candidate_v006_1_en.txt"
 BINARY_TEMPLATES = {BINARY_REVISION: BINARY_PROMPT, DIRECTIONAL_REVISION: DIRECTIONAL_PROMPT}
 
 
-def review_schema(binary=False):
+def review_schema(binary=False, evidence_nodes=None):
     schema = output_schema()
     properties = schema["properties"]
     properties["previous_id"] = {"type": ["string", "null"]}
@@ -30,6 +30,15 @@ def review_schema(binary=False):
         properties["eligibility"]["enum"] = ["eligible", "not_eligible"]
         properties["relation"]["enum"] = ["same", "different", "not_compared"]
     properties["eligibility_reason"] = {"type": "string"}
+    if evidence_nodes is not None:
+        fields = properties["matched_branches"]["items"]["properties"]
+        for prefix, field, node in zip(("A", "B"), ("a_frames", "b_frames"), evidence_nodes):
+            labels = [prefix + im["label"][1:] for im in node["images"] if not im.get("missing")] if node else []
+            fields[field] = dict(fields[field])
+            if labels:
+                fields[field]["items"] = {"type": "string", "enum": labels}
+            else:
+                fields[field]["maxItems"] = 0
     schema["required"] = list(properties)
     return schema
 
@@ -192,11 +201,13 @@ def run_case(case, image_root, directory, config, *, candidate_stream=None, live
                           "using its images already supplied in this conversation.\n\n" + prompt)
                 images = []
                 metadata["reused_current_images"] = True
+            evidence_nodes = (previous, current) if config.model == "route53-qwen27b" else None
+            schema = review_schema(binary, evidence_nodes)
             if live or retry_calls:
                 response, checked = session.ask_checked(lambda raw: validate_review(raw, previous, current, binary),
-                    prompt, images, review_schema(binary), label=current["id"], metadata=metadata)
+                    prompt, images, schema, label=current["id"], metadata=metadata)
             else:
-                response = session.ask(prompt, images, review_schema(binary), label=current["id"], metadata=metadata)
+                response = session.ask(prompt, images, schema, label=current["id"], metadata=metadata)
             decision = dict(order=len(decisions) + 1, previous_id=previous["id"] if previous else None,
                 current_id=current["id"], previous_frame=previous["index"] if previous else None,
                 current_frame=current["index"], step_gap=current["index"] - previous["index"] if previous else None,
@@ -207,7 +218,9 @@ def run_case(case, image_root, directory, config, *, candidate_stream=None, live
                 raw = json.loads(response["text"])
                 answer = checked if live or retry_calls else validate_review(raw, previous, current, binary)
                 decision.update(status="ok", answer=answer, relation=answer["relation"],
-                    eligibility=answer["eligibility"], reason=answer["reason"], normalized_references=raw != answer)
+                    eligibility=answer["eligibility"], normalized_references=raw != answer)
+                if "reason" in answer:
+                    decision["reason"] = answer["reason"]
             except (ValueError, TypeError, KeyError) as error:
                 if binary:
                     raise ValueError(f"{current['candidate_id']}: invalid binary review: {error}") from error

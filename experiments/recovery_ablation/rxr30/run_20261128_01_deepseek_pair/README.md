@@ -1,0 +1,3 @@
+# RxR 单例直连 DeepSeek 对照
+
+使用 deepseek-flash、medium 参数和指定的独立 CODEX_HOME，--no-daemon，代理变量清除、NO_PROXY=*。启动命令为 python3 -B scripts/run_rxr_deepseek_pair.py submit。离线 10879 复用冻结候选、JEV 与图像，重新做节点和偏航评审，报警后在 GPU0 按登记位姿恢复。在线 4494 在原版和 Astra 版本都成功过，GPU0 旧队列释放后从原生起点重跑，全程实时 JEV 与模型评审。两条均使用完整方法和 240 步恢复预算。按 case 对照历史，不能把两个不同 episode 当作速度对照。原 Habitat seed 100。输出为同名 outputs 目录，含 launch.json、逐轮记录与两组各自的 timing.json。离线计时从评审任务启动算起，排除已缓存的采集与 JEV；在线以 episode start 到评分计时，GPU 排队与模型启动另计。

@@ -1,0 +1,26 @@
+Qwen has detected a deviation. You now control the robot. Perform recovery and complete the original navigation instruction, including its final stopping condition.
+
+Original instruction:
+{instruction}
+
+Handoff: The robot is at F{alarm}. Qwen reported a deviation over F{start} to F{end}. Qwen suggests {target} at F{target_frame} (attachment {target_image}) as a possible rollback location. This is advice. You decide whether to retrace, where to go, how to get there, and when to resume the route. If the correct path is visible here, you may correct directly. If useful, return to the suggested area, an intermediate point, or an earlier checkpoint. Use landmarks and live observations to make your decision.
+
+Qwen's last confirmed progress (English translation):
+{progress}
+
+Earlier retained checkpoints, nearest in time first:
+{earlier}
+
+Qwen's judgments up to the alarm:
+{history}
+
+Historical front camera attachments, ordered by frame:
+{attachments}
+These show the recorded prefix. Use observe() for the current live image.
+
+You have two robot tools:
+- observe() returns the current front RGB image without advancing time or consuming a movement.
+- step("forward"), step("turn_left"), and step("turn_right") each execute one native movement and return the resulting image and remaining budget.
+- step("finish_return") declares arrival at the final destination and stops the episode. Reaching a rollback point or entering a branch is only an intermediate milestone.
+
+Begin by calling observe(). Use the instruction, the historical images and each live view to select your next action. Check the new view after entering a branch. Continue driving until the original instruction is complete. If you intend to move or turn, call the tool in this turn. The total budget is 240 movements, including turns. If the budget is exhausted, report what remains. If, after inspecting the scene and considering available alternatives, you cannot determine how to proceed, end with "UNABLE_TO_CONTINUE:" followed by the reason.

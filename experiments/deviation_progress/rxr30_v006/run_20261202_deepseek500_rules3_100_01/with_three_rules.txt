@@ -1,0 +1,12 @@
+You will receive the original navigation instruction, the part already completed at the start of this segment, and images in chronological order. The first image shows where the segment starts, and the last image shows where it ends.
+
+Using the prior progress and the images, decide whether the actions the robot took during this segment met the requirements of the instruction.
+
+If it went off route, output only OFF_ROUTE.
+
+If it stayed on route, output ON_ROUTE on the first line and the completed instruction prefix at the last image on the second line. Copy the original instruction from its beginning through the last action completed by then. If no further action was completed, repeat the prior prefix exactly.
+
+Rules:
+1. If multiple paths at the start of the segment lead to different areas or rooms, use the sequence of images to identify which path the robot actually took. Use the previously completed progress and the requirements of the original navigation instruction to decide whether the robot chose the correct path at that point.
+2. Include a step in the completed instruction prefix only when the images show that the robot has completed the action required by the instruction. For example, if the instruction says to enter a room, seeing the room or reaching its doorway is not enough. Include that step once the robot has gone through the doorway into the room.
+3. Output OFF_ROUTE only when the observed actions clearly conflict with the instruction. If the robot’s actions are consistent with the instruction so far, output ON_ROUTE even if the current action is still in progress.

@@ -1,8 +1,190 @@
 # 当前项目状态
 
+2026-12-02 20:03（北京时间），用户取消[RxR xhigh 五批重跑](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_xhigh126_batch30_01/README.md)。第 3 批 30 条在途任务已退出，第 4 至第 5 批共 36 条未派发，GPU 1 显存已释放。共保留 24/126 条正式评分，技术跳过 36 条。相同 episode、Habitat seed 100 配对，xhigh SR 22/24（91.67%）、平均 SPL 0.5814，medium SR 19/24（79.17%）、平均 SPL 0.5123，原版 SR 11/24（45.83%）、平均 SPL 0.3569。
+
+2026-12-02 18:58（北京时间），[RxR 全部 126 条报警任务的 Codex xhigh 恢复](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_xhigh126_batch30_01/README.md)已启动，GPU 1 首批 30 路、其余 96 条按整批接续，调度 PID 1574923。启动时 xhigh 版及配对原版均暂无，已评分 0 条。
+
+2026-12-02 18:36（北京时间），[RxR 9 条技术跳过重跑](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_medium_retry9_01/README.md)已在 GPU 1 派发 9 个并行进程，排队 0 条。调度 PID 1524960。本轮启动时两组均暂无，已评分 0 条；此前累计恢复版 SR 96/117（82.05%）、平均 SPL 0.528236，原版 SR 44/117（37.61%）、平均 SPL 0.285011。
+
+2026-12-02 18:01（北京时间），[RxR 报警恢复](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_medium_remaining64_30_01/README.md)已派发全部未评分任务。GPU 1 并发上限 28，原位接续 5 条并新派发 22 条，排队 0 条，主进程 PID 1437391。累计同 episode、seed 100 配对 99 条，恢复版 SR 80/99（80.81%）、平均 SPL 0.518648，原版 SR 38/99（38.38%）、平均 SPL 0.282706。
+
+2026-12-02 16:24（北京时间），[RxR 剩余 64 条报警的 Codex 恢复](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_medium_remaining64_30_01/README.md)已启动，GPU 1 上限 30 路，主管 PID 1178218。启动时 30 条在途、34 条待跑、本轮技术跳过 0。既有 62 条按同 ID、seed 100 配对，恢复版 SR 52/62（83.87%）、平均 SPL 0.541946，原版 SR 27/62（43.55%）、平均 SPL 0.316695。
+
+[剩余 76 条在线报警恢复](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_medium_remaining76_01/README.md)，Astra medium 完整组，当前最多 15 路。
+
+[RxR 在线报警 50 条 Astra medium 完整组接管](../experiments/recovery_ablation/rxr_online500/run_20261202_astra_medium50_01/README.md)。
+
+2026-12-02，[当前 RxR 偏航识别版本](../experiments/deviation_progress/rxr30_v006/README.md)采用 **Qwen 27B + 无规则英文偏航提示词**。
+
+[DeepSeek 第六轮提示词独立评审 200 条](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek_r06_holdout200_01/README.md)，剔除调参 50 条，固定样本中原导航成功 116 条、失败 84 条。
+
+[DeepSeek 官方 Flash 固定 50 条、每轮 50 并发提示词调参](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek_tune50_01/README.md)已结束，共九轮。第六轮检出 8/17 条失败任务（47.1%），33 条成功任务中有 6 条报警（18.2%），50 条均有效。
+
+[DeepSeek 同一批 100 条的三条规则偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek500_rules3_100_01/README.md)。
+
+[DeepSeek 同一批 100 条的有规则版偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek500_rules100_01/README.md)。
+
+[DeepSeek 随机 100 条、100 个进程的配对偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek500_random100_01/README.md)。
+
+[DeepSeek 对 RxR 在线 500 条中的随机 20 条并发偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261202_deepseek500_pilot20_01/README.md)。
+
+[在线监督 500 条中随机 30 条偏航报警回放](../experiments/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/exports/online_alarm30_01/README.md)已发布，支持对照首次报警节点和结果实际返回帧。
+
+[RxR 380 条无规则版中随机 20 条报警回放](../experiments/deviation_progress/rxr30_v006/run_20261201_remaining180_action_rules_gpu0_01/exports/no_rules_alarm20_380_01/README.md)已发布，含 17 条原版失败与 3 条原版成功。
+
+[RxR 新增 400 条纯 Qwen 在线监督](../experiments/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/README.md)。
+
+[RxR 100 条在线监督等待计时](../experiments/deviation_progress/rxr30_v006/run_20261201_online_qwen100_timing_01/README.md)，前 50 条后自动接续新增 50 条。
+
+[RxR 50 条在线监督等待计时](../experiments/deviation_progress/rxr30_v006/run_20261201_online_qwen50_timing_01/README.md)。
+
+[RxR 两例在线 Qwen 监督](../experiments/deviation_progress/rxr30_v006/run_20261201_online_qwen2_01/README.md)，完成 2/2，两例均最多领先 12 帧；N007 在 F48→F58 报警，返回时 F64，N013 全程未报警。
+
+[RxR 随机 300 条中已完成的 152 条无规则偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261201_rgb300_completed_no_rules_gpu0_01/README.md)。离线评审暂停于 109/152。
+
+[DeepSeek Flash 完整组单例 R007](../experiments/recovery_ablation/rxr_mixed200/run_20261201_deepseek_r007_01/README.md)。
+
+[本地 Qwen 完整组 55 条单路接管](../experiments/recovery_ablation/rxr_mixed200/run_20261201_qwen55_gpu0_01/README.md)，已取消，已评分 0 条。
+
+[GPU 1 原版 StreamVLN RxR 随机 300 条逐动作录制](../experiments/reproduction/streamvln_rxr/run_20261201_rgb300_gpu1_01/README.md)。已录制 260/300，旧进程已退出。
+
+[RxR 55 条报警双组 Codex 接管](../experiments/recovery_ablation/rxr_mixed200/run_20261201_pair55_gpu1_01/README.md)，GPU 1 双组各 5 路，每例最多 300 个移动动作。
+
+[RxR R007 历史观测与回退点接管](../experiments/recovery_ablation/rxr_mixed200/run_20261201_r007_01/README.md)，已完成，恢复版 SR 1/1（100%）、平均 SPL 0.233984，原版 SR 0/1（0%）、平均 SPL 0。后续接管上限 300 个移动动作。
+
+[RxR 追加 180 条单卡配对评审](../experiments/deviation_progress/rxr30_v006/run_20261201_remaining180_action_rules_gpu0_01/README.md)，已完成 180/180，两版报警率见实验记录。
+
+[RxR 随机 200 条全英文配对评审](../experiments/deviation_progress/rxr30_v006/run_20261201_mixed200_action_rules_pair_01/README.md)，两版均已完成 200/200，报警分别为 55、48 条。
+
+[RxR 成功 50 条英文规则对照](../experiments/deviation_progress/rxr30_v006/run_20261201_success50_action_rules_pair_01/README.md)。无规则版完成 50/50 条，8 条报警，其中 1 条首段报警，技术跳过 0 条；有规则版完成 50/50 条，10 条报警，其中 2 条首段报警，技术跳过 0 条。
+
+[RxR30 全英文有规则与无规则配对实验](../experiments/deviation_progress/rxr30_v006/run_20261201_action_rules_pair30_01/README.md)。无规则版完成 30/30 条，14 条报警，其中 1 条首段报警，技术跳过 0 条；有规则版完成 30/30 条，12 条报警，其中 1 条首段报警，技术跳过 0 条。
+
+[RxR30 显式判定与累计进度](../experiments/deviation_progress/rxr30_v006/run_20261201_verdict_prefix_dual30_03/README.md)，已完成 30/30 条，14 条报警，其中 4 条首段报警，技术跳过 0 条。
+
+用户于 2026-12-01 明确要求 GPU 0 的 Qwen 此后常驻。批次结束或空闲时保留服务，后续任务优先复用，直到用户明确要求释放。
+
+[RxR30 用户原文双卡重跑](../experiments/deviation_progress/rxr30_v006/run_20261201_prefix_verbatim_dual30_02/README.md)。已完成 30/30 条，30 条报警，其中 26 条首段报警，技术跳过 0 条。
+
+[RxR30 双卡末帧进度偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261201_prefix_only_dual30_01/README.md)，已完成 30/30，技术跳过 0 条，30 条均报警，其中 28 条首段报警。
+
+[RxR30 简化提示词偏航评审](../experiments/deviation_progress/rxr30_v006/run_20261201_simple_segment_rxr30_01/README.md)。已完成 30/30 条，技术跳过 0 条。共 210 次区间评审，单次端到端平均 5.37 秒。C15 在 F41→F77 报偏航，其余 29 条评审到终止帧均未报警。整批墙钟 1153.73 秒。
+
+[C19、C23 简化提示词偏航复评](../experiments/deviation_progress/rxr30_v006/run_20261201_simple_segment_c19_c23_01/README.md)。已完成 2/2，12 轮均未报警，平均 5.50 秒。[回放](http://134.175.18.101/vln/rxr30_progress_simple_segment_20261201_01/index.html)。
+
+[C19、C23 累计进度与本段指令复评](../experiments/deviation_progress/rxr30_v006/run_20261201_prefix_segment_c19_c23_01/README.md)。已完成 2/2，12 次均未报警，双字段平均 6.76 秒。[回放](http://134.175.18.101/vln/rxr30_checkpoint_progress_segment_20261201_01/index.html)。
+
+[C19、C23 语义进度回放](http://134.175.18.101/vln/rxr30_checkpoint_semantic_progress_20261201_01/index.html) 已发布，完整任务指令与当前地图位置的最近节点进度可同步查看。
+
+[C19、C23 原指令前缀偏航判断，含终止节点](../experiments/deviation_progress/rxr30_v006/run_20261201_prefix_c19_c23_01/README.md)。已完成 2/2，含终止节点共 12 次判断，两个已知错路案例均未报警。
+
+[RxR30 六帧选点，重复时保留前帧](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261201_rxr30_keep_previous_01/README.md)。已完成 30/30 条，760 个窗口产生 316 个原始候选，丢弃 134 个重复后帧，保留 182 个有效节点。
+
+[RxR 回退点判定暂定版（2026-11-30）](../experiments/crossing_checkpoint/rxr_qwen_direct/provisional_20261130/README.md)。每六帧选点，独立双图去重，`same` 时保留当前帧。
+
+[C01–C03 两轮选点与保留当前帧去重](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c01_c03_keep_current_01/README.md)。共 36 个原始候选，去重后保留 15 个有效节点。
+
+[C04 的 same 替换规则：保留当前帧](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_pair_keep_current_01/README.md)。去重前 9 个候选，去重后 5 个有效节点：F17、F24、F30、F42、F78。
+
+[C04 冻结首轮，独立比较相邻回退点](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_pair_only_01/README.md)。复用 9 个入选帧，独立比较 8 对，4 对 same、4 对 different。
+
+C04 六图重跑 · [无 same](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_rules2_en6_02/README.md) 选中 9 组，[有 same](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_previous_same_02/README.md) 选中 3 组。两版分别与本版上次原答一致 17/17、17/17。
+
+[C04 六图选帧附上一回退点，输出 same](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_previous_same_01/README.md)。17 组中 3 组选帧，2 次在编号后附加 same，14 组返回 NONE。
+
+[C04 英文六图选帧加入两条房间规则](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_rules2_en6_01/README.md)。相同 17 组中，上版有 16 组选帧，本版有 9 组选帧、8 组返回 NONE。
+
+[C04 简短英文提示词，每六张判一次](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_simple_en6_01/README.md)。17 组中 16 组选中，1 组返回 NONE。
+
+[C04 五张指定帧的单图回退点判断](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_five_simple_01/README.md)，F23、F29、F43、F75、F78 均返回 YES。
+
+[C04 F29 简短英文回退点单帧判断](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_f29_simple_01/README.md)，Qwen 回答 YES。
+
+[C04 英文回退点判定，全轨迹六帧分组](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_checkpoint_en6_01/README.md)。100 帧、17 组全部返回 NONE。
+
+[GPU 1 Qwen 在选帧后追加完整指令判断进度](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_progress_3to8_02/README.md)。3 至 8 张连续前视图，各测三个窗口，共 18 次有效短答。
+
+[GPU 1 Qwen 直接从 3 至 8 张前视图中选择回退点](../experiments/crossing_checkpoint/rxr_qwen_direct/run_20261130_c04_3to8_01/README.md)。C04 三个窗口，18 次请求；各张数请求耗时中位数为 0.397 至 0.826 秒。
+
+[原版 StreamVLN 单例 C04 动作计时](../experiments/reproduction/streamvln_rxr/run_20261130_c04_step_timing_01/README.md)。99 步用时 30.35 秒，两秒窗口中位数 7 步。本次与同 seed 历史原版均为 SR 0/1（0%）、平均 SPL 0。
+
+[RxR 四例 DINOv3 Base 与 GPU 1 Qwen 偏航评审](../experiments/crossing_exploration/rxr/run_20261130_17_base_qwen_four_cases/README.md)。
+
+[RxR Base 回退点偏航识别管线准备](../experiments/crossing_exploration/rxr/run_20261130_16_base_deviation_pipeline/README.md)。
+
+[RxR 121 张路口图库与四条失败轨迹的全帧匹配](../experiments/crossing_exploration/rxr/run_20261130_15_dense_four_cases/README.md)。
+
+[RxR zsNo4HB9uLZ 路口内多站位、多角度采集](../experiments/crossing_exploration/rxr/run_20261130_14_dense_junction/README.md)。沿用八节点编号和三十个来向，按来向多拍不同距离和视角的同框观测。
+
+[RxR 同场景四条失败轨迹在原版 260 张图库上的匹配与回放](../experiments/crossing_exploration/rxr/run_20261130_13_original_four_cases/README.md)。
+
+[RxR 同场景四条失败轨迹的全帧节点匹配](../experiments/crossing_exploration/rxr/run_20261130_12_junction_four_cases/README.md)。使用新版 33 张路口同框图库。
+
+[C14 第 84–94 帧的原图库逐帧识别](../experiments/crossing_exploration/rxr/run_20261130_11_c14_f84_f94/README.md)，沿用 C04 的 Base 和 Large 识别口径。
+
+[C04 F20–F28 的原图库逐帧识别](../experiments/crossing_exploration/rxr/run_20261130_10_c04_f20_f28/README.md)。DINOv3 Base 与 Large 各自匹配 260 张参考图。
+
+[RxR zsNo4HB9uLZ 路口多支路同框采集](../experiments/crossing_exploration/rxr/run_20261130_09_junction/README.md)。由 Codex 从起点重新探索，状态见该批次记录。
+
+[RxR 离线单帧匹配 260 张回退点图像](../experiments/crossing_exploration/rxr/run_20261130_08_single_query/README.md)。记录 Base 和 Large 的完整排名与在线查询耗时。
+
+[RxR 场景 zsNo4HB9uLZ 的 DINOv3 编码与逐图耗时](../experiments/crossing_exploration/rxr/run_20261130_07_dinov3_bf16/README.md)。Base 与 Large 使用同一份回退点图像索引。
+
+[RxR 场景 zsNo4HB9uLZ 自由探索与回退点采集](../experiments/crossing_exploration/rxr/run_20261130_05_xhigh/README.md)。单场景视觉建库，运行状态与归档清单见批次记录。
+
+[Qwen 报警与 Astra 恢复八条配对回放](../experiments/recovery_ablation/rxr30/run_20261130_06_qwen_alarm_astra5/exports/paired8_20261130_01/README.md)。恢复版 SR 7/8（87.5%），平均 SPL 0.612738；原版 SR 0/8（0%），平均 SPL 0。
+
+[Qwen 报警后 Astra 恢复：追加五例并行](../experiments/recovery_ablation/rxr30/run_20261130_06_qwen_alarm_astra5/README.md)。 已完成，恢复版 SR 4/5（80%）、平均 SPL 0.610136；配对原版 SR 0/5（0%）、平均 SPL 0。
+
+[冻结 Qwen 报警后 Astra 自主恢复，三例并行](../experiments/recovery_ablation/rxr30/run_20261130_05_qwen_alarm_astra3/README.md)。
+
+[RxR 30 条本地 Qwen27B 修复后双卡重跑](../experiments/recovery_ablation/rxr30/run_20261130_02_qwen_codex_full/README.md)。本批已按用户要求停止。17 条已评分，两版 SR 均为 0/17（0%），平均 SPL 均为 0。2 条技术跳过、2 条评审中取消、9 条未启动。
+
+[RxR 30 条本地 Qwen27B 完整 Codex 实验](../experiments/recovery_ablation/rxr30/run_20261130_01_qwen_codex_full/README.md)，双进程，独立于历史 Astra 完整组。
+
 [RxR 30 条 Qwen 与 Codex 三方案偏航回放](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_02/exports/codex30_20261129_01/README.md)。
 
 [Qwen27B · RxR 30 条 Crossing 与等节点数均匀采样偏航回放](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_02/exports/paired30_20261129_01/README.md)。两组离线评审均完成，支持在同一帧切换。
+
+[Qwen27B 二选一去重与偏航 JSON 修复后重跑 30 条](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_02/README.md)。原批 14/30 有效，失败窗口重放 2/2 通过。
+
+[GPU1 Qwen精简版1 · RxR 30 条串行离线检测](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_short1_30_01/README.md)沿用相同 30 条冻结轨迹，与原版逐条对照。
+
+[DeepSeek Flash 经 Codex 直连的 C03 配对计时](../experiments/deviation_progress/rxr30_v006/run_20261128_codex_deepseek_pair1_01/README.md)已完成。原版 509.7 秒，精简版 353.0 秒，两版均在 F64 报警、回退目标为 F39。
+
+[Codex 精简版离线评审重新运行与计时](../experiments/deviation_progress/rxr30_v006/run_20261128_codex_compact3_02/README.md)已按用户要求在前两条结束。C03、C04 的有效节点与报警帧均与原版一致，合计评审墙钟 19 分 24 秒，历史原版 21 分 09 秒。
+
+[Codex 精简输出的 RxR 三轨迹离线评审](../experiments/deviation_progress/rxr30_v006/run_20261128_codex_compact3_01/README.md)已按用户要求停止，完成 1/3。C03 两版均在 F54 报警，回退目标均为 F39；C04 中途停止，C14 未开始。
+
+[Qwen精简版1 · GPU1 Qwen27B 三个偏航区间的配对计时](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_deviation_prompt3_01/README.md)已完成。原版 3/3 有效，精简版 2/3 有效；双方均有效的两对累计 62.475 秒与 9.231 秒，一致 1/2。
+
+同 5 个冻结窗口的去重提示词串行计时已完成。原版与精简版累计耗时分别为 [DeepSeek 194.05 / 145.85 秒](../experiments/deviation_progress/rxr30_v006/run_20261128_deepseek_dedup_prompt5_01/README.md)、[GPU1 Qwen27B 84.15 / 6.97 秒](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen_dedup_prompt5_01/README.md)。
+
+[GPU1 常驻 Qwen 全 30 条串行检测](../experiments/deviation_progress/rxr30_v006/run_20261128_qwen30_serial_01/README.md) 已排在三例串行试验之后。
+
+[RxR 三条直接 API 耗时测试](../experiments/deviation_progress/rxr30_v006/run_20261128_api_latency3_01/README.md) 已启动，三个 case 并发。
+
+[单次支路纠错后独立续航，10 对](../experiments/recovery_ablation/rxr30/run_20261128_03_single_handoff/README.md) 已排在双卡监督实验之后。
+
+[RxR 支路入口交接，双指令 10 对](../experiments/recovery_ablation/rxr30/run_20261128_02_branch_handoff/README.md) 已启动。
+
+[DeepSeek 直连离线与在线单例](../experiments/recovery_ablation/rxr30/run_20261128_01_deepseek_pair/README.md) 已提交。
+
+2026-11-27 [RxR-CE 在线完整方法 100 条](../experiments/reproduction/streamvln_rxr/run_20261127_03_online100_astra62_medium/README.md) 已提交。GPU0、GPU1 各 50 条，StreamVLN 实时导航，评审与恢复使用 gpt-6.2-astra medium。
+
+2026-11-27 [RxR 完整方法 · GPT-6.2 Sol high](../experiments/recovery_ablation/rxr30/run_20261127_02_sol_high/README.md) 已独立启动，30 例、每卡 15 路。
+
+2026-11-27 [RxR 30 例四组消融](../experiments/recovery_ablation/rxr30/run_20261127_01/README.md) 已开始，GPU0、1 各 20 个工作进程；两卡均已确认真实动作。
+
+2026-11-27 [RxR 单卡稳定并发测试](../experiments/inverse_rollback/rxr_codex/capacity_20261127_02/README.md)：GPU0 实测 10 路通过，三段各一分钟，两次切换场景；测试进程已全部释放。
+
+2026-11-27 [RxR 单卡 Habitat 容量测试](../experiments/inverse_rollback/rxr_codex/capacity_20261127_01/README.md)：GPU0 三路、四路同时加载不同场景并渲染均通过，已释放。
+
+2026-11-27 [RxR 八例原评审分支 recovery](../experiments/inverse_rollback/rxr_codex/run_20261127_01/README.md) 已全部完成。触发 recovery 的 8 例均由失败转为成功，当前 SR 8/8（100%）、平均 SPL 0.580956，配对原版 0/8（0%）、平均 SPL 0。含两例未报警的全批当前 SR 8/10（80%）、平均 SPL 0.464765，配对原版 0/10（0%）、平均 SPL 0。技术跳过 0，两卡队列均结束。
+
+2026-11-27 [RxR 10例完整方法偏航判断](../experiments/deviation_progress/rxr30_v006/run_20261127_04_astra62_10/README.md)已完成 10/10 例、52 次区间判断；5 例途中报警，3 例终点首次报警，2 例直到终点未报警。[地图回放](http://134.175.18.101/vln/rxr30_astra62_review10_map_20261127_01/index.html)。 [十例独立交互回放](http://134.175.18.101/vln/rxr10_astra62_c11_review_20261127_01/index.html)。
+
+2026-11-27 [RxR 30例粗筛候选点回放](http://134.175.18.101/vln/rxr30_sampler_v002_active_map_20261127_01/index.html)已发布，冻结v002/active得到398个原始候选。[导出记录](../experiments/crossing_analysis/rxr_seed2_400/run_20261123_01/exports/sampler_v002_active_20261127_01/README.md)。
 
 2026-11-27 07:56 UTC：GitHub main 已成功推送代码提交 d095319。0240 全 23/23 已完成，新仿真正常退出，按用户要求保留模型 2117879 和旧仿真；0036 已完成 25/25。GPU0 继续 0208（12/25），当前 0208_4_1 F12，评审等待。累计 60/73 正式评分：当前 SR 40/60（66.67%）、平均 SPL 0.4781040120；同 episode/seed 2 原版 SR 32/60（53.33%）、平均 SPL 0.4256480911，含失败。失败转成功 14、成功转失败 6。进行中 1、待跑 12，本次续跑无新增技术中断。0240 完整场景当前 SR 14/23（60.87%）、SPL 0.4779280372；原版 11/23（47.83%）、SPL 0.3625347920。
 
@@ -967,3 +1149,11 @@ N=5/D=5时首峰F3已采样，节点为F3/F14/F20/F25/F49；12条轨迹约67个�
 http://134.175.18.101/vln/jev_noul_v004_vs_qwen4b_12cases_nodes_20261109_04/jev_noul_v004_vs_qwen4b.html)。
 
 2026-11-17：[JEV 偏航与语义进度 v003 / 34案例历史网页](http://134.175.18.101/vln/jev_deviation_progress_v003_34cases_web_20261117_01/index.html)按最新用户要求发布完成。199节点、33个红色模型偏航区间；原始判断不变，修复中文字体缺字。106份有效回答双语、34案例图片与红线/回退目标/双滑条通过本地浏览器；3288文件远端SHA256与公网HTTP200通过，无新模型或导航。[发布记录](../experiments/deviation_progress/v003/run_20261112_05/exports/web_20261117_01/README.md)。
+
+[Spotter 官方操作单例正在准备资源，已评分 0 条](../experiments/reproduction/spotter/run_20261128_01/README.md)
+
+[Spotter RoboCasa 五例原版与本地 Qwen 配对计时](../experiments/reproduction/spotter/run_20261128_02/README.md)
+
+[Spotter 两例完整闭环与 RGB 计时](../experiments/reproduction/spotter/run_20261128_03/README.md)
+
+[Spotter 单窗口 Codex 判定计时，69.56 秒](../experiments/reproduction/spotter/run_20261129_codex_window_01/README.md)

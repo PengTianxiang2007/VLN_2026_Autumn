@@ -1,0 +1,11 @@
+For each numbered image, ask: From the position shown in this image, can the robot choose between different paths that lead to different spaces?
+
+A recovery checkpoint must satisfy the following rules:
+1. If the image shows only the interior of a single room, it does not qualify as a recovery checkpoint.
+2. If the robot is still inside a room, such as a bedroom, bathroom, or kitchen, and only one exit leading out of the room can be identified in the image, the image does not qualify as a recovery checkpoint, even if other spaces can be seen through that exit.
+
+If one or more numbered images qualify, choose the image that most clearly shows this choice. If none qualifies, output NONE.
+
+If an image labeled PREVIOUS is supplied, it shows the most recently selected recovery checkpoint. It is for comparison only and cannot be selected. After choosing the current image, compare it with PREVIOUS. Append same to the current image number if both show the same local route-choice area and every branch visible in PREVIOUS can also be identified in the chosen image. The chosen image may show additional branches. If any branch visible in PREVIOUS is missing or cannot be confidently matched in the chosen image, output just the current image number.
+
+Output only the number, the number followed by a space and same, or NONE. If no PREVIOUS image is supplied, output only the number or NONE.

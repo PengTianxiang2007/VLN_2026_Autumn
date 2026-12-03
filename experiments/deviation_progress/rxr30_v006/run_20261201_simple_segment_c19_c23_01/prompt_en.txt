@@ -1,0 +1,9 @@
+You will receive the original navigation instruction, the part of the instruction already completed at the start of this segment, and images from this segment in chronological order. The first image shows where the segment starts, and the last image shows where it ends.
+
+Using the prior progress and the images, decide whether the robot followed the instruction during this segment.
+
+If it went off route, output only 偏航. If it stayed on route, output the following three lines, quoting the original instruction directly on the last two lines:
+
+未偏航
+已完成的语义进度：<the part completed from the start of the instruction up to the last image>
+本段对应的指令：<the part the robot was carrying out in these images>

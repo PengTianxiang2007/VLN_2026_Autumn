@@ -108,7 +108,8 @@ def review_segment(session, active, seen_nodes, instruction, progress_by_node, p
     if sampler is not None:
         sampler.sent.update(new_refs)
     if answer["verdict"] == "consistent":
-        progress_by_node[current["id"]] = answer["semantic_progress"]
+        progress = answer["semantic_progress"]
+        progress_by_node[current["id"]] = {"zh": progress} if isinstance(progress, str) else progress
     return dict(**request, answer=answer, turn=response["turn"], thread_id=response["thread_id"],
                 rollback_target=previous["candidate_id"] if answer["verdict"] == "deviated" else None)
 

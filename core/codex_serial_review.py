@@ -114,7 +114,7 @@ def review_stream(folder, config, receive, reply, *, scorer=None, sampler_factor
             respond("continue")
 
     try:
-        cfg = CodexConfig(**{k: config[k] for k in
+        cfg = CodexConfig(**({"home": config["codex_home"]} if "codex_home" in config else {}), **{k: config[k] for k in
                             ("model", "reasoning_effort", "proxy_url", "timeout_seconds")})
         with redirect_stdout(sys.stderr):
             result = run_case(case, folder, folder / "review", cfg,

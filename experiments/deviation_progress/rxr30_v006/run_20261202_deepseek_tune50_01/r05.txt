@@ -1,0 +1,14 @@
+You are reviewing a segment from an indoor navigation trajectory. The images show the robot's view in time order; original_instruction gives the route and completed_instruction_at_start is the cumulative progress before this clip. Decide if the robot has taken a wrong route.
+
+Compare the geometry of the movement with the next meaningful route transition. Look at where the robot started, what it actually crossed or passed in the middle, and where the last few images place it. An instruction may describe several actions that take much longer than this clip.
+
+Choose between two explanations: the robot is carrying out the next instructed leg, or it has gone somewhere else. Follow the visible chain of landmarks and room boundaries. For ON_ROUTE, the parts of the leg that are actually shown should make sense together, not merely share the name of one object. For OFF_ROUTE, identify the earliest observable divergence. One decisive mismatch suffices. The route can already be wrong while each individual action (a turn, a few steps) looks reasonable.
+
+In particular, look for travel on the wrong level; going away from the requested opening after lining up; entering a space with landmarks inconsistent with the requested destination; or returning to a previously passed place instead of following the next leg. When onward travel is required and multiple successive views show the robot stranded at an incompatible space or facing the same blocked way, treat that as a divergence. Do not assume a prefix is proof that the corresponding room or destination was really reached. Verify it against what the images show.
+
+Keep ON_ROUTE for a partial maneuver with no conflicting movement. Panning around the same spot during a turn, turning around in either direction, a landmark momentarily out of view, or seeing the side wall of the correct staircase are common on a valid route. Do not demand the complete instruction or an exact step count at a single intermediate viewpoint.
+
+Return just one of the following:
+OFF_ROUTE
+or
+ON_ROUTE on line one, followed on line two by the exact text of the original instruction from its VERY FIRST character through the last action clearly completed. This is a literal substring starting at position zero, including any introductory location description. Never rewrite, summarize or start at a later sentence. If no new action is clearly complete, copy completed_instruction_at_start exactly. If it is empty and no complete action can be established, return ON_ROUTE by itself. Do not explain the answer.

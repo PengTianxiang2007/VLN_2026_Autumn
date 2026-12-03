@@ -23,10 +23,10 @@ POINTER = ROOT / "experiments/crossing_checkpoint/current_jev_version.json"
 MODEL_CONFIG = ROOT / "experiments/agent_route_choice/services/qwen27b_gpu3_20261121_01/model.json"
 
 
-def dataset(out):
+def dataset(out, expected_count=30):
     ids = read(SAMPLE)["episode_ids"]
-    if len(ids) != len(set(ids)) or len(ids) != 30:
-        raise ValueError("The frozen selection must have 30 distinct episodes")
+    if len(ids) != len(set(ids)) or len(ids) != expected_count:
+        raise ValueError("Unexpected frozen cohort size")
     scores = {str(r["episode_id"]):r for r in map(json.loads,(SOURCE/"result.json").read_text().splitlines())}
     cases = []
     for index, eid in enumerate(ids):
@@ -51,9 +51,9 @@ def dataset(out):
     return cases
 
 
-def credentials():
+def credentials(path=None):
     values={}
-    for line in (ROOT/".env.easyjev.local").read_text().splitlines():
+    for line in (path or ROOT/".env.easyjev.local").read_text().splitlines():
         parts=shlex.split(line,comments=True)
         if parts and parts[0]=="export":
             parts=parts[1:]
@@ -74,8 +74,8 @@ def credentials():
     return endpoint,values["JEV_API_KEY"]
 
 
-def run(out,workers):
-    state=dict(phase="indexing",started_at=now(),pid=os.getpid(),target_episodes=30)
+def run(out,workers,*,count=30,group="failure",credential_path=None,sampler_args=()):
+    state=dict(phase="indexing",started_at=now(),pid=os.getpid(),target_episodes=count)
     def update(**kw):
         state.update(kw,updated_at=now())
         save(out/"jev/status.json",state)
@@ -88,8 +88,8 @@ def run(out,workers):
         if (out/"dataset/index.json").exists():
             cases=[read(out/"dataset"/(eid+".json")) for eid in read(SAMPLE)["episode_ids"]]
         else:
-            cases=dataset(out)
-        endpoint,key=credentials()
+            cases=dataset(out,count)
+        endpoint,key=credentials(credential_path)
         os.environ["JEV_API_KEY"]=key
         tasks=[]
         for case in cases:
@@ -97,7 +97,7 @@ def run(out,workers):
                       terminal=r["terminal"],eligible_for_inference=not r["terminal"],rgb_reused=False)
                       for r in case["frames"]]
             for step,images in windows(sequence):
-                tasks.append(dict(episode_id=case["episode_id"],scene=case["scene"],group="failure",frame=step,
+                tasks.append(dict(episode_id=case["episode_id"],scene=case["scene"],group=group,frame=step,
                                   images=images,question_version="v004",dataset=str(SOURCE),output=str(out/"jev"),
                                   endpoint=endpoint,model="jev-1.14.0",attempts=3,timeout=120))
         def process(task):
@@ -140,7 +140,7 @@ def run(out,workers):
             path=out/"jev/episodes"/eid/"scores.json"
             save(path,[scores[eid,i] for i in range(len(c["frames"])-1)])
             raw=subprocess.check_output(["node",str(ROOT/"scripts/replay_jev_online_sampling.cjs"),
-                                        "--input",str(path)],text=True)
+                                        "--input",str(path),*sampler_args],text=True)
             result=json.loads(raw)
             if result["received"]!=len(c["frames"])-1:
                 raise ValueError("Sampler length mismatch")

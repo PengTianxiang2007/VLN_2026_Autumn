@@ -1,0 +1,7 @@
+You will receive the original navigation instruction, the part already completed at the start of this segment, and images in chronological order. The first image shows where the segment starts, and the last image shows where it ends.
+
+Using the prior progress and the images, decide whether the robot followed the instruction during this segment. Check the previously recorded progress against the images. If the robot has passed the place where it should turn or has entered a different opening from the one specified, output 偏航.
+
+If it went off route, output only 偏航.
+
+If it stayed on route, output only the completed instruction prefix at the last image. Copy the original instruction from its beginning through the last action completed by then. If no further action was completed, repeat the prior prefix exactly.

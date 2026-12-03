@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spotter · RoboCasa RGB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#102c30;font:15px/1.45 "Inter","Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto;padding:20px clamp(12px,3vw,44px) 40px}header,.tools,.summary,.controls,.bar,.caps{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bdc9bf;padding-bottom:12px}header b{font:700 24px Georgia}h1{font-size:clamp(25px,3vw,40px);margin:18px 0 4px;line-height:1.2}small,.note{color:#4b615e}.summary{margin:10px 0 15px;font-variant-numeric:tabular-nums}select,button{font:inherit;border:1px solid #aebdb4;color:inherit;background:white;border-radius:6px;padding:5px 8px}section{background:white;border:1px solid #c6d0c9;border-radius:10px;overflow:hidden;margin-bottom:14px}.bar{padding:10px 15px;background:#eaf0eb;justify-content:space-between}.tools{gap:9px}.chartbox{overflow:auto}.chart{min-width:610px;padding:4px 16px}.row{display:grid;grid-template-columns:clamp(130px,15vw,194px) 1fr;align-items:stretch;border-bottom:1px solid #e7ebe6}.label{font-size:13px;line-height:1.2;padding:5px 0}.label small{display:block;font:11px ui-monospace,monospace}.track,.axis{position:relative}.track{background:repeating-linear-gradient(90deg,#dae3dc 0px,#dae3dc 1px,transparent 1px,transparent 20%);border-right:1px solid #dae3dc;cursor:crosshair}.track svg{position:absolute;width:100%;height:100%;inset:0}.axis{height:23px}.tick{position:absolute;top:2px;font:11px ui-monospace,monospace}.cursor{position:absolute;top:0;bottom:0;width:1px;background:#152e35;pointer-events:none}.none{font-size:11px;color:#73817a;padding-left:8px}.note{padding:8px 16px;font-size:12px}.media{background:#14272b}.rgb{display:block;max-height:290px;width:100%;aspect-ratio:3/1;object-fit:contain}.caps{color:#dde7e2;justify-content:space-around;flex-wrap:nowrap;padding:4px}.controls{padding:8px 12px;gap:8px}input{accent-color:#19796e}.controls input{flex:1}#tip{position:fixed;z-index:5;pointer-events:none;white-space:pre-line;background:#173337;color:white;box-shadow:0 5px 22px #102b3338;border-radius:7px;padding:9px 12px;font:13px/1.55 ui-monospace,monospace}#tip[hidden],[hidden]{display:none!important}#inputimg{display:block;max-width:100%;max-height:560px;margin:8px auto}#pan{width:100px}#status{font-size:13px}.dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px}
+</style>
+<main><header><span><b>Spotter</b>　/　RoboCasa</span><div class="tools"><select id="caseSel" aria-label="Episode"></select><select id="lang" aria-label="Language"><option>中文</option><option>English</option></select></div></header>
+<h1 id="title"></h1><span id="identity"></span><div id="summary" class="summary"></div>
+<section><div class="bar"><strong id="traceTitle"></strong><div class="tools"><select id="zoom" aria-label="Zoom"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select><input id="pan" type="range" min="0" max="10000" value="0" aria-label="Pan"></div></div><div class="chartbox"><div id="chart" class="chart"></div></div><div id="legend" class="note"></div></section>
+<section><div class="bar"><strong id="rgbTitle"></strong><span id="status"></span></div><div class="media"><div class="caps" id="caps"></div><video class="rgb" id="vid" preload="metadata" playsinline></video><img class="rgb" id="still" alt="RGB"></div><div class="controls"><button id="play"></button><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><input id="seek" type="range" min="0" step=".01" value="0" aria-label="Episode time"><output id="clock"></output></div></section>
+<section id="inputPanel" hidden><div class="bar"><b id="inputTitle"></b><span id="inputTag"></span></div><img id="inputimg" alt="Qwen"></section><div id="tip" hidden></div></main>
+<script>
+const data=__CASES__, $=id=>document.getElementById(id),video=$('vid');
+const titles=[['初始化','Setup'],['动作窗口推进','Action window'],['Cosmos 策略','Cosmos policy'],['Qwen 快筛','Qwen screen'],['Qwen 评审与修复','Qwen judge / repair'],['执行干预计划','Execute plan'],['仿真步进','Simulation step'],['RGB 观测采集','RGB capture'],['成功条件检查','Success check']];
+const palette=['#57867d','#98a7bd','#3d66b0','#9c448b','#6d4199','#b54c4c','#c58043','#259982','#997382'];
+const zh={PnPCabToCounter:'从柜中取出牛油果，放到台面上',CloseDoubleDoor:'关闭双扇柜门'};
+let c=data[0],language=0,left=0,width=1,time=0,shown='',lock=null;
+const tr=(a,b)=>language?b:a, showTime=t=>t.toFixed(2)+' s',result=x=>x==null?tr('未评分','unscored'):x?tr('成功','success'):tr('失败','failure');
+function frame(t){let lo=0,hi=c.frames.length;while(lo<hi){let m=(lo+hi)>>1;if(c.frames[m][0]<=t)lo=m+1;else hi=m}return lo?c.frames[lo-1]:null}
+function preview(t){
+ const f=frame(t),src=c.root+'/'+(f?f[1]:'blank.jpg');if(shown!==src){$('still').src=src;shown=src}
+ $('status').textContent=f?tr('采集于 ','Captured at ')+showTime(f[0])+'　·　step '+f[2]:tr('尚无 RGB 观测','Awaiting first RGB observation');
+}
+function cursor(t){document.querySelectorAll('.cursor').forEach(n=>{n.style.left=(100*(t-left)/width)+'%';n.hidden=t<left||t>left+width})}
+function update(t){time=Math.min(c.duration,Math.max(0,t));$('seek').value=time;$('clock').textContent=showTime(time)+' / '+showTime(c.duration);preview(time);cursor(time)}
+function setTime(t){video.pause();update(t);if(video.readyState)video.currentTime=time}
+function mode(){const paused=video.paused;$('vid').hidden=paused;$('still').hidden=!paused;$('play').textContent=paused?tr('播放','Play'):tr('暂停','Pause')}
+function inputFor(j,k){const e=c.lanes[j]?.[k];$('inputPanel').hidden=!e?.[3];if(e?.[3]){$('inputimg').src=c.root+'/'+e[3];$('inputTag').textContent=titles[j][language]+' #'+(k+1)+' · '+e[2]}}
+function hover(evt,track,events,j,click){
+ const rect=track.getBoundingClientRect(), t=left+Math.min(1,Math.max(0,(evt.clientX-rect.left)/rect.width))*width;
+ const k=events.findIndex(e=>e[0]<=t&&t<=e[1]),e=events[k];
+ if(click){setTime(t);lock=k<0?null:[j,k];inputFor(j,k);return}
+ cursor(t);if(video.paused)preview(t);
+ const tip=$('tip');tip.hidden=false;
+ let desc=e?titles[j][language]+' #'+(k+1)+(e[2]?' · '+e[2]:'')+'\n'+tr('调用区间　','Interval  ')+showTime(e[0])+' → '+showTime(e[1])+'\n'+tr('本次耗时　','Duration  ')+((e[1]-e[0])<.01?((e[1]-e[0])*1000).toFixed(2)+' ms':showTime(e[1]-e[0])):tr('该层此刻无已计时调用','No timed call on this lane');
+ tip.textContent=tr('当前时刻　','Time      ')+showTime(t)+'\n'+desc;
+ tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-8,evt.clientX+14))+'px';tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-8,evt.clientY+14))+'px';
+}
+function timeline(){
+ const z=+$('zoom').value;width=c.duration/z;left=(c.duration-width)*$('pan').value/10000;$('pan').disabled=z===1;
+ const chart=$('chart');chart.replaceChildren();let axis=document.createElement('div');axis.className='row';axis.innerHTML='<small>'+tr('阶段 / 合计','Stage / total')+'</small><div class="axis"></div>';chart.append(axis);
+ for(let i=0;i<=5;i++){let t=document.createElement('span');t.className='tick';t.style.left=(20*i)+'%';t.style.transform=i===0?'none':i===5?'translateX(-100%)':'translateX(-50%)';t.textContent=+(left+width*i/5).toFixed(2)+' s';axis.lastChild.append(t)}
+ c.lanes.forEach((ev,j)=>{let row=document.createElement('div');row.className='row';chart.append(row);row.innerHTML='<div class="label"><b><i class="dot"></i>'+titles[j][language]+'</b><small>'+showTime(ev.reduce((s,e)=>s+e[1]-e[0],0))+' · '+ev.length+tr(' 次',' calls')+'</small></div><div class="track"></div>';row.querySelector('i').style.background=palette[j];const t=row.lastChild;
+ let bars=[];ev.forEach(e=>{let a=Math.max(0,(e[0]-left)/width),b=Math.min(1,(e[1]-left)/width);if(b>a)bars.push('<rect x="'+(100*a)+'%" width="'+(100*(b-a))+'%" y="23%" height="54%" />')});
+ t.innerHTML=(ev.length?'':'<span class="none">'+tr('未触发','No calls')+'</span>')+'<svg fill="'+palette[j]+'">'+bars.join('')+'</svg><i class="cursor"></i>';
+ t.onpointermove=e=>hover(e,t,ev,j,false);t.onclick=e=>hover(e,t,ev,j,true);t.onpointerleave=()=>{$('tip').hidden=true;cursor(time);preview(time)};
+ });cursor(time)
+}
+function render(){
+ document.documentElement.lang=language?'en':'zh-CN';$('caseSel').replaceChildren(...data.map(d=>new Option((language?d.key[0]:zh[d.key[0]])+' · '+tr('原版 ','Control ')+result(d.ctrl)+' / Spotter '+result(d.success),d.root,false,c===d)));
+ $('title').textContent=language?c.instruction:zh[c.key[0]];$('identity').textContent=c.key[0]+'　/　seed '+c.key[1]+'　/　episode '+c.key[2];
+ $('summary').textContent=(c.status==='scored'?'':(c.status==='context_limit'?tr('评审请求超出上下文，技术中止','Judge exceeded context limit; run aborted'):tr('技术中止','Technical abort'))+'　·　')+[tr('任务全程 ','Episode ')+showTime(c.duration),'Qwen '+tr('快筛 ','screen ')+c.lanes[3].length,tr('完整评审与修复 HTTP ','Judge / repair HTTP ')+c.lanes[4].length,tr('实际干预 ','Interventions ')+(c.iv??'—'),'RGB '+c.frames.length+tr(' 组',' sets')].join('　 ·　 ');
+ $('traceTitle').textContent=tr('闭环时间轴','Closed-loop timeline');$('rgbTitle').textContent=tr('同步 RGB 回放','Synchronized RGB playback');$('inputTitle').textContent=tr('本次请求的窗口图像','Window image for this request');$('caps').innerHTML=(language?['Primary','Secondary','Wrist']:['主视角','副视角','腕部相机']).map(x=>'<span>'+x+'</span>').join('');
+ $('legend').textContent=tr('悬停查看指针时刻、调用区间和耗时。点击定位 RGB；点击带图像的 Qwen 调用可查看窗口输入。视频按真实时间保持上一组观测。驱动起止日志精度为 1 秒。并行和嵌套阶段的用时不能相加。','Hover for time, interval and duration. Click to seek RGB or inspect an image-bearing Qwen request. Video holds the last observation in wall-clock time. Driver boundaries have one-second resolution. Concurrent and nested stage totals overlap.')+(c.incomplete.length?tr('　另有已发起、无结束记录的 HTTP 请求：','　HTTP starts without a recorded end: ')+c.incomplete.map(e=>showTime(e[1])).join(', '):'');
+ timeline();update(time);mode();if(lock)inputFor(...lock);
+}
+function load(){video.pause();video.src=c.root+'/episode.mp4';video.playbackRate=+$('speed').value;lock=null;time=c.frames[0][0];shown='';$('inputPanel').hidden=true;$('zoom').value=1;$('pan').value=0;$('seek').max=c.duration;render()}
+$('caseSel').onchange=e=>{c=data.find(d=>d.root===e.target.value);load()};$('lang').onchange=e=>{language=e.target.selectedIndex;render()};$('zoom').onchange=timeline;$('pan').oninput=timeline;
+$('seek').oninput=e=>setTime(+e.target.value);$('play').onclick=()=>{if(video.paused){if(video.ended)time=0;video.currentTime=time;video.play().catch(mode)}else video.pause()};$('speed').onchange=e=>video.playbackRate=+e.target.value;
+video.onplay=mode;video.onpause=mode;video.ontimeupdate=()=>{if(!video.paused)update(video.currentTime)};video.onended=()=>{update(c.duration);mode()};load();
+</script></html>

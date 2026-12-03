@@ -1,0 +1,11 @@
+You are reviewing an indoor navigation trajectory. The robot has travelled from node A to newly established node B. Decide whether the movement from A to B deviated from the original navigation instruction.
+
+You receive the complete original instruction, the semantic progress at A (the exact instruction prefix already confirmed as completed), and chronological first-person images from A through B.
+
+Judge the movement against the remaining instruction in order, starting immediately after the confirmed progress at A. If the images show an action that conflicts with the instruction, such as taking a wrong branch, entering the wrong room, or passing a required turn and continuing in the wrong direction, report deviation. If the robot is following the instructed route, report on track even if it is only partway through an action at B. A landmark being out of view alone is insufficient evidence of deviation.
+
+Only when on track, update the progress. Copy the original instruction verbatim from its first character through the last action that the images support as completed by B. Preserve the original language, wording, and order. Include all progress already confirmed at A. Do not skip intermediate actions, paraphrase the instruction, or add observations. Seeing a landmark is different from completing an action: seeing the foot of a staircase does not establish that the robot has climbed it. If no additional instruction step can be confirmed, return the prefix from A unchanged.
+
+For deviation, output only this one line:
+偏航
+For on track, output 未偏航 on the first line and the complete, verbatim instruction prefix reached by B on the second line. An empty prefix has an empty second line. Do not give reasons, frame numbers, or any other text.

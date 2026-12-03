@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxR · 回退点识别回放</title>
+<style>
+:root{--ink:#183438;--dim:#506764;--teal:#09665d;--line:#ccd8cf;--paper:#f5f6f0;--card:#fffefa;--warm:#9d492a;--route:#984d78;color-scheme:light;font:15px/1.5 "DM Sans","Noto Sans CJK SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper)}header{background:#122f32;border-bottom:4px solid #d9a36a;color:white}header>div,main{width:min(1520px,100%);margin:auto;padding:18px clamp(12px,3vw,48px)}header>div,.head,.controls,.options,.progress,.subrow,.hit{display:flex;align-items:center;gap:12px}header>div,.head,.subrow{justify-content:space-between}.brand small,.meta,.score,.frame,.id{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}.brand small{color:#c0d4c8}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.3vw,34px);line-height:1.25;margin-top:3px}h2{font-size:18px}h3{font-size:14px}.controls{flex-wrap:wrap}.controls label{font-weight:600}select,button,summary,input{font:inherit}button,select{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:5px 10px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #edaa4f;outline-offset:3px}.langs{display:flex;gap:4px}.langs button{background:transparent;color:white;border-color:#53716c;font-size:13px}.langs button[aria-pressed=true]{background:#deece1;color:#143c36}
+main{padding-top:18px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.pad{padding:14px 16px}.meta,.helper{color:var(--dim);font-size:13px}.mapbox{height:clamp(330px,38vw,560px);background:#eef3e9;background-image:radial-gradient(#d2dbcf .8px,transparent .9px);background-size:13px 13px}#map{width:100%;height:100%;display:block}.options{gap:8px 17px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:10px}.options label,.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.options input{accent-color:var(--teal);width:16px;height:16px;cursor:pointer}.legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:13px;color:var(--dim);margin-bottom:12px}.sw{width:18px;height:0;border-top:3px solid var(--teal)}.sw.ref{border-top:3px dashed var(--route)}.sw.pose{border:0;width:9px;height:9px;background:#c7662d;border-radius:50%}.legend [hidden]{display:none}.progress{gap:9px}.progress input{min-width:0;flex:1;accent-color:var(--teal);cursor:pointer}.progress button{font-size:19px;padding:0 9px}.frame{color:var(--teal);white-space:nowrap;font-weight:600}.photo{display:block;width:100%;object-fit:contain;aspect-ratio:4/3;max-height:clamp(250px,28vw,420px);background:#182f31}.hitgrid,.rankgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.hitgrid{margin-top:9px}.hit{border:1px solid var(--line);border-radius:7px;padding:9px;gap:9px;align-items:flex-start}.hit img{width:clamp(45px,5vw,74px);aspect-ratio:4/3;object-fit:cover;border-radius:3px}.hit strong,.hit small{display:block}.hit h3{font-size:12px;color:var(--dim)}.hit strong{font-size:17px}.hit small{font-size:12px;line-height:1.4;color:var(--dim)}.score{color:var(--teal);font-weight:600}.rank{margin-top:13px;border-top:1px solid var(--line);padding-top:9px}.rank summary{cursor:pointer;font-weight:600;color:var(--teal)}.rankgrid{margin:12px 0 0;gap:14px}.rankgrid ol{padding:0;margin:5px 0 0;list-style:none}.rankgrid li{display:flex;align-items:center;gap:7px;border-top:1px solid #e4eae3;padding:4px 0;font-size:13px}.rankgrid li:first-child{font-weight:700}.rankgrid .score{margin-left:auto}.pos{color:#677d75;font:12px monospace;min-width:1em}.rankgrid .id{font-weight:600}.helper{margin-top:8px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.mapbox{height:clamp(285px,55vw,410px)}.photo{max-height:430px}header>div{align-items:flex-start;flex-wrap:wrap}.pad{padding:12px}.hit img{width:55px}}@media(max-width:480px){header>div{gap:8px}.controls{width:100%;justify-content:space-between;gap:4px}.hit{gap:6px;padding:7px}.hit img{width:42px}.rankgrid{gap:10px}.rankgrid li{gap:4px}}
+</style></head>
+<body><header><div><div class="brand"><small data-l="RxR · zsNo4HB9uLZ · __NODE_COUNT__ 个节点 / __PHOTO_COUNT__ 张参考图|RxR · zsNo4HB9uLZ · __NODE_COUNT__ nodes / __PHOTO_COUNT__ reference photos"></small><h1 data-l="回退点识别回放|Checkpoint recognition replay"></h1></div>
+<div class="controls"><label><span data-l="轨迹|Trajectory"></span> <select id="case"></select></label><div class="langs"><button id="zh">中文</button><button id="en">English</button></div></div></div></header>
+<main><div class="layout"><section class="card">
+<div class="head pad"><h2 data-l="俯视地图|Top-down map"></h2><span class="meta" id="episode"></span></div>
+<div class="options pad"><label><input type="checkbox" id="nodes" checked><span data-l="显示节点及编号|Show nodes and IDs"></span></label><label><input type="checkbox" id="reference" checked><span data-l="显示参考轨迹|Show reference path"></span></label></div>
+<div class="mapbox" id="stage"><svg id="map" role="img" aria-label="俯视地图 / Top-down map"></svg></div>
+<div class="pad"><div class="legend"><span><i class="sw"></i><span data-l="已走轨迹|Traveled path"></span></span><span id="refkey"><i class="sw ref"></i><span data-l="参考轨迹|Reference path"></span></span><span><i class="sw pose"></i><span data-l="当前位置与朝向|Current pose"></span></span></div>
+<div class="progress"><button id="prev" aria-label="上一步 / Previous step">‹</button><input type="range" id="step" min="0" value="0" step="1" aria-label="轨迹进度 / Trajectory progress"><button id="next" aria-label="下一步 / Next step">›</button><output for="step" id="frame" class="frame"></output></div></div></section>
+<section class="card"><div class="head pad"><h2 data-l="第一人称观测|First-person observation"></h2><span id="viewFrame" class="meta"></span></div>
+<img class="photo" id="obs" alt="第一人称 RGB / First-person RGB">
+<div class="pad"><div class="subrow"><h2 data-l="匹配节点|Matched checkpoints"></h2><span class="meta" data-l="余弦相似度|Cosine similarity"></span></div><div id="hits" class="hitgrid"></div>
+<details class="rank" id="details"><summary data-l="展开全部 __NODE_COUNT__ 个节点的分数|Show scores for all __NODE_COUNT__ checkpoints"></summary><div class="rankgrid" id="ranks"></div><p class="helper" data-l="按余弦相似度从高到低排列。每个节点取其参考照片中的最高分。|Sorted by decreasing cosine similarity. Each checkpoint takes the highest score among its reference photos."></p></details>
+</div></section></div></main>
+<script id="payload" type="application/json">/*__REPLAY__*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent);
+const $=id=>document.getElementById(id), models=['base','large'], title={base:'DINOv3 Base',large:'DINOv3 Large'};
+const svgNS='http://www.w3.org/2000/svg'; let lang=0,ci=0,fi=0;
+const tr=(a,b)=>lang?b:a;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function svg(tag,attrs,parent){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e}
+function drawMap(){
+ const box=$('stage'),w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+ const map=$('map'),c=data.cases[ci],frame=c.frames[fi],floor=data.floor;
+ map.setAttribute('viewBox','0 0 '+w+' '+h);map.replaceChildren();
+ const pad=w<500?19:34,s=Math.min((w-2*pad)/floor.width,(h-44)/floor.height);
+ const ox=(w-floor.width*s)/2,oy=(h-floor.height*s)/2-2;
+ const xy=([x,z])=>[ox+(x-floor.x)*s,oy+(z-floor.z)*s];
+ svg('image',{x:ox,y:oy,width:floor.width*s,height:floor.height*s,href:floor.image,preserveAspectRatio:'none'},map);
+ function line(coords,attr){return svg('polyline',Object.assign({points:coords.map(p=>xy(p).join(',')).join(' '),fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},attr),map)}
+ if($('reference').checked)line(c.reference,{id:'ref-path',stroke:'#984d78','stroke-width':5,'stroke-dasharray':'7 5',opacity:.84});
+ line(c.frames.slice(0,fi+1).map(f=>f.xz),{id:'walked-path',stroke:'#08746b','stroke-width':3});
+ const [cx,cy]=xy(frame.xz);
+ if($('nodes').checked){
+  const g=svg('g',{id:'node-markers'},map),locations=Object.entries(data.nodes).map(([id,n])=>({id,pt:xy(n.xz)}));
+  const placed=[],offsets=[[0,-19],[0,19],[25,-13],[-25,-13],[25,13],[-25,13],[0,-36],[0,36],[45,0],[-45,0]];
+  for(const entry of locations){
+   const [x,y]=entry.pt;let best,lowest=Infinity;
+   offsets.forEach(([dx,dy],i)=>{const a=Math.max(22,Math.min(w-22,x+dx)),b=Math.max(12,Math.min(h-13,y+dy));
+    const overlaps=placed.reduce((acc,[u,v])=>acc+Math.max(0,41-Math.abs(a-u))*Math.max(0,24-Math.abs(b-v)),0);
+    const covers=locations.filter(l=>Math.abs(a-l.pt[0])<21&&Math.abs(b-l.pt[1])<12).length;
+    const cost=overlaps+35*covers+45*Number(Math.abs(a-cx)<21&&Math.abs(b-cy)<13)+i*.3;
+    if(cost<lowest){best=[a,b];lowest=cost}
+   });
+   const [a,b]=best;placed.push(best);
+   const pin=svg('g',{'data-node':entry.id},g);
+   svg('line',{x1:x,y1:y,x2:a,y2:b,stroke:'#1a4e4d','stroke-width':1.2},pin);
+   svg('circle',{cx:x,cy:y,r:3.3,fill:'#1a4e4d',stroke:'white','stroke-width':1},pin);
+   svg('rect',{x:a-17,y:b-9,width:34,height:18,rx:5,fill:'#214e4c'},pin);
+   svg('text',{x:a,y:b+4,'text-anchor':'middle',fill:'white','font-family':'monospace','font-size':11,'font-weight':700},pin).textContent=entry.id;
+  }
+ }
+ const angle=Math.atan2(frame.heading[1],frame.heading[0])*180/Math.PI;
+ const pose=svg('g',{id:'pose',transform:'translate('+cx+' '+cy+') rotate('+angle+')'},map);
+ svg('path',{d:'M 16 0 L -5 -6 L -2 0 L -5 6 Z',fill:'#be5425',stroke:'white','stroke-width':1.7},pose);
+ svg('path',{d:'M 14 '+(h-18)+' v 5 h '+(2*s)+' v -5',fill:'none',stroke:'#34504e','stroke-width':1.5},map);
+ svg('text',{x:15,y:h-20,fill:'#34504e','font-family':'monospace','font-size':11},map).textContent='2 m';
+}
+function renderFrame(){
+ const c=data.cases[ci],f=c.frames[fi];$('step').max=c.frames.length-1;$('step').value=fi;
+ $('frame').textContent='F'+fi+' / '+(c.frames.length-1);$('viewFrame').textContent=c.id+' · F'+f.step;
+ $('episode').textContent='Episode '+c.episode;$('prev').disabled=fi===0;$('next').disabled=fi===c.frames.length-1;
+ const obs=$('obs'),src=data.media[f.photo];if(obs.getAttribute('src')!==src)obs.src=src;
+ obs.alt=c.id+' · F'+fi+' · '+tr('第一人称观测','First-person observation');
+ $('refkey').hidden=!$('reference').checked;
+ $('hits').replaceChildren();$('ranks').replaceChildren();
+ for(const model of models){
+  const m=f[model], [id,score]=m.ranking[0], hit=el('div','hit');hit.dataset.model=model;
+  const ref=el('img');ref.src=data.media[m.reference];ref.alt=tr('命中参考照片 ','Matched reference photo ')+id;
+  const label=el('div');label.append(el('h3','',title[model]),el('strong','',id),el('small','',data.nodes[id].name[lang]),el('span','score',score.toFixed(4)));
+  hit.append(ref,label);$('hits').append(hit);
+  const col=el('div');col.dataset.model=model;col.append(el('h3','',title[model]));const ol=el('ol');
+  m.ranking.forEach(([nid,val],i)=>{const row=el('li');row.dataset.node=nid;row.append(el('span','pos',String(i+1)),el('span','id',nid),el('span','score',val.toFixed(4)));ol.append(row)});
+  col.append(ol);$('ranks').append(col);
+ }
+ drawMap();
+}
+function setLanguage(k){lang=k;document.documentElement.lang=k?'en':'zh-CN';document.title=tr('RxR · 回退点识别回放','RxR · Checkpoint recognition replay');
+ document.querySelectorAll('[data-l]').forEach(e=>e.textContent=e.dataset.l.split('|')[lang]);
+ $('zh').setAttribute('aria-pressed',String(!k));$('en').setAttribute('aria-pressed',String(!!k));
+ $('case').replaceChildren(...data.cases.map((c,i)=>new Option(c.id+' · '+tr('失败','Failed')+' · '+c.frames.length+tr(' 帧',' frames'),i)));$('case').value=ci;renderFrame();
+}
+$('case').onchange=()=>{ci=Number($('case').value);fi=0;renderFrame()};
+$('step').oninput=()=>{fi=Number($('step').value);renderFrame()};
+$('prev').onclick=()=>{if(fi>0){fi--;renderFrame()}};$('next').onclick=()=>{if(fi+1<data.cases[ci].frames.length){fi++;renderFrame()}};
+$('nodes').onchange=drawMap;$('reference').onchange=()=>{$('refkey').hidden=!$('reference').checked;drawMap()};
+$('zh').onclick=()=>setLanguage(0);$('en').onclick=()=>setLanguage(1);
+setLanguage(0);new ResizeObserver(drawMap).observe($('stage'));
+</script></body></html>

@@ -1,0 +1,3 @@
+# 简化版提示词回放
+
+[在线回放](http://134.175.18.101/vln/rxr30_progress_simple_segment_20261201_01/index.html) · [离线 HTML](../../../../../../outputs/deviation_progress/rxr30_v006/run_20261201_simple_segment_c19_c23_01/exports/simple_01/index.html) · [发布回执](../../../../../../outputs/visualization_publishing/publish_20261201_033809_263273/publication.json)。已用本地浏览器核对 12 条原文输出与中文显示。在线复用原先核验的同一批素材；2026-12-01T03:38:11.075509+00:00 已完成远端 HTML 校验与公网 HTTP 200 验证。在线 SHA-256 为 `a0d3298c9f700e3afb2ca6ce6569f261c420851a64eb7559a5631bcb6fe7c9b6`，离线 SHA-256 为 `58ef07dc8f00737fb65d05f3e96b192319d223234ea2432364c644861d3ee025`。

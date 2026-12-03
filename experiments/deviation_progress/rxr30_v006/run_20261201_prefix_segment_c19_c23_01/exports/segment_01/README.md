@@ -1,0 +1,3 @@
+# 累计进度与本段指令回放
+
+[打开在线回放](http://134.175.18.101/vln/rxr30_checkpoint_progress_segment_20261201_01/index.html) · [单文件离线 HTML](../../../../../../outputs/deviation_progress/rxr30_v006/run_20261201_prefix_segment_c19_c23_01/exports/segment_01/index.html) · [发布回执](../../../../../../outputs/visualization_publishing/publish_20261201_032449_747549/publication.json)。沿用上一版双语地图和同一批图像，两例 12 个节点按实际模型回答显示两个原文字段。两种语言与源记录已在本地浏览器核对。2026-12-01T03:24:51.381486+00:00 已确认远端 HTML 哈希及公网 HTTP 200。在线 SHA-256 为 `1290ee1b0e647e1d01c3bb62a95c0cf94d7484db0bf4798c4fbece42d3726306`，离线 SHA-256 为 `d379fa6507104688f87c57747b413a302b6638562ddecb83fd57ee336b5af4c4`。

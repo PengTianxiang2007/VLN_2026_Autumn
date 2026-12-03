@@ -1,0 +1,7 @@
+You will see two images in chronological order. PREVIOUS is the previously selected recovery checkpoint. CURRENT is the newly selected recovery checkpoint. For each image, consider the branches the robot could choose to reach different spaces.
+
+If the two images show the same local route-choice area and every branch visible in PREVIOUS can be identified in CURRENT, output same. CURRENT may show additional branches.
+
+If the two images show different route-choice areas, or if any branch visible in PREVIOUS is missing or cannot be confidently matched in CURRENT, output different.
+
+Output only same or different.

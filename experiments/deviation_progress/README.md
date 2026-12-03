@@ -1,5 +1,51 @@
 # 节点触发的偏航与语义进度联合评审
 
+2026-12-02，[当前 RxR 偏航识别版本](rxr30_v006/README.md)采用 **Qwen 27B + 无规则英文偏航提示词**。
+
+[DeepSeek 第六轮提示词独立评审 200 条](rxr30_v006/run_20261202_deepseek_r06_holdout200_01/README.md)，剔除调参 50 条，固定样本中原导航成功 116 条、失败 84 条。
+
+[DeepSeek 官方 Flash 固定 50 条、每轮 50 并发提示词调参](rxr30_v006/run_20261202_deepseek_tune50_01/README.md)。
+
+[DeepSeek 同一批 100 条的三条规则偏航评审](rxr30_v006/run_20261202_deepseek500_rules3_100_01/README.md)。
+
+[DeepSeek 同一批 100 条的有规则版偏航评审](rxr30_v006/run_20261202_deepseek500_rules100_01/README.md)。
+
+[DeepSeek 随机 100 条、100 个进程的配对偏航评审](rxr30_v006/run_20261202_deepseek500_random100_01/README.md)。
+
+[DeepSeek 对 RxR 在线 500 条中的随机 20 条并发偏航评审](rxr30_v006/run_20261202_deepseek500_pilot20_01/README.md)。
+
+[RxR 新增 400 条纯 Qwen 在线监督](rxr30_v006/run_20261201_online_qwen400_01/README.md)。
+
+[RxR 100 条在线监督等待计时](rxr30_v006/run_20261201_online_qwen100_timing_01/README.md)，前 50 条后自动接续新增 50 条。
+
+[RxR 50 条在线监督等待计时](rxr30_v006/run_20261201_online_qwen50_timing_01/README.md)。
+
+[RxR 两例在线 Qwen 监督](rxr30_v006/run_20261201_online_qwen2_01/README.md)，完成 2/2，两例均最多领先 12 帧；N007 在 F48→F58 报警，返回时 F64，N013 全程未报警。
+
+[RxR 随机 300 条中已完成的 152 条无规则偏航评审](rxr30_v006/run_20261201_rgb300_completed_no_rules_gpu0_01/README.md)。离线评审暂停于 109/152。
+
+[RxR 追加 180 条单卡配对评审](rxr30_v006/run_20261201_remaining180_action_rules_gpu0_01/README.md)，已完成 180/180，两版报警率见实验记录。
+
+[RxR 随机 200 条全英文配对评审](rxr30_v006/run_20261201_mixed200_action_rules_pair_01/README.md)，两版均已完成 200/200，报警分别为 55、48 条。
+
+[RxR 成功 50 条英文规则对照](rxr30_v006/run_20261201_success50_action_rules_pair_01/README.md)。无规则版完成 50/50 条，8 条报警，其中 1 条首段报警，技术跳过 0 条；有规则版完成 50/50 条，10 条报警，其中 2 条首段报警，技术跳过 0 条。
+
+[RxR30 全英文有规则与无规则配对实验](rxr30_v006/run_20261201_action_rules_pair30_01/README.md)。无规则版完成 30/30 条，14 条报警，其中 1 条首段报警，技术跳过 0 条；有规则版完成 30/30 条，12 条报警，其中 1 条首段报警，技术跳过 0 条。
+
+[RxR30 显式判定与累计进度](rxr30_v006/run_20261201_verdict_prefix_dual30_03/README.md)，已完成 30/30 条，14 条报警，其中 4 条首段报警，技术跳过 0 条。
+
+[RxR30 用户原文双卡重跑](rxr30_v006/run_20261201_prefix_verbatim_dual30_02/README.md)。已完成 30/30 条，30 条报警，其中 26 条首段报警，技术跳过 0 条。
+
+[RxR30 双卡末帧进度偏航评审](rxr30_v006/run_20261201_prefix_only_dual30_01/README.md)，已完成 30/30，技术跳过 0 条，30 条均报警，其中 28 条首段报警。
+
+[RxR30 简化提示词偏航评审](rxr30_v006/run_20261201_simple_segment_rxr30_01/README.md)。已完成 30/30 条，技术跳过 0 条。共 210 次区间评审，单次端到端平均 5.37 秒。C15 在 F41→F77 报偏航，其余 29 条评审到终止帧均未报警。整批墙钟 1153.73 秒。
+
+[C19、C23 简化提示词偏航复评](rxr30_v006/run_20261201_simple_segment_c19_c23_01/README.md)。已完成 2/2，12 轮均未报警，平均 5.50 秒。[回放](http://134.175.18.101/vln/rxr30_progress_simple_segment_20261201_01/index.html)。
+
+[C19、C23 累计进度与本段指令复评](rxr30_v006/run_20261201_prefix_segment_c19_c23_01/README.md)。已完成 2/2，12 次均未报警，双字段平均 6.76 秒。[回放](http://134.175.18.101/vln/rxr30_checkpoint_progress_segment_20261201_01/index.html)。
+
+[C19、C23 原指令前缀偏航判断，含终止节点](rxr30_v006/run_20261201_prefix_c19_c23_01/README.md)。已完成 2/2，含终止节点共 12 次判断，两个已知错路案例均未报警。
+
 2026-11-26 [Terra xhigh 43 例 · 7892](codex_memory_v002/run_20261126_02_terra_xhigh43_7892/README.md) 依用户指令停止剩余评审和自动重试，完成 39/43，取消 C02, C15, C31, C39。
 
 2026-11-26 [Terra xhigh 43 例离线评审](codex_memory_v002/run_20261126_01_terra_xhigh43/README.md) 已按用户要求停止，完成 0/43。

@@ -85,6 +85,9 @@ class CodexSession:
                     "--model", self.config.model,
                     "--output-schema", str(folder / "schema.json"),
                     "--output-last-message", str(folder / "final.txt")]
+        if self.config.model in ("deepseek-flash", "route53-qwen27b"):
+            command.insert(1, "--no-daemon")
+            command.remove("--ignore-user-config")
         if self.config.service_tier:
             command += ["-c", "service_tier=" + json.dumps(self.config.service_tier)]
         for key, value in {
@@ -149,6 +152,11 @@ class CodexSession:
         if self.config.proxy_url:
             for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
                 env[key] = self.config.proxy_url
+        if self.config.model == "route53-qwen27b":
+            for key in list(env):
+                if key.lower() in ("http_proxy", "https_proxy", "all_proxy"):
+                    env.pop(key)
+            env.update(NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
         # Authentication comes from the supplied home, not an inherited API key.
         for key in ("OPENAI_API_KEY", "OPENAI_BASE_URL", "CODEX_API_KEY"):
             env.pop(key, None)

@@ -1,0 +1,12 @@
+You are reviewing a segment from an indoor navigation trajectory. The images show the robot's view in time order; original_instruction gives the route and completed_instruction_at_start is the cumulative progress before this clip. Decide if the robot has taken a wrong route.
+
+Compare the geometry of the movement with the next meaningful route transition. Look at where the robot started, what it actually crossed or passed in the middle, and where the last few images place it. An instruction may describe several actions that take much longer than this clip.
+
+Call OFF_ROUTE if you can identify a concrete wrong choice and its visual consequence. For example: the robot goes through a different doorway and arrives in an incompatible type of space; it passes a requested junction and continues away; it stays on the wrong floor when the route leads up or down; or it reverses or repeatedly returns to the same landmark while the route continues elsewhere. A prolonged sequence at a dead end in a space incompatible with the route is evidence too. If the prior prefix claims the destination was reached but the robot now clearly travels away from it, evaluate that departure.
+
+If the segment is a turn to orient toward the next leg, an approach in the right direction or a plausible part of the requested maneuver, choose ON_ROUTE. Seeing an unexpected object in a view, an approximate turn angle, or not seeing all of the next landmark yet does not by itself establish a wrong choice. A staircase can be descended even when the camera mainly sees the adjacent wall. Before sounding an alarm, check that the image sequence contains the wrong movement itself, not just an incomplete goal.
+
+Return just one of the following:
+OFF_ROUTE
+or
+ON_ROUTE on line one, followed on line two by the exact text of the original instruction from its VERY FIRST character through the last action clearly completed. This is a literal substring starting at position zero, including any introductory location description. Never rewrite, summarize or start at a later sentence. If no new action is clearly complete, copy completed_instruction_at_start exactly. If it is empty and no complete action can be established, return ON_ROUTE by itself. Do not explain the answer.

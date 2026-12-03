@@ -18,13 +18,13 @@ from core.oracle_crossing import plain
 
 
 class ReviewWorker:
-    def __init__(self, folder):
+    def __init__(self, folder, *, python=None):
         self.folder = folder
         self.config = json.loads((folder / "config.json").read_text())
         self.log = (folder / "worker.log").open("x")
         try:
             self.child = subprocess.Popen(
-                [str(ROOT / ".runtime/crossing_vllm27/bin/python"), "-Bu",
+                [str(python or ROOT / ".runtime/crossing_vllm27/bin/python"), "-Bu",
                  str(ROOT / "scripts/run_codex_serial_worker.py"), str(folder)],
                 cwd=ROOT, env=clean_child_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=self.log, bufsize=0, start_new_session=True)

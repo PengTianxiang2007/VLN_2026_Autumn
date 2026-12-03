@@ -156,7 +156,7 @@ def run_case(case, site_string, key, prompt, settings, *, model_call=None):
         request={'mode':'initialization' if not reviews else 'segment',
                  'previous_id':anchor['id'],'current_id':node['id'],
                  'previous_frame':anchor['index'],'current_frame':node['index'],
-                 'instruction_en':case['instruction_en'],'prior_semantic_progress':progress['zh'],
+                 'instruction_en':case['instruction_en'],'prior_semantic_progress':progress['zh'] if isinstance(progress,dict) else progress,
                  'coverage':'Endpoint observations plus up to five uniformly sampled intermediate observations. Frames are not necessarily consecutive. Review ends at B.',
                  'images':refs}
         event('request_started',node=node['id'],from_frame=anchor['index'],to_frame=node['index'],image_count=len(refs))
