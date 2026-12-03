@@ -17,7 +17,33 @@ mkdir -p "$VLN_RESOURCE_ROOT"
 
 ### 下载 Matterport3D 场景
 
-R2R-CE 和 RxR-CE 的 `val_unseen` 在本项目中共用 11 个 MP3D 场景。**如果新机可以挂载旧资源盘**，将 `VLN_RESOURCE_ROOT` 指向挂载点即可复用现有的 `assets/StreamVLN/mp3d/`。如果手头有获授权的 `mp3d_habitat.zip`，可直接把它的路径传给下节的 `--mp3d-archive`。
+**旧服务器的下载脚本使用 Hugging Face 上的 `Believe0029/MP3D_hab`。** 其中的 `mp3d_habitat.zip`（16.1 GB）是房屋的三维场景包。R2R 和 RxR 的 `val_unseen` 共用其中 11 个场景，下载一次即可。`RxR_VLNCE_v0.zip` 则装的是 RxR 导航指令和参考轨迹。[Hugging Face 场景文件](https://huggingface.co/datasets/Believe0029/MP3D_hab/blob/main/mp3d_habitat.zip) · [旧服务器下载脚本](../backbone/streamvln/scripts/download_mp3d_r2r_unseen.sh)
+
+**新机复用这个下载源**时，先按上文设置 `VLN_RESOURCE_ROOT`。在有权使用该数据的前提下，从仓库根目录运行下面的命令。它支持断点续传，按旧机记录的 SHA256 校验整包，再提取 11 个场景并安装 R2R 标注。RxR 标注按下文[下载 RxR-CE](#下载-rxr-ce)准备。
+
+```bash
+(
+  set -eu
+  assets="${VLN_RESOURCE_ROOT:?请先设置资源盘的绝对路径}/assets/StreamVLN"
+  archive="$assets/mp3d_habitat.zip"
+  sha=470948ee78ff4d6dc4c4870395d1e790a0f15c72065d1f62cdd229b2bcbe0d36
+  mkdir -p "$assets"
+  if [[ -f "$archive" ]]; then
+    printf '%s  %s\n' "$sha" "$archive" | sha256sum -c -
+  else
+    curl -fL --retry 3 -C - -o "$archive.partial" \
+      'https://huggingface.co/datasets/Believe0029/MP3D_hab/resolve/main/mp3d_habitat.zip'
+    printf '%s  %s\n' "$sha" "$archive.partial" | sha256sum -c -
+    mv -n "$archive.partial" "$archive"
+  fi
+  python3 scripts/prepare_r2r.py data --mp3d-archive "$archive"
+)
+```
+
+**如果新机可以挂载旧资源盘**，将 `VLN_RESOURCE_ROOT` 指向挂载点即可复用现有的 `assets/StreamVLN/mp3d/`。手头已有场景 ZIP 时，也可直接把它的路径传给下节的 `--mp3d-archive`。
+
+<details>
+<summary>通过 Matterport3D 官方渠道申请访问和下载</summary>
 
 **首次获取场景**时，到 Matterport3D 项目页的 **Dataset Download** 下载并签署 Terms of Use，按页面说明发送至 `matterport3d@googlegroups.com` 申请访问。获批后取得官方 `download_mp.py`。[Matterport3D 官方申请入口](https://niessner.github.io/Matterport/) · [VLN-CE 官方 Habitat 下载命令](https://github.com/jacobkrantz/VLN-CE#scenes-matterport3d)
 
@@ -41,7 +67,9 @@ else
 fi
 ```
 
-成功后，每个场景位于 `$VLN_RESOURCE_ROOT/assets/StreamVLN/mp3d/<场景ID>/`，包含同名的 `.glb` 场景模型和 `.navmesh` 导航网格。准备命令同时安装 R2R 标注；RxR 标注按下文单独下载。
+</details>
+
+成功后，每个场景位于 `$VLN_RESOURCE_ROOT/assets/StreamVLN/mp3d/<场景ID>/`，包含同名的 `.glb` 场景模型和 `.navmesh` 导航网格。
 
 ### 准备 R2R 标注和模型
 
