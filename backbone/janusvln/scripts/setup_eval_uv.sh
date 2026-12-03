@@ -43,11 +43,4 @@ if ! "$venv/bin/python" -c 'import habitat_sim; assert habitat_sim.__version__ =
     "$src/corrade" "$src/_corrade.cpython-39-x86_64-linux-gnu.so" "$dst/"
 fi
 if [[ ! -e "$root/.venv" && ! -L "$root/.venv" ]]; then ln -s "$venv" "$root/.venv"; fi
-mkdir -p "$root/data/datasets" "$root/data/scene_datasets"
-for name in r2r rxr; do
-  target="$root/data/datasets/$name"
-  if [[ ! -e "$target" && ! -L "$target" ]]; then ln -s "$resource/assets/StreamVLN/$name" "$target"; fi
-done
-target="$root/data/scene_datasets/mp3d"
-if [[ ! -e "$target" && ! -L "$target" ]]; then ln -s "$resource/assets/StreamVLN/mp3d" "$target"; fi
 echo "JanusVLN evaluation environment: $venv"

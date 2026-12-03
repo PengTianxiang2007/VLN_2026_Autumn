@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 import argparse
 p=argparse.ArgumentParser(); p.add_argument('--model',choices=['Base','Extra'],default='Extra'); a=p.parse_args()
 name='JanusVLN_'+a.model
-root=Path('/mnt/nas/gezuhao/shared_dataset/Resource_Peng/models')/name
+root=Path(os.environ.get('VLN_RESOURCE_ROOT', '/mnt/nas/gezuhao/shared_dataset/Resource_Peng')).resolve()/'models'/name
 root.mkdir(parents=True,exist_ok=True)
 lock=(root/'.download.lock').open('a')
 try:

@@ -13,7 +13,7 @@ sys.path.insert(0, str(PROJECT))
 from core.paths import ensure_data_links, model_environment, model_python, model_root, resource_root
 
 
-def check(name):
+def check(name, benchmark=None):
     import torch
     import transformers
     import flash_attn
@@ -46,17 +46,19 @@ def check(name):
     spec.loader.exec_module(adapter)
     assert callable(adapter.NavigationAgent)
     datasets = {}
-    for benchmark, expected in [('r2r', 1839), ('rxr', 3669)]:
-        config = get_config('config/vln_' + benchmark + '.yaml')
+    for dataset, expected in [('r2r', 1839), ('rxr', 3669)]:
+        if benchmark and benchmark != dataset:
+            continue
+        config = get_config('config/vln_' + dataset + '.yaml')
         with habitat.config.read_write(config):
             config.habitat.dataset.split = 'val_unseen'
         data = habitat.make_dataset(config.habitat.dataset.type, config=config.habitat.dataset)
-        assert len(data.episodes) == expected, (benchmark, len(data.episodes))
+        assert len(data.episodes) == expected, (dataset, len(data.episodes))
         scenes = sorted({episode.scene_id for episode in data.episodes})
         for scene in scenes:
             assert Path(scene).is_file(), scene
             assert Path(scene).with_suffix('.navmesh').is_file(), scene
-        datasets[benchmark] = dict(episodes=len(data.episodes), scenes=len(scenes))
+        datasets[dataset] = dict(episodes=len(data.episodes), scenes=len(scenes))
     path = resource_root() / 'models' / checkpoint
     config = AutoConfig.from_pretrained(path, local_files_only=True)
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
@@ -76,18 +78,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backbone', choices=['streamvln', 'janusvln'], required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--benchmark', choices=['r2r', 'rxr'], help='Check only this Habitat dataset')
     parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     args.output = args.output.resolve()
     if not args.worker:
-        ensure_data_links(args.backbone)
+        ensure_data_links(args.backbone, args.benchmark)
         env = model_environment(args.backbone)
         env['CUDA_VISIBLE_DEVICES'] = ''
         subprocess.run([str(model_python(args.backbone)), str(Path(__file__).resolve()),
-                        '--backbone', args.backbone, '--output', str(args.output), '--worker'],
+                        '--backbone', args.backbone, '--output', str(args.output), '--worker',
+                        *(['--benchmark', args.benchmark] if args.benchmark else [])],
                        cwd=model_root(args.backbone), env=env, check=True)
         return
-    result = check(args.backbone)
+    result = check(args.backbone, args.benchmark)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2), flush=True)

@@ -15,7 +15,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'backbone/internvla_n1'
 CAMPAIGN = ROOT / 'outputs/reproduction/internvla_n1_fine825_seed0_20261102'
-RESOURCE = Path('/mnt/nas/gezuhao/shared_dataset/Resource_Peng')
+RESOURCE = Path(os.environ.get('VLN_RESOURCE_ROOT', '/mnt/nas/gezuhao/shared_dataset/Resource_Peng')).resolve()
 ASSETS = RESOURCE / 'assets/VLNVerse'
 CHECKPOINT = RESOURCE / 'models/InternVLA-N1-wo-dagger'
 PYTHON = MODEL / '.venv/bin/python'

@@ -111,7 +111,8 @@ def main():
         return
     if not model_python(args.backbone).is_file():
         raise FileNotFoundError('Missing model environment; see docs/ENVIRONMENT.md')
-    ensure_data_links(args.backbone)
+    if args.benchmark in ('r2r', 'rxr'):
+        ensure_data_links(args.backbone, args.benchmark)
     minimum = 30000 if args.backbone == 'janusvln' else 22000
     if args.benchmark == 'vlnverse':
         separate = args.sim_gpu is not None and args.sim_gpu != args.gpu

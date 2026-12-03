@@ -1,0 +1,53 @@
+import sys
+import os
+
+sys.path.append('.')
+
+import argparse
+import importlib.util
+
+from vlnverse.configs.evaluator.default_config import get_config
+from vlnverse.evaluator import Evaluator
+
+# This file is the main file
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--config",
+        type=str,
+        default='scripts/eval/configs/h1_cma_cfg.py',
+        help='eval config file path, e.g. scripts/eval/configs/h1_cma_cfg.py',
+    )
+    return parser.parse_args()
+
+
+def load_eval_cfg(config_path, attr_name='eval_cfg'):
+    spec = importlib.util.spec_from_file_location("eval_config_module", config_path)
+    config_module = importlib.util.module_from_spec(spec)
+    sys.modules["eval_config_module"] = config_module
+    spec.loader.exec_module(config_module)
+    return getattr(config_module, attr_name)
+
+
+def main():
+    args = parse_args()
+    # Vulkan enumerates physical adapters independently of CUDA_VISIBLE_DEVICES.
+    # Append after our argparse call; SimulationApp forwards these flags to Kit.
+    render_gpu = os.environ.get('VLN_SIM_RENDER_GPU')
+    if render_gpu is not None:
+        render_gpu = int(render_gpu)
+        if render_gpu < 0:
+            raise ValueError('Invalid physical renderer GPU')
+        sys.argv.extend([f'--/renderer/activeGpu={render_gpu}', '--/renderer/multiGpu/enabled=False'])
+    evaluator_cfg = load_eval_cfg(args.config, attr_name='eval_cfg')
+    cfg = get_config(evaluator_cfg)
+    print(cfg)
+    evaluator = Evaluator.init(cfg)
+    print(type(evaluator))
+    evaluator.eval()
+
+
+if __name__ == '__main__':
+    main()

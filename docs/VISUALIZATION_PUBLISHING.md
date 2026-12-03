@@ -119,7 +119,7 @@ sys.argv.append('--verify-only')
 | Web 服务 | 已有宝塔 Nginx，`/www/server/nginx/sbin/nginx`，HTTP 80 |
 | Nginx 主配置 | `/www/server/nginx/conf/nginx.conf`；当前默认80端口主机在 `phpfpm_status.conf` |
 | 发布配置 | [core/visualization_publish.json](../core/visualization_publish.json)，含服务器公开主机密钥 |
-| 认证文件 | `core/visualization_publish_credentials.json`，用户明确要求存入仓库，权限0600 |
+| 认证文件 | 本机的 `core/visualization_publish_credentials.json`，权限 0600，通过私密渠道在新机配置；也可使用发布命令的 `--identity-file` |
 | 在线版生成 | [scripts/prepare_online_visualization.py](../scripts/prepare_online_visualization.py) |
 | 上传及检查 | [scripts/publish_visualization.py](../scripts/publish_visualization.py) |
 

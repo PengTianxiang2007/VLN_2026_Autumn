@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-RESOURCE = Path('/mnt/nas/gezuhao/shared_dataset/Resource_Peng')
+RESOURCE = Path(os.environ.get('VLN_RESOURCE_ROOT', '/mnt/nas/gezuhao/shared_dataset/Resource_Peng')).resolve()
 REPO = 'InternRobotics/InternVLA-N1-wo-dagger'
 REVISION = '377366bc480b6643b807b6ea8fa642715683cf7b'
 DEST = RESOURCE / 'models/InternVLA-N1-wo-dagger'

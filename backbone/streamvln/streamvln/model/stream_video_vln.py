@@ -1,4 +1,6 @@
 import math
+import os
+from pathlib import Path
 import torch
 import torch.nn as nn
 from math import ceil
@@ -17,6 +19,13 @@ class StreamVLNModel(LlavaQwenModel):
         config,
         **kwargs,
     ):
+        # Resolve the released tower ID (or its relocated absolute path) offline.
+        resources = os.environ.get("VLN_RESOURCE_ROOT")
+        tower = Path(config.mm_vision_tower)
+        if resources and tower.name == "siglip-so400m-patch14-384":
+            local_tower = Path(resources) / "models" / tower.name
+            if local_tower.is_dir():
+                config.mm_vision_tower = str(local_tower)
         super(StreamVLNModel, self).__init__(config)
         
         self.config.vision_tower = self.config.mm_vision_tower

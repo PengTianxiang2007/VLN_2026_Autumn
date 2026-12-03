@@ -50,12 +50,17 @@ def model_environment(name, gpu=None):
     return env
 
 
-def ensure_data_links(name):
+def ensure_data_links(name, benchmark=None):
+    """Bind the annotations for the selected Habitat benchmark and its scenes."""
+    if benchmark not in (None, 'r2r', 'rxr'):
+        raise ValueError('Unknown Habitat benchmark: ' + str(benchmark))
     for relative, asset in {
         'data/datasets/r2r': 'assets/StreamVLN/r2r',
         'data/datasets/rxr': 'assets/StreamVLN/rxr',
         'data/scene_datasets/mp3d': 'assets/StreamVLN/mp3d',
     }.items():
+        if benchmark and relative.startswith('data/datasets/') and relative.split('/')[-1] != benchmark:
+            continue
         link, target = model_root(name) / relative, resource_root() / asset
         if not target.is_dir():
             raise FileNotFoundError('Required existing resource: ' + str(target))
@@ -70,6 +75,11 @@ def ensure_data_links(name):
 
 
 if __name__ == '__main__':
-    for model in ('streamvln', 'janusvln'):
-        ensure_data_links(model)
+    import argparse
+    parser = argparse.ArgumentParser(description='Link installed Habitat annotations and scenes.')
+    parser.add_argument('--backbone', choices=['streamvln', 'janusvln'])
+    parser.add_argument('--benchmark', choices=['r2r', 'rxr'])
+    args = parser.parse_args()
+    for model in ([args.backbone] if args.backbone else ['streamvln', 'janusvln']):
+        ensure_data_links(model, args.benchmark)
     print('Dataset links ready.')
