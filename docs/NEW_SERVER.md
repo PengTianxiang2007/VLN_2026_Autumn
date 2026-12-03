@@ -151,6 +151,28 @@ python3 scripts/check_environment.py --backbone streamvln --benchmark rxr --outp
 
 ## 在新机查看历史实验
 
+### 从魔搭恢复历史 outputs
+
+历史运行文件保存在[魔搭私有数据集 TianxiangPeng/VLN-2026-Autumn-Outputs](https://modelscope.cn/datasets/TianxiangPeng/VLN-2026-Autumn-Outputs)。500 例的 62,866 张 PNG 单独保存在 [RxR 500 例分卷](https://modelscope.cn/datasets/TianxiangPeng/RxR-CE-Online500-20261201)。
+
+重跑 2026-12-03 的 Sol 并行 15 例 harness 时，先设置资源盘和魔搭读取令牌 `MODELSCOPE_API_TOKEN`，再在项目根目录执行。小包包含 45 个冻结输入、4 个源码文件及 4 个配套文件。
+
+```bash
+(
+  set -eu
+  source scripts/uv_common.sh
+  ensure_uv
+  export MODELSCOPE_CACHE="${VLN_RESOURCE_ROOT:?请先设置资源盘}/cache/modelscope"
+  dest="$VLN_RESOURCE_ROOT/cache/vln-historical-outputs"
+  uv tool run --python 3.12 --from modelscope-hub==0.7.2 ms-hub download \
+    TianxiangPeng/VLN-2026-Autumn-Outputs harness15-frozen-inputs.zip --repo-type dataset --local-dir "$dest"
+  unzip -n "$dest/harness15-frozen-inputs.zip"
+)
+```
+
+其他历史记录按原始工作目录分类。`main-*.zip` 对应主项目，`3112-*.zip` 对应独立工作目录。分别解压到各自的空目录，可保留同名实验的不同版本。批量归档在魔搭文件页按需下载，`inventory.json` 和 `excluded-paths.zip` 随包提供收录数量和排除原因。
+
+
 `experiments/` 保留版本说明、选样、配置、逐次实验 README 和已登记结果，随仓库克隆。原始运行目录由旧机保管。[实验目录](../experiments/README.md)
 
 **旧机下线前**，若要继续使用完整回放或从冻结观测接续实验，请另行私密迁移对应的原始运行目录，包括 RGB、轨迹、LMDB、逐帧请求响应及运行引用的上游输入。以下示例在新机拉取一项运行，替换 SSH 别名和相对目录后执行。目标放在单独的归档区。
