@@ -1,0 +1,42 @@
+{
+  "case": "R500",
+  "episode_id": "7234",
+  "checkpoint_guidance": "Each checkpoint is a retained, deduplicated observation of a possible route choice. The robot may have taken an incorrect branch there. Qwen's estimated_completed_instruction is a tentative estimate. Compare the original instruction with the recorded views at and around the checkpoint before deciding whether or where to retrace. A null estimate means there was no new progress estimate at that frame. If present, prior_progress is the estimate carried forward from the start of the reviewed interval.",
+  "alarm": {
+    "A": 45,
+    "B": 76,
+    "available_at": 76
+  },
+  "checkpoints": [
+    {
+      "frame": 9,
+      "available_at": 12,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "We're facing towards a sink, turn slightly to your left and you'll see an open door, walk towards it and exit, turn slightly to your left, in front of you there's an open door and on your left there's a painting which is black and white, walk towards the door that's in front of you and enter the room that's in front of you,"
+    },
+    {
+      "frame": 17,
+      "available_at": 19,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "We're facing towards a sink, turn slightly to your left and you'll see an open door, walk towards it and exit, turn slightly to your left, in front of you there's an open door and on your left there's a painting which is black and white, walk towards the door that's in front of you and enter the room that's in front of you,"
+    },
+    {
+      "frame": 28,
+      "available_at": 32,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "We're facing towards a sink, turn slightly to your left and you'll see an open door, walk towards it and exit, turn slightly to your left, in front of you there's an open door and on your left there's a painting which is black and white, walk towards the door that's in front of you and enter the room that's in front of you,"
+    },
+    {
+      "frame": 36,
+      "available_at": 45,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "We're facing towards a sink, turn slightly to your left and you'll see an open door, walk towards it and exit, turn slightly to your left, in front of you there's an open door and on your left there's a painting which is black and white, walk towards the door that's in front of you and enter the room that's in front of you,"
+    },
+    {
+      "frame": 45,
+      "available_at": 49,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "We're facing towards a sink, turn slightly to your left and you'll see an open door, walk towards it and exit, turn slightly to your left, in front of you there's an open door and on your left there's a painting which is black and white, walk towards the door that's in front of you and enter the room that's in front of you, walk pass the door that's on your left"
+    }
+  ]
+}

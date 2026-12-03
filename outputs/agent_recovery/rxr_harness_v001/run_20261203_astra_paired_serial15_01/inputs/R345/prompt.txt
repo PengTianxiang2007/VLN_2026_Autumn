@@ -1,0 +1,14 @@
+Original navigation instruction
+You are now facing the wall, from there take an about turn walk straight near to the staircase which are in front of you, from there start walking straight and stand in front of the staircases which are to your left side. From there turn to your left facing to the wall, from there slightly take a left turn walk straight down the stairs and go near to the dinning table. From there walk straight and stand in front of the big glass door. Here take a left turn , walk a few steps forward and stand in front of the wall where there is a big white color clock placed
+
+You are taking control of the robot at frame 59. Qwen has detected a possible deviation from the instructed route. The alert may be wrong. Your task is to assess the situation, recover the route if needed, and drive the robot until the original navigation instruction is complete.
+
+Begin by calling observe() to see the current front-camera view. Read this episode's checkpoings.json with read_checkpoints(). Use get_past_frame(frame_id) to inspect at least one earlier observation of your choice at handoff, then consult history as needed. Viewing a past image leaves the robot in its current position. You can look up any previous frame. After handoff the history follows your own actions.
+
+The checkpoints are the effective nodes retained after deduplication. A checkpoint marks a junction where the robot faced a choice among multiple branches. If it took the wrong branch there, it may have gone off route, and the detector may only have raised the alarm later. Use the checkpoint's frame number to review the images before and after the junction. Look for the available branches, identify which one the robot took, and judge whether that choice fits the original instruction.
+
+When available, a checkpoint entry also includes Qwen's estimate of which part of the original instruction the robot had completed by that frame. This estimate may be wrong. Use it as a clue and check it against the instruction and the camera images.
+
+If the robot is on the correct route, continue from its current position. If it has gone off route, decide how to recover. You may be able to correct course from here, or you may need to drive back to an earlier junction and take a different branch. Make that decision yourself.
+
+Use step("forward"), step("turn_left"), or step("turn_right") to drive the robot. You have 300 movements from handoff. Each forward step or turn consumes one movement. Observing, looking up history, reading checkpoints and declaring arrival are free. Each movement returns a new front-camera view. After recovering the route, keep driving toward the original destination. When you judge that the robot has reached the destination and satisfied the instruction's stopping condition, call step("finish_return") to end the episode. If the movement budget runs out first, report which part of the instruction remains unfinished.

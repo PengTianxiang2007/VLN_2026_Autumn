@@ -1,0 +1,46 @@
+{
+  "case": "R498",
+  "episode_id": "10485",
+  "checkpoint_guidance": "Each checkpoint is a retained, deduplicated observation of a possible route choice. The robot may have taken an incorrect branch there. Qwen's estimated_completed_instruction is a tentative estimate. Compare the original instruction with the recorded views at and around the checkpoint before deciding whether or where to retrace. A null estimate means there was no new progress estimate at that frame. If present, prior_progress is the estimate carried forward from the start of the reviewed interval.",
+  "alarm": {
+    "A": 59,
+    "B": 74,
+    "available_at": 83
+  },
+  "checkpoints": [
+    {
+      "frame": 20,
+      "available_at": 24,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You begin facing a console table, looking slightly to the right, go all the way down this hallway, you will pass a living area on your right,"
+    },
+    {
+      "frame": 30,
+      "available_at": 37,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You begin facing a console table, looking slightly to the right, go all the way down this hallway, you will pass a living area on your right,"
+    },
+    {
+      "frame": 47,
+      "available_at": 50,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You begin facing a console table, looking slightly to the right, go all the way down this hallway, you will pass a living area on your right, once you enter a room with a kitchen on the left and al living space on the right,"
+    },
+    {
+      "frame": 59,
+      "available_at": 61,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You begin facing a console table, looking slightly to the right, go all the way down this hallway, you will pass a living area on your right, once you enter a room with a kitchen on the left and al living space on the right,"
+    },
+    {
+      "frame": 74,
+      "available_at": 81,
+      "review_verdict": "OFF_ROUTE",
+      "estimated_completed_instruction": null,
+      "prior_progress": {
+        "frame": 59,
+        "estimated_completed_instruction": "You begin facing a console table, looking slightly to the right, go all the way down this hallway, you will pass a living area on your right, once you enter a room with a kitchen on the left and al living space on the right,"
+      }
+    }
+  ]
+}

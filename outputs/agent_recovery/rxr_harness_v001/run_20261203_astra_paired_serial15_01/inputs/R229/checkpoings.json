@@ -1,0 +1,30 @@
+{
+  "case": "R229",
+  "episode_id": "9842",
+  "checkpoint_guidance": "Each checkpoint is a retained, deduplicated observation of a possible route choice. The robot may have taken an incorrect branch there. Qwen's estimated_completed_instruction is a tentative estimate. Compare the original instruction with the recorded views at and around the checkpoint before deciding whether or where to retrace. A null estimate means there was no new progress estimate at that frame. If present, prior_progress is the estimate carried forward from the start of the reviewed interval.",
+  "alarm": {
+    "A": 30,
+    "B": 47,
+    "available_at": 47
+  },
+  "checkpoints": [
+    {
+      "frame": 4,
+      "available_at": 8,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You are standing in a walk way."
+    },
+    {
+      "frame": 11,
+      "available_at": 13,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You are standing in a walk way."
+    },
+    {
+      "frame": 30,
+      "available_at": 37,
+      "review_verdict": "ON_ROUTE",
+      "estimated_completed_instruction": "You are standing in a walk way.  You are going to take a step forward and you are going to make a left.  You are going to go down this pathway in front of you.  You will pass a piano on your left.  And right after you pass the piano you are going to stop."
+    }
+  ]
+}
