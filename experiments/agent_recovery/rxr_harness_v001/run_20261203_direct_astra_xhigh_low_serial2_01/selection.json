@@ -1,0 +1,72 @@
+{
+  "model": "gpt-6.2-astra",
+  "seed": 100,
+  "budget": 300,
+  "gpu": 1,
+  "cases": {
+    "R498": {
+      "episode_id": "10485",
+      "baseline": {
+        "success": 1,
+        "spl": 0.9319261846143402
+      },
+      "reference": "/mnt/nas/gezuhao/PengTianxiang/.codex/worktrees/3112/VLN_2026_Autumn/outputs/recovery_ablation/rxr_online500/run_20261202_astra_medium50_01/full/R498/attempt_01",
+      "handoff_frame": 83,
+      "sha256": {
+        "checkpoings.json": "7117a63d6439baaf4ac2d8fc0f5a15856a57aa2c7ed5b8e92c8c7e4ccf727cf1",
+        "plan.json": "b4a3eb2abfe9b8b89d4603d0e4e949756bf11b292334963a55943a193acf4364",
+        "prompt.txt": "c6dbb993b484097965ecf86e572ea9f46ea420397b4493066ee8dcde75cbe94f"
+      }
+    },
+    "R088": {
+      "episode_id": "3361",
+      "baseline": {
+        "success": 1,
+        "spl": 1.0
+      },
+      "reference": "/mnt/nas/gezuhao/PengTianxiang/.codex/worktrees/3112/VLN_2026_Autumn/outputs/recovery_ablation/rxr_online500/run_20261202_astra_medium50_01/full/R088/attempt_01",
+      "handoff_frame": 6,
+      "sha256": {
+        "checkpoings.json": "8bf189569035b0b925c7f24ae93b2181231ac6c78287b9a30eb6d1a46554aa56",
+        "plan.json": "06ccd0c599fe2c488a5e7b03edbc75654a73b8b57cbca10454f56d7b6b521971",
+        "prompt.txt": "fa0b5f3b7908489f6961e0f8a2249beb94853b1796ed4c832a4fb3dc5e735089"
+      }
+    }
+  },
+  "order": [
+    [
+      "xhigh",
+      "R498"
+    ],
+    [
+      "xhigh",
+      "R088"
+    ],
+    [
+      "low",
+      "R498"
+    ],
+    [
+      "low",
+      "R088"
+    ]
+  ],
+  "efforts": [
+    "xhigh",
+    "low"
+  ],
+  "max_concurrent_total": 1,
+  "endpoint": "https://cf.api.fan/v1/responses",
+  "tool": "Tool v2 via standalone Responses harness",
+  "predecessor": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/agent_recovery/rxr_harness_v001/run_20261203_codex_astra_xhigh_low_serial2_01",
+  "source_run": "/mnt/nas/gezuhao/PengTianxiang/VLN-Papers/VLN_2026_Autumn/outputs/agent_recovery/rxr_harness_v001/run_20261203_direct_astra_xhigh20_01",
+  "source_sha256": {
+    "run_rxr_recovery_harness.py": "05e25cf455350a9ccfa5f7b431786eae9117dc1d20119c49351702230fbb1fd0",
+    "recovery_harness.py": "4c885aefab5ae6ac42be870d46ba4cd43a5fb4383af72bfeb2109456d6394d5c",
+    "recovery_responses.py": "a2a5080fa9bda9b1ba53376eda72dee2b2291ad515172e7fb91b6275c09adf54",
+    "vln_rxr.yaml": "ac594ad15ac64e7a3eec54b2fef22a9efe8fd82593c851e09ba217afc1734284"
+  },
+  "queue_sha256": "ddeefe673bda21499448af5def6f7c188bbbfb13fcb96d086d5619c8277305b8",
+  "created": "2026-12-03T08:46:01.547831+00:00",
+  "git": "048c74a8192a6138d4c5f2e8dfbc01fc45dbbf2e"
+}

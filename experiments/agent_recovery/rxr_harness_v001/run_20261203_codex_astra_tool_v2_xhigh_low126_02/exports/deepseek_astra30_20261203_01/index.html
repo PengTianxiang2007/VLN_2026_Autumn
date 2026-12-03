@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxR · 三版恢复回放</title><link rel="stylesheet" href="replay.css"></head><body>
+<header><div class="headinner"><div><span class="project">RxR-CE / val_unseen</span><h1 data-zh="三版导航恢复回放" data-en="Recovery replay comparison"></h1></div><button id="language" class="lang" aria-label="中文 / English">English</button></div></header>
+<main>
+<section class="picker"><label for="cases" data-zh="选择案例" data-en="Select episode"></label><select id="cases"></select><div class="metadata" id="metadata" aria-live="polite"></div></section>
+<details id="cohort"><summary data-zh="30 例配对成绩" data-en="Scores for the 30 paired episodes"></summary><div id="sampleStats"></div></details>
+<section class="instruction"><h2 data-zh="导航指令" data-en="Route instruction"></h2><p id="instruction"></p></section>
+<section class="timeline"><div class="sectionhead"><h2 data-zh="同步回放" data-en="Synchronized replay"></h2><output id="position"></output></div>
+<input id="master" type="range" min="0" value="0" aria-label="同步帧 / Synchronized frame">
+<div class="buttons"><button id="prev" aria-label="前一步 / Previous step">−1</button><button id="play"></button><button id="next" aria-label="后一步 / Next step">+1</button><button id="jump" data-zh="回到报警接管帧" data-en="Go to handoff"></button><button id="end" data-zh="查看终点" data-en="Show endpoints"></button></div>
+<p class="muted" data-zh="接管前共用原版历史。接管后按各自执行的移动和转向次数对齐；先结束的版本停在末帧。" data-en="Before handoff all versions share the recorded prefix. After handoff they align by movement and turn count. A finished version holds its final frame."></p></section>
+<section class="grid" id="cards" aria-label="RGB"></section>
+<section class="maparea"><div class="mapcol"><div class="sectionhead"><h2 data-zh="俯视轨迹" data-en="Top-down trajectories"></h2><span class="muted" id="mapfloor"></span></div><div class="mapstage"><canvas id="map" width="840" height="460"></canvas></div><div id="layers"></div><p class="muted" id="mapnote"></p></div>
+<div class="basecol"><div class="sectionhead"><h2 data-zh="原版 StreamVLN" data-en="Original StreamVLN"></h2><span id="originalScore"></span></div><canvas class="rgb" id="originalImage" width="320" height="240"></canvas><div class="imageinfo" id="originalInfo"></div><input type="range" id="originalRange" min="0" aria-label="原版帧 / Original frame"><div id="nodeInfo" class="muted"></div></div></section>
+<p id="err" role="alert"></p>
+</main><script src="cases.js"></script><script src="replay.js"></script></body></html>

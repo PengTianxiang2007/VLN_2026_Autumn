@@ -1,5 +1,9 @@
 # 外部 Agent 独立 R2R 纠错
 
+[RxR 独立 recovery harness 与 DeepSeek 单例验证](rxr_harness_v001/README.md)
+
+[自建 harness 的三条 DeepSeek 预算终止记录与补评](rxr_harness_v001/run_20261203_direct_deepseek_budget_debug3_01/README.md)。
+
 2026-11-21 [Recovery 两阶段同模型对照 · v006 全部 47 例](branch_instruction_v001/run_20261121_02_paired47/README.md)完成。Qwen 两阶段生成 43 条指令，DeepSeek 两阶段生成 45 条；各 47 份有效回答。[双语对照回放](http://134.175.18.101/vln/recovery_instruction_v001_paired47_web_20261121_01/index.html)已发布。
 
 2026-11-21 [Recovery 第二次调用 v001 · DeepSeek 十例](branch_instruction_v001/run_20261121_01/README.md)完成。十例各输出一条替代支路和一句 8–12 词的英文局部指令，全部排除第一次匹配的已走支路。仅做离线指令生成。[双语回放](http://134.175.18.101/vln/recovery_instruction_v001_deepseek10_web_20261121_02/index.html)已发布。

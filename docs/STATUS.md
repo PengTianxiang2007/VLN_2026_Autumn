@@ -1,5 +1,41 @@
 # 当前项目状态
 
+[自建 harness · GPT-6.2 Sol xhigh · 同批 15 例并行](../experiments/agent_recovery/rxr_harness_v001/run_20261203_sol_xhigh_parallel15_01/README.md)。
+
+[Codex 与自建 harness · Astra 两档 15 例配对串行计时](../experiments/agent_recovery/rxr_harness_v001/run_20261203_astra_paired_serial15_01/README.md)。
+
+[自建 harness + GPT-6.2 Astra xhigh、low 同两例串行计时](../experiments/agent_recovery/rxr_harness_v001/run_20261203_direct_astra_xhigh_low_serial2_01/README.md)。
+
+[Codex + GPT-6.2 Astra xhigh、low 同两例串行计时](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_astra_xhigh_low_serial2_01/README.md)。
+
+[自建 harness 直连指定 Responses 端点 · GPT-6.2 Astra xhigh · 同批 20 例](../experiments/agent_recovery/rxr_harness_v001/run_20261203_direct_astra_xhigh20_01/README.md)。
+
+[自建 recovery harness 直连 DeepSeek Flash max，20 例、10 进程](../experiments/agent_recovery/rxr_harness_v001/run_20261203_direct_deepseek_max20_01/README.md)。
+
+[原轨迹补评及预算终止修复，涉及 R500、R498、R252](../experiments/agent_recovery/rxr_harness_v001/run_20261203_direct_deepseek_budget_debug3_01/README.md)。
+
+[DeepSeek、Astra xhigh 与 low 的 30 例配对恢复回放](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_astra_tool_v2_xhigh_low126_02/exports/deepseek_astra30_20261203_01/README.md)。
+
+[Astra xhigh / low · Tool v2 重跑 02](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_astra_tool_v2_xhigh_low126_02/README.md)。01 轮两档均因工具路由配置技术跳过；本轮恢复 Astra 原生工具路由。
+
+[RxR 126 例 · Astra xhigh / low 全程恢复后续队列](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_astra_tool_v2_xhigh_low126_01/README.md)。同一冻结样本各跑 126 例，Tool v2，合计最多 15 路，接在 DeepSeek 之后。
+
+[RxR 报警全集 126 例 · Codex + DeepSeek max 补跑](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_deepseek_tool_v2_max_complete126_01/README.md)。
+
+[Codex + DeepSeek max · Tool v2 随机 50 例](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_deepseek_tool_v2_max_random50_02/README.md)。
+
+[Tool v2 · DeepSeek max 五例并行计时](../experiments/agent_recovery/rxr_harness_v001/run_20261203_codex_deepseek_tool_v2_max5_01/README.md)已全部评分，含 R383 一次技术中断后重试，全批墙钟时间 19 分 11 秒。max SR 2/5（40%）、平均 SPL 0.3690，配对原版 SR 3/5（60%）、平均 SPL 0.5942。
+
+2026-12-02 [Tool v2 · Codex + DeepSeek 五例恢复](../experiments/agent_recovery/rxr_harness_v001/run_20261202_codex_deepseek_tool_v2_highspl5_01/README.md)已完成，技术跳过 0 条。Tool v2 的 SR 为 2/5（40%）、平均 SPL 0.3858，配对原版 SR 为 3/5（60%）、平均 SPL 0.5942。
+
+2026-12-02 [Astra 同配置的 Codex + DeepSeek 五例重跑前检查](../experiments/agent_recovery/rxr_harness_v001/run_20261202_codex_deepseek_astra_parity_01/README.md)已完成。官方 DeepSeek Responses API 对 Astra 所用 custom exec 返回 HTTP 400。正式重跑未启动；两组 SR 与平均 SPL 均暂无，已评分 0 条。
+
+2026-12-02 [Codex + DeepSeek Flash 五例并行接管](../experiments/agent_recovery/rxr_harness_v001/run_20261202_codex_deepseek_highspl5_01/README.md)。
+
+2026-12-02 [DeepSeek recovery harness 并行五例历史高 SPL 任务](../experiments/agent_recovery/rxr_harness_v001/run_20261202_deepseek_highspl5_01/README.md)已全部完成，技术跳过 0 条。DeepSeek SR 1/5（20%）、平均 SPL 0.2000，配对原版 SR 3/5（60%）、平均 SPL 0.5942，按高 SPL 选取的历史 Codex 五例均成功、平均 SPL 1.0000。
+
+2026-12-02 [独立 recovery harness 的 DeepSeek 单例 R032](../experiments/agent_recovery/rxr_harness_v001/run_20261202_deepseek_r032_01/README.md)已完成。从 F143 接管，263 步后主动 STOP，距目标 27.14 米。当前版和同 seed 原版均为 SR 0/1（0%）、平均 SPL 0.0000。历史 Codex 对照 SR 1/1（100%）、平均 SPL 0.2570。
+
 2026-11-27 13:48 UTC，用户取消34例双卡消融。两路调度、仿真及评审子进程已退出，保留28/102项正式评分。完整方法2/10（20%）、平均SPL 0.0778–0.0793；均匀组4/9（44.44%）、0.2226–0.2242；终点组3/9（33.33%）、0.1625。配对原版分别0/10、0/9、0/9（均0%，平均SPL 0）。C34/full、C12/uniform取消时在途，未评分；其余72项未启动。旧C33技术中断独立保留。
 
 2026-11-27：[GPU0 C33 网络中断接续](../experiments/recovery_ablation/v001/run_20261127_05_gpu0_resume_c33/README.md)，GPU1沿用04，已有正式评分保留。
