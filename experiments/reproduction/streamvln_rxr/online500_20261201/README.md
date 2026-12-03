@@ -7,8 +7,9 @@
 | [cohort500.json](cohort500.json) | 冻结顺序、episode ID、scene、trajectory ID 和语言 |
 | [summary500.json](summary500.json) | 逐例原生导航评分、首次报警及等待耗时，含全部 500 条 |
 | [capture_index.csv](capture_index.csv) | 按 R001–R500 列出 episode、批次、帧数、字节数、对应 tar 分卷和解压路径 |
+| [SHA256SUMS](SHA256SUMS) | 41 个数据分卷与 3 个索引、成绩文件的 SHA-256 校验值 |
 
-采集文件共 19,751,671,736 字节，包含 62,866 张原始 PNG，以及每例的 `episode.json`、`trace.jsonl`、`qwen_supervision/events.jsonl` 和 `qwen_supervision/result.json`。每个 episode 的所有文件位于同一分卷，tar 内保留相对仓库根目录的 `outputs/...` 路径。原始 11 个 MP3D 场景由两个评测共享，另见[场景准备说明](../../../docs/NEW_SERVER.md#下载-matterport3d-场景)。
+采集文件共 19,751,671,736 字节，包含 62,866 张原始 PNG，以及每例的 `episode.json`、`trace.jsonl`、`qwen_supervision/events.jsonl` 和 `qwen_supervision/result.json`。每个 episode 的所有文件位于同一分卷，tar 内保留相对仓库根目录的 `outputs/...` 路径。原始 11 个 MP3D 场景由两个评测共享，另见[场景准备说明](../../../../docs/NEW_SERVER.md#下载-matterport3d-场景)。
 
 ## 在新机器上还原
 
