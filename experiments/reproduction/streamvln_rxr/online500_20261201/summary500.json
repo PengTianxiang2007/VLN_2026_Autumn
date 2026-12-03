@@ -1,0 +1,5841 @@
+{
+  "completed": 500,
+  "scored": 486,
+  "successes": 279,
+  "sr": 0.5740740740740741,
+  "mean_spl": 0.48164524551945925,
+  "technical_score_skips": 14,
+  "alarms_by_outcome": {
+    "success": {
+      "count": 279,
+      "alarms": 47,
+      "rate": 0.16845878136200718
+    },
+    "failure": {
+      "count": 207,
+      "alarms": 79,
+      "rate": 0.38164251207729466
+    },
+    "unscored": {
+      "count": 14,
+      "alarms": 6,
+      "rate": 0.42857142857142855
+    }
+  },
+  "all_timing": {
+    "count": 500,
+    "means": {
+      "total_s": 55.80909031929821,
+      "wait_s": 15.281326075017452,
+      "action_wait_s": 9.78328348032385,
+      "terminal_wait_s": 5.498042594693601
+    },
+    "wait_increase_pct": 37.70582058982921,
+    "wait_share_pct": 27.381428343642664
+  },
+  "successful_no_alarm": {
+    "count": 232,
+    "means": {
+      "total_s": 41.8434434326462,
+      "wait_s": 16.644617194229543,
+      "action_wait_s": 9.261771386457157,
+      "terminal_wait_s": 7.382845807772386
+    },
+    "wait_increase_pct": 66.05314484392187,
+    "wait_share_pct": 39.77831609633598
+  },
+  "episodes": [
+    {
+      "episode_id": "568",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 99,
+        "B": 128,
+        "robot_frame": 136,
+        "in_flight_to": null,
+        "seconds": 86.34397669881582
+      },
+      "total_s": 117.00093610584736,
+      "action_wait_s": 43.31624731794,
+      "terminal_wait_s": 0.489574171602726,
+      "wait_s": 43.80582148954272
+    },
+    {
+      "episode_id": "1279",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 51.81663862243295,
+      "action_wait_s": 14.288955584168434,
+      "terminal_wait_s": 5.070489559322596,
+      "wait_s": 19.35944514349103
+    },
+    {
+      "episode_id": "1860",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 119.30710231140256,
+      "action_wait_s": 36.8371242955327,
+      "terminal_wait_s": 6.604555197060108,
+      "wait_s": 43.44167949259281
+    },
+    {
+      "episode_id": "3210",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 3,
+        "robot_frame": 10,
+        "in_flight_to": null,
+        "seconds": 3.293403599411249
+      },
+      "total_s": 18.743853263556957,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6094390228390694,
+      "wait_s": 0.6094390228390694
+    },
+    {
+      "episode_id": "5192",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 11,
+        "B": 29,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 13.438085373491049
+      },
+      "total_s": 37.56775961071253,
+      "action_wait_s": 2.8268581740558147,
+      "terminal_wait_s": 0.5907372869551182,
+      "wait_s": 3.417595461010933
+    },
+    {
+      "episode_id": "5999",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 34.22030344232917,
+      "action_wait_s": 7.939079459756613,
+      "terminal_wait_s": 7.624364260584116,
+      "wait_s": 15.563443720340729
+    },
+    {
+      "episode_id": "6003",
+      "success": 1,
+      "spl": 0.939225946642187,
+      "first_alarm": null,
+      "total_s": 43.341757487505674,
+      "action_wait_s": 15.06140972673893,
+      "terminal_wait_s": 6.114314362406731,
+      "wait_s": 21.17572408914566
+    },
+    {
+      "episode_id": "9916",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 46.12522579729557,
+      "action_wait_s": 9.707191444933414,
+      "terminal_wait_s": 4.188393462449312,
+      "wait_s": 13.895584907382727
+    },
+    {
+      "episode_id": "3861",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 50.66780425980687,
+      "action_wait_s": 9.613555788993835,
+      "terminal_wait_s": 4.977580055594444,
+      "wait_s": 14.59113584458828
+    },
+    {
+      "episode_id": "1845",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 15.172619488090277,
+      "action_wait_s": 1.1751325093209743,
+      "terminal_wait_s": 4.062049608677626,
+      "wait_s": 5.2371821179986
+    },
+    {
+      "episode_id": "2521",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 51.13271156698465,
+      "action_wait_s": 9.75513619557023,
+      "terminal_wait_s": 4.877307146787643,
+      "wait_s": 14.632443342357874
+    },
+    {
+      "episode_id": "6053",
+      "success": 1,
+      "spl": 0.5019114549098956,
+      "first_alarm": {
+        "A": 47,
+        "B": 101,
+        "robot_frame": 107,
+        "in_flight_to": null,
+        "seconds": 38.256595589220524
+      },
+      "total_s": 43.20499473065138,
+      "action_wait_s": 4.337935522198677,
+      "terminal_wait_s": 0.41056297719478607,
+      "wait_s": 4.748498499393463
+    },
+    {
+      "episode_id": "8597",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 168.47806241735816,
+      "action_wait_s": 2.354564793407917,
+      "terminal_wait_s": 3.8064051382243633,
+      "wait_s": 6.16096993163228
+    },
+    {
+      "episode_id": "10611",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 21.895724050700665,
+      "action_wait_s": 3.2972632832825184,
+      "terminal_wait_s": 3.6513857766985893,
+      "wait_s": 6.948649059981108
+    },
+    {
+      "episode_id": "3021",
+      "success": 1,
+      "spl": 0.8120841947246258,
+      "first_alarm": null,
+      "total_s": 62.368197459727526,
+      "action_wait_s": 22.977189604192972,
+      "terminal_wait_s": 7.904476638883352,
+      "wait_s": 30.881666243076324
+    },
+    {
+      "episode_id": "3533",
+      "success": 1,
+      "spl": 0.7075728899119385,
+      "first_alarm": null,
+      "total_s": 31.820778217166662,
+      "action_wait_s": 6.071326598525047,
+      "terminal_wait_s": 4.919250547885895,
+      "wait_s": 10.990577146410942
+    },
+    {
+      "episode_id": "3852",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 70.72176837548614,
+      "action_wait_s": 18.823385279625654,
+      "terminal_wait_s": 9.958058927208185,
+      "wait_s": 28.78144420683384
+    },
+    {
+      "episode_id": "5898",
+      "success": 1,
+      "spl": 0.4249690488331361,
+      "first_alarm": null,
+      "total_s": 10.494561973959208,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.7847365960478783,
+      "wait_s": 3.7847365960478783
+    },
+    {
+      "episode_id": "6819",
+      "success": 1,
+      "spl": 0.7969928818930384,
+      "first_alarm": null,
+      "total_s": 102.59087240323424,
+      "action_wait_s": 24.783765625208616,
+      "terminal_wait_s": 9.407938662916422,
+      "wait_s": 34.19170428812504
+    },
+    {
+      "episode_id": "9275",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 40,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 14.172484874725342
+      },
+      "total_s": 156.07280599698424,
+      "action_wait_s": 0.5172499381005764,
+      "terminal_wait_s": 0.868826124817133,
+      "wait_s": 1.3860760629177094
+    },
+    {
+      "episode_id": "9458",
+      "success": 1,
+      "spl": 0.8104295693359328,
+      "first_alarm": null,
+      "total_s": 56.939690221101046,
+      "action_wait_s": 11.73993844166398,
+      "terminal_wait_s": 15.724122785031796,
+      "wait_s": 27.464061226695776
+    },
+    {
+      "episode_id": "68",
+      "success": 1,
+      "spl": 0.9998899488780006,
+      "first_alarm": null,
+      "total_s": 43.43486938998103,
+      "action_wait_s": 10.777177728712559,
+      "terminal_wait_s": 5.336199834942818,
+      "wait_s": 16.113377563655376
+    },
+    {
+      "episode_id": "667",
+      "success": 1,
+      "spl": 0.9328764287986117,
+      "first_alarm": null,
+      "total_s": 42.13566829264164,
+      "action_wait_s": 12.764221217483282,
+      "terminal_wait_s": 4.838168054819107,
+      "wait_s": 17.60238927230239
+    },
+    {
+      "episode_id": "672",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 50.77709824964404,
+      "action_wait_s": 17.362962905317545,
+      "terminal_wait_s": 7.019724164158106,
+      "wait_s": 24.38268706947565
+    },
+    {
+      "episode_id": "7490",
+      "success": 1,
+      "spl": 0.8421806706874436,
+      "first_alarm": null,
+      "total_s": 25.630290493369102,
+      "action_wait_s": 2.8115699999034405,
+      "terminal_wait_s": 6.7203893810510635,
+      "wait_s": 9.531959380954504
+    },
+    {
+      "episode_id": "8605",
+      "success": 1,
+      "spl": 0.9040501883363126,
+      "first_alarm": null,
+      "total_s": 54.76391016691923,
+      "action_wait_s": 16.857102509588003,
+      "terminal_wait_s": 6.412597361952066,
+      "wait_s": 23.26969987154007
+    },
+    {
+      "episode_id": "8751",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 81.03250236436725,
+      "action_wait_s": 33.31937154009938,
+      "terminal_wait_s": 14.12399958819151,
+      "wait_s": 47.44337112829089
+    },
+    {
+      "episode_id": "8930",
+      "success": 1,
+      "spl": 0.9911843815904442,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 4.7960463501513
+      },
+      "total_s": 13.032751347869635,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6064200475811958,
+      "wait_s": 0.6064200475811958
+    },
+    {
+      "episode_id": "10414",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 43.44981786236167,
+      "action_wait_s": 5.968547057360411,
+      "terminal_wait_s": 5.006683584302664,
+      "wait_s": 10.975230641663074
+    },
+    {
+      "episode_id": "2198",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 39.867036528885365,
+      "action_wait_s": 4.586250297725201,
+      "terminal_wait_s": 7.648433104157448,
+      "wait_s": 12.234683401882648
+    },
+    {
+      "episode_id": "2994",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 33,
+        "B": 40,
+        "robot_frame": 40,
+        "in_flight_to": null,
+        "seconds": 22.10099247097969
+      },
+      "total_s": 22.98478051647544,
+      "action_wait_s": 2.414221554994583,
+      "terminal_wait_s": 5.962643142789602,
+      "wait_s": 8.376864697784185
+    },
+    {
+      "episode_id": "3395",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 41,
+        "B": 134,
+        "robot_frame": 143,
+        "in_flight_to": null,
+        "seconds": 51.74055175855756
+      },
+      "total_s": 62.293322596699,
+      "action_wait_s": 4.084537714719772,
+      "terminal_wait_s": 0.58473901450634,
+      "wait_s": 4.669276729226112
+    },
+    {
+      "episode_id": "3396",
+      "success": 1,
+      "spl": 0.8625821624914322,
+      "first_alarm": null,
+      "total_s": 65.6183109767735,
+      "action_wait_s": 15.553508311510086,
+      "terminal_wait_s": 10.610456850379705,
+      "wait_s": 26.16396516188979
+    },
+    {
+      "episode_id": "7292",
+      "success": 1,
+      "spl": 0.9399280244841876,
+      "first_alarm": null,
+      "total_s": 7.6149726919829845,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.2042561657726765,
+      "wait_s": 3.2042561657726765
+    },
+    {
+      "episode_id": "9580",
+      "success": 1,
+      "spl": 0.9667505996336757,
+      "first_alarm": null,
+      "total_s": 23.30837908387184,
+      "action_wait_s": 1.1641272716224194,
+      "terminal_wait_s": 4.814992014318705,
+      "wait_s": 5.979119285941124
+    },
+    {
+      "episode_id": "4872",
+      "success": 1,
+      "spl": 0.997701389296502,
+      "first_alarm": null,
+      "total_s": 22.99924224242568,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.313442174345255,
+      "wait_s": 3.313442174345255
+    },
+    {
+      "episode_id": "4951",
+      "success": 1,
+      "spl": 0.9429142774324034,
+      "first_alarm": null,
+      "total_s": 15.585742745548487,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 10.067132141441107,
+      "wait_s": 10.067132141441107
+    },
+    {
+      "episode_id": "5656",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 43.97215702012181,
+      "action_wait_s": 4.127200473099947,
+      "terminal_wait_s": 6.360911395400763,
+      "wait_s": 10.48811186850071
+    },
+    {
+      "episode_id": "7843",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 39.09717697650194,
+      "action_wait_s": 7.220167841762304,
+      "terminal_wait_s": 8.695363495498896,
+      "wait_s": 15.9155313372612
+    },
+    {
+      "episode_id": "1209",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 160.60979989543557,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.8937715366482735,
+      "wait_s": 4.8937715366482735
+    },
+    {
+      "episode_id": "1704",
+      "success": 1,
+      "spl": 0.7670373772535773,
+      "first_alarm": {
+        "A": 48,
+        "B": 52,
+        "robot_frame": 52,
+        "in_flight_to": null,
+        "seconds": 22.687092538923025
+      },
+      "total_s": 22.781430382281542,
+      "action_wait_s": 1.8314939215779305,
+      "terminal_wait_s": 4.79653886705637,
+      "wait_s": 6.6280327886343
+    },
+    {
+      "episode_id": "1754",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 52,
+        "B": 500,
+        "robot_frame": 500,
+        "in_flight_to": null,
+        "seconds": 170.74391396343708
+      },
+      "total_s": 170.84028995782137,
+      "action_wait_s": 6.969430763274431,
+      "terminal_wait_s": 1.6003082543611526,
+      "wait_s": 8.569739017635584
+    },
+    {
+      "episode_id": "3542",
+      "success": 1,
+      "spl": 0.958414754045269,
+      "first_alarm": null,
+      "total_s": 58.80201482400298,
+      "action_wait_s": 21.899034645408392,
+      "terminal_wait_s": 11.367835488170385,
+      "wait_s": 33.26687013357878
+    },
+    {
+      "episode_id": "7670",
+      "success": 1,
+      "spl": 0.8896946846462053,
+      "first_alarm": null,
+      "total_s": 62.1698477640748,
+      "action_wait_s": 21.241559877991676,
+      "terminal_wait_s": 7.358597978949547,
+      "wait_s": 28.600157856941223
+    },
+    {
+      "episode_id": "10913",
+      "success": 1,
+      "spl": 0.9679205703212009,
+      "first_alarm": null,
+      "total_s": 37.328669652342796,
+      "action_wait_s": 6.7292732037603855,
+      "terminal_wait_s": 6.6418094001710415,
+      "wait_s": 13.371082603931427
+    },
+    {
+      "episode_id": "1260",
+      "success": 1,
+      "spl": 0.9413229836277136,
+      "first_alarm": {
+        "A": 36,
+        "B": 42,
+        "robot_frame": 46,
+        "in_flight_to": null,
+        "seconds": 23.848992478102446
+      },
+      "total_s": 23.94824020564556,
+      "action_wait_s": 3.743378411978483,
+      "terminal_wait_s": 5.318303309381008,
+      "wait_s": 9.061681721359491
+    },
+    {
+      "episode_id": "2387",
+      "success": 1,
+      "spl": 0.943654400101822,
+      "first_alarm": null,
+      "total_s": 25.36374131217599,
+      "action_wait_s": 3.7158705554902554,
+      "terminal_wait_s": 5.458315450698137,
+      "wait_s": 9.174186006188393
+    },
+    {
+      "episode_id": "4833",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 20,
+        "B": 24,
+        "robot_frame": 34,
+        "in_flight_to": null,
+        "seconds": 12.013512320816517
+      },
+      "total_s": 30.441303700208664,
+      "action_wait_s": 0.8811470232903957,
+      "terminal_wait_s": 0.5809578709304333,
+      "wait_s": 1.462104894220829
+    },
+    {
+      "episode_id": "5129",
+      "success": 1,
+      "spl": 0.844218466599116,
+      "first_alarm": null,
+      "total_s": 25.987665373831987,
+      "action_wait_s": 0.9670282490551472,
+      "terminal_wait_s": 6.132342834025621,
+      "wait_s": 7.099371083080769
+    },
+    {
+      "episode_id": "8304",
+      "success": 1,
+      "spl": 0.8903234101639073,
+      "first_alarm": null,
+      "total_s": 71.5520878881216,
+      "action_wait_s": 19.100857704877853,
+      "terminal_wait_s": 9.241988025605679,
+      "wait_s": 28.342845730483532
+    },
+    {
+      "episode_id": "45",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 134,
+        "B": 171,
+        "robot_frame": 171,
+        "in_flight_to": null,
+        "seconds": 56.42671659961343
+      },
+      "total_s": 56.79631653055549,
+      "action_wait_s": 1.6990909278392792,
+      "terminal_wait_s": 1.4077137187123299,
+      "wait_s": 3.106804646551609
+    },
+    {
+      "episode_id": "1235",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 63.50526314601302,
+      "action_wait_s": 14.277821458876133,
+      "terminal_wait_s": 4.112626753747463,
+      "wait_s": 18.390448212623596
+    },
+    {
+      "episode_id": "1452",
+      "success": 1,
+      "spl": 0.7004076145124141,
+      "first_alarm": {
+        "A": 5,
+        "B": 9,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.554631989449263
+      },
+      "total_s": 48.66526845470071,
+      "action_wait_s": 0.5193972513079643,
+      "terminal_wait_s": 0.7828715145587921,
+      "wait_s": 1.3022687658667564
+    },
+    {
+      "episode_id": "3226",
+      "success": 1,
+      "spl": 0.9404073740436534,
+      "first_alarm": null,
+      "total_s": 21.96944074332714,
+      "action_wait_s": 3.55509539693594,
+      "terminal_wait_s": 5.451683364808559,
+      "wait_s": 9.0067787617445
+    },
+    {
+      "episode_id": "3913",
+      "success": 1,
+      "spl": 0.6489523851084281,
+      "first_alarm": {
+        "A": 106,
+        "B": 114,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 55.86852930486202
+      },
+      "total_s": 72.4938285574317,
+      "action_wait_s": 17.81806854903698,
+      "terminal_wait_s": 0.5901254899799824,
+      "wait_s": 18.408194039016962
+    },
+    {
+      "episode_id": "6849",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 102.13379009068012,
+      "action_wait_s": 44.18408130854368,
+      "terminal_wait_s": 7.331538237631321,
+      "wait_s": 51.515619546175
+    },
+    {
+      "episode_id": "9153",
+      "success": 1,
+      "spl": 0.9085887321375307,
+      "first_alarm": null,
+      "total_s": 38.87711933627725,
+      "action_wait_s": 6.892543651163578,
+      "terminal_wait_s": 4.763319443911314,
+      "wait_s": 11.655863095074892
+    },
+    {
+      "episode_id": "9724",
+      "success": 1,
+      "spl": 0.611872042245825,
+      "first_alarm": {
+        "A": 9,
+        "B": 17,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 8.22938510403037
+      },
+      "total_s": 36.97605512663722,
+      "action_wait_s": 0.9139469228684902,
+      "terminal_wait_s": 0.6832431964576244,
+      "wait_s": 1.5971901193261147
+    },
+    {
+      "episode_id": "10448",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 181,
+        "B": 186,
+        "robot_frame": 196,
+        "in_flight_to": null,
+        "seconds": 98.75167649611831
+      },
+      "total_s": 123.61709412559867,
+      "action_wait_s": 39.07667471840978,
+      "terminal_wait_s": 0.5049305073916912,
+      "wait_s": 39.58160522580147
+    },
+    {
+      "episode_id": "3201",
+      "success": 1,
+      "spl": 0.9452108778703115,
+      "first_alarm": null,
+      "total_s": 42.28046076744795,
+      "action_wait_s": 4.994849156588316,
+      "terminal_wait_s": 8.714384242892265,
+      "wait_s": 13.709233399480581
+    },
+    {
+      "episode_id": "3563",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 77,
+        "B": 102,
+        "robot_frame": 102,
+        "in_flight_to": null,
+        "seconds": 48.32881544157863
+      },
+      "total_s": 48.39916453510523,
+      "action_wait_s": 14.630164697766304,
+      "terminal_wait_s": 1.7305877320468426,
+      "wait_s": 16.360752429813147
+    },
+    {
+      "episode_id": "5380",
+      "success": 1,
+      "spl": 0.9190058089537946,
+      "first_alarm": null,
+      "total_s": 31.242130775004625,
+      "action_wait_s": 0.6870805881917477,
+      "terminal_wait_s": 4.901275120675564,
+      "wait_s": 5.5883557088673115
+    },
+    {
+      "episode_id": "9320",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 52.46931893378496,
+      "action_wait_s": 9.169751830399036,
+      "terminal_wait_s": 8.089415919035673,
+      "wait_s": 17.25916774943471
+    },
+    {
+      "episode_id": "234",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 10.575824823230505,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.9032650776207447,
+      "wait_s": 3.9032650776207447
+    },
+    {
+      "episode_id": "697",
+      "success": 1,
+      "spl": 0.9226625640811016,
+      "first_alarm": null,
+      "total_s": 73.46464807912707,
+      "action_wait_s": 21.555345200002193,
+      "terminal_wait_s": 13.691099051386118,
+      "wait_s": 35.24644425138831
+    },
+    {
+      "episode_id": "1800",
+      "success": 1,
+      "spl": 0.9676912793095694,
+      "first_alarm": null,
+      "total_s": 87.32006464526057,
+      "action_wait_s": 40.474257193505764,
+      "terminal_wait_s": 12.129562556743622,
+      "wait_s": 52.603819750249386
+    },
+    {
+      "episode_id": "4044",
+      "success": 1,
+      "spl": 0.9848761154267801,
+      "first_alarm": null,
+      "total_s": 28.334185753017664,
+      "action_wait_s": 4.5687643848359585,
+      "terminal_wait_s": 4.4143182672560215,
+      "wait_s": 8.98308265209198
+    },
+    {
+      "episode_id": "7597",
+      "success": 1,
+      "spl": 0.5921925006841825,
+      "first_alarm": null,
+      "total_s": 47.60004246979952,
+      "action_wait_s": 13.762351345270872,
+      "terminal_wait_s": 10.791052896529436,
+      "wait_s": 24.55340424180031
+    },
+    {
+      "episode_id": "8333",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 23.119046844542027,
+      "action_wait_s": 5.043177045881748,
+      "terminal_wait_s": 6.467331729829311,
+      "wait_s": 11.51050877571106
+    },
+    {
+      "episode_id": "8468",
+      "success": 1,
+      "spl": 0.986131131884307,
+      "first_alarm": null,
+      "total_s": 41.69087152183056,
+      "action_wait_s": 6.170675668865442,
+      "terminal_wait_s": 5.310059826821089,
+      "wait_s": 11.480735495686531
+    },
+    {
+      "episode_id": "82",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 42.29826829582453,
+      "action_wait_s": 6.264246225357056,
+      "terminal_wait_s": 14.60920574516058,
+      "wait_s": 20.873451970517635
+    },
+    {
+      "episode_id": "3792",
+      "success": 1,
+      "spl": 0.6573240670697497,
+      "first_alarm": null,
+      "total_s": 16.827005848288536,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 7.022582609206438,
+      "wait_s": 7.022582609206438
+    },
+    {
+      "episode_id": "5540",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 70.80531433969736,
+      "action_wait_s": 31.565443869680166,
+      "terminal_wait_s": 8.16221222281456,
+      "wait_s": 39.727656092494726
+    },
+    {
+      "episode_id": "6079",
+      "success": 1,
+      "spl": 0.8350597418772469,
+      "first_alarm": null,
+      "total_s": 59.625027034431696,
+      "action_wait_s": 17.15227186307311,
+      "terminal_wait_s": 7.959619451314211,
+      "wait_s": 25.11189131438732
+    },
+    {
+      "episode_id": "7553",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 15.850698169320822,
+      "action_wait_s": 1.7039552852511406,
+      "terminal_wait_s": 4.014589950442314,
+      "wait_s": 5.718545235693455
+    },
+    {
+      "episode_id": "9375",
+      "success": 1,
+      "spl": 0.7165003805067415,
+      "first_alarm": null,
+      "total_s": 24.692916210740805,
+      "action_wait_s": 4.978549279272556,
+      "terminal_wait_s": 5.612820785492659,
+      "wait_s": 10.591370064765215
+    },
+    {
+      "episode_id": "10308",
+      "success": 1,
+      "spl": 0.7875057707749095,
+      "first_alarm": null,
+      "total_s": 32.52911277860403,
+      "action_wait_s": 8.47541793435812,
+      "terminal_wait_s": 4.725166544318199,
+      "wait_s": 13.20058447867632
+    },
+    {
+      "episode_id": "351",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 34.780667219311,
+      "action_wait_s": 3.9483791328966618,
+      "terminal_wait_s": 3.629044495522976,
+      "wait_s": 7.577423628419638
+    },
+    {
+      "episode_id": "2196",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 12.11080376803875,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.651853960007429,
+      "wait_s": 3.651853960007429
+    },
+    {
+      "episode_id": "2369",
+      "success": 1,
+      "spl": 0.398053336781823,
+      "first_alarm": null,
+      "total_s": 46.727971505373716,
+      "action_wait_s": 6.103470169007778,
+      "terminal_wait_s": 4.377535939216614,
+      "wait_s": 10.481006108224392
+    },
+    {
+      "episode_id": "6098",
+      "success": 1,
+      "spl": 0.7826570767497874,
+      "first_alarm": null,
+      "total_s": 80.22204918786883,
+      "action_wait_s": 21.796969547867775,
+      "terminal_wait_s": 8.669084519147873,
+      "wait_s": 30.466054067015648
+    },
+    {
+      "episode_id": "7613",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 48.86854695901275,
+      "action_wait_s": 9.028089966624975,
+      "terminal_wait_s": 8.40355647355318,
+      "wait_s": 17.431646440178156
+    },
+    {
+      "episode_id": "9173",
+      "success": 1,
+      "spl": 0.8899359467047744,
+      "first_alarm": null,
+      "total_s": 22.691901121288538,
+      "action_wait_s": 5.0499450378119946,
+      "terminal_wait_s": 4.239404384046793,
+      "wait_s": 9.289349421858788
+    },
+    {
+      "episode_id": "9581",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 33.04415936022997,
+      "action_wait_s": 1.128705658018589,
+      "terminal_wait_s": 4.199168261140585,
+      "wait_s": 5.327873919159174
+    },
+    {
+      "episode_id": "117",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 14.870439887046814,
+      "action_wait_s": 1.3896968327462673,
+      "terminal_wait_s": 3.196213088929653,
+      "wait_s": 4.5859099216759205
+    },
+    {
+      "episode_id": "1622",
+      "success": 1,
+      "spl": 0.8432803315105556,
+      "first_alarm": null,
+      "total_s": 69.93253222107887,
+      "action_wait_s": 9.165587190538645,
+      "terminal_wait_s": 5.570045229047537,
+      "wait_s": 14.735632419586182
+    },
+    {
+      "episode_id": "3361",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 5,
+        "B": 6,
+        "robot_frame": 6,
+        "in_flight_to": null,
+        "seconds": 6.7298058569431305
+      },
+      "total_s": 6.859843906015158,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.9873293191194534,
+      "wait_s": 3.9873293191194534
+    },
+    {
+      "episode_id": "4897",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 5,
+        "B": 6,
+        "robot_frame": 6,
+        "in_flight_to": null,
+        "seconds": 6.138677287846804
+      },
+      "total_s": 6.246657758951187,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.808941289782524,
+      "wait_s": 3.808941289782524
+    },
+    {
+      "episode_id": "3993",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.624638583511114
+      },
+      "total_s": 40.05134196206927,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.7078983224928379,
+      "wait_s": 0.7078983224928379
+    },
+    {
+      "episode_id": "6893",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 170.22138372808695,
+      "action_wait_s": 4.093449588865042,
+      "terminal_wait_s": 4.098240677267313,
+      "wait_s": 8.191690266132355
+    },
+    {
+      "episode_id": "9055",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 43.824855122715235,
+      "action_wait_s": 16.779445450752974,
+      "terminal_wait_s": 9.399849254637957,
+      "wait_s": 26.17929470539093
+    },
+    {
+      "episode_id": "10452",
+      "success": 1,
+      "spl": 0.6780792685403068,
+      "first_alarm": null,
+      "total_s": 70.90746945515275,
+      "action_wait_s": 23.81374204531312,
+      "terminal_wait_s": 8.344883855432272,
+      "wait_s": 32.15862590074539
+    },
+    {
+      "episode_id": "2480",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 155.28156837448478,
+      "action_wait_s": 3.852919824421406,
+      "terminal_wait_s": 3.864494651556015,
+      "wait_s": 7.717414475977421
+    },
+    {
+      "episode_id": "4601",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 36.49308253824711,
+      "action_wait_s": 3.9383033514022827,
+      "terminal_wait_s": 3.602895598858595,
+      "wait_s": 7.541198950260878
+    },
+    {
+      "episode_id": "365",
+      "success": 1,
+      "spl": 0.8632546757849417,
+      "first_alarm": null,
+      "total_s": 41.851878087967634,
+      "action_wait_s": 9.227831594645977,
+      "terminal_wait_s": 6.236038111150265,
+      "wait_s": 15.463869705796242
+    },
+    {
+      "episode_id": "1009",
+      "success": 1,
+      "spl": 0.3221204200981814,
+      "first_alarm": {
+        "A": 40,
+        "B": 62,
+        "robot_frame": 71,
+        "in_flight_to": null,
+        "seconds": 36.3700016066432
+      },
+      "total_s": 52.31750475987792,
+      "action_wait_s": 13.087196916341782,
+      "terminal_wait_s": 0.6918332166969776,
+      "wait_s": 13.77903013303876
+    },
+    {
+      "episode_id": "1058",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 68.10983507707715,
+      "action_wait_s": 26.84810322895646,
+      "terminal_wait_s": 6.070785466581583,
+      "wait_s": 32.918888695538044
+    },
+    {
+      "episode_id": "4179",
+      "success": 1,
+      "spl": 0.4681854872322573,
+      "first_alarm": null,
+      "total_s": 56.37617279216647,
+      "action_wait_s": 15.664748582988977,
+      "terminal_wait_s": 19.22858515754342,
+      "wait_s": 34.8933337405324
+    },
+    {
+      "episode_id": "6736",
+      "success": 1,
+      "spl": 0.2431569694590478,
+      "first_alarm": null,
+      "total_s": 24.25491240248084,
+      "action_wait_s": 5.225131340324879,
+      "terminal_wait_s": 4.832607828080654,
+      "wait_s": 10.057739168405533
+    },
+    {
+      "episode_id": "10206",
+      "success": 1,
+      "spl": 0.6763006026575437,
+      "first_alarm": null,
+      "total_s": 19.17022429779172,
+      "action_wait_s": 1.0231656543910503,
+      "terminal_wait_s": 5.89230090379715,
+      "wait_s": 6.9154665581882
+    },
+    {
+      "episode_id": "108",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 12.585209913551807,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.374663792550564,
+      "wait_s": 3.374663792550564
+    },
+    {
+      "episode_id": "217",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 91.13803930953145,
+      "action_wait_s": 33.142410200089216,
+      "terminal_wait_s": 7.441827215254307,
+      "wait_s": 40.58423741534352
+    },
+    {
+      "episode_id": "267",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 233,
+        "B": 268,
+        "robot_frame": 268,
+        "in_flight_to": null,
+        "seconds": 180.30689787492156
+      },
+      "total_s": 180.40720787644386,
+      "action_wait_s": 93.36444852873683,
+      "terminal_wait_s": 1.5789305120706558,
+      "wait_s": 94.94337904080749
+    },
+    {
+      "episode_id": "298",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 104.69993660971522,
+      "action_wait_s": 27.68054473400116,
+      "terminal_wait_s": 19.24262758716941,
+      "wait_s": 46.92317232117057
+    },
+    {
+      "episode_id": "310",
+      "success": 1,
+      "spl": 0.9367138149489637,
+      "first_alarm": null,
+      "total_s": 64.79030886664987,
+      "action_wait_s": 16.990571815520525,
+      "terminal_wait_s": 9.599261492490768,
+      "wait_s": 26.589833308011293
+    },
+    {
+      "episode_id": "572",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 91.98287186399102,
+      "action_wait_s": 32.538523215800524,
+      "terminal_wait_s": 7.057072337716818,
+      "wait_s": 39.59559555351734
+    },
+    {
+      "episode_id": "636",
+      "success": 1,
+      "spl": 0.839417970911767,
+      "first_alarm": {
+        "A": 0,
+        "B": 23,
+        "robot_frame": 28,
+        "in_flight_to": null,
+        "seconds": 8.808339763432741
+      },
+      "total_s": 52.71160703897476,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.40428581088781357,
+      "wait_s": 0.40428581088781357
+    },
+    {
+      "episode_id": "845",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 31.465795021504164,
+      "action_wait_s": 5.672696735709906,
+      "terminal_wait_s": 4.579967752099037,
+      "wait_s": 10.252664487808943
+    },
+    {
+      "episode_id": "1100",
+      "success": 1,
+      "spl": 0.9342529800244258,
+      "first_alarm": null,
+      "total_s": 86.77521659061313,
+      "action_wait_s": 22.697000920772552,
+      "terminal_wait_s": 8.282413329929113,
+      "wait_s": 30.979414250701666
+    },
+    {
+      "episode_id": "1130",
+      "success": 1,
+      "spl": 0.8079418390048458,
+      "first_alarm": null,
+      "total_s": 64.04597118124366,
+      "action_wait_s": 16.692936699837446,
+      "terminal_wait_s": 4.931909918785095,
+      "wait_s": 21.62484661862254
+    },
+    {
+      "episode_id": "1384",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 151.5187364257872,
+      "action_wait_s": 81.44792570918798,
+      "terminal_wait_s": 13.538735531270504,
+      "wait_s": 94.98666124045849
+    },
+    {
+      "episode_id": "1385",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 46,
+        "B": 53,
+        "robot_frame": 59,
+        "in_flight_to": null,
+        "seconds": 18.734444696456194
+      },
+      "total_s": 57.441037613898516,
+      "action_wait_s": 1.1373893022537231,
+      "terminal_wait_s": 0.4957079589366913,
+      "wait_s": 1.6330972611904144
+    },
+    {
+      "episode_id": "1450",
+      "success": 1,
+      "spl": 0.9710545299015193,
+      "first_alarm": null,
+      "total_s": 74.07339389622211,
+      "action_wait_s": 26.968737971037626,
+      "terminal_wait_s": 10.723090954124928,
+      "wait_s": 37.691828925162554
+    },
+    {
+      "episode_id": "1451",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 182.68423186987638,
+      "action_wait_s": 8.055038880556822,
+      "terminal_wait_s": 4.893084146082401,
+      "wait_s": 12.948123026639223
+    },
+    {
+      "episode_id": "1467",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.4766110256314278
+      },
+      "total_s": 157.9063785932958,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.9700607843697071,
+      "wait_s": 0.9700607843697071
+    },
+    {
+      "episode_id": "1635",
+      "success": 1,
+      "spl": 0.9710252789065804,
+      "first_alarm": {
+        "A": 27,
+        "B": 39,
+        "robot_frame": 43,
+        "in_flight_to": null,
+        "seconds": 20.625171970576048
+      },
+      "total_s": 39.15773606300354,
+      "action_wait_s": 5.736881069839001,
+      "terminal_wait_s": 0.6040282696485519,
+      "wait_s": 6.340909339487553
+    },
+    {
+      "episode_id": "1745",
+      "success": 1,
+      "spl": 0.7678665141323536,
+      "first_alarm": null,
+      "total_s": 13.478476762771606,
+      "action_wait_s": 3.0271774865686893,
+      "terminal_wait_s": 4.932103868573904,
+      "wait_s": 7.959281355142593
+    },
+    {
+      "episode_id": "2115",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 134.4066655524075,
+      "action_wait_s": 68.16152435913682,
+      "terminal_wait_s": 19.11149038746953,
+      "wait_s": 87.27301474660635
+    },
+    {
+      "episode_id": "2344",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 29.92009413614869,
+      "action_wait_s": 3.431462712585926,
+      "terminal_wait_s": 5.757465433329344,
+      "wait_s": 9.18892814591527
+    },
+    {
+      "episode_id": "2630",
+      "success": 1,
+      "spl": 0.9410995822944085,
+      "first_alarm": null,
+      "total_s": 72.45333232730627,
+      "action_wait_s": 15.874224405735731,
+      "terminal_wait_s": 17.251194711774588,
+      "wait_s": 33.12541911751032
+    },
+    {
+      "episode_id": "3677",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 53,
+        "B": 71,
+        "robot_frame": 76,
+        "in_flight_to": null,
+        "seconds": 36.293374575674534
+      },
+      "total_s": 67.16873921826482,
+      "action_wait_s": 5.498563025146723,
+      "terminal_wait_s": 0.7054931484162807,
+      "wait_s": 6.2040561735630035
+    },
+    {
+      "episode_id": "3735",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 18,
+        "B": 50,
+        "robot_frame": 59,
+        "in_flight_to": null,
+        "seconds": 26.61854100599885
+      },
+      "total_s": 47.39125083386898,
+      "action_wait_s": 4.489546339958906,
+      "terminal_wait_s": 0.7286885492503643,
+      "wait_s": 5.2182348892092705
+    },
+    {
+      "episode_id": "3748",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 216.95243876427412,
+      "action_wait_s": 10.25636362284422,
+      "terminal_wait_s": 5.462561350315809,
+      "wait_s": 15.718924973160028
+    },
+    {
+      "episode_id": "3749",
+      "success": 1,
+      "spl": 0.42273519036574286,
+      "first_alarm": {
+        "A": 86,
+        "B": 95,
+        "robot_frame": 99,
+        "in_flight_to": null,
+        "seconds": 50.61855548992753
+      },
+      "total_s": 88.35096820816398,
+      "action_wait_s": 12.574145670980215,
+      "terminal_wait_s": 0.6552811823785305,
+      "wait_s": 13.229426853358746
+    },
+    {
+      "episode_id": "3753",
+      "success": 1,
+      "spl": 0.6159326878327331,
+      "first_alarm": null,
+      "total_s": 97.68220647796988,
+      "action_wait_s": 38.794646359980106,
+      "terminal_wait_s": 11.719175476580858,
+      "wait_s": 50.513821836560965
+    },
+    {
+      "episode_id": "3816",
+      "success": 1,
+      "spl": 0.8808865024390281,
+      "first_alarm": null,
+      "total_s": 16.420989390462637,
+      "action_wait_s": 1.6710864938795567,
+      "terminal_wait_s": 4.2462649792432785,
+      "wait_s": 5.917351473122835
+    },
+    {
+      "episode_id": "4040",
+      "success": 1,
+      "spl": 0.8130513517883728,
+      "first_alarm": null,
+      "total_s": 94.48160389438272,
+      "action_wait_s": 11.168832216411829,
+      "terminal_wait_s": 4.826891239732504,
+      "wait_s": 15.995723456144333
+    },
+    {
+      "episode_id": "4366",
+      "success": 1,
+      "spl": 0.6665293710562114,
+      "first_alarm": null,
+      "total_s": 84.79052616283298,
+      "action_wait_s": 28.156764052808285,
+      "terminal_wait_s": 5.717533253133297,
+      "wait_s": 33.87429730594158
+    },
+    {
+      "episode_id": "4387",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 15,
+        "robot_frame": 22,
+        "in_flight_to": null,
+        "seconds": 7.433618456125259
+      },
+      "total_s": 39.323516212403774,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.5508966818451881,
+      "wait_s": 0.5508966818451881
+    },
+    {
+      "episode_id": "4488",
+      "success": 1,
+      "spl": 0.8794167017878827,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 7.289592646062374
+      },
+      "total_s": 37.39418702572584,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 1.0728413835167885,
+      "wait_s": 1.0728413835167885
+    },
+    {
+      "episode_id": "4635",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 97.27343745529652,
+      "action_wait_s": 26.0409667044878,
+      "terminal_wait_s": 11.598531860858202,
+      "wait_s": 37.639498565346
+    },
+    {
+      "episode_id": "5016",
+      "success": 1,
+      "spl": 0.9810963313657078,
+      "first_alarm": null,
+      "total_s": 21.95226890221238,
+      "action_wait_s": 1.3556367307901382,
+      "terminal_wait_s": 4.468778636306524,
+      "wait_s": 5.8244153670966625
+    },
+    {
+      "episode_id": "5404",
+      "success": 1,
+      "spl": 0.7707090907021003,
+      "first_alarm": null,
+      "total_s": 87.16586714237928,
+      "action_wait_s": 23.72616444900632,
+      "terminal_wait_s": 22.09275294840336,
+      "wait_s": 45.81891739740968
+    },
+    {
+      "episode_id": "5666",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.5691951029002666
+      },
+      "total_s": 27.35553853213787,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.8540796637535095,
+      "wait_s": 0.8540796637535095
+    },
+    {
+      "episode_id": "6505",
+      "success": 1,
+      "spl": 0.6157460816577186,
+      "first_alarm": null,
+      "total_s": 134.63508497178555,
+      "action_wait_s": 56.969733100384474,
+      "terminal_wait_s": 19.496748730540276,
+      "wait_s": 76.46648183092475
+    },
+    {
+      "episode_id": "6570",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 174.19745054841042,
+      "action_wait_s": 1.4179469905793667,
+      "terminal_wait_s": 3.8245264515280724,
+      "wait_s": 5.242473442107439
+    },
+    {
+      "episode_id": "6760",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 179.62658694386482,
+      "action_wait_s": 12.479882538318634,
+      "terminal_wait_s": 4.824230387806892,
+      "wait_s": 17.304112926125526
+    },
+    {
+      "episode_id": "6968",
+      "success": 1,
+      "spl": 0.9210146984013027,
+      "first_alarm": null,
+      "total_s": 102.47279899194837,
+      "action_wait_s": 19.61337284371257,
+      "terminal_wait_s": 7.916177451610565,
+      "wait_s": 27.529550295323133
+    },
+    {
+      "episode_id": "7282",
+      "success": 1,
+      "spl": 0.9511865736493855,
+      "first_alarm": null,
+      "total_s": 71.53950133174658,
+      "action_wait_s": 19.449090629816055,
+      "terminal_wait_s": 13.551093462854624,
+      "wait_s": 33.00018409267068
+    },
+    {
+      "episode_id": "7412",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 74.71687302365899,
+      "action_wait_s": 24.409197479486465,
+      "terminal_wait_s": 6.919559244066477,
+      "wait_s": 31.328756723552942
+    },
+    {
+      "episode_id": "7533",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 73.84904334321618,
+      "action_wait_s": 27.041316404938698,
+      "terminal_wait_s": 12.543452456593513,
+      "wait_s": 39.58476886153221
+    },
+    {
+      "episode_id": "7535",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 106,
+        "B": 132,
+        "robot_frame": 143,
+        "in_flight_to": null,
+        "seconds": 84.08291686698794
+      },
+      "total_s": 91.48490183055401,
+      "action_wait_s": 38.350540433079004,
+      "terminal_wait_s": 0.4922211766242981,
+      "wait_s": 38.8427616097033
+    },
+    {
+      "episode_id": "7748",
+      "success": 1,
+      "spl": 0.9822999900924586,
+      "first_alarm": null,
+      "total_s": 18.5150243639946,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.775754243135452,
+      "wait_s": 5.775754243135452
+    },
+    {
+      "episode_id": "7910",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 198.09340338036418,
+      "action_wait_s": 13.841308698058128,
+      "terminal_wait_s": 4.019450806081295,
+      "wait_s": 17.860759504139423
+    },
+    {
+      "episode_id": "8019",
+      "success": 1,
+      "spl": 0.9435240575366688,
+      "first_alarm": null,
+      "total_s": 85.24897231906652,
+      "action_wait_s": 19.552685149013996,
+      "terminal_wait_s": 10.413778692483902,
+      "wait_s": 29.966463841497898
+    },
+    {
+      "episode_id": "8212",
+      "success": 1,
+      "spl": 0.9270970880246843,
+      "first_alarm": {
+        "A": 179,
+        "B": 194,
+        "robot_frame": 194,
+        "in_flight_to": null,
+        "seconds": 89.88768303021789
+      },
+      "total_s": 90.02316289395094,
+      "action_wait_s": 20.91521529108286,
+      "terminal_wait_s": 1.3191711753606796,
+      "wait_s": 22.23438646644354
+    },
+    {
+      "episode_id": "8336",
+      "success": 1,
+      "spl": 0.8072323221683336,
+      "first_alarm": {
+        "A": 14,
+        "B": 24,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 14.89459378272295
+      },
+      "total_s": 74.65951177850366,
+      "action_wait_s": 1.4091260209679604,
+      "terminal_wait_s": 0.5926752835512161,
+      "wait_s": 2.0018013045191765
+    },
+    {
+      "episode_id": "8495",
+      "success": 1,
+      "spl": 0.8041154679330704,
+      "first_alarm": null,
+      "total_s": 15.133659567683935,
+      "action_wait_s": 1.2055304795503616,
+      "terminal_wait_s": 3.614426076412201,
+      "wait_s": 4.819956555962563
+    },
+    {
+      "episode_id": "8554",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 54.02740569785237,
+      "action_wait_s": 10.387622214853764,
+      "terminal_wait_s": 5.318733870983124,
+      "wait_s": 15.706356085836887
+    },
+    {
+      "episode_id": "8618",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 55.00779599323869,
+      "action_wait_s": 14.580106046050787,
+      "terminal_wait_s": 5.225472237914801,
+      "wait_s": 19.805578283965588
+    },
+    {
+      "episode_id": "8875",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 75,
+        "B": 82,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 37.13043976947665
+      },
+      "total_s": 107.51798176392913,
+      "action_wait_s": 8.092873249202967,
+      "terminal_wait_s": 0.6058786474168301,
+      "wait_s": 8.698751896619797
+    },
+    {
+      "episode_id": "8945",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 18.12489891797304,
+      "action_wait_s": 1.971674781292677,
+      "terminal_wait_s": 5.393653675913811,
+      "wait_s": 7.365328457206488
+    },
+    {
+      "episode_id": "9143",
+      "success": 1,
+      "spl": 0.9605440778718404,
+      "first_alarm": null,
+      "total_s": 101.42570224776864,
+      "action_wait_s": 31.159691222012043,
+      "terminal_wait_s": 8.349984463304281,
+      "wait_s": 39.509675685316324
+    },
+    {
+      "episode_id": "9212",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 203.64071175456047,
+      "action_wait_s": 106.92554135620594,
+      "terminal_wait_s": 9.121792305260897,
+      "wait_s": 116.04733366146684
+    },
+    {
+      "episode_id": "9486",
+      "success": 1,
+      "spl": 0.44664743079685126,
+      "first_alarm": null,
+      "total_s": 82.40566670522094,
+      "action_wait_s": 20.530282273888588,
+      "terminal_wait_s": 7.211541093885899,
+      "wait_s": 27.741823367774487
+    },
+    {
+      "episode_id": "9625",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 47,
+        "B": 58,
+        "robot_frame": 61,
+        "in_flight_to": null,
+        "seconds": 26.780054200440645
+      },
+      "total_s": 53.789426665753126,
+      "action_wait_s": 5.938010431826115,
+      "terminal_wait_s": 0.813543763011694,
+      "wait_s": 6.751554194837809
+    },
+    {
+      "episode_id": "9646",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 80,
+        "B": 90,
+        "robot_frame": 100,
+        "in_flight_to": null,
+        "seconds": 46.792404022067785
+      },
+      "total_s": 178.88701801374555,
+      "action_wait_s": 14.955591961741447,
+      "terminal_wait_s": 0.5077314339578152,
+      "wait_s": 15.463323395699263
+    },
+    {
+      "episode_id": "9684",
+      "success": 1,
+      "spl": 0.8308835467677672,
+      "first_alarm": null,
+      "total_s": 61.1257955878973,
+      "action_wait_s": 16.631375037133694,
+      "terminal_wait_s": 9.236840933561325,
+      "wait_s": 25.86821597069502
+    },
+    {
+      "episode_id": "9749",
+      "success": 1,
+      "spl": 0.9480966825640362,
+      "first_alarm": null,
+      "total_s": 48.04274156689644,
+      "action_wait_s": 13.216227784752846,
+      "terminal_wait_s": 5.338831879198551,
+      "wait_s": 18.555059663951397
+    },
+    {
+      "episode_id": "9847",
+      "success": 1,
+      "spl": 0.36195064035291763,
+      "first_alarm": null,
+      "total_s": 92.28177456185222,
+      "action_wait_s": 34.78517331555486,
+      "terminal_wait_s": 6.759119126945734,
+      "wait_s": 41.54429244250059
+    },
+    {
+      "episode_id": "10071",
+      "success": 1,
+      "spl": 0.8636042863688167,
+      "first_alarm": null,
+      "total_s": 80.50970588997006,
+      "action_wait_s": 27.757527850568295,
+      "terminal_wait_s": 14.148329190909863,
+      "wait_s": 41.90585704147816
+    },
+    {
+      "episode_id": "10462",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.060986507683992
+      },
+      "total_s": 66.17700380459428,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.5839355662465096,
+      "wait_s": 0.5839355662465096
+    },
+    {
+      "episode_id": "10510",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 73,
+        "B": 93,
+        "robot_frame": 93,
+        "in_flight_to": null,
+        "seconds": 41.19653416797519
+      },
+      "total_s": 41.291316863149405,
+      "action_wait_s": 11.413771640509367,
+      "terminal_wait_s": 1.392228677868843,
+      "wait_s": 12.80600031837821
+    },
+    {
+      "episode_id": "10765",
+      "success": 1,
+      "spl": 0.6807983570376951,
+      "first_alarm": null,
+      "total_s": 127.52688813954592,
+      "action_wait_s": 65.24716212972999,
+      "terminal_wait_s": 10.621186193078756,
+      "wait_s": 75.86834832280874
+    },
+    {
+      "episode_id": "10839",
+      "success": 1,
+      "spl": 0.9087279396107514,
+      "first_alarm": {
+        "A": 26,
+        "B": 32,
+        "robot_frame": 40,
+        "in_flight_to": null,
+        "seconds": 39.03136347234249
+      },
+      "total_s": 87.300785202533,
+      "action_wait_s": 25.1589761339128,
+      "terminal_wait_s": 0.32748420163989067,
+      "wait_s": 25.486460335552692
+    },
+    {
+      "episode_id": "10859",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.5968413166701794
+      },
+      "total_s": 45.6131444349885,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.633833073079586,
+      "wait_s": 0.633833073079586
+    },
+    {
+      "episode_id": "10897",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 100,
+        "B": 109,
+        "robot_frame": 109,
+        "in_flight_to": null,
+        "seconds": 59.08048238232732
+      },
+      "total_s": 59.252827268093824,
+      "action_wait_s": 21.17009073495865,
+      "terminal_wait_s": 1.3161593042314053,
+      "wait_s": 22.486250039190054
+    },
+    {
+      "episode_id": "2846",
+      "success": 1,
+      "spl": 0.960351542656042,
+      "first_alarm": null,
+      "total_s": 31.93508730828762,
+      "action_wait_s": 2.9594419598579407,
+      "terminal_wait_s": 2.8733224347233772,
+      "wait_s": 5.832764394581318
+    },
+    {
+      "episode_id": "2850",
+      "success": 1,
+      "spl": 0.9964227970682829,
+      "first_alarm": null,
+      "total_s": 34.21285252645612,
+      "action_wait_s": 2.074097130447626,
+      "terminal_wait_s": 7.577798068523407,
+      "wait_s": 9.651895198971033
+    },
+    {
+      "episode_id": "3859",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 45.323580484837294,
+      "action_wait_s": 11.30210117995739,
+      "terminal_wait_s": 7.712259862571955,
+      "wait_s": 19.014361042529345
+    },
+    {
+      "episode_id": "4159",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 20.788437757641077,
+      "action_wait_s": 2.606480535119772,
+      "terminal_wait_s": 4.917122423648834,
+      "wait_s": 7.523602958768606
+    },
+    {
+      "episode_id": "8405",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 6.750044219195843,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.3525340892374516,
+      "wait_s": 3.3525340892374516
+    },
+    {
+      "episode_id": "47",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 41.86548450216651,
+      "action_wait_s": 6.924927085638046,
+      "terminal_wait_s": 6.155026409775019,
+      "wait_s": 13.079953495413065
+    },
+    {
+      "episode_id": "170",
+      "success": 1,
+      "spl": 0.29014638761158856,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.6443087942898273
+      },
+      "total_s": 69.80356837809086,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6082624159753323,
+      "wait_s": 0.6082624159753323
+    },
+    {
+      "episode_id": "197",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 17.870540395379066,
+      "action_wait_s": 1.04869868978858,
+      "terminal_wait_s": 3.009797528386116,
+      "wait_s": 4.058496218174696
+    },
+    {
+      "episode_id": "690",
+      "success": 1,
+      "spl": 0.5224717247660132,
+      "first_alarm": {
+        "A": 0,
+        "B": 17,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 8.078692961484194
+      },
+      "total_s": 39.73907370492816,
+      "action_wait_s": 0.37988726794719696,
+      "terminal_wait_s": 0.9852791987359524,
+      "wait_s": 1.3651664666831493
+    },
+    {
+      "episode_id": "722",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.5440481938421726
+      },
+      "total_s": 16.050779312849045,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.4137646071612835,
+      "wait_s": 0.4137646071612835
+    },
+    {
+      "episode_id": "1826",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 55.55479796230793,
+      "action_wait_s": 12.971603486686945,
+      "terminal_wait_s": 4.971074044704437,
+      "wait_s": 17.942677531391382
+    },
+    {
+      "episode_id": "1837",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 18.200430803000927,
+      "action_wait_s": 1.7512430474162102,
+      "terminal_wait_s": 6.4394654259085655,
+      "wait_s": 8.190708473324776
+    },
+    {
+      "episode_id": "1883",
+      "success": 1,
+      "spl": 0.9995999003772306,
+      "first_alarm": null,
+      "total_s": 38.999933037906885,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 6.6822732128202915,
+      "wait_s": 6.6822732128202915
+    },
+    {
+      "episode_id": "3052",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 18,
+        "B": 53,
+        "robot_frame": 57,
+        "in_flight_to": null,
+        "seconds": 23.687988821417093
+      },
+      "total_s": 68.02703385427594,
+      "action_wait_s": 2.766306761652231,
+      "terminal_wait_s": 0.31575296074151993,
+      "wait_s": 3.082059722393751
+    },
+    {
+      "episode_id": "3053",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 122.12382981181145,
+      "action_wait_s": 1.9275833442807198,
+      "terminal_wait_s": 1.5346177332103252,
+      "wait_s": 3.462201077491045
+    },
+    {
+      "episode_id": "3054",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 10,
+        "B": 36,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 23.89142219349742
+      },
+      "total_s": 63.411469884216785,
+      "action_wait_s": 7.331807803362608,
+      "terminal_wait_s": 0.8033323772251606,
+      "wait_s": 8.135140180587769
+    },
+    {
+      "episode_id": "3194",
+      "success": 1,
+      "spl": 0.8959554487081681,
+      "first_alarm": null,
+      "total_s": 32.2788706086576,
+      "action_wait_s": 5.860986206680536,
+      "terminal_wait_s": 4.395139377564192,
+      "wait_s": 10.256125584244728
+    },
+    {
+      "episode_id": "3632",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 35,
+        "robot_frame": 40,
+        "in_flight_to": null,
+        "seconds": 14.302893932908773
+      },
+      "total_s": 22.670249477028847,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.7785975784063339,
+      "wait_s": 0.7785975784063339
+    },
+    {
+      "episode_id": "3695",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 29.29095132648945,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 7.106591548770666,
+      "wait_s": 7.106591548770666
+    },
+    {
+      "episode_id": "3803",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 192.05467860400677,
+      "action_wait_s": 16.69726337492466,
+      "terminal_wait_s": 5.312864679843187,
+      "wait_s": 22.010128054767847
+    },
+    {
+      "episode_id": "3874",
+      "success": 1,
+      "spl": 0.3603191766941207,
+      "first_alarm": null,
+      "total_s": 36.73413071408868,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 9.73930510878563,
+      "wait_s": 9.73930510878563
+    },
+    {
+      "episode_id": "3876",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 27.098273005336523,
+      "action_wait_s": 3.3024067766964436,
+      "terminal_wait_s": 6.221113093197346,
+      "wait_s": 9.52351986989379
+    },
+    {
+      "episode_id": "4124",
+      "success": 1,
+      "spl": 0.23950295677641967,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.204148169606924
+      },
+      "total_s": 77.54390586912632,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.7969041131436825,
+      "wait_s": 0.7969041131436825
+    },
+    {
+      "episode_id": "4225",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 27.27142759039998,
+      "action_wait_s": 1.9313375987112522,
+      "terminal_wait_s": 4.888991102576256,
+      "wait_s": 6.820328701287508
+    },
+    {
+      "episode_id": "4312",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 98,
+        "B": 102,
+        "robot_frame": 112,
+        "in_flight_to": null,
+        "seconds": 59.512931168079376
+      },
+      "total_s": 61.16414777934551,
+      "action_wait_s": 15.922561440616846,
+      "terminal_wait_s": 0.5046334378421307,
+      "wait_s": 16.427194878458977
+    },
+    {
+      "episode_id": "4437",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 12.511125344783068,
+      "action_wait_s": 1.7043629698455334,
+      "terminal_wait_s": 3.310509294271469,
+      "wait_s": 5.0148722641170025
+    },
+    {
+      "episode_id": "4685",
+      "success": 1,
+      "spl": 0.3473915127809188,
+      "first_alarm": {
+        "A": 98,
+        "B": 114,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 56.43255488201976
+      },
+      "total_s": 148.92960942536592,
+      "action_wait_s": 8.859822452068329,
+      "terminal_wait_s": 0.6174638904631138,
+      "wait_s": 9.477286342531443
+    },
+    {
+      "episode_id": "4779",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 44,
+        "robot_frame": 44,
+        "in_flight_to": null,
+        "seconds": 15.086578331887722
+      },
+      "total_s": 15.169185943901539,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 1.5845795795321465,
+      "wait_s": 1.5845795795321465
+    },
+    {
+      "episode_id": "4802",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 191.19040850549936,
+      "action_wait_s": 8.493341937661171,
+      "terminal_wait_s": 4.564908377826214,
+      "wait_s": 13.058250315487385
+    },
+    {
+      "episode_id": "5473",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 34.403602212667465,
+      "action_wait_s": 0.5278573557734489,
+      "terminal_wait_s": 10.109290700405836,
+      "wait_s": 10.637148056179285
+    },
+    {
+      "episode_id": "5763",
+      "success": 1,
+      "spl": 0.9161464466556363,
+      "first_alarm": null,
+      "total_s": 31.15848884359002,
+      "action_wait_s": 1.3873413875699043,
+      "terminal_wait_s": 4.629737336188555,
+      "wait_s": 6.017078723758459
+    },
+    {
+      "episode_id": "6229",
+      "success": 1,
+      "spl": 0.8844942968483882,
+      "first_alarm": {
+        "A": 0,
+        "B": 6,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.554247248917818
+      },
+      "total_s": 36.94960354268551,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6063749901950359,
+      "wait_s": 0.6063749901950359
+    },
+    {
+      "episode_id": "6237",
+      "success": 1,
+      "spl": 0.9140614039563486,
+      "first_alarm": null,
+      "total_s": 43.28610300272703,
+      "action_wait_s": 0.17129025980830193,
+      "terminal_wait_s": 5.251756273210049,
+      "wait_s": 5.423046533018351
+    },
+    {
+      "episode_id": "6490",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 192.67959482595325,
+      "action_wait_s": 11.97117730602622,
+      "terminal_wait_s": 6.151156082749367,
+      "wait_s": 18.122333388775587
+    },
+    {
+      "episode_id": "7146",
+      "success": 1,
+      "spl": 0.3170411418286721,
+      "first_alarm": null,
+      "total_s": 44.58691216260195,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 9.952773597091436,
+      "wait_s": 9.952773597091436
+    },
+    {
+      "episode_id": "7281",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 9.049554444849491,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.133046790957451,
+      "wait_s": 5.133046790957451
+    },
+    {
+      "episode_id": "7723",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 100.8505653180182,
+      "action_wait_s": 25.408722650259733,
+      "terminal_wait_s": 9.376706443727016,
+      "wait_s": 34.78542909398675
+    },
+    {
+      "episode_id": "8009",
+      "success": 1,
+      "spl": 0.41927701358008507,
+      "first_alarm": null,
+      "total_s": 24.6457060277462,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 6.507517423480749,
+      "wait_s": 6.507517423480749
+    },
+    {
+      "episode_id": "8596",
+      "success": 1,
+      "spl": 0.110133961719368,
+      "first_alarm": null,
+      "total_s": 38.546533927321434,
+      "action_wait_s": 1.9139789380133152,
+      "terminal_wait_s": 5.944205868989229,
+      "wait_s": 7.858184807002544
+    },
+    {
+      "episode_id": "8759",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 17,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 8.547641217708588
+      },
+      "total_s": 18.801851846277714,
+      "action_wait_s": 0.16891949251294136,
+      "terminal_wait_s": 0.5044357366859913,
+      "wait_s": 0.6733552291989326
+    },
+    {
+      "episode_id": "10363",
+      "success": 1,
+      "spl": 0.6240749884071315,
+      "first_alarm": null,
+      "total_s": 22.1241312623024,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 1.708694614470005,
+      "wait_s": 1.708694614470005
+    },
+    {
+      "episode_id": "10627",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 29,
+        "B": 83,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 33.81134981662035
+      },
+      "total_s": 176.60468263179064,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.4494710601866245,
+      "wait_s": 0.4494710601866245
+    },
+    {
+      "episode_id": "10847",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 24.585582230240107,
+      "action_wait_s": 6.731658939272165,
+      "terminal_wait_s": 4.731493402272463,
+      "wait_s": 11.463152341544628
+    },
+    {
+      "episode_id": "58",
+      "success": 1,
+      "spl": 0.8510139501628438,
+      "first_alarm": null,
+      "total_s": 66.1491130888462,
+      "action_wait_s": 18.403038635849953,
+      "terminal_wait_s": 23.72590196877718,
+      "wait_s": 42.12894060462713
+    },
+    {
+      "episode_id": "230",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 10.621313288807869,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.294414758682251,
+      "wait_s": 3.294414758682251
+    },
+    {
+      "episode_id": "414",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 59,
+        "B": 124,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 57.12756821513176
+      },
+      "total_s": 57.31623537838459,
+      "action_wait_s": 6.836604371666908,
+      "terminal_wait_s": 1.5084861330688,
+      "wait_s": 8.345090504735708
+    },
+    {
+      "episode_id": "601",
+      "success": 1,
+      "spl": 0.9885530174111744,
+      "first_alarm": null,
+      "total_s": 36.193334233015776,
+      "action_wait_s": 1.5095798075199127,
+      "terminal_wait_s": 6.394753843545914,
+      "wait_s": 7.904333651065826
+    },
+    {
+      "episode_id": "829",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 31.85479925572872,
+      "action_wait_s": 3.2721179239451885,
+      "terminal_wait_s": 3.9775690361857414,
+      "wait_s": 7.24968696013093
+    },
+    {
+      "episode_id": "862",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 31.7011571675539,
+      "action_wait_s": 2.6376852467656136,
+      "terminal_wait_s": 3.5555240884423256,
+      "wait_s": 6.193209335207939
+    },
+    {
+      "episode_id": "863",
+      "success": 1,
+      "spl": 0.8993848160086876,
+      "first_alarm": null,
+      "total_s": 50.75848773866892,
+      "action_wait_s": 17.077029839158058,
+      "terminal_wait_s": 8.037578739225864,
+      "wait_s": 25.114608578383923
+    },
+    {
+      "episode_id": "1008",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 16.855830501765013,
+      "action_wait_s": 1.6566241271793842,
+      "terminal_wait_s": 8.040578037500381,
+      "wait_s": 9.697202164679766
+    },
+    {
+      "episode_id": "1199",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 38,
+        "B": 83,
+        "robot_frame": 83,
+        "in_flight_to": null,
+        "seconds": 39.044812221080065
+      },
+      "total_s": 39.94964453205466,
+      "action_wait_s": 10.06404771283269,
+      "terminal_wait_s": 1.585689190775156,
+      "wait_s": 11.649736903607845
+    },
+    {
+      "episode_id": "1415",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 18.737213596701622,
+      "action_wait_s": 0.9987257905304432,
+      "terminal_wait_s": 4.446390882134438,
+      "wait_s": 5.445116672664881
+    },
+    {
+      "episode_id": "1615",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 41,
+        "B": 44,
+        "robot_frame": 51,
+        "in_flight_to": null,
+        "seconds": 44.90150059759617
+      },
+      "total_s": 88.8548660390079,
+      "action_wait_s": 3.3932591676712036,
+      "terminal_wait_s": 0.48974644765257835,
+      "wait_s": 3.883005615323782
+    },
+    {
+      "episode_id": "2242",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 4,
+        "B": 27,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 25.901943862438202
+      },
+      "total_s": 50.18997751176357,
+      "action_wait_s": 10.399830177426338,
+      "terminal_wait_s": 0.8029760271310806,
+      "wait_s": 11.202806204557419
+    },
+    {
+      "episode_id": "2243",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 68.39462935552001,
+      "action_wait_s": 18.310279097408056,
+      "terminal_wait_s": 7.183008901774883,
+      "wait_s": 25.49328799918294
+    },
+    {
+      "episode_id": "2395",
+      "success": 1,
+      "spl": 0.8505326587762626,
+      "first_alarm": null,
+      "total_s": 19.79622831195593,
+      "action_wait_s": 0.9298379942774773,
+      "terminal_wait_s": 4.635516706854105,
+      "wait_s": 5.565354701131582
+    },
+    {
+      "episode_id": "2400",
+      "success": 1,
+      "spl": 0.8130402231302455,
+      "first_alarm": null,
+      "total_s": 27.34765612706542,
+      "action_wait_s": 4.747626326978207,
+      "terminal_wait_s": 10.021795272827148,
+      "wait_s": 14.769421599805355
+    },
+    {
+      "episode_id": "2539",
+      "success": 1,
+      "spl": 0.9444783418718232,
+      "first_alarm": null,
+      "total_s": 93.84500358626246,
+      "action_wait_s": 23.28591362014413,
+      "terminal_wait_s": 11.680443949997425,
+      "wait_s": 34.966357570141554
+    },
+    {
+      "episode_id": "2618",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 217.37616989016533,
+      "action_wait_s": 90.28488624468446,
+      "terminal_wait_s": 11.142780248075724,
+      "wait_s": 101.42766649276018
+    },
+    {
+      "episode_id": "2752",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 95.8163978420198,
+      "action_wait_s": 40.63226015865803,
+      "terminal_wait_s": 16.409298826009035,
+      "wait_s": 57.04155898466706
+    },
+    {
+      "episode_id": "2977",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 22.15204916149378,
+      "action_wait_s": 1.4293948151171207,
+      "terminal_wait_s": 4.739464275538921,
+      "wait_s": 6.168859090656042
+    },
+    {
+      "episode_id": "3282",
+      "success": 1,
+      "spl": 0.7516716133201313,
+      "first_alarm": null,
+      "total_s": 19.040498338639736,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.935767471790314,
+      "wait_s": 4.935767471790314
+    },
+    {
+      "episode_id": "3475",
+      "success": 1,
+      "spl": 0.9458041417197502,
+      "first_alarm": null,
+      "total_s": 52.727894589304924,
+      "action_wait_s": 5.998815361410379,
+      "terminal_wait_s": 12.157056983560324,
+      "wait_s": 18.155872344970703
+    },
+    {
+      "episode_id": "3514",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 10.710946027189493,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.089902814477682,
+      "wait_s": 5.089902814477682
+    },
+    {
+      "episode_id": "3532",
+      "success": 1,
+      "spl": 0.6925423242415328,
+      "first_alarm": null,
+      "total_s": 40.12980295717716,
+      "action_wait_s": 7.011993490159512,
+      "terminal_wait_s": 9.27072249725461,
+      "wait_s": 16.28271598741412
+    },
+    {
+      "episode_id": "4649",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 47.725743029266596,
+      "action_wait_s": 8.159417051821947,
+      "terminal_wait_s": 3.8281798847019672,
+      "wait_s": 11.987596936523914
+    },
+    {
+      "episode_id": "5159",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 33.16197403520346,
+      "action_wait_s": 0.7119515016674995,
+      "terminal_wait_s": 6.126773878931999,
+      "wait_s": 6.838725380599499
+    },
+    {
+      "episode_id": "5495",
+      "success": 1,
+      "spl": 0.902147536918742,
+      "first_alarm": null,
+      "total_s": 27.99882759898901,
+      "action_wait_s": 2.925469968467951,
+      "terminal_wait_s": 5.388483095914125,
+      "wait_s": 8.313953064382076
+    },
+    {
+      "episode_id": "5499",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 23,
+        "B": 49,
+        "robot_frame": 49,
+        "in_flight_to": null,
+        "seconds": 22.642966873943806
+      },
+      "total_s": 22.737577334046364,
+      "action_wait_s": 5.697650413960218,
+      "terminal_wait_s": 1.2582141160964966,
+      "wait_s": 6.955864530056715
+    },
+    {
+      "episode_id": "5599",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 118.20155989006162,
+      "action_wait_s": 31.290036469697952,
+      "terminal_wait_s": 6.724517699331045,
+      "wait_s": 38.014554169029
+    },
+    {
+      "episode_id": "5603",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 107,
+        "B": 125,
+        "robot_frame": 131,
+        "in_flight_to": null,
+        "seconds": 56.41797845438123
+      },
+      "total_s": 62.29061871394515,
+      "action_wait_s": 10.728852953761816,
+      "terminal_wait_s": 0.5947637222707272,
+      "wait_s": 11.323616676032543
+    },
+    {
+      "episode_id": "6133",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 180,
+        "B": 251,
+        "robot_frame": 256,
+        "in_flight_to": null,
+        "seconds": 102.70212410390377
+      },
+      "total_s": 181.091635864228,
+      "action_wait_s": 21.125199999660254,
+      "terminal_wait_s": 0.9061912000179291,
+      "wait_s": 22.031391199678183
+    },
+    {
+      "episode_id": "6316",
+      "success": 1,
+      "spl": 0.971316077509016,
+      "first_alarm": null,
+      "total_s": 60.9887663833797,
+      "action_wait_s": 10.053429625928402,
+      "terminal_wait_s": 10.098592050373554,
+      "wait_s": 20.152021676301956
+    },
+    {
+      "episode_id": "6438",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 101,
+        "B": 131,
+        "robot_frame": 131,
+        "in_flight_to": null,
+        "seconds": 55.68027978017926
+      },
+      "total_s": 55.819141674786806,
+      "action_wait_s": 15.182679366320372,
+      "terminal_wait_s": 1.607979990541935,
+      "wait_s": 16.790659356862307
+    },
+    {
+      "episode_id": "6573",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 6,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.286068234592676
+      },
+      "total_s": 15.514045249670744,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.30336927995085716,
+      "wait_s": 0.30336927995085716
+    },
+    {
+      "episode_id": "6831",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 51.407924830913544,
+      "action_wait_s": 14.73928363993764,
+      "terminal_wait_s": 5.064415730535984,
+      "wait_s": 19.803699370473623
+    },
+    {
+      "episode_id": "7447",
+      "success": 1,
+      "spl": 0.28495150861307145,
+      "first_alarm": {
+        "A": 26,
+        "B": 35,
+        "robot_frame": 40,
+        "in_flight_to": null,
+        "seconds": 15.737751610577106
+      },
+      "total_s": 40.686823915690184,
+      "action_wait_s": 3.21833610907197,
+      "terminal_wait_s": 0.5462305657565594,
+      "wait_s": 3.7645666748285294
+    },
+    {
+      "episode_id": "7627",
+      "success": 1,
+      "spl": 0.7389120504646413,
+      "first_alarm": null,
+      "total_s": 21.578247524797916,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.337816700339317,
+      "wait_s": 5.337816700339317
+    },
+    {
+      "episode_id": "7632",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 11.462646894156933,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.8509038016200066,
+      "wait_s": 3.8509038016200066
+    },
+    {
+      "episode_id": "7708",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 6,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.1016552075743675
+      },
+      "total_s": 158.88756939023733,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.9140002205967903,
+      "wait_s": 0.9140002205967903
+    },
+    {
+      "episode_id": "7754",
+      "success": 1,
+      "spl": 0.9534876455798148,
+      "first_alarm": null,
+      "total_s": 35.0778633877635,
+      "action_wait_s": 8.50839988514781,
+      "terminal_wait_s": 6.126645416021347,
+      "wait_s": 14.635045301169157
+    },
+    {
+      "episode_id": "8246",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 42.74965401366353,
+      "action_wait_s": 12.862133465707302,
+      "terminal_wait_s": 9.272395081818104,
+      "wait_s": 22.134528547525406
+    },
+    {
+      "episode_id": "8807",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 53,
+        "B": 102,
+        "robot_frame": 102,
+        "in_flight_to": null,
+        "seconds": 41.258369997143745
+      },
+      "total_s": 41.38396476581693,
+      "action_wait_s": 7.268180508166552,
+      "terminal_wait_s": 1.7123679928481579,
+      "wait_s": 8.98054850101471
+    },
+    {
+      "episode_id": "8846",
+      "success": 1,
+      "spl": 0.964927199151351,
+      "first_alarm": null,
+      "total_s": 80.56756051257253,
+      "action_wait_s": 26.334793601185083,
+      "terminal_wait_s": 7.415231727063656,
+      "wait_s": 33.75002532824874
+    },
+    {
+      "episode_id": "8857",
+      "success": 1,
+      "spl": 0.8529538255881015,
+      "first_alarm": null,
+      "total_s": 65.18873646855354,
+      "action_wait_s": 13.780617769807577,
+      "terminal_wait_s": 7.129655994474888,
+      "wait_s": 20.910273764282465
+    },
+    {
+      "episode_id": "9457",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 68.99359937757254,
+      "action_wait_s": 29.592005729675293,
+      "terminal_wait_s": 5.5626140758395195,
+      "wait_s": 35.15461980551481
+    },
+    {
+      "episode_id": "9459",
+      "success": 1,
+      "spl": 0.7292140423255505,
+      "first_alarm": null,
+      "total_s": 86.83324256166816,
+      "action_wait_s": 31.78397236019373,
+      "terminal_wait_s": 14.678487915545702,
+      "wait_s": 46.46246027573943
+    },
+    {
+      "episode_id": "9525",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 21.779510214924812,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.801101215183735,
+      "wait_s": 4.801101215183735
+    },
+    {
+      "episode_id": "9543",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 65,
+        "B": 78,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 42.47958889231086
+      },
+      "total_s": 46.40099984779954,
+      "action_wait_s": 15.514462292194366,
+      "terminal_wait_s": 0.7662056162953377,
+      "wait_s": 16.280667908489704
+    },
+    {
+      "episode_id": "9554",
+      "success": 1,
+      "spl": 0.32975377578182796,
+      "first_alarm": {
+        "A": 17,
+        "B": 22,
+        "robot_frame": 28,
+        "in_flight_to": null,
+        "seconds": 11.81585755571723
+      },
+      "total_s": 99.9933114759624,
+      "action_wait_s": 3.215966187417507,
+      "terminal_wait_s": 0.4807349443435669,
+      "wait_s": 3.696701131761074
+    },
+    {
+      "episode_id": "9620",
+      "success": 1,
+      "spl": 0.9852118731654943,
+      "first_alarm": null,
+      "total_s": 51.06039446592331,
+      "action_wait_s": 6.187764573842287,
+      "terminal_wait_s": 7.464380659162998,
+      "wait_s": 13.652145233005285
+    },
+    {
+      "episode_id": "9837",
+      "success": 1,
+      "spl": 0.9373206493417592,
+      "first_alarm": {
+        "A": 30,
+        "B": 34,
+        "robot_frame": 34,
+        "in_flight_to": null,
+        "seconds": 30.25162786245346
+      },
+      "total_s": 30.36880548298359,
+      "action_wait_s": 1.8739788830280304,
+      "terminal_wait_s": 4.496099054813385,
+      "wait_s": 6.370077937841415
+    },
+    {
+      "episode_id": "9842",
+      "success": 1,
+      "spl": 0.6512226342705096,
+      "first_alarm": {
+        "A": 30,
+        "B": 47,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 22.241689663380384
+      },
+      "total_s": 22.433176197111607,
+      "action_wait_s": 3.423318948596716,
+      "terminal_wait_s": 1.5548557303845882,
+      "wait_s": 4.978174678981304
+    },
+    {
+      "episode_id": "10269",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 26.23930825665593,
+      "action_wait_s": 1.8384670242667198,
+      "terminal_wait_s": 6.004198122769594,
+      "wait_s": 7.842665147036314
+    },
+    {
+      "episode_id": "10589",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 46,
+        "B": 65,
+        "robot_frame": 71,
+        "in_flight_to": null,
+        "seconds": 27.700422797352076
+      },
+      "total_s": 61.940397173166275,
+      "action_wait_s": 4.292969785630703,
+      "terminal_wait_s": 0.39599955826997757,
+      "wait_s": 4.6889693439006805
+    },
+    {
+      "episode_id": "10606",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 41.06207324191928,
+      "action_wait_s": 5.073467504233122,
+      "terminal_wait_s": 7.509544171392918,
+      "wait_s": 12.58301167562604
+    },
+    {
+      "episode_id": "10726",
+      "success": 1,
+      "spl": 0.9683975299850147,
+      "first_alarm": null,
+      "total_s": 45.71428735181689,
+      "action_wait_s": 5.2498113587498665,
+      "terminal_wait_s": 6.865461308509111,
+      "wait_s": 12.115272667258978
+    },
+    {
+      "episode_id": "10736",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 42.59904112666845,
+      "action_wait_s": 2.087999355047941,
+      "terminal_wait_s": 5.7290254682302475,
+      "wait_s": 7.817024823278189
+    },
+    {
+      "episode_id": "10789",
+      "success": 1,
+      "spl": 0.5873720655616228,
+      "first_alarm": null,
+      "total_s": 49.3507278598845,
+      "action_wait_s": 15.68610768392682,
+      "terminal_wait_s": 5.905404973775148,
+      "wait_s": 21.59151265770197
+    },
+    {
+      "episode_id": "10878",
+      "success": 1,
+      "spl": 0.7567844595515406,
+      "first_alarm": null,
+      "total_s": 61.07736396417022,
+      "action_wait_s": 14.981383621692657,
+      "terminal_wait_s": 9.522716131061316,
+      "wait_s": 24.504099752753973
+    },
+    {
+      "episode_id": "491",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.2864289954304695
+      },
+      "total_s": 22.237362127751112,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6788416840136051,
+      "wait_s": 0.6788416840136051
+    },
+    {
+      "episode_id": "526",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 3,
+        "B": 6,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.994181897491217
+      },
+      "total_s": 31.623743545264006,
+      "action_wait_s": 0.8478186689317226,
+      "terminal_wait_s": 0.31910308822989464,
+      "wait_s": 1.1669217571616173
+    },
+    {
+      "episode_id": "668",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 45.08592885732651,
+      "action_wait_s": 12.87830001488328,
+      "terminal_wait_s": 6.697139743715525,
+      "wait_s": 19.575439758598804
+    },
+    {
+      "episode_id": "874",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 50,
+        "B": 63,
+        "robot_frame": 71,
+        "in_flight_to": null,
+        "seconds": 36.07593607157469
+      },
+      "total_s": 39.33566950634122,
+      "action_wait_s": 12.96687712147832,
+      "terminal_wait_s": 0.5895740576088428,
+      "wait_s": 13.556451179087162
+    },
+    {
+      "episode_id": "875",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 37.75369341298938,
+      "action_wait_s": 3.295872990041971,
+      "terminal_wait_s": 8.169761266559362,
+      "wait_s": 11.465634256601334
+    },
+    {
+      "episode_id": "876",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 57,
+        "B": 80,
+        "robot_frame": 80,
+        "in_flight_to": null,
+        "seconds": 40.71058850735426
+      },
+      "total_s": 40.799030903726816,
+      "action_wait_s": 6.179473768919706,
+      "terminal_wait_s": 1.5293535441160202,
+      "wait_s": 7.7088273130357265
+    },
+    {
+      "episode_id": "967",
+      "success": 1,
+      "spl": 0.9450202300859223,
+      "first_alarm": null,
+      "total_s": 27.231966238468885,
+      "action_wait_s": 8.092876259237528,
+      "terminal_wait_s": 5.198165614157915,
+      "wait_s": 13.291041873395443
+    },
+    {
+      "episode_id": "1077",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 12.409069940447807,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 7.610650721937418,
+      "wait_s": 7.610650721937418
+    },
+    {
+      "episode_id": "1504",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 14,
+        "in_flight_to": null,
+        "seconds": 5.302660197019577
+      },
+      "total_s": 26.802005868405104,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.7748401500284672,
+      "wait_s": 0.7748401500284672
+    },
+    {
+      "episode_id": "1953",
+      "success": 1,
+      "spl": 0.4109496301447903,
+      "first_alarm": null,
+      "total_s": 19.973269447684288,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.409045409411192,
+      "wait_s": 4.409045409411192
+    },
+    {
+      "episode_id": "2169",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 13.712514970451593,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.050489377230406,
+      "wait_s": 3.050489377230406
+    },
+    {
+      "episode_id": "2210",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 34.846754249185324,
+      "action_wait_s": 5.880800403654575,
+      "terminal_wait_s": 8.703852497041225,
+      "wait_s": 14.5846529006958
+    },
+    {
+      "episode_id": "2512",
+      "success": 1,
+      "spl": 0.8107157316323051,
+      "first_alarm": null,
+      "total_s": 17.91411215811968,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.404533587396145,
+      "wait_s": 4.404533587396145
+    },
+    {
+      "episode_id": "2589",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 30,
+        "B": 37,
+        "robot_frame": 37,
+        "in_flight_to": null,
+        "seconds": 21.247738867998123
+      },
+      "total_s": 22.585751846432686,
+      "action_wait_s": 4.295378182083368,
+      "terminal_wait_s": 5.020971745252609,
+      "wait_s": 9.316349927335978
+    },
+    {
+      "episode_id": "2913",
+      "success": 1,
+      "spl": 0.8337455401645971,
+      "first_alarm": null,
+      "total_s": 13.212211076170206,
+      "action_wait_s": 0.2863629199564457,
+      "terminal_wait_s": 3.0388446003198624,
+      "wait_s": 3.325207520276308
+    },
+    {
+      "episode_id": "2929",
+      "success": 1,
+      "spl": 0.9114136081524541,
+      "first_alarm": null,
+      "total_s": 48.8615362085402,
+      "action_wait_s": 7.240780331194401,
+      "terminal_wait_s": 8.66633816063404,
+      "wait_s": 15.907118491828442
+    },
+    {
+      "episode_id": "3001",
+      "success": 1,
+      "spl": 0.8351505522214168,
+      "first_alarm": null,
+      "total_s": 44.088995575904846,
+      "action_wait_s": 10.284780822694302,
+      "terminal_wait_s": 10.6399484872818,
+      "wait_s": 20.9247293099761
+    },
+    {
+      "episode_id": "3144",
+      "success": 1,
+      "spl": 0.8948443169471291,
+      "first_alarm": null,
+      "total_s": 53.24406090006232,
+      "action_wait_s": 16.211081616580486,
+      "terminal_wait_s": 10.20695973560214,
+      "wait_s": 26.418041352182627
+    },
+    {
+      "episode_id": "3439",
+      "success": 1,
+      "spl": 0.8784863819268632,
+      "first_alarm": null,
+      "total_s": 41.53878663107753,
+      "action_wait_s": 9.821103483438492,
+      "terminal_wait_s": 9.75963880494237,
+      "wait_s": 19.58074228838086
+    },
+    {
+      "episode_id": "3456",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 39.575820192694664,
+      "action_wait_s": 13.439230125397444,
+      "terminal_wait_s": 5.575391545891762,
+      "wait_s": 19.014621671289206
+    },
+    {
+      "episode_id": "3791",
+      "success": 1,
+      "spl": 0.7449672387482658,
+      "first_alarm": null,
+      "total_s": 12.782129377126694,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.1414776630699635,
+      "wait_s": 3.1414776630699635
+    },
+    {
+      "episode_id": "3895",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 191.79400027170777,
+      "action_wait_s": 18.787760760635138,
+      "terminal_wait_s": 6.026449881494045,
+      "wait_s": 24.814210642129183
+    },
+    {
+      "episode_id": "4086",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 16.64628778398037,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.1104799173772335,
+      "wait_s": 4.1104799173772335
+    },
+    {
+      "episode_id": "4574",
+      "success": 1,
+      "spl": 0.8582929239341621,
+      "first_alarm": null,
+      "total_s": 69.61728528514504,
+      "action_wait_s": 12.70282593369484,
+      "terminal_wait_s": 13.997963286936283,
+      "wait_s": 26.700789220631123
+    },
+    {
+      "episode_id": "4575",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 102.51324651017785,
+      "action_wait_s": 41.92239412292838,
+      "terminal_wait_s": 14.952552147209644,
+      "wait_s": 56.874946270138025
+    },
+    {
+      "episode_id": "5072",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 55.88408378511667,
+      "action_wait_s": 18.99104192107916,
+      "terminal_wait_s": 8.438889872282743,
+      "wait_s": 27.429931793361902
+    },
+    {
+      "episode_id": "5394",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 20.599090941250324,
+      "action_wait_s": 2.021766170859337,
+      "terminal_wait_s": 4.563920143991709,
+      "wait_s": 6.585686314851046
+    },
+    {
+      "episode_id": "5566",
+      "success": 1,
+      "spl": 0.6491127375042162,
+      "first_alarm": null,
+      "total_s": 29.76669390499592,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 12.602937750518322,
+      "wait_s": 12.602937750518322
+    },
+    {
+      "episode_id": "5950",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 23,
+        "robot_frame": 28,
+        "in_flight_to": null,
+        "seconds": 8.755218170583248
+      },
+      "total_s": 65.51612742245197,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.478688046336174,
+      "wait_s": 0.478688046336174
+    },
+    {
+      "episode_id": "6362",
+      "success": 1,
+      "spl": 0.8355319824761488,
+      "first_alarm": null,
+      "total_s": 85.7258015461266,
+      "action_wait_s": 12.726076785475016,
+      "terminal_wait_s": 6.045274838805199,
+      "wait_s": 18.771351624280214
+    },
+    {
+      "episode_id": "6363",
+      "success": 1,
+      "spl": 0.9758449743643981,
+      "first_alarm": null,
+      "total_s": 111.19459237903357,
+      "action_wait_s": 34.72083279117942,
+      "terminal_wait_s": 27.402737360447645,
+      "wait_s": 62.123570151627064
+    },
+    {
+      "episode_id": "6446",
+      "success": 1,
+      "spl": 0.9160299590297203,
+      "first_alarm": null,
+      "total_s": 49.176992908120155,
+      "action_wait_s": 7.023187190294266,
+      "terminal_wait_s": 5.718351177871227,
+      "wait_s": 12.741538368165493
+    },
+    {
+      "episode_id": "6707",
+      "success": 1,
+      "spl": 0.9367105151394896,
+      "first_alarm": null,
+      "total_s": 33.348214622586966,
+      "action_wait_s": 5.335832707583904,
+      "terminal_wait_s": 6.22052589058876,
+      "wait_s": 11.556358598172665
+    },
+    {
+      "episode_id": "6995",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 46.02155112102628,
+      "action_wait_s": 5.63893599063158,
+      "terminal_wait_s": 4.601072311401367,
+      "wait_s": 10.240008302032948
+    },
+    {
+      "episode_id": "6996",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 164.7074655070901,
+      "action_wait_s": 6.834115315228701,
+      "terminal_wait_s": 6.217662557959557,
+      "wait_s": 13.051777873188257
+    },
+    {
+      "episode_id": "7269",
+      "success": 1,
+      "spl": 0.9403062729370184,
+      "first_alarm": null,
+      "total_s": 33.14603842794895,
+      "action_wait_s": 4.455504525452852,
+      "terminal_wait_s": 4.176400847733021,
+      "wait_s": 8.631905373185873
+    },
+    {
+      "episode_id": "7324",
+      "success": 1,
+      "spl": 0.6466492952315872,
+      "first_alarm": null,
+      "total_s": 14.86170008033514,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 7.530515294522047,
+      "wait_s": 7.530515294522047
+    },
+    {
+      "episode_id": "7381",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 44.55141124129295,
+      "action_wait_s": 12.04219176992774,
+      "terminal_wait_s": 7.27834128215909,
+      "wait_s": 19.32053305208683
+    },
+    {
+      "episode_id": "7461",
+      "success": 1,
+      "spl": 0.72080254678619,
+      "first_alarm": {
+        "A": 39,
+        "B": 59,
+        "robot_frame": 64,
+        "in_flight_to": null,
+        "seconds": 24.05036887526512
+      },
+      "total_s": 33.951057601720095,
+      "action_wait_s": 5.369564611464739,
+      "terminal_wait_s": 0.3143792115151882,
+      "wait_s": 5.683943822979927
+    },
+    {
+      "episode_id": "7901",
+      "success": 1,
+      "spl": 0.7723014793120273,
+      "first_alarm": null,
+      "total_s": 77.67064749449492,
+      "action_wait_s": 34.11837298423052,
+      "terminal_wait_s": 9.147738095372915,
+      "wait_s": 43.266111079603434
+    },
+    {
+      "episode_id": "8039",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 81,
+        "B": 104,
+        "robot_frame": 112,
+        "in_flight_to": null,
+        "seconds": 64.37059286609292
+      },
+      "total_s": 80.63535114377737,
+      "action_wait_s": 29.532781273126602,
+      "terminal_wait_s": 0.8003272004425526,
+      "wait_s": 30.333108473569155
+    },
+    {
+      "episode_id": "8363",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 191,
+        "B": 239,
+        "robot_frame": 239,
+        "in_flight_to": null,
+        "seconds": 95.13060204312205
+      },
+      "total_s": 95.2629313915968,
+      "action_wait_s": 22.617214284837246,
+      "terminal_wait_s": 1.5935926847159863,
+      "wait_s": 24.210806969553232
+    },
+    {
+      "episode_id": "8533",
+      "success": 1,
+      "spl": 0.930230991974723,
+      "first_alarm": null,
+      "total_s": 21.014586441218853,
+      "action_wait_s": 1.3533602729439735,
+      "terminal_wait_s": 5.124339420348406,
+      "wait_s": 6.477699693292379
+    },
+    {
+      "episode_id": "8561",
+      "success": 1,
+      "spl": 0.1769792681250778,
+      "first_alarm": null,
+      "total_s": 59.82945267111063,
+      "action_wait_s": 13.11004814133048,
+      "terminal_wait_s": 6.002757150679827,
+      "wait_s": 19.112805292010307
+    },
+    {
+      "episode_id": "8565",
+      "success": 1,
+      "spl": 0.15898885558258927,
+      "first_alarm": {
+        "A": 68,
+        "B": 95,
+        "robot_frame": 100,
+        "in_flight_to": null,
+        "seconds": 35.764353938400745
+      },
+      "total_s": 57.36308228224516,
+      "action_wait_s": 5.418190870434046,
+      "terminal_wait_s": 0.4054548628628254,
+      "wait_s": 5.823645733296871
+    },
+    {
+      "episode_id": "8590",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 31.863578233867884,
+      "action_wait_s": 5.672477506101131,
+      "terminal_wait_s": 5.387945007532835,
+      "wait_s": 11.060422513633966
+    },
+    {
+      "episode_id": "8607",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 56.436454106122255,
+      "action_wait_s": 24.01784112676978,
+      "terminal_wait_s": 10.382438838481903,
+      "wait_s": 34.400279965251684
+    },
+    {
+      "episode_id": "8866",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 17.52085978165269,
+      "action_wait_s": 2.307170145213604,
+      "terminal_wait_s": 5.693439796566963,
+      "wait_s": 8.000609941780567
+    },
+    {
+      "episode_id": "9631",
+      "success": 1,
+      "spl": 0.9598785335259181,
+      "first_alarm": null,
+      "total_s": 21.318778075277805,
+      "action_wait_s": 0.07428737729787827,
+      "terminal_wait_s": 10.45762325823307,
+      "wait_s": 10.531910635530949
+    },
+    {
+      "episode_id": "9830",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 132,
+        "B": 149,
+        "robot_frame": 155,
+        "in_flight_to": null,
+        "seconds": 77.10632552579045
+      },
+      "total_s": 104.64917014911771,
+      "action_wait_s": 29.79523452371359,
+      "terminal_wait_s": 0.6077132448554039,
+      "wait_s": 30.402947768568993
+    },
+    {
+      "episode_id": "9878",
+      "success": 1,
+      "spl": 0.48443457764165404,
+      "first_alarm": null,
+      "total_s": 39.41065929830074,
+      "action_wait_s": 5.5334981344640255,
+      "terminal_wait_s": 5.2862956039607525,
+      "wait_s": 10.819793738424778
+    },
+    {
+      "episode_id": "9924",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 35.120707739144564,
+      "action_wait_s": 4.724180784076452,
+      "terminal_wait_s": 3.9401537142693996,
+      "wait_s": 8.664334498345852
+    },
+    {
+      "episode_id": "9925",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 27.54425523802638,
+      "action_wait_s": 3.3749169185757637,
+      "terminal_wait_s": 4.519911725074053,
+      "wait_s": 7.8948286436498165
+    },
+    {
+      "episode_id": "9962",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 11,
+        "B": 26,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 11.180053681135178
+      },
+      "total_s": 44.039368491619825,
+      "action_wait_s": 0.40154730901122093,
+      "terminal_wait_s": 0.6198252476751804,
+      "wait_s": 1.0213725566864014
+    },
+    {
+      "episode_id": "10160",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 21,
+        "B": 41,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 23.035116888582706
+      },
+      "total_s": 34.272924836725,
+      "action_wait_s": 8.150282271206379,
+      "terminal_wait_s": 0.9586912281811237,
+      "wait_s": 9.108973499387503
+    },
+    {
+      "episode_id": "10314",
+      "success": 1,
+      "spl": 0.9942173926612957,
+      "first_alarm": null,
+      "total_s": 48.538019113242626,
+      "action_wait_s": 15.121285829693079,
+      "terminal_wait_s": 8.154918514192104,
+      "wait_s": 23.276204343885183
+    },
+    {
+      "episode_id": "10400",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 106,
+        "B": 131,
+        "robot_frame": 136,
+        "in_flight_to": null,
+        "seconds": 65.93766101822257
+      },
+      "total_s": 78.86868498846889,
+      "action_wait_s": 21.216473277658224,
+      "terminal_wait_s": 0.6244197934865952,
+      "wait_s": 21.84089307114482
+    },
+    {
+      "episode_id": "10476",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 8,
+        "B": 41,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 25.217446342110634
+      },
+      "total_s": 43.283051278442144,
+      "action_wait_s": 9.152271293103695,
+      "terminal_wait_s": 0.4766360707581043,
+      "wait_s": 9.6289073638618
+    },
+    {
+      "episode_id": "10574",
+      "success": 1,
+      "spl": 0.9749741202862227,
+      "first_alarm": null,
+      "total_s": 11.16532113775611,
+      "action_wait_s": 0.8435334265232086,
+      "terminal_wait_s": 3.3595446459949017,
+      "wait_s": 4.20307807251811
+    },
+    {
+      "episode_id": "209",
+      "success": 1,
+      "spl": 0.8593326274023095,
+      "first_alarm": null,
+      "total_s": 26.412245869636536,
+      "action_wait_s": 5.759700108319521,
+      "terminal_wait_s": 4.582898236811161,
+      "wait_s": 10.342598345130682
+    },
+    {
+      "episode_id": "247",
+      "success": 1,
+      "spl": 0.610917797136818,
+      "first_alarm": {
+        "A": 29,
+        "B": 71,
+        "robot_frame": 76,
+        "in_flight_to": null,
+        "seconds": 27.53451866656542
+      },
+      "total_s": 36.12641608342528,
+      "action_wait_s": 3.8852364383637905,
+      "terminal_wait_s": 0.6987258456647396,
+      "wait_s": 4.58396228402853
+    },
+    {
+      "episode_id": "593",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 48.32255654409528,
+      "action_wait_s": 8.479872208088636,
+      "terminal_wait_s": 8.799393642693758,
+      "wait_s": 17.279265850782394
+    },
+    {
+      "episode_id": "976",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 48,
+        "B": 96,
+        "robot_frame": 96,
+        "in_flight_to": null,
+        "seconds": 32.72774405032396
+      },
+      "total_s": 32.80988102033734,
+      "action_wait_s": 2.7013662457466125,
+      "terminal_wait_s": 1.6435250714421272,
+      "wait_s": 4.34489131718874
+    },
+    {
+      "episode_id": "1250",
+      "success": 1,
+      "spl": 0.9141833623753839,
+      "first_alarm": null,
+      "total_s": 34.063519548624754,
+      "action_wait_s": 6.191887937486172,
+      "terminal_wait_s": 7.695257339626551,
+      "wait_s": 13.887145277112722
+    },
+    {
+      "episode_id": "1318",
+      "success": 1,
+      "spl": 0.6353258028029795,
+      "first_alarm": null,
+      "total_s": 106.48835268616676,
+      "action_wait_s": 30.57503017038107,
+      "terminal_wait_s": 20.76802446320653,
+      "wait_s": 51.3430546335876
+    },
+    {
+      "episode_id": "1471",
+      "success": 1,
+      "spl": 0.3651847754203746,
+      "first_alarm": null,
+      "total_s": 43.03365311399102,
+      "action_wait_s": 4.008458781987429,
+      "terminal_wait_s": 5.843886390328407,
+      "wait_s": 9.852345172315836
+    },
+    {
+      "episode_id": "2323",
+      "success": 1,
+      "spl": 0.9408479834455022,
+      "first_alarm": null,
+      "total_s": 102.78270018845797,
+      "action_wait_s": 38.606226950883865,
+      "terminal_wait_s": 12.176623079925776,
+      "wait_s": 50.78285003080964
+    },
+    {
+      "episode_id": "2354",
+      "success": 1,
+      "spl": 0.9304130556231882,
+      "first_alarm": null,
+      "total_s": 29.697378877550364,
+      "action_wait_s": 2.742264114320278,
+      "terminal_wait_s": 7.595324017107487,
+      "wait_s": 10.337588131427765
+    },
+    {
+      "episode_id": "2474",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 23.01562426611781,
+      "action_wait_s": 0.043588362634181976,
+      "terminal_wait_s": 7.503906685858965,
+      "wait_s": 7.547495048493147
+    },
+    {
+      "episode_id": "3164",
+      "success": 1,
+      "spl": 0.988831815236841,
+      "first_alarm": null,
+      "total_s": 22.06192298606038,
+      "action_wait_s": 1.0667871236801147,
+      "terminal_wait_s": 5.380478501319885,
+      "wait_s": 6.447265625
+    },
+    {
+      "episode_id": "3180",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 32.886573757976294,
+      "action_wait_s": 4.492585983127356,
+      "terminal_wait_s": 6.870870623737574,
+      "wait_s": 11.36345660686493
+    },
+    {
+      "episode_id": "3276",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 16.946604248136282,
+      "action_wait_s": 1.6267042756080627,
+      "terminal_wait_s": 2.828535672277212,
+      "wait_s": 4.455239947885275
+    },
+    {
+      "episode_id": "3394",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 44.716777231544256,
+      "action_wait_s": 13.662976812571287,
+      "terminal_wait_s": 5.247073065489531,
+      "wait_s": 18.910049878060818
+    },
+    {
+      "episode_id": "3672",
+      "success": 1,
+      "spl": 0.8479544931874614,
+      "first_alarm": null,
+      "total_s": 47.93563615903258,
+      "action_wait_s": 5.997820746153593,
+      "terminal_wait_s": 6.3548827432096004,
+      "wait_s": 12.352703489363194
+    },
+    {
+      "episode_id": "3835",
+      "success": 1,
+      "spl": 0.9502018509898117,
+      "first_alarm": null,
+      "total_s": 78.3151959553361,
+      "action_wait_s": 33.36244624108076,
+      "terminal_wait_s": 16.198695685714483,
+      "wait_s": 49.561141926795244
+    },
+    {
+      "episode_id": "3839",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 33.664807587862015,
+      "action_wait_s": 5.103858061134815,
+      "terminal_wait_s": 4.922564007341862,
+      "wait_s": 10.026422068476677
+    },
+    {
+      "episode_id": "4195",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 22.87600649893284,
+      "action_wait_s": 4.210972737520933,
+      "terminal_wait_s": 5.262815453112125,
+      "wait_s": 9.473788190633059
+    },
+    {
+      "episode_id": "4271",
+      "success": 1,
+      "spl": 0.9604278777505999,
+      "first_alarm": null,
+      "total_s": 26.360898468643427,
+      "action_wait_s": 2.2688926681876183,
+      "terminal_wait_s": 5.254255902022123,
+      "wait_s": 7.523148570209742
+    },
+    {
+      "episode_id": "4745",
+      "success": 1,
+      "spl": 0.7745430732513723,
+      "first_alarm": {
+        "A": 33,
+        "B": 53,
+        "robot_frame": 59,
+        "in_flight_to": null,
+        "seconds": 22.965039536356926
+      },
+      "total_s": 50.603760831058025,
+      "action_wait_s": 5.058379705995321,
+      "terminal_wait_s": 0.6889828369021416,
+      "wait_s": 5.747362542897463
+    },
+    {
+      "episode_id": "4783",
+      "success": 1,
+      "spl": 0.9377947792402471,
+      "first_alarm": null,
+      "total_s": 30.74107364937663,
+      "action_wait_s": 4.798193268477917,
+      "terminal_wait_s": 5.103630602359772,
+      "wait_s": 9.901823870837688
+    },
+    {
+      "episode_id": "4911",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 13.237376641482115,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.24269974604249,
+      "wait_s": 5.24269974604249
+    },
+    {
+      "episode_id": "5961",
+      "success": 1,
+      "spl": 0.6075199536498926,
+      "first_alarm": null,
+      "total_s": 11.702702473849058,
+      "action_wait_s": 1.8143478892743587,
+      "terminal_wait_s": 4.147778499871492,
+      "wait_s": 5.962126389145851
+    },
+    {
+      "episode_id": "6597",
+      "success": 1,
+      "spl": 0.9957062917091912,
+      "first_alarm": null,
+      "total_s": 30.67917899787426,
+      "action_wait_s": 5.276742070913315,
+      "terminal_wait_s": 5.556436251848936,
+      "wait_s": 10.833178322762251
+    },
+    {
+      "episode_id": "6641",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 19.372275546193123,
+      "action_wait_s": 0.9456337243318558,
+      "terminal_wait_s": 6.849857900291681,
+      "wait_s": 7.795491624623537
+    },
+    {
+      "episode_id": "6749",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 32.172226674854755,
+      "action_wait_s": 5.022449765354395,
+      "terminal_wait_s": 5.898257605731487,
+      "wait_s": 10.920707371085882
+    },
+    {
+      "episode_id": "6813",
+      "success": 1,
+      "spl": 0.9281191750169414,
+      "first_alarm": null,
+      "total_s": 36.093870628625154,
+      "action_wait_s": 2.675122883170843,
+      "terminal_wait_s": 7.506743285804987,
+      "wait_s": 10.18186616897583
+    },
+    {
+      "episode_id": "8117",
+      "success": 1,
+      "spl": 0.7334387794953494,
+      "first_alarm": null,
+      "total_s": 70.20942998677492,
+      "action_wait_s": 13.413717191666365,
+      "terminal_wait_s": 9.542450796812773,
+      "wait_s": 22.956167988479137
+    },
+    {
+      "episode_id": "8455",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 58.71898330375552,
+      "action_wait_s": 11.065131515264511,
+      "terminal_wait_s": 7.8341119438409805,
+      "wait_s": 18.89924345910549
+    },
+    {
+      "episode_id": "8578",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 62.83529211208224,
+      "action_wait_s": 12.162230048328638,
+      "terminal_wait_s": 12.72033329680562,
+      "wait_s": 24.88256334513426
+    },
+    {
+      "episode_id": "9108",
+      "success": 1,
+      "spl": 0.700005893122733,
+      "first_alarm": null,
+      "total_s": 29.738400906324387,
+      "action_wait_s": 4.91687423363328,
+      "terminal_wait_s": 5.982609782367945,
+      "wait_s": 10.899484016001225
+    },
+    {
+      "episode_id": "9181",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 60.412680864334106,
+      "action_wait_s": 12.178610984236002,
+      "terminal_wait_s": 7.562336873263121,
+      "wait_s": 19.740947857499123
+    },
+    {
+      "episode_id": "9254",
+      "success": 1,
+      "spl": 0.9105787662489904,
+      "first_alarm": null,
+      "total_s": 41.36759063974023,
+      "action_wait_s": 5.654428739100695,
+      "terminal_wait_s": 5.138458710163832,
+      "wait_s": 10.792887449264526
+    },
+    {
+      "episode_id": "9367",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 76.42230554670095,
+      "action_wait_s": 24.530112467706203,
+      "terminal_wait_s": 6.818885903805494,
+      "wait_s": 31.348998371511698
+    },
+    {
+      "episode_id": "9368",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 40.56605273857713,
+      "action_wait_s": 7.098768036812544,
+      "terminal_wait_s": 6.59834073856473,
+      "wait_s": 13.697108775377274
+    },
+    {
+      "episode_id": "9400",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 15.380092039704323,
+      "action_wait_s": 0.07418062165379524,
+      "terminal_wait_s": 4.9228476993739605,
+      "wait_s": 4.997028321027756
+    },
+    {
+      "episode_id": "9469",
+      "success": 1,
+      "spl": 0.9388767393962268,
+      "first_alarm": null,
+      "total_s": 29.56743647158146,
+      "action_wait_s": 3.4782342836260796,
+      "terminal_wait_s": 3.7807695753872395,
+      "wait_s": 7.259003859013319
+    },
+    {
+      "episode_id": "9477",
+      "success": 1,
+      "spl": 0.9409851894005835,
+      "first_alarm": {
+        "A": 15,
+        "B": 23,
+        "robot_frame": 28,
+        "in_flight_to": null,
+        "seconds": 13.700799144804478
+      },
+      "total_s": 28.109086275100708,
+      "action_wait_s": 4.824856471270323,
+      "terminal_wait_s": 0.5833943523466587,
+      "wait_s": 5.4082508236169815
+    },
+    {
+      "episode_id": "9496",
+      "success": 1,
+      "spl": 0.8058108377481984,
+      "first_alarm": null,
+      "total_s": 72.95259357988834,
+      "action_wait_s": 10.706172626465559,
+      "terminal_wait_s": 11.290269985795021,
+      "wait_s": 21.99644261226058
+    },
+    {
+      "episode_id": "9737",
+      "success": 1,
+      "spl": 0.9702147188384472,
+      "first_alarm": null,
+      "total_s": 18.965388540178537,
+      "action_wait_s": 0.22336504980921745,
+      "terminal_wait_s": 6.611146192997694,
+      "wait_s": 6.8345112428069115
+    },
+    {
+      "episode_id": "9947",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 43.129948150366545,
+      "action_wait_s": 2.2702367529273033,
+      "terminal_wait_s": 5.428357571363449,
+      "wait_s": 7.698594324290752
+    },
+    {
+      "episode_id": "10128",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 54,
+        "B": 77,
+        "robot_frame": 83,
+        "in_flight_to": null,
+        "seconds": 37.00252379104495
+      },
+      "total_s": 167.00900325924158,
+      "action_wait_s": 11.073477294296026,
+      "terminal_wait_s": 0.9840422868728638,
+      "wait_s": 12.05751958116889
+    },
+    {
+      "episode_id": "10130",
+      "success": 1,
+      "spl": 0.8773603850442911,
+      "first_alarm": null,
+      "total_s": 61.97510527074337,
+      "action_wait_s": 21.465551517903805,
+      "terminal_wait_s": 8.995104189962149,
+      "wait_s": 30.460655707865953
+    },
+    {
+      "episode_id": "10165",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 58.2152027413249,
+      "action_wait_s": 10.001255322247744,
+      "terminal_wait_s": 4.934360843151808,
+      "wait_s": 14.935616165399551
+    },
+    {
+      "episode_id": "10166",
+      "success": 1,
+      "spl": 0.9557703062793454,
+      "first_alarm": null,
+      "total_s": 47.87885807827115,
+      "action_wait_s": 9.807944901287556,
+      "terminal_wait_s": 7.66952158883214,
+      "wait_s": 17.477466490119696
+    },
+    {
+      "episode_id": "10391",
+      "success": 1,
+      "spl": 0.480494640073,
+      "first_alarm": null,
+      "total_s": 110.47121161967516,
+      "action_wait_s": 33.968289241194725,
+      "terminal_wait_s": 28.518562018871307,
+      "wait_s": 62.48685126006603
+    },
+    {
+      "episode_id": "10631",
+      "success": 1,
+      "spl": 0.943651256863059,
+      "first_alarm": null,
+      "total_s": 32.089692421257496,
+      "action_wait_s": 5.518327195197344,
+      "terminal_wait_s": 5.289515171200037,
+      "wait_s": 10.80784236639738
+    },
+    {
+      "episode_id": "10866",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 282,
+        "B": 300,
+        "robot_frame": 311,
+        "in_flight_to": null,
+        "seconds": 146.17628242075443
+      },
+      "total_s": 205.71165807172656,
+      "action_wait_s": 46.897779773920774,
+      "terminal_wait_s": 1.1878193728625774,
+      "wait_s": 48.08559914678335
+    },
+    {
+      "episode_id": "10868",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 6,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 4.981770392507315
+      },
+      "total_s": 55.2416973374784,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.604650754481554,
+      "wait_s": 0.604650754481554
+    },
+    {
+      "episode_id": "10953",
+      "success": 1,
+      "spl": 0.6127313598293108,
+      "first_alarm": null,
+      "total_s": 77.00292884930968,
+      "action_wait_s": 28.681402303278446,
+      "terminal_wait_s": 11.462424654513597,
+      "wait_s": 40.143826957792044
+    },
+    {
+      "episode_id": "10990",
+      "success": 1,
+      "spl": 0.7708396102678012,
+      "first_alarm": null,
+      "total_s": 41.091572932899,
+      "action_wait_s": 8.012058187276125,
+      "terminal_wait_s": 8.617936883121729,
+      "wait_s": 16.629995070397854
+    },
+    {
+      "episode_id": "27",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 29.106212228536606,
+      "action_wait_s": 6.795771434903145,
+      "terminal_wait_s": 4.489047523587942,
+      "wait_s": 11.284818958491087
+    },
+    {
+      "episode_id": "109",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 15.06675510108471,
+      "action_wait_s": 2.7933372668921947,
+      "terminal_wait_s": 4.106009487062693,
+      "wait_s": 6.899346753954887
+    },
+    {
+      "episode_id": "1288",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 64.23449999466538,
+      "action_wait_s": 16.218999721109867,
+      "terminal_wait_s": 6.4921374917030334,
+      "wait_s": 22.7111372128129
+    },
+    {
+      "episode_id": "1760",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 8.540330547839403,
+      "action_wait_s": 1.6149673648178577,
+      "terminal_wait_s": 3.240204706788063,
+      "wait_s": 4.855172071605921
+    },
+    {
+      "episode_id": "2137",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 44.710408847779036,
+      "action_wait_s": 6.317262802273035,
+      "terminal_wait_s": 4.95472064986825,
+      "wait_s": 11.271983452141285
+    },
+    {
+      "episode_id": "3069",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 32.12449740618467,
+      "action_wait_s": 4.50246799737215,
+      "terminal_wait_s": 5.520942661911249,
+      "wait_s": 10.0234106592834
+    },
+    {
+      "episode_id": "3169",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 24.4581015445292,
+      "action_wait_s": 1.831276934593916,
+      "terminal_wait_s": 3.9929053895175457,
+      "wait_s": 5.824182324111462
+    },
+    {
+      "episode_id": "3177",
+      "success": 1,
+      "spl": 0.9339476378949022,
+      "first_alarm": {
+        "A": 101,
+        "B": 103,
+        "robot_frame": 103,
+        "in_flight_to": null,
+        "seconds": 40.30541444569826
+      },
+      "total_s": 40.38695069774985,
+      "action_wait_s": 2.6332854591310024,
+      "terminal_wait_s": 6.22212203964591,
+      "wait_s": 8.855407498776913
+    },
+    {
+      "episode_id": "3927",
+      "success": 1,
+      "spl": 0.8695524083376432,
+      "first_alarm": {
+        "A": 20,
+        "B": 22,
+        "robot_frame": 22,
+        "in_flight_to": null,
+        "seconds": 13.266666442155838
+      },
+      "total_s": 13.354177586734295,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 6.749044504016638,
+      "wait_s": 6.749044504016638
+    },
+    {
+      "episode_id": "4503",
+      "success": 1,
+      "spl": 0.9922473266232941,
+      "first_alarm": null,
+      "total_s": 32.84417996183038,
+      "action_wait_s": 6.093637991696596,
+      "terminal_wait_s": 8.824049714952707,
+      "wait_s": 14.917687706649303
+    },
+    {
+      "episode_id": "4550",
+      "success": 1,
+      "spl": 0.9551547609867802,
+      "first_alarm": null,
+      "total_s": 43.38455602526665,
+      "action_wait_s": 1.356900803744793,
+      "terminal_wait_s": 6.465312551707029,
+      "wait_s": 7.822213355451822
+    },
+    {
+      "episode_id": "4704",
+      "success": 1,
+      "spl": 0.7419327676612173,
+      "first_alarm": null,
+      "total_s": 21.2212252356112,
+      "action_wait_s": 2.0142351798713207,
+      "terminal_wait_s": 5.011475790292025,
+      "wait_s": 7.025710970163345
+    },
+    {
+      "episode_id": "4918",
+      "success": 1,
+      "spl": 0.9947271221826478,
+      "first_alarm": null,
+      "total_s": 17.158283691853285,
+      "action_wait_s": 1.6316813975572586,
+      "terminal_wait_s": 4.182955112308264,
+      "wait_s": 5.814636509865522
+    },
+    {
+      "episode_id": "4956",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 14,
+        "B": 16,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 8.043790876865387
+      },
+      "total_s": 8.141793090850115,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.2052984312176704,
+      "wait_s": 3.2052984312176704
+    },
+    {
+      "episode_id": "5004",
+      "success": 1,
+      "spl": 0.9735761685979051,
+      "first_alarm": null,
+      "total_s": 32.93649150058627,
+      "action_wait_s": 5.727463964372873,
+      "terminal_wait_s": 4.072413347661495,
+      "wait_s": 9.799877312034369
+    },
+    {
+      "episode_id": "5246",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 47,
+        "B": 51,
+        "robot_frame": 51,
+        "in_flight_to": null,
+        "seconds": 21.14449528604746
+      },
+      "total_s": 21.227234568446875,
+      "action_wait_s": 1.6418869756162167,
+      "terminal_wait_s": 3.9099611826241016,
+      "wait_s": 5.551848158240318
+    },
+    {
+      "episode_id": "5247",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 24.54504259303212,
+      "action_wait_s": 3.6396035365760326,
+      "terminal_wait_s": 4.573930464684963,
+      "wait_s": 8.213534001260996
+    },
+    {
+      "episode_id": "5445",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 56.7704538628459,
+      "action_wait_s": 8.920421548187733,
+      "terminal_wait_s": 5.508051387965679,
+      "wait_s": 14.428472936153412
+    },
+    {
+      "episode_id": "5455",
+      "success": 1,
+      "spl": 0.9562506636650435,
+      "first_alarm": null,
+      "total_s": 25.069961935281754,
+      "action_wait_s": 2.8953977413475513,
+      "terminal_wait_s": 3.9437741711735725,
+      "wait_s": 6.839171912521124
+    },
+    {
+      "episode_id": "6017",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 31.40678956732154,
+      "action_wait_s": 8.985177505761385,
+      "terminal_wait_s": 3.9777231737971306,
+      "wait_s": 12.962900679558516
+    },
+    {
+      "episode_id": "6703",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 37.95351509004831,
+      "action_wait_s": 5.2922261618077755,
+      "terminal_wait_s": 3.6816834546625614,
+      "wait_s": 8.973909616470337
+    },
+    {
+      "episode_id": "6705",
+      "success": 1,
+      "spl": 0.9658586617950288,
+      "first_alarm": null,
+      "total_s": 35.811842899769545,
+      "action_wait_s": 4.681109059602022,
+      "terminal_wait_s": 6.752200730144978,
+      "wait_s": 11.433309789747
+    },
+    {
+      "episode_id": "7935",
+      "success": 1,
+      "spl": 0.9990882899882866,
+      "first_alarm": null,
+      "total_s": 23.88440166413784,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 13.052844624966383,
+      "wait_s": 13.052844624966383
+    },
+    {
+      "episode_id": "8686",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 31.305155135691166,
+      "action_wait_s": 6.631820600479841,
+      "terminal_wait_s": 9.32706344500184,
+      "wait_s": 15.958884045481682
+    },
+    {
+      "episode_id": "8717",
+      "success": 1,
+      "spl": 0.948444600090669,
+      "first_alarm": null,
+      "total_s": 70.8673116415739,
+      "action_wait_s": 13.50400384888053,
+      "terminal_wait_s": 5.182820804417133,
+      "wait_s": 18.686824653297663
+    },
+    {
+      "episode_id": "8721",
+      "success": 1,
+      "spl": 0.9430293389492352,
+      "first_alarm": null,
+      "total_s": 74.74867525324225,
+      "action_wait_s": 15.571123018860817,
+      "terminal_wait_s": 11.824405707418919,
+      "wait_s": 27.395528726279736
+    },
+    {
+      "episode_id": "8784",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 33.829122077673674,
+      "action_wait_s": 4.431672189384699,
+      "terminal_wait_s": 10.22443201765418,
+      "wait_s": 14.65610420703888
+    },
+    {
+      "episode_id": "10230",
+      "success": 1,
+      "spl": 0.9836980008624302,
+      "first_alarm": {
+        "A": 62,
+        "B": 64,
+        "robot_frame": 64,
+        "in_flight_to": null,
+        "seconds": 22.678856287151575
+      },
+      "total_s": 22.77012548595667,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.437251392751932,
+      "wait_s": 3.437251392751932
+    },
+    {
+      "episode_id": "10342",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 15,
+        "in_flight_to": null,
+        "seconds": 4.947153028100729
+      },
+      "total_s": 5.492484122514725,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.9309818148612976,
+      "wait_s": 0.9309818148612976
+    },
+    {
+      "episode_id": "10826",
+      "success": 1,
+      "spl": 0.8705967099826073,
+      "first_alarm": null,
+      "total_s": 46.67922070249915,
+      "action_wait_s": 11.630662627518177,
+      "terminal_wait_s": 6.4329495541751385,
+      "wait_s": 18.063612181693316
+    },
+    {
+      "episode_id": "10917",
+      "success": 1,
+      "spl": 0.7674467648540687,
+      "first_alarm": null,
+      "total_s": 19.999911788851023,
+      "action_wait_s": 5.15662544220686,
+      "terminal_wait_s": 4.05119925737381,
+      "wait_s": 9.20782469958067
+    },
+    {
+      "episode_id": "485",
+      "success": 1,
+      "spl": 0.9589604005051264,
+      "first_alarm": null,
+      "total_s": 33.56089221313596,
+      "action_wait_s": 14.342979818582535,
+      "terminal_wait_s": 6.210905194282532,
+      "wait_s": 20.553885012865067
+    },
+    {
+      "episode_id": "1392",
+      "success": 1,
+      "spl": 0.8059244615937474,
+      "first_alarm": null,
+      "total_s": 8.749967720359564,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 4.171053946018219,
+      "wait_s": 4.171053946018219
+    },
+    {
+      "episode_id": "1430",
+      "success": 1,
+      "spl": 0.7570220530414594,
+      "first_alarm": null,
+      "total_s": 50.194172360002995,
+      "action_wait_s": 11.213092591613531,
+      "terminal_wait_s": 6.589119728654623,
+      "wait_s": 17.802212320268154
+    },
+    {
+      "episode_id": "1568",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 5,
+        "B": 15,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 8.481341864913702
+      },
+      "total_s": 164.31054904684424,
+      "action_wait_s": 1.3219811394810677,
+      "terminal_wait_s": 0.6632078997790813,
+      "wait_s": 1.985189039260149
+    },
+    {
+      "episode_id": "1702",
+      "success": 1,
+      "spl": 0.811418094897803,
+      "first_alarm": {
+        "A": 26,
+        "B": 45,
+        "robot_frame": 49,
+        "in_flight_to": null,
+        "seconds": 18.832168132066727
+      },
+      "total_s": 18.911273788660765,
+      "action_wait_s": 1.9285200498998165,
+      "terminal_wait_s": 1.3197279460728168,
+      "wait_s": 3.2482479959726334
+    },
+    {
+      "episode_id": "1909",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 472,
+        "B": 500,
+        "robot_frame": 500,
+        "in_flight_to": null,
+        "seconds": 190.6017980799079
+      },
+      "total_s": 190.74527002871037,
+      "action_wait_s": 34.62840053066611,
+      "terminal_wait_s": 1.7225769758224487,
+      "wait_s": 36.35097750648856
+    },
+    {
+      "episode_id": "2793",
+      "success": 1,
+      "spl": 0.8477009850376858,
+      "first_alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.302008468657732
+      },
+      "total_s": 15.490213476121426,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.8004981130361557,
+      "wait_s": 0.8004981130361557
+    },
+    {
+      "episode_id": "3408",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 15.186470702290535,
+      "action_wait_s": 0.23360728845000267,
+      "terminal_wait_s": 2.564247138798237,
+      "wait_s": 2.7978544272482395
+    },
+    {
+      "episode_id": "3663",
+      "success": 1,
+      "spl": 0.9306925933036059,
+      "first_alarm": null,
+      "total_s": 24.82354559749365,
+      "action_wait_s": 4.056782484054565,
+      "terminal_wait_s": 6.938596211373806,
+      "wait_s": 10.995378695428371
+    },
+    {
+      "episode_id": "4010",
+      "success": 1,
+      "spl": 0.8711907212022056,
+      "first_alarm": null,
+      "total_s": 43.35867863148451,
+      "action_wait_s": 7.288589671254158,
+      "terminal_wait_s": 6.409046176820993,
+      "wait_s": 13.697635848075151
+    },
+    {
+      "episode_id": "4011",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 163.68714483827353,
+      "action_wait_s": 3.3366623632609844,
+      "terminal_wait_s": 3.3780097775161266,
+      "wait_s": 6.714672140777111
+    },
+    {
+      "episode_id": "4051",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 12,
+        "B": 37,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 15.935985244810581
+      },
+      "total_s": 152.03969290480018,
+      "action_wait_s": 1.5776013731956482,
+      "terminal_wait_s": 0.4731183163821697,
+      "wait_s": 2.050719689577818
+    },
+    {
+      "episode_id": "4292",
+      "success": 1,
+      "spl": 0.7225014379738389,
+      "first_alarm": null,
+      "total_s": 34.13272559642792,
+      "action_wait_s": 6.991125024855137,
+      "terminal_wait_s": 6.232994858175516,
+      "wait_s": 13.224119883030653
+    },
+    {
+      "episode_id": "4293",
+      "success": 1,
+      "spl": 0.7788489329336341,
+      "first_alarm": null,
+      "total_s": 43.14658481255174,
+      "action_wait_s": 15.113382615149021,
+      "terminal_wait_s": 7.097798552364111,
+      "wait_s": 22.211181167513132
+    },
+    {
+      "episode_id": "4352",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 160.12258245050907,
+      "action_wait_s": 1.8111226856708527,
+      "terminal_wait_s": 3.3710910715162754,
+      "wait_s": 5.182213757187128
+    },
+    {
+      "episode_id": "4527",
+      "success": 1,
+      "spl": 0.9237105519337762,
+      "first_alarm": null,
+      "total_s": 60.615842174738646,
+      "action_wait_s": 19.285814594477415,
+      "terminal_wait_s": 20.080017529428005,
+      "wait_s": 39.36583212390542
+    },
+    {
+      "episode_id": "5029",
+      "success": 1,
+      "spl": 0.4936137435975771,
+      "first_alarm": {
+        "A": 30,
+        "B": 61,
+        "robot_frame": 71,
+        "in_flight_to": null,
+        "seconds": 37.170170325785875
+      },
+      "total_s": 47.31105209887028,
+      "action_wait_s": 14.656768750399351,
+      "terminal_wait_s": 0.7108019813895226,
+      "wait_s": 15.367570731788874
+    },
+    {
+      "episode_id": "5143",
+      "success": 1,
+      "spl": 0.7673910510221615,
+      "first_alarm": null,
+      "total_s": 35.620664078742266,
+      "action_wait_s": 5.16613245755434,
+      "terminal_wait_s": 4.320912159979343,
+      "wait_s": 9.487044617533684
+    },
+    {
+      "episode_id": "5361",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 113,
+        "B": 123,
+        "robot_frame": 131,
+        "in_flight_to": null,
+        "seconds": 59.45133876800537
+      },
+      "total_s": 168.42107471823692,
+      "action_wait_s": 18.560823760926723,
+      "terminal_wait_s": 0.44079891219735146,
+      "wait_s": 19.001622673124075
+    },
+    {
+      "episode_id": "5518",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 26.686633951961994,
+      "action_wait_s": 2.9208941385149956,
+      "terminal_wait_s": 7.90196892991662,
+      "wait_s": 10.822863068431616
+    },
+    {
+      "episode_id": "5577",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 159.94006023928523,
+      "action_wait_s": 4.856161426752806,
+      "terminal_wait_s": 3.386128168553114,
+      "wait_s": 8.24228959530592
+    },
+    {
+      "episode_id": "5742",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.5206491574645042
+      },
+      "total_s": 152.45451457425952,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.4785437285900116,
+      "wait_s": 0.4785437285900116
+    },
+    {
+      "episode_id": "6125",
+      "success": 1,
+      "spl": 0.6382602905851982,
+      "first_alarm": null,
+      "total_s": 32.880530919879675,
+      "action_wait_s": 6.109604239463806,
+      "terminal_wait_s": 4.820071991533041,
+      "wait_s": 10.929676230996847
+    },
+    {
+      "episode_id": "6482",
+      "success": 1,
+      "spl": 0.9017110458946496,
+      "first_alarm": null,
+      "total_s": 19.651153817772865,
+      "action_wait_s": 3.0090550631284714,
+      "terminal_wait_s": 3.7368712052702904,
+      "wait_s": 6.745926268398762
+    },
+    {
+      "episode_id": "6486",
+      "success": 1,
+      "spl": 0.9336073430578414,
+      "first_alarm": null,
+      "total_s": 21.98969905823469,
+      "action_wait_s": 3.055540978908539,
+      "terminal_wait_s": 5.630171854048967,
+      "wait_s": 8.685712832957506
+    },
+    {
+      "episode_id": "6878",
+      "success": 1,
+      "spl": 0.8215751840128142,
+      "first_alarm": null,
+      "total_s": 42.057370848953724,
+      "action_wait_s": 8.542198419570923,
+      "terminal_wait_s": 8.568401489406824,
+      "wait_s": 17.110599908977747
+    },
+    {
+      "episode_id": "6894",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 162.10978257283568,
+      "action_wait_s": 6.357320740818977,
+      "terminal_wait_s": 5.548558551818132,
+      "wait_s": 11.90587929263711
+    },
+    {
+      "episode_id": "6902",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 65,
+        "B": 93,
+        "robot_frame": 93,
+        "in_flight_to": null,
+        "seconds": 33.33781096711755
+      },
+      "total_s": 33.404601369053125,
+      "action_wait_s": 3.777076631784439,
+      "terminal_wait_s": 1.381501279771328,
+      "wait_s": 5.158577911555767
+    },
+    {
+      "episode_id": "7062",
+      "success": null,
+      "spl": null,
+      "first_alarm": {
+        "A": 5,
+        "B": 500,
+        "robot_frame": 500,
+        "in_flight_to": null,
+        "seconds": 156.45694768056273
+      },
+      "total_s": 156.53850208595395,
+      "action_wait_s": 1.4868541322648525,
+      "terminal_wait_s": 1.7247504070401192,
+      "wait_s": 3.2116045393049717
+    },
+    {
+      "episode_id": "7210",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 158.30784591659904,
+      "action_wait_s": 5.072861805558205,
+      "terminal_wait_s": 3.1962502412497997,
+      "wait_s": 8.269112046808004
+    },
+    {
+      "episode_id": "7654",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 157.219754550606,
+      "action_wait_s": 2.828524313867092,
+      "terminal_wait_s": 4.014071349054575,
+      "wait_s": 6.842595662921667
+    },
+    {
+      "episode_id": "7948",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 152.349491648376,
+      "action_wait_s": 0.4199984595179558,
+      "terminal_wait_s": 2.560587614774704,
+      "wait_s": 2.9805860742926598
+    },
+    {
+      "episode_id": "7955",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 156.14993902295828,
+      "action_wait_s": 2.556421931833029,
+      "terminal_wait_s": 3.858545958995819,
+      "wait_s": 6.414967890828848
+    },
+    {
+      "episode_id": "8768",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 23.523604173213243,
+      "action_wait_s": 0.31029529869556427,
+      "terminal_wait_s": 2.52306229993701,
+      "wait_s": 2.833357598632574
+    },
+    {
+      "episode_id": "8970",
+      "success": 1,
+      "spl": 0.9428296441480889,
+      "first_alarm": {
+        "A": 18,
+        "B": 19,
+        "robot_frame": 19,
+        "in_flight_to": null,
+        "seconds": 8.396472863852978
+      },
+      "total_s": 8.477383382618427,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 2.4585172832012177,
+      "wait_s": 2.4585172832012177
+    },
+    {
+      "episode_id": "10291",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 4.860616836696863,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 2.675395119935274,
+      "wait_s": 2.675395119935274
+    },
+    {
+      "episode_id": "10554",
+      "success": null,
+      "spl": null,
+      "first_alarm": null,
+      "total_s": 13.727980896830559,
+      "action_wait_s": 0.5605462081730366,
+      "terminal_wait_s": 2.7463504038751125,
+      "wait_s": 3.306896612048149
+    },
+    {
+      "episode_id": "10639",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 14.753190834075212,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 3.541749734431505,
+      "wait_s": 3.541749734431505
+    },
+    {
+      "episode_id": "1153",
+      "success": 1,
+      "spl": 0.6450025178937486,
+      "first_alarm": {
+        "A": 75,
+        "B": 89,
+        "robot_frame": 95,
+        "in_flight_to": null,
+        "seconds": 44.27844504266977
+      },
+      "total_s": 49.28246247023344,
+      "action_wait_s": 8.851633708924055,
+      "terminal_wait_s": 0.6014405377209187,
+      "wait_s": 9.453074246644974
+    },
+    {
+      "episode_id": "7975",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 43.493985645473,
+      "action_wait_s": 9.564789433032274,
+      "terminal_wait_s": 5.943952538073063,
+      "wait_s": 15.508741971105337
+    },
+    {
+      "episode_id": "8180",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 53.147210497409105,
+      "action_wait_s": 22.46341771632433,
+      "terminal_wait_s": 8.711305435746908,
+      "wait_s": 31.174723152071238
+    },
+    {
+      "episode_id": "8371",
+      "success": 1,
+      "spl": 0.9862773932758941,
+      "first_alarm": null,
+      "total_s": 38.055006831884384,
+      "action_wait_s": 10.931714702397585,
+      "terminal_wait_s": 7.505921866744757,
+      "wait_s": 18.43763656914234
+    },
+    {
+      "episode_id": "8372",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 45.33601603657007,
+      "action_wait_s": 15.431125275790691,
+      "terminal_wait_s": 10.663255266845226,
+      "wait_s": 26.094380542635918
+    },
+    {
+      "episode_id": "9229",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 47,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 14.217344976961613
+      },
+      "total_s": 14.28332668915391,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 1.577409841120243,
+      "wait_s": 1.577409841120243
+    },
+    {
+      "episode_id": "9233",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 11.490260429680347,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 5.089892629534006,
+      "wait_s": 5.089892629534006
+    },
+    {
+      "episode_id": "9604",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 144,
+        "B": 152,
+        "robot_frame": 160,
+        "in_flight_to": null,
+        "seconds": 61.04036831110716
+      },
+      "total_s": 154.74492962285876,
+      "action_wait_s": 17.020420379936695,
+      "terminal_wait_s": 0.5426867678761482,
+      "wait_s": 17.563107147812843
+    },
+    {
+      "episode_id": "9676",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 19.539592761546373,
+      "action_wait_s": 2.308132875710726,
+      "terminal_wait_s": 6.395829871296883,
+      "wait_s": 8.703962747007608
+    },
+    {
+      "episode_id": "10647",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 37.467044565826654,
+      "action_wait_s": 7.664852399379015,
+      "terminal_wait_s": 5.688293065875769,
+      "wait_s": 13.353145465254784
+    },
+    {
+      "episode_id": "10649",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 66.49265812709928,
+      "action_wait_s": 10.345683064311743,
+      "terminal_wait_s": 10.390273414552212,
+      "wait_s": 20.735956478863955
+    },
+    {
+      "episode_id": "415",
+      "success": 1,
+      "spl": 0.7870001977381567,
+      "first_alarm": null,
+      "total_s": 52.30791802331805,
+      "action_wait_s": 12.407249953597784,
+      "terminal_wait_s": 5.065495524555445,
+      "wait_s": 17.47274547815323
+    },
+    {
+      "episode_id": "416",
+      "success": 1,
+      "spl": 0.943489792472074,
+      "first_alarm": null,
+      "total_s": 42.27543339878321,
+      "action_wait_s": 6.97652555257082,
+      "terminal_wait_s": 9.365511126816273,
+      "wait_s": 16.342036679387093
+    },
+    {
+      "episode_id": "1013",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 0,
+        "B": 17,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 7.6409874595701694
+      },
+      "total_s": 30.03936344757676,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 0.6761105507612228,
+      "wait_s": 0.6761105507612228
+    },
+    {
+      "episode_id": "1192",
+      "success": 1,
+      "spl": 0.5523076139190332,
+      "first_alarm": null,
+      "total_s": 58.142264883965254,
+      "action_wait_s": 15.61387350782752,
+      "terminal_wait_s": 6.7052883096039295,
+      "wait_s": 22.31916181743145
+    },
+    {
+      "episode_id": "1196",
+      "success": 1,
+      "spl": 0.7404991086842542,
+      "first_alarm": null,
+      "total_s": 42.477001786231995,
+      "action_wait_s": 9.376172292977571,
+      "terminal_wait_s": 4.529577556997538,
+      "wait_s": 13.905749849975109
+    },
+    {
+      "episode_id": "1252",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 25.48837138339877,
+      "action_wait_s": 2.328824248164892,
+      "terminal_wait_s": 4.071696549654007,
+      "wait_s": 6.400520797818899
+    },
+    {
+      "episode_id": "1253",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 42,
+        "B": 53,
+        "robot_frame": 59,
+        "in_flight_to": null,
+        "seconds": 27.309613291174173
+      },
+      "total_s": 40.84483204036951,
+      "action_wait_s": 8.66238647699356,
+      "terminal_wait_s": 0.5897562801837921,
+      "wait_s": 9.252142757177353
+    },
+    {
+      "episode_id": "1301",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 37.91131868213415,
+      "action_wait_s": 3.286191713064909,
+      "terminal_wait_s": 9.765135034918785,
+      "wait_s": 13.051326747983694
+    },
+    {
+      "episode_id": "1901",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 13.122677404433489,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 7.103498511016369,
+      "wait_s": 7.103498511016369
+    },
+    {
+      "episode_id": "2066",
+      "success": 1,
+      "spl": 0.9550057739098653,
+      "first_alarm": null,
+      "total_s": 20.469761688262224,
+      "action_wait_s": 2.86861040443182,
+      "terminal_wait_s": 3.6846940852701664,
+      "wait_s": 6.553304489701986
+    },
+    {
+      "episode_id": "2386",
+      "success": 1,
+      "spl": 0.8254911458330058,
+      "first_alarm": null,
+      "total_s": 30.97706989198923,
+      "action_wait_s": 3.1139757819473743,
+      "terminal_wait_s": 6.661542404443026,
+      "wait_s": 9.7755181863904
+    },
+    {
+      "episode_id": "2718",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 31.15886789187789,
+      "action_wait_s": 1.6022113636136055,
+      "terminal_wait_s": 5.599033642560244,
+      "wait_s": 7.201245006173849
+    },
+    {
+      "episode_id": "2773",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 163.98139084503055,
+      "action_wait_s": 2.071306310594082,
+      "terminal_wait_s": 3.266902633011341,
+      "wait_s": 5.338208943605423
+    },
+    {
+      "episode_id": "3039",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 24.484073016792536,
+      "action_wait_s": 5.014052350074053,
+      "terminal_wait_s": 5.729104902595282,
+      "wait_s": 10.743157252669334
+    },
+    {
+      "episode_id": "3301",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 40.186321422457695,
+      "action_wait_s": 7.485237639397383,
+      "terminal_wait_s": 7.905099239200354,
+      "wait_s": 15.390336878597736
+    },
+    {
+      "episode_id": "3645",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 59,
+        "B": 88,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 33.82700644060969
+      },
+      "total_s": 33.91344282403588,
+      "action_wait_s": 4.775860797613859,
+      "terminal_wait_s": 1.4776227548718452,
+      "wait_s": 6.253483552485704
+    },
+    {
+      "episode_id": "5181",
+      "success": 1,
+      "spl": 0.5992269363642844,
+      "first_alarm": null,
+      "total_s": 64.31760667264462,
+      "action_wait_s": 20.681711975485086,
+      "terminal_wait_s": 7.89972859993577,
+      "wait_s": 28.581440575420856
+    },
+    {
+      "episode_id": "5417",
+      "success": 1,
+      "spl": 0.948148112302105,
+      "first_alarm": null,
+      "total_s": 36.542944215238094,
+      "action_wait_s": 8.425378158688545,
+      "terminal_wait_s": 4.023967817425728,
+      "wait_s": 12.449345976114273
+    },
+    {
+      "episode_id": "5552",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 33,
+        "B": 58,
+        "robot_frame": 64,
+        "in_flight_to": null,
+        "seconds": 23.698794100433588
+      },
+      "total_s": 33.87367256358266,
+      "action_wait_s": 3.661549899727106,
+      "terminal_wait_s": 0.9526393115520477,
+      "wait_s": 4.614189211279154
+    },
+    {
+      "episode_id": "5725",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 59,
+        "B": 83,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 34.82609609887004
+      },
+      "total_s": 65.87626742199063,
+      "action_wait_s": 7.09753280878067,
+      "terminal_wait_s": 0.6904397904872894,
+      "wait_s": 7.78797259926796
+    },
+    {
+      "episode_id": "6107",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 144,
+        "B": 173,
+        "robot_frame": 179,
+        "in_flight_to": null,
+        "seconds": 90.2664304561913
+      },
+      "total_s": 106.32035620138049,
+      "action_wait_s": 34.33954859524965,
+      "terminal_wait_s": 0.7788531146943569,
+      "wait_s": 35.11840170994401
+    },
+    {
+      "episode_id": "6157",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 52.16646680980921,
+      "action_wait_s": 14.787818416953087,
+      "terminal_wait_s": 10.261535968631506,
+      "wait_s": 25.049354385584593
+    },
+    {
+      "episode_id": "6162",
+      "success": 1,
+      "spl": 0.8288960844914521,
+      "first_alarm": null,
+      "total_s": 33.1026915051043,
+      "action_wait_s": 5.818441465497017,
+      "terminal_wait_s": 4.99060020968318,
+      "wait_s": 10.809041675180197
+    },
+    {
+      "episode_id": "6741",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 23,
+        "B": 29,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 11.745890196412802
+      },
+      "total_s": 17.38282908126712,
+      "action_wait_s": 0.8165173642337322,
+      "terminal_wait_s": 0.5751934535801411,
+      "wait_s": 1.3917108178138733
+    },
+    {
+      "episode_id": "6850",
+      "success": 1,
+      "spl": 0.8782314989896299,
+      "first_alarm": null,
+      "total_s": 60.10693275928497,
+      "action_wait_s": 20.163711067289114,
+      "terminal_wait_s": 16.680255211889744,
+      "wait_s": 36.84396627917886
+    },
+    {
+      "episode_id": "7149",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 32.13507142290473,
+      "action_wait_s": 3.226025376468897,
+      "terminal_wait_s": 4.5669509544968605,
+      "wait_s": 7.792976330965757
+    },
+    {
+      "episode_id": "7234",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 45,
+        "B": 76,
+        "robot_frame": 76,
+        "in_flight_to": null,
+        "seconds": 46.66289038211107
+      },
+      "total_s": 46.72816554456949,
+      "action_wait_s": 19.430813372135162,
+      "terminal_wait_s": 1.5105345137417316,
+      "wait_s": 20.941347885876894
+    },
+    {
+      "episode_id": "7235",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 23.04841571673751,
+      "action_wait_s": 3.2720633298158646,
+      "terminal_wait_s": 4.704600788652897,
+      "wait_s": 7.9766641184687614
+    },
+    {
+      "episode_id": "7336",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 16.43659908697009,
+      "action_wait_s": 0.7678209505975246,
+      "terminal_wait_s": 3.1869272515177727,
+      "wait_s": 3.9547482021152973
+    },
+    {
+      "episode_id": "7341",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 32,
+        "B": 36,
+        "robot_frame": 36,
+        "in_flight_to": null,
+        "seconds": 20.726470209658146
+      },
+      "total_s": 20.840690203011036,
+      "action_wait_s": 4.2000935934484005,
+      "terminal_wait_s": 5.042291048914194,
+      "wait_s": 9.242384642362595
+    },
+    {
+      "episode_id": "7425",
+      "success": 1,
+      "spl": 0.8658716596378604,
+      "first_alarm": null,
+      "total_s": 25.485621578991413,
+      "action_wait_s": 5.407595299184322,
+      "terminal_wait_s": 3.7028320617973804,
+      "wait_s": 9.110427360981703
+    },
+    {
+      "episode_id": "7772",
+      "success": 1,
+      "spl": 1.0,
+      "first_alarm": null,
+      "total_s": 20.18794134259224,
+      "action_wait_s": 2.324073512107134,
+      "terminal_wait_s": 3.7412718646228313,
+      "wait_s": 6.065345376729965
+    },
+    {
+      "episode_id": "9154",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 40,
+        "B": 70,
+        "robot_frame": 70,
+        "in_flight_to": null,
+        "seconds": 29.686408143490553
+      },
+      "total_s": 29.783733781427145,
+      "action_wait_s": 2.606569342315197,
+      "terminal_wait_s": 1.467445783317089,
+      "wait_s": 4.074015125632286
+    },
+    {
+      "episode_id": "9885",
+      "success": 1,
+      "spl": 0.8006449242234112,
+      "first_alarm": null,
+      "total_s": 67.00486681610346,
+      "action_wait_s": 21.16823524981737,
+      "terminal_wait_s": 13.819551195949316,
+      "wait_s": 34.98778644576669
+    },
+    {
+      "episode_id": "10020",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 83,
+        "B": 119,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 50.77452489361167
+      },
+      "total_s": 52.148746740072966,
+      "action_wait_s": 10.054100334644318,
+      "terminal_wait_s": 1.0154755748808384,
+      "wait_s": 11.069575909525156
+    },
+    {
+      "episode_id": "10021",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 58,
+        "B": 70,
+        "robot_frame": 76,
+        "in_flight_to": null,
+        "seconds": 33.73572365567088
+      },
+      "total_s": 40.453208174556494,
+      "action_wait_s": 9.2819241322577,
+      "terminal_wait_s": 0.9788620881736279,
+      "wait_s": 10.260786220431328
+    },
+    {
+      "episode_id": "10150",
+      "success": 1,
+      "spl": 0.7375909216864565,
+      "first_alarm": null,
+      "total_s": 8.144896674901247,
+      "action_wait_s": 0.0,
+      "terminal_wait_s": 2.420383408665657,
+      "wait_s": 2.420383408665657
+    },
+    {
+      "episode_id": "10242",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 108,
+        "B": 130,
+        "robot_frame": 130,
+        "in_flight_to": null,
+        "seconds": 67.95918048173189
+      },
+      "total_s": 68.06113090738654,
+      "action_wait_s": 24.512080028653145,
+      "terminal_wait_s": 1.4715614095330238,
+      "wait_s": 25.98364143818617
+    },
+    {
+      "episode_id": "10304",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 61.10516260564327,
+      "action_wait_s": 15.470926631242037,
+      "terminal_wait_s": 8.139835845679045,
+      "wait_s": 23.61076247692108
+    },
+    {
+      "episode_id": "10485",
+      "success": 1,
+      "spl": 0.9319261846143402,
+      "first_alarm": {
+        "A": 59,
+        "B": 74,
+        "robot_frame": 83,
+        "in_flight_to": null,
+        "seconds": 33.16528055071831
+      },
+      "total_s": 52.26858811080456,
+      "action_wait_s": 7.129935797303915,
+      "terminal_wait_s": 0.6695157513022423,
+      "wait_s": 7.799451548606157
+    },
+    {
+      "episode_id": "10666",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": {
+        "A": 17,
+        "B": 47,
+        "robot_frame": 52,
+        "in_flight_to": null,
+        "seconds": 19.480225767940283
+      },
+      "total_s": 48.26662154868245,
+      "action_wait_s": 2.6933441944420338,
+      "terminal_wait_s": 0.6892587430775166,
+      "wait_s": 3.3826029375195503
+    },
+    {
+      "episode_id": "10828",
+      "success": 0,
+      "spl": 0.0,
+      "first_alarm": null,
+      "total_s": 53.78228868171573,
+      "action_wait_s": 9.916663870215416,
+      "terminal_wait_s": 8.123132087290287,
+      "wait_s": 18.039795957505703
+    }
+  ]
+}
