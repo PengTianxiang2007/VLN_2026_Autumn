@@ -3,7 +3,7 @@
 [Sol xhigh 完全接管 · 126 个报警 case，复用 15、补跑 111](../experiments/agent_recovery/rxr_harness_v001/run_20261203_sol_xhigh_full126_01/README.md)。最终 115/126 条取得正式评分，11 条因端点并发限流（HTTP 429）技术跳过。Sol 完全接管 SR 99/115（86.09%）、平均 SPL 0.5273；配对原版 SR 44/115（38.26%）、平均 SPL 0.2986。
 
 
-[RxR 全量 3669 例并行监督与逐帧位姿采集](../experiments/deviation_progress/rxr30_v006/run_20261203_online_qwen3669_01/README.md)已提交独立后台队列，实际进度见该运行 status.json。
+[RxR 全量 3669 例并行监督与逐帧位姿采集](../experiments/deviation_progress/rxr30_v006/run_20261203_online_qwen3669_01/README.md)已按用户指令中止，已完成 287/3669 条；运行队列、StreamVLN 与本次 27B 服务均已退出，GPU 0、1 已释放。
 [Sol xhigh 移交版 · 冻结 15 例续跑](../experiments/agent_recovery/rxr_harness_v001/run_20261203_sol_handoff_remaining14_01/README.md)。
 
 [Sol xhigh 移交控制权 · R500 单例验证](../experiments/agent_recovery/rxr_harness_v001/run_20261203_sol_handoff_r500_02/README.md)。移交版 SR 1/1（100%）、平均 SPL 0.4562；配对原版 0/1（0%）、平均 SPL 0.0000。
