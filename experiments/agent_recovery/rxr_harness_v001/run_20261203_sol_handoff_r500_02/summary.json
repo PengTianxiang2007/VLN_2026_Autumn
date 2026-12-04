@@ -1,0 +1,52 @@
+{
+  "result": {
+    "case": "R500",
+    "episode_id": "7234",
+    "seed": 100,
+    "moves": 85,
+    "turns": 17,
+    "stop_reason": "finish_return",
+    "success": 1.0,
+    "spl": 0.4561639207421908,
+    "distance": 0.9637528657913208,
+    "original": {
+      "success": 0,
+      "spl": 0.0
+    }
+  },
+  "handback": {
+    "global_frame": 118,
+    "remaining_instruction": "Walk straight ahead past the door on your left, then turn left. You'll be facing a bedroom with a bed covered in white sheets, a black throw, and pillows. On your left there's a painting and an open door. Walk towards the open door and turn left. You'll see a bathroom in front of you. Walk into the bathroom. On your right there will be two sinks with a vase and plant between them. On your left there's a wall, with the toilet beside it. Stop inside the bathroom facing the shower area.",
+    "remaining_movements": 258
+  },
+  "supervision": {
+    "terminal": 44,
+    "nodes": [
+      44
+    ],
+    "retained": [],
+    "windows": 8,
+    "comparisons": 0,
+    "verdicts": 1,
+    "first_alarm": null,
+    "last_confirmed_node": 44,
+    "completed_prefix": "Walk straight ahead past the door on your left, then turn left. You'll be facing a bedroom with a bed covered in white sheets, a black throw, and pillows. On your left there's a painting and an open door. Walk towards the open door and turn left. You'll see a bathroom in front of you. Walk into the bathroom. On your right there will be two sinks with a vase and plant between them. On your left there's a wall, with the toilet beside it. Stop inside the bathroom facing the shower area.",
+    "max_lead_frames": 12,
+    "limit_frames": 12,
+    "action_waits": 1,
+    "action_wait_s": 1.7849713638424873,
+    "terminal_wait_s": 8.452683687210083e-06,
+    "wall_s": 34.76451721414924
+  },
+  "resident": {
+    "pid": 1802342,
+    "physical_gpu": 1,
+    "model": "StreamVLN_R2R_v1_3",
+    "state": "weights_retained",
+    "simulation_closed": true,
+    "scored": true
+  },
+  "first_attempt": "run_20261203_sol_handoff_r500_01",
+  "paired_scored": 1,
+  "technical_skips": 0
+}

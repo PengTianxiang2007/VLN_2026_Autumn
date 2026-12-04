@@ -197,6 +197,121 @@ class VLNEvaluator:
         # env.episodes = env.episodes[0:1]
         return env
 
+    def policy_segment(self, env, observations, instruction, idx, intrinsic_matrix):
+        """Yield native RxR actions. A new generator starts with empty policy history."""
+        step_id = 0
+        initial_height = env.sim.get_agent_state().position[1]
+
+        rgb_list = []
+        depth_list = []
+        depth_images_list = []
+        pose_list = []
+        intrinsic_list = []
+        time_ids = []
+        action_seq = []
+        past_key_values = None
+        output_ids = None
+        while not env.episode_over:
+            self.model.eval()
+            time_ids.append(step_id)
+            rgb = observations["rgb"]
+            depth = observations["depth"]
+            x, y = observations["gps"]
+            camera_yaw = observations["compass"][0]
+            depth = filter_depth(depth.reshape(depth.shape[:2]), blur_type=None)
+            depth = depth * (self._max_depth - self._min_depth) + self._min_depth
+            depth = depth * 1000
+
+            agent_state = env.sim.get_agent_state()
+            height = agent_state.position[1] - initial_height # Habitat GPS makes west negative, so flip y
+            camera_position = np.array([x, -y, self._camera_height + height])
+            robot_xy = camera_position[:2]
+            tf_camera_to_episodic = self.xyz_yaw_to_tf_matrix(camera_position, camera_yaw)
+
+            rotation = agent_state.rotation
+            translation = agent_state.position
+            rotation_matrix = quaternion.as_rotation_matrix(rotation)
+            transformation_matrix = np.eye(4)
+            transformation_matrix[:3, :3] = rotation_matrix
+            transformation_matrix[:3, 3] = translation
+
+            image = Image.fromarray(rgb).convert('RGB')
+            image_size = image.size
+            # image = self.image_processor.preprocess(images=image, do_rescale=True, do_normalize=True, return_tensors='pt')['pixel_values'][0]
+            image = self.image_processor.preprocess(images=image, return_tensors='pt')['pixel_values'][0]
+            depth_image, resize_shape = self.preprocess_depth_image(Image.fromarray(depth.astype(np.uint16), mode='I;16'), do_depth_scale=True)
+
+            intrinsic = self.preprocess_instrinsic(intrinsic_matrix, image_size, resize_shape)
+            intrinsic = torch.from_numpy(intrinsic).float()
+
+            rgb_list.append(image)
+            depth_list.append(torch.from_numpy(depth_image).float())
+            pose_list.append(torch.from_numpy(tf_camera_to_episodic) @ self.get_axis_align_matrix())
+            intrinsic_list.append(intrinsic)
+
+            if len(action_seq) == 0:
+                if output_ids is None:
+                    sources = copy.deepcopy(self.conversation)
+                    sources[0]["value"] = sources[0]["value"].replace(' Where should you go next to stay on track?', f' Please devise an action sequence to follow the instruction which may include turning left or right by a certain degree, moving forward by a certain distance or stopping once the task is complete.')
+                    if step_id != 0 :
+                        sources[0]["value"] += f' These are your historical observations {DEFAULT_MEMORY_TOKEN}.'
+                    sources[0]["value"] = sources[0]["value"].replace(DEFAULT_VIDEO_TOKEN+'\n', '')
+                    sources[0]["value"] = sources[0]["value"].replace('<instruction>.', instruction)
+                    add_system = True
+                    print(step_id, sources[0]["value"])
+                else:
+                    sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
+                    add_system = False
+
+                input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
+                if output_ids is not None:
+                    input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
+
+                images = rgb_list[-1:]
+                depths = depth_list[-1:]
+                poses = pose_list[-1:]
+                intrinsics = intrinsic_list[-1:]
+                # import ipdb; ipdb.set_trace()
+                if step_id != 0 and step_id % self.num_frames == 0:
+                    if self.num_history is None:
+                        history_ids = slice(0, time_ids[0], self.num_future_steps)
+                    else:
+                        history_ids = slice(0, time_ids[0], (time_ids[0] // self.num_history))
+                    images = rgb_list[history_ids] + images
+                    depths = depth_list[history_ids] + depths
+                    poses = pose_list[history_ids] + poses
+                    intrinsics = intrinsic_list[history_ids] + intrinsics
+
+                input_dict = {'images':torch.stack(images).unsqueeze(0), 'depths':torch.stack(depths).unsqueeze(0), \
+                                'poses':torch.stack(poses).unsqueeze(0), 'intrinsics':torch.stack(intrinsics).unsqueeze(0), 'inputs':input_ids, 'env_id':idx, 'time_ids':[time_ids],'task_type':[0]}
+
+                input_dict = dict_to_cuda(input_dict, self.device)
+
+                for key, value in input_dict.items():
+                    if key in ['images', 'depths', 'poses', 'intrinsics']:
+                        input_dict[key] = input_dict[key].to(torch.bfloat16)
+
+                outputs = self.model.generate(**input_dict, do_sample=False, num_beams=1, max_new_tokens=10000, use_cache=True, return_dict_in_generate=True, past_key_values=past_key_values)
+
+                output_ids = outputs.sequences
+                past_key_values = outputs.past_key_values
+                llm_outputs = self.tokenizer.batch_decode(output_ids, skip_special_tokens=False)[0].strip()
+                print(llm_outputs, flush=True)
+                action_seq = self.parse_actions(llm_outputs)
+                print('actions', action_seq, flush=True)
+                if len(action_seq) == 0: ## if generated llm without Specific values
+                    action_seq = [0]
+            action = action_seq.pop(0)
+
+            observations = yield action
+            step_id += 1
+            if step_id % self.num_frames == 0:
+                self.model.reset_for_env(idx)
+                output_ids = None
+                past_key_values = None
+                time_ids = []
+
+
     def eval_action(self, idx) -> None:
         env = self.config_env()
         selected_ids = None
@@ -258,114 +373,13 @@ class VLNEvaluator:
                 
                 if self.save_video:
                     os.makedirs(os.path.join(self.output_path, f'vis_{self.epoch}', f'{scene_id}_{episode_id}'), exist_ok=True)
-                initial_height = env.sim.get_agent_state().position[1]
-
-                rgb_list = []
-                depth_list = []
-                depth_images_list = []
-                pose_list = []
-                intrinsic_list = []
-                time_ids = []
-                action_seq = []
-                past_key_values = None
-                output_ids = None
+                policy = self.policy_segment(env, observations, episode_instruction, idx, intrinsic_matrix)
+                action = next(policy)
                 while not env.episode_over:
-                    self.model.eval()
-                    time_ids.append(step_id)
-                    rgb = observations["rgb"]
-                    depth = observations["depth"]
-                    x, y = observations["gps"]
-                    camera_yaw = observations["compass"][0]
-                    depth = filter_depth(depth.reshape(depth.shape[:2]), blur_type=None)
-                    depth = depth * (self._max_depth - self._min_depth) + self._min_depth
-                    depth = depth * 1000
-
-                    agent_state = env.sim.get_agent_state()
-                    height = agent_state.position[1] - initial_height # Habitat GPS makes west negative, so flip y
-                    camera_position = np.array([x, -y, self._camera_height + height])
-                    robot_xy = camera_position[:2]
-                    tf_camera_to_episodic = self.xyz_yaw_to_tf_matrix(camera_position, camera_yaw)
-                    
-                    rotation = agent_state.rotation
-                    translation = agent_state.position
-                    rotation_matrix = quaternion.as_rotation_matrix(rotation)
-                    transformation_matrix = np.eye(4)
-                    transformation_matrix[:3, :3] = rotation_matrix
-                    transformation_matrix[:3, 3] = translation
-                    
-                    image = Image.fromarray(rgb).convert('RGB')
-                    image_size = image.size
-                    # image = self.image_processor.preprocess(images=image, do_rescale=True, do_normalize=True, return_tensors='pt')['pixel_values'][0]
-                    image = self.image_processor.preprocess(images=image, return_tensors='pt')['pixel_values'][0]
-                    depth_image, resize_shape = self.preprocess_depth_image(Image.fromarray(depth.astype(np.uint16), mode='I;16'), do_depth_scale=True)
-                    
-                    intrinsic = self.preprocess_instrinsic(intrinsic_matrix, image_size, resize_shape)
-                    intrinsic = torch.from_numpy(intrinsic).float()
-    
-                    rgb_list.append(image)
-                    depth_list.append(torch.from_numpy(depth_image).float())
-                    pose_list.append(torch.from_numpy(tf_camera_to_episodic) @ self.get_axis_align_matrix())
-                    intrinsic_list.append(intrinsic)
-                    
                     info = env.get_metrics()
                     if info['top_down_map'] is not None:
                         frame = observations_to_image({'rgb':observations['rgb']}, info)
                         vis_frames.append(frame)
-                    # import ipdb; ipdb.set_trace()
-                    if len(action_seq) == 0:
-                        if output_ids is None:
-                            sources = copy.deepcopy(self.conversation)
-                            sources[0]["value"] = sources[0]["value"].replace(' Where should you go next to stay on track?', f' Please devise an action sequence to follow the instruction which may include turning left or right by a certain degree, moving forward by a certain distance or stopping once the task is complete.')
-                            if step_id != 0 :
-                                sources[0]["value"] += f' These are your historical observations {DEFAULT_MEMORY_TOKEN}.'
-                            sources[0]["value"] = sources[0]["value"].replace(DEFAULT_VIDEO_TOKEN+'\n', '')
-                            sources[0]["value"] = sources[0]["value"].replace('<instruction>.', episode.instruction.instruction_text)
-                            add_system = True
-                            print(step_id, sources[0]["value"])
-                        else:
-                            sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
-                            add_system = False
-                            
-                        input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
-                        if output_ids is not None:
-                            input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
-
-                        images = rgb_list[-1:]
-                        depths = depth_list[-1:]
-                        poses = pose_list[-1:]
-                        intrinsics = intrinsic_list[-1:]
-                        # import ipdb; ipdb.set_trace()
-                        if step_id != 0 and step_id % self.num_frames == 0:
-                            if self.num_history is None:
-                                history_ids = slice(0, time_ids[0], self.num_future_steps)
-                            else:
-                                history_ids = slice(0, time_ids[0], (time_ids[0] // self.num_history))
-                            images = rgb_list[history_ids] + images
-                            depths = depth_list[history_ids] + depths
-                            poses = pose_list[history_ids] + poses
-                            intrinsics = intrinsic_list[history_ids] + intrinsics
-                                
-                        input_dict = {'images':torch.stack(images).unsqueeze(0), 'depths':torch.stack(depths).unsqueeze(0), \
-                                        'poses':torch.stack(poses).unsqueeze(0), 'intrinsics':torch.stack(intrinsics).unsqueeze(0), 'inputs':input_ids, 'env_id':idx, 'time_ids':[time_ids],'task_type':[0]}
-                            
-                        input_dict = dict_to_cuda(input_dict, self.device)
-                        
-                        for key, value in input_dict.items():
-                            if key in ['images', 'depths', 'poses', 'intrinsics']:
-                                input_dict[key] = input_dict[key].to(torch.bfloat16)
-                        
-                        outputs = self.model.generate(**input_dict, do_sample=False, num_beams=1, max_new_tokens=10000, use_cache=True, return_dict_in_generate=True, past_key_values=past_key_values)
-                        
-                        output_ids = outputs.sequences
-                        past_key_values = outputs.past_key_values
-                        llm_outputs = self.tokenizer.batch_decode(output_ids, skip_special_tokens=False)[0].strip()
-                        print(llm_outputs, flush=True)
-                        action_seq = self.parse_actions(llm_outputs)
-                        print('actions', action_seq, flush=True)
-                        if len(action_seq) == 0: ## if generated llm without Specific values
-                            action_seq = [0]
-                    action = action_seq.pop(0)
-                    
                     observations = env.step(action)
                     if capture is not None:
                         capture.frame(step_id + 1, action, observations, env)
@@ -373,12 +387,10 @@ class VLNEvaluator:
                     if location != path_locations[-1]:
                         path_locations.append(location)
                     step_id += 1
-                    if step_id % self.num_frames == 0:
-                        self.model.reset_for_env(idx)
-                        output_ids = None
-                        past_key_values = None
-                        time_ids = []
-                        
+                    if not env.episode_over:
+                        action = policy.send(observations)
+                policy.close()
+
                 process_bar.update(1)
                 # episode_id += 1
                 metrics = env.get_metrics()

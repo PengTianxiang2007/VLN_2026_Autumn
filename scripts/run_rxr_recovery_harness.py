@@ -117,7 +117,7 @@ def run(args, key):
          utc=datetime.now(timezone.utc).isoformat()))
     cfg = get_config(str(config))
     with habitat.config.read_write(cfg):
-        cfg.habitat.simulator.habitat_sim_v0.gpu_device_id = args.gpu
+        cfg.habitat.simulator.habitat_sim_v0.gpu_device_id = 0 if args.handoff_supervision else args.gpu
         cfg.habitat.environment.max_episode_steps = sum(r["action_id"] != 0 for r in prefix[1:]) + budget + 1
     ds = habitat.make_dataset(cfg.habitat.dataset.type, config=cfg.habitat.dataset)
     episode, = [ep for ep in ds.episodes if ep.episode_id == eid]
@@ -145,7 +145,12 @@ def run(args, key):
             raise RuntimeError("Handoff pose or rendered image differs from capture.")
         save(out / "placement.json", dict(frame=frame, pose=actual, image_mean_absolute_difference=mae))
         robot = RecoveryRobot(env, out, ck, prefix, capture, budget, rgb)
-        turns = recovery_harness.recover(robot, (src / "prompt.txt").read_text(), out, key, args.model, args.effort, transport)
+        if args.handoff_supervision:
+            from core import rxr_handoff
+            instruction = read(capture / "episode.json")["instruction"]
+            turns = rxr_handoff.run(robot, instruction, out, args, key, plan["seed"])
+        else:
+            turns = recovery_harness.recover(robot, (src / "prompt.txt").read_text(), out, key, args.model, args.effort, transport)
         metrics = env.get_metrics()
         score = dict(case=task["case"], episode_id=eid, seed=plan["seed"], moves=robot.moves,
                      turns=turns, stop_reason="finish_return" if getattr(env.task, "is_stop_called", False) else "budget",
@@ -166,17 +171,38 @@ def main():
     parser.add_argument("--model", default="deepseek-flash")
     parser.add_argument("--effort", choices=("low", "high", "xhigh", "max"), help="Requested model reasoning effort.")
     parser.add_argument("--responses-endpoint", help="Use this HTTPS Responses endpoint with RECOVERY_API_KEY.")
+    parser.add_argument("--handoff-supervision", type=Path, metavar="CONFIG",
+                        help="Enable handback with the frozen online Qwen supervision bundle.")
+    parser.add_argument("--resume-first-handoff", type=Path, help="Reuse a recorded first correction interrupted before native navigation.")
+    parser.add_argument("--keep-streamvln", action="store_true", help="Retain loaded policy weights after closing Habitat.")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     args.case, args.output = args.case.resolve(strict=True), args.output.resolve()
+    if (args.keep_streamvln or args.resume_first_handoff) and not args.handoff_supervision:
+        parser.error("Retention and first-handoff resume apply only to handback runs")
+    if args.resume_first_handoff:
+        args.resume_first_handoff = args.resume_first_handoff.resolve(strict=True)
+    if args.handoff_supervision:
+        args.handoff_supervision = args.handoff_supervision.resolve(strict=True)
+        if not args.responses_endpoint:
+            parser.error("Handback requires --responses-endpoint")
     if not args.worker:
-        check_gpu(args.gpu, 2000, False)
+        check_gpu(args.gpu, 22000 if args.handoff_supervision else 2000, False)
         env = model_environment("streamvln")
-        env.pop("CUDA_VISIBLE_DEVICES", None)
+        if args.handoff_supervision:
+            env["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+        else:
+            env.pop("CUDA_VISIBLE_DEVICES", None)
         env["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
         python = str(model_python("streamvln"))
         command = [python, "-Bu", str(Path(__file__).resolve()), "--worker", "--case", str(args.case),
                    "--output", str(args.output), "--gpu", str(args.gpu), "--model", args.model]
+        if args.handoff_supervision:
+            command.extend(("--handoff-supervision", str(args.handoff_supervision)))
+        if args.keep_streamvln:
+            command.append("--keep-streamvln")
+        if args.resume_first_handoff:
+            command.extend(("--resume-first-handoff", str(args.resume_first_handoff)))
         if args.effort:
             command.extend(("--effort", args.effort))
         if args.responses_endpoint:
@@ -193,6 +219,16 @@ def main():
     except Exception as exc:
         save(args.output / "error.json", {"type": type(exc).__name__, "message": str(exc)})
         raise
+    finally:
+        if getattr(args, "resident_policy", None) is not None:
+            import signal
+            args.resident_policy.model.reset_for_env(0)
+            save(args.output / "resident.json", dict(pid=os.getpid(), physical_gpu=args.gpu,
+                 model="StreamVLN_R2R_v1_3", state="weights_retained", simulation_closed=True,
+                 scored=(args.output / "result.json").is_file()))
+            print("StreamVLN weights retained; simulation closed.", flush=True)
+            while True:
+                signal.pause()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,11 @@
 # 实验总目录
 
+[Sol xhigh 完全接管 · 126 个报警 case，复用 15、补跑 111](agent_recovery/rxr_harness_v001/run_20261203_sol_xhigh_full126_01/README.md)。最终 115/126 条取得正式评分，11 条因端点并发限流（HTTP 429）技术跳过。Sol 完全接管 SR 99/115（86.09%）、平均 SPL 0.5273；配对原版 SR 44/115（38.26%）、平均 SPL 0.2986。
+
+[Sol xhigh 移交版 · 冻结 15 例续跑](agent_recovery/rxr_harness_v001/run_20261203_sol_handoff_remaining14_01/README.md)。
+
+[Sol xhigh 移交控制权 · R500 单例验证](agent_recovery/rxr_harness_v001/run_20261203_sol_handoff_r500_02/README.md)。移交版 SR 1/1（100%）、平均 SPL 0.4562；配对原版 0/1（0%）、平均 SPL 0.0000。
+
 [自建 harness · GPT-6.2 Sol xhigh · 同批 15 例并行](agent_recovery/rxr_harness_v001/run_20261203_sol_xhigh_parallel15_01/README.md)。
 
 [Codex 与自建 harness · Astra 两档 15 例配对串行计时](agent_recovery/rxr_harness_v001/run_20261203_astra_paired_serial15_01/README.md)。

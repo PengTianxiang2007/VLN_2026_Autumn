@@ -116,9 +116,19 @@ def complete(session, key, model, messages, effort=None):
         time.sleep(delay)
 
 
-def recover(robot, prompt, folder, key, model="deepseek-flash", effort=None, transport=None):
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
-    append_event(folder, {"initial": messages, "model": model, "effort": effort, "tools": TOOLS})
+def recover(robot, prompt, folder, key, model="deepseek-flash", effort=None, transport=None, *, handback=False):
+    tools = TOOLS
+    system = SYSTEM
+    if handback:
+        if transport is None:
+            raise ValueError("Handback requires a Responses transport")
+        tools = TOOLS + [tool("handoff", "Return control at the current pose with the remaining instruction.",
+                              {"instruction": {"type": "string", "minLength": 1}}, ["instruction"])]
+        system = SYSTEM.replace("four tools", "the available tools") + (
+            " Use handoff as soon as the robot is on the correct instructed path."
+            " Only send STOP if the final destination and stopping condition have already been reached.")
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    append_event(folder, {"initial": messages, "model": model, "effort": effort, "tools": tools})
     turn = idle = 0
     reminded = False
     with requests.Session() as session:
@@ -128,7 +138,7 @@ def recover(robot, prompt, folder, key, model="deepseek-flash", effort=None, tra
             at_budget = robot.remaining == 0
             start = robot.frame
             started = time.monotonic()
-            reply = (transport(session, key, model, messages, effort, TOOLS) if transport
+            reply = (transport(session, key, model, messages, effort, tools) if transport
                      else complete(session, key, model, messages, effort))
             choice = reply["choices"][0]
             msg = choice["message"]
@@ -165,7 +175,13 @@ def recover(robot, prompt, folder, key, model="deepseek-flash", effort=None, tra
                     args = json.loads(fn["arguments"])
                     if robot.finished:
                         raise ValueError("Episode already ended.")
-                    result, images = dispatch(robot, fn["name"], args)
+                    if handback and fn["name"] == "handoff":
+                        if not isinstance(args, dict) or set(args) != {"instruction"} or not isinstance(args["instruction"], str) or not args["instruction"].strip():
+                            raise ValueError("Provide a nonempty remaining navigation instruction.")
+                        robot.next_instruction = args["instruction"].strip()
+                        result, images = {"control": "StreamVLN", "frame_id": robot.frame}, []
+                    else:
+                        result, images = dispatch(robot, fn["name"], args)
                 except ValueError as err:
                     result, images = {"error": str(err)}, []
                 content = [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]
@@ -174,6 +190,8 @@ def recover(robot, prompt, folder, key, model="deepseek-flash", effort=None, tra
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
                 append_event(folder, {"turn": turn, "tool_call_id": call["id"], "tool": fn["name"],
                                       "result": result, "images": [f for f, _ in images]})
+                if handback and getattr(robot, "next_instruction", None):
+                    return turn  # Discard any queued calls from the old controller.
             print(f"turn {turn} | frame {robot.frame} | {robot.remaining} movements left", flush=True)
             if at_budget:
                 break  # One final decision can declare arrival using the free STOP.
