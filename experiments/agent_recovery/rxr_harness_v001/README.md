@@ -1,5 +1,9 @@
 # RxR 导航 recovery harness v001
 
+后续 RSI 新跑和续跑均须使用整套 StreamVLN 常驻 GPU 的 worker，跨案例和轮次复用。历史实验中的逐层 CPU 卸载、逐例加载配置严禁沿用。见[仓库运行规范](../../../AGENTS.md)。
+
+[Codex Sol low 局部接管与轮间经验更新，固定 20 例 × 4 轮](run_20261210_codex_sol_low_handoff_rsi20_01/README.md)。
+
 [Sol xhigh 完全接管 · 126 个报警 case，复用 15、补跑 111](run_20261203_sol_xhigh_full126_01/README.md)。最终 115/126 条取得正式评分，11 条因端点并发限流（HTTP 429）技术跳过。Sol 完全接管 SR 99/115（86.09%）、平均 SPL 0.5273；配对原版 SR 44/115（38.26%）、平均 SPL 0.2986。
 
 [Sol xhigh 移交版 · 冻结 15 例续跑](run_20261203_sol_handoff_remaining14_01/README.md)。

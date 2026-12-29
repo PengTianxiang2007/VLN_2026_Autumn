@@ -1,0 +1,65 @@
+{
+  "initial": [
+    "Supervise an indoor navigation expert. Return a single compact JSON update.\nRead the original instruction in order. Images are chronological front views with absolute frame IDs. F=forward attempt, L/R=turn. Actions alone do not prove movement.\nIn transit compare observed progress to the required branch, landmark order and direction. Mark off for entering a conflicting branch, missing a required turn, reversing, repeating the same approach without progress or overshooting. An intended turn may still be ahead. Do not infer a wrong choice from orientation alone.\nAt proposed STOP independently verify the correct final room, landmark instance and side. If a required traversal still lies ahead or the agent passed the stopping area and left, mark off. Accept a few steps of error. Merely seeing the destination from a distance does not mean arrival.\nverdict = ok, unclear (insufficient evidence) or off.",
+    {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "enum": [
+            "ok",
+            "unclear",
+            "off"
+          ]
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "segment": [
+    "You receive the original navigation instruction, then front images in chronological order.\nThe first image shows where this segment starts, the last where it ends.\nUsing the actual changes in the images, decide whether\nthe actions taken complied with the instruction, in order.\nIf the robot went off route use OFF_ROUTE. If it stayed on route use ON_ROUTE.\nDo not include a requirement just because it is visible or could be done next.\nDo not guess a final stopping decision. An unresolved turn can still be ahead.\nF is a forward attempt. L and R turn left and right.",
+    {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "ON_ROUTE",
+            "OFF_ROUTE"
+          ]
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "stage": [
+    "An indoor robot has walked part or all of a route. You are given the original instruction and ordered front camera views from start to its current position. Judge actual motion through the visible rooms in sequence; later parts of the instruction may still be ahead. Allow small alignment turns. Select the best description now:\nA. On the intended route, still more than three metres of walking to go to the final goal.\nB. At the destination or within three metres of it, even if slightly past it or turned away.\nC. Went into the wrong branch or room, reversed incorrectly, or got stuck.\nD. Passed a required turn or the final destination and kept moving away.\nReturn exactly one letter: A, B, C or D.",
+    null
+  ],
+  "approach": [
+    "Review the last approach to a proposed indoor stopping point.\nThe images are chronological first-person views. The task allows normal stopping\ntolerance up to about three metres of walkable distance. A forward command F is\nat most 0.25 m and can be blocked. L and R turn 15 degrees. Use apparent size\nchange, floor space, furniture and door frames for scale. Compare the remaining\napproach to the camera's recent visible translation. An object filling one edge\nor just behind may be close. A distinct required room beyond another room, a wall\nin the way, or a target still across a large room is different. Do not turn\nabsence into a positive mismatch. An approach to the wrong object of a repeated\ntype is not arrival. Judge distance to a walkable location consistent with the\nfinal requirement, not distance to the centre of a piece of furniture.\nReturn JSON: assessment is \"nearby\" if evidence\nplaces this camera within a few ordinary steps of the correct stopping area,\n\"substantial\" if it would still take more than the tolerance to approach,\n\"incompatible\" for a positively identified different location or approach, or\n\"uncertain\" when the remaining walk is ambiguous. Keep each answer concise.",
+    {
+      "type": "object",
+      "properties": {
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "nearby",
+            "substantial",
+            "incompatible",
+            "uncertain"
+          ]
+        }
+      },
+      "required": [
+        "assessment"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

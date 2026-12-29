@@ -33,14 +33,35 @@ def pose(env):
 
 class RecoveryRobot:
     """Public robot tools backed by the original Habitat episode and observed RGB history."""
-    def __init__(self, env, folder, checkpoints, prefix, capture, budget, rgb):
+    def __init__(self, env, folder, checkpoints, prefix, capture, budget, rgb, resume=False, record_rgbd=False):
         from PIL import Image
         self.env, self.folder, self.capture = env, folder, capture
+        self.record_rgbd = record_rgbd
         self.checkpoints, self.prefix = checkpoints, prefix
         self.handoff = self.frame = checkpoints["alarm"]["available_at"]
         self.moves, self.remaining, self.finished = 0, budget, False
-        (folder / "frames").mkdir()
-        Image.fromarray(rgb).save(self.image(self.frame))
+        (folder / "frames").mkdir(exist_ok=resume)
+        if not resume:
+            Image.fromarray(rgb).save(self.image(self.frame))
+
+    def replay_actions(self):
+        """Restore simulator and native metrics up to a committed stage boundary."""
+        path = self.folder / "actions.jsonl"
+        if not path.exists():
+            return
+        ids = {"forward": 1, "turn_left": 2, "turn_right": 3}
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            self.env.step(ids[row["action"]])
+            self.frame += 1
+            self.moves += 1
+            self.remaining -= 1
+            if self.frame != row["frame_id"] or self.remaining != row["remaining"]:
+                raise ValueError("Inconsistent saved action sequence")
+        actual = pose(self.env)
+        dot = sum(a*b for a,b in zip(actual["quaternion_xyzw"],row["after"]["quaternion_xyzw"]))
+        if math.dist(actual["xyz"], row["after"]["xyz"]) > .001 or abs(dot) < .99999:
+            raise ValueError("Stage replay did not restore the saved pose")
 
     def image(self, frame):
         if frame < self.handoff:
@@ -62,16 +83,26 @@ class RecoveryRobot:
             self.remaining -= 1
             Image.fromarray(obs["rgb"][:, :, :3]).save(self.image(self.frame))
         self.finished = self.env.episode_over
+        row = dict(action=action, before=before, after=pose(self.env), **self.status())
+        if self.record_rgbd:
+            import numpy as np
+            from scripts.run_rxr_roundtrip import pose as sensor_pose
+            suffix = "" if action_id else "-stop"
+            stem = f"{self.frame:05d}{suffix}"
+            rgb_path = self.folder/"frames"/(stem+".png")
+            if not action_id:
+                Image.fromarray(obs["rgb"][:,:,:3]).save(rgb_path)
+            depth_path = self.folder/"frames"/(stem+".depth.npy")
+            np.save(depth_path,obs["depth"],allow_pickle=False)
+            row.update(rgb=str(rgb_path.relative_to(self.folder)),depth=str(depth_path.relative_to(self.folder)),
+                       camera=sensor_pose(self.env.sim.get_agent_state().sensor_states["rgb"]))
         with (self.folder / "actions.jsonl").open("a") as log:
-            log.write(json.dumps(dict(action=action, before=before, after=pose(self.env), **self.status())) + "\n")
+            log.write(json.dumps(row) + "\n")
 
 
 def run(args, key):
     import habitat
     import numpy as np
-    import rxr_dataset  # registers the original RxR English dataset
-    from habitat_extensions import measures  # registers RxR measurements
-    from habitat_baselines.config.default import get_config
     from PIL import Image
     from core import recovery_harness
 
@@ -96,31 +127,41 @@ def run(args, key):
                 break
     if frame < 0 or len(prefix) != frame + 1:
         raise ValueError("Missing handoff in capture.")
-    config = model_root("streamvln") / "config/vln_rxr.yaml"
+    config = Path(plan.get("habitat_config", model_root("streamvln") / "config/vln_rxr.yaml"))
     snapshot = out / "source"
-    snapshot.mkdir()
-    hashes = {}
+    resume = getattr(args, "resume_stage", False)
     transport = None
-    extra_files = []
-    if args.responses_endpoint:
-        from core import recovery_responses
-        transport = recovery_responses.ResponsesTools(args.responses_endpoint)
-        extra_files.append(Path(recovery_responses.__file__))
-    for path in (Path(__file__), Path(recovery_harness.__file__), config, src / "plan.json",
-                 src / "prompt.txt", src / "checkpoings.json", *extra_files):
-        shutil.copyfile(path, snapshot / path.name)
-        hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    save(out / "manifest.json", dict(case=str(src), episode_id=eid, handoff=frame,
-         budget=budget, seed=plan["seed"], model=args.model, reasoning_effort=args.effort, gpu=args.gpu, source_sha256=hashes,
-         endpoint=args.responses_endpoint or "https://api.deepseek.com/chat/completions",
-         git=subprocess.check_output(["git", "-C", str(PROJECT), "rev-parse", "HEAD"], text=True).strip(),
-         utc=datetime.now(timezone.utc).isoformat()))
-    cfg = get_config(str(config))
+    if not resume:
+        snapshot.mkdir()
+        hashes = {}
+        transport = None
+        extra_files = []
+        if args.responses_endpoint:
+            from core import recovery_responses
+            transport = recovery_responses.ResponsesTools(args.responses_endpoint)
+            extra_files.append(Path(recovery_responses.__file__))
+        for path in (Path(__file__), Path(recovery_harness.__file__), config, src / "plan.json",
+                     src / "prompt.txt", src / "checkpoings.json", *extra_files):
+            shutil.copyfile(path, snapshot / path.name)
+            hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        save(out / "manifest.json", dict(case=str(src), episode_id=eid, handoff=frame,
+             budget=budget, seed=plan["seed"], model=args.model, reasoning_effort=args.effort, gpu=args.gpu, source_sha256=hashes,
+             endpoint=getattr(args, "codex_launcher", None) or args.responses_endpoint or "https://api.deepseek.com/chat/completions",
+             git=subprocess.check_output(["git", "-C", str(PROJECT), "rev-parse", "HEAD"], text=True).strip(),
+             utc=datetime.now(timezone.utc).isoformat()))
+    if plan.get("backbone") == "asenavln":
+        from backbone.asenavln.rsi import opennav_config
+        cfg = opennav_config(config)
+    else:
+        import rxr_dataset  # registers the original RxR English dataset
+        from habitat_extensions import measures  # registers RxR measurements
+        from habitat_baselines.config.default import get_config
+        cfg = get_config(str(config))
     with habitat.config.read_write(cfg):
         cfg.habitat.simulator.habitat_sim_v0.gpu_device_id = 0 if args.handoff_supervision else args.gpu
         cfg.habitat.environment.max_episode_steps = sum(r["action_id"] != 0 for r in prefix[1:]) + budget + 1
     ds = habitat.make_dataset(cfg.habitat.dataset.type, config=cfg.habitat.dataset)
-    episode, = [ep for ep in ds.episodes if ep.episode_id == eid]
+    episode, = [ep for ep in ds.episodes if str(ep.episode_id) == str(eid)]
     ds.episodes = [episode]
     env = habitat.Env(config=cfg, dataset=ds)
     try:
@@ -143,9 +184,16 @@ def run(args, key):
         if (mae > 5 or math.dist(actual["xyz"], target["xyz"]) > 0.001
                 or abs(np.dot(actual["quaternion_xyzw"], target["quaternion_xyzw"])) < 0.99999):
             raise RuntimeError("Handoff pose or rendered image differs from capture.")
-        save(out / "placement.json", dict(frame=frame, pose=actual, image_mean_absolute_difference=mae))
-        robot = RecoveryRobot(env, out, ck, prefix, capture, budget, rgb)
-        if args.handoff_supervision:
+        if not resume:
+            save(out / "placement.json", dict(frame=frame, pose=actual, image_mean_absolute_difference=mae))
+        robot = RecoveryRobot(env, out, ck, prefix, capture, budget, rgb, resume=resume, record_rgbd=plan.get("record_rgbd",False))
+        if resume:
+            robot.replay_actions()
+        if getattr(args, "stage_handler", None):
+            turns = args.stage_handler(robot)
+            if turns is None:
+                return
+        elif args.handoff_supervision:
             from core import rxr_handoff
             instruction = read(capture / "episode.json")["instruction"]
             turns = rxr_handoff.run(robot, instruction, out, args, key, plan["seed"])

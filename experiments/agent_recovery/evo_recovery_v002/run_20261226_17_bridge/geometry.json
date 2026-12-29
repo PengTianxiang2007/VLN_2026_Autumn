@@ -1,0 +1,1113 @@
+{
+  "development": {
+    "n": 97,
+    "primary": {
+      "n": 97,
+      "control": "native",
+      "arm": "online",
+      "base": {
+        "n": 97,
+        "success": 54,
+        "sr": 0.5567010309278351,
+        "spl": 0.4981551458328506
+      },
+      "method": {
+        "n": 97,
+        "success": 51,
+        "sr": 0.5257731958762887,
+        "spl": 0.4658982482753215
+      },
+      "win": 5,
+      "loss": 8,
+      "delta_sr": -0.030927835051546393,
+      "delta_spl": -0.0322568975575291,
+      "p_episode": 0.5810546875,
+      "p_scene": 0.53125,
+      "scenes": 10,
+      "mean_scene_delta": -0.020456349206349204
+    },
+    "native_departures": 54,
+    "alarms": 33,
+    "off": 16,
+    "native_failed_alerts": 19,
+    "alerted_after": 16,
+    "deployed": {
+      "n": 33,
+      "physical": 0,
+      "started_off": 0,
+      "at_anchor": 0,
+      "verified": 0,
+      "actual_return": 0,
+      "return_not_near": 0,
+      "resume": 0,
+      "success_on_away": 0,
+      "mean_arc_gain": null,
+      "judge_vs_final": {
+        "progress_1": 3,
+        "relapse_0": 14,
+        "relapse_1": 6,
+        "unknown_0": 8,
+        "unknown_1": 2
+      },
+      "judge_vs_local": {
+        "progress_1": 3,
+        "relapse_0": 19,
+        "unknown_0": 6,
+        "relapse_1": 1,
+        "unknown_1": 4
+      }
+    },
+    "by_arm": {
+      "A": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 8,
+          "unknown_0": 11,
+          "relapse_1": 7,
+          "unknown_1": 4,
+          "progress_1": 3
+        },
+        "judge_vs_local": {
+          "relapse_0": 15,
+          "unknown_0": 11,
+          "unknown_1": 4,
+          "progress_1": 3
+        }
+      },
+      "D": {
+        "n": 15,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 4,
+          "unknown_1": 2,
+          "relapse_1": 6,
+          "unknown_0": 3
+        },
+        "judge_vs_local": {
+          "relapse_0": 10,
+          "unknown_0": 4,
+          "unknown_1": 1
+        }
+      },
+      "C": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "progress_1": 3,
+          "relapse_0": 14,
+          "relapse_1": 6,
+          "unknown_0": 8,
+          "unknown_1": 2
+        },
+        "judge_vs_local": {
+          "progress_1": 3,
+          "relapse_0": 19,
+          "unknown_0": 6,
+          "relapse_1": 1,
+          "unknown_1": 4
+        }
+      },
+      "W": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_1": 6,
+          "unknown_0": 10,
+          "progress_0": 7,
+          "progress_1": 2,
+          "relapse_0": 6,
+          "unknown_1": 2
+        },
+        "judge_vs_local": {
+          "relapse_0": 12,
+          "unknown_0": 8,
+          "progress_0": 7,
+          "unknown_1": 4,
+          "progress_1": 2
+        }
+      },
+      "P": {
+        "n": 21,
+        "physical": 21,
+        "started_off": 10,
+        "at_anchor": 21,
+        "verified": 19,
+        "actual_return": 6,
+        "return_not_near": 6,
+        "resume": 1,
+        "success_on_away": 2,
+        "mean_arc_gain": -0.2794248071734801,
+        "judge_vs_final": {
+          "relapse_0": 14,
+          "relapse_1": 6,
+          "unknown_1": 1
+        },
+        "judge_vs_local": {
+          "relapse_1": 6,
+          "relapse_0": 14,
+          "unknown_1": 1
+        }
+      },
+      "H": {
+        "n": 21,
+        "physical": 21,
+        "started_off": 10,
+        "at_anchor": 21,
+        "verified": 19,
+        "actual_return": 6,
+        "return_not_near": 6,
+        "resume": 0,
+        "success_on_away": 2,
+        "mean_arc_gain": -0.2794248071734801,
+        "judge_vs_final": {
+          "unknown_1": 2,
+          "relapse_0": 8,
+          "relapse_1": 4,
+          "unknown_0": 6,
+          "progress_0": 1
+        },
+        "judge_vs_local": {
+          "unknown_1": 3,
+          "relapse_0": 11,
+          "relapse_1": 1,
+          "unknown_0": 5,
+          "progress_0": 1
+        }
+      }
+    }
+  },
+  "open": {
+    "n": 100,
+    "primary": {
+      "n": 100,
+      "control": "native",
+      "arm": "online",
+      "base": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "method": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "win": 0,
+      "loss": 0,
+      "delta_sr": 0,
+      "delta_spl": 0.0,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "mean_scene_delta": 0
+    },
+    "native_departures": 60,
+    "alarms": 35,
+    "off": 17,
+    "native_failed_alerts": 25,
+    "alerted_after": 18,
+    "deployed": {
+      "n": 35,
+      "physical": 0,
+      "started_off": 0,
+      "at_anchor": 0,
+      "verified": 0,
+      "actual_return": 0,
+      "return_not_near": 0,
+      "resume": 0,
+      "success_on_away": 0,
+      "mean_arc_gain": null,
+      "judge_vs_final": {
+        "relapse_0": 9,
+        "unknown_0": 12,
+        "unknown_1": 5,
+        "relapse_1": 3,
+        "progress_1": 2,
+        "progress_0": 4
+      },
+      "judge_vs_local": {
+        "relapse_0": 10,
+        "relapse_1": 2,
+        "unknown_0": 12,
+        "unknown_1": 5,
+        "progress_1": 2,
+        "progress_0": 4
+      }
+    },
+    "by_arm": {
+      "A": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 9,
+          "unknown_0": 12,
+          "unknown_1": 5,
+          "relapse_1": 3,
+          "progress_1": 2,
+          "progress_0": 4
+        },
+        "judge_vs_local": {
+          "relapse_0": 10,
+          "relapse_1": 2,
+          "unknown_0": 12,
+          "unknown_1": 5,
+          "progress_1": 2,
+          "progress_0": 4
+        }
+      },
+      "D": {
+        "n": 15,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "unknown_0": 4,
+          "relapse_0": 8,
+          "progress_1": 2,
+          "unknown_1": 1
+        },
+        "judge_vs_local": {
+          "unknown_1": 3,
+          "relapse_0": 8,
+          "progress_1": 2,
+          "unknown_0": 2
+        }
+      },
+      "C": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 11,
+          "relapse_1": 7,
+          "unknown_0": 9,
+          "unknown_1": 4,
+          "progress_1": 2,
+          "progress_0": 2
+        },
+        "judge_vs_local": {
+          "relapse_0": 17,
+          "unknown_1": 7,
+          "unknown_0": 6,
+          "progress_1": 2,
+          "progress_0": 2,
+          "relapse_1": 1
+        }
+      },
+      "W": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 6,
+          "unknown_0": 16,
+          "progress_1": 4,
+          "relapse_1": 3,
+          "unknown_1": 1,
+          "progress_0": 5
+        },
+        "judge_vs_local": {
+          "relapse_0": 8,
+          "unknown_0": 14,
+          "unknown_1": 3,
+          "progress_1": 3,
+          "progress_0": 6,
+          "relapse_1": 1
+        }
+      },
+      "P": {
+        "n": 21,
+        "physical": 21,
+        "started_off": 12,
+        "at_anchor": 21,
+        "verified": 20,
+        "actual_return": 7,
+        "return_not_near": 7,
+        "resume": 5,
+        "success_on_away": 2,
+        "mean_arc_gain": -0.547995471947101,
+        "judge_vs_final": {
+          "relapse_0": 11,
+          "unknown_0": 3,
+          "relapse_1": 6,
+          "unknown_1": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 8,
+          "unknown_1": 3,
+          "relapse_1": 9,
+          "unknown_0": 1
+        }
+      },
+      "H": {
+        "n": 21,
+        "physical": 21,
+        "started_off": 12,
+        "at_anchor": 21,
+        "verified": 20,
+        "actual_return": 7,
+        "return_not_near": 7,
+        "resume": 4,
+        "success_on_away": 2,
+        "mean_arc_gain": -0.547995471947101,
+        "judge_vs_final": {
+          "relapse_0": 8,
+          "unknown_0": 4,
+          "relapse_1": 6,
+          "unknown_1": 2,
+          "progress_0": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 8,
+          "unknown_1": 3,
+          "relapse_1": 6,
+          "unknown_0": 3,
+          "progress_0": 1
+        }
+      }
+    }
+  },
+  "transfer": {
+    "n": 100,
+    "primary": {
+      "n": 100,
+      "control": "native",
+      "arm": "online",
+      "base": {
+        "n": 100,
+        "success": 59,
+        "sr": 0.59,
+        "spl": 0.5278248485912692
+      },
+      "method": {
+        "n": 100,
+        "success": 59,
+        "sr": 0.59,
+        "spl": 0.5278248485912692
+      },
+      "win": 0,
+      "loss": 0,
+      "delta_sr": 0,
+      "delta_spl": 0.0,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 11,
+      "mean_scene_delta": 0
+    },
+    "native_departures": 62,
+    "alarms": 33,
+    "off": 14,
+    "native_failed_alerts": 17,
+    "alerted_after": 14,
+    "deployed": {
+      "n": 33,
+      "physical": 0,
+      "started_off": 0,
+      "at_anchor": 0,
+      "verified": 0,
+      "actual_return": 0,
+      "return_not_near": 0,
+      "resume": 0,
+      "success_on_away": 0,
+      "mean_arc_gain": null,
+      "judge_vs_final": {
+        "relapse_0": 11,
+        "progress_1": 6,
+        "unknown_1": 7,
+        "relapse_1": 3,
+        "unknown_0": 4,
+        "progress_0": 2
+      },
+      "judge_vs_local": {
+        "relapse_0": 12,
+        "progress_0": 3,
+        "progress_1": 5,
+        "unknown_1": 8,
+        "relapse_1": 2,
+        "unknown_0": 3
+      }
+    },
+    "by_arm": {
+      "A": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 11,
+          "progress_1": 6,
+          "unknown_1": 7,
+          "relapse_1": 3,
+          "unknown_0": 4,
+          "progress_0": 2
+        },
+        "judge_vs_local": {
+          "relapse_0": 12,
+          "progress_0": 3,
+          "progress_1": 5,
+          "unknown_1": 8,
+          "relapse_1": 2,
+          "unknown_0": 3
+        }
+      },
+      "D": {
+        "n": 12,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 8,
+          "unknown_1": 2,
+          "progress_0": 1,
+          "relapse_1": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 8,
+          "unknown_1": 2,
+          "progress_0": 1,
+          "relapse_1": 1
+        }
+      },
+      "C": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 13,
+          "progress_0": 3,
+          "unknown_1": 6,
+          "unknown_0": 4,
+          "progress_1": 2,
+          "relapse_1": 5
+        },
+        "judge_vs_local": {
+          "relapse_0": 15,
+          "progress_0": 2,
+          "progress_1": 3,
+          "unknown_1": 6,
+          "unknown_0": 4,
+          "relapse_1": 3
+        }
+      },
+      "W": {
+        "n": 33,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "unknown_0": 11,
+          "progress_1": 7,
+          "relapse_0": 7,
+          "relapse_1": 3,
+          "unknown_1": 4,
+          "progress_0": 1
+        },
+        "judge_vs_local": {
+          "unknown_0": 8,
+          "progress_0": 3,
+          "progress_1": 5,
+          "unknown_1": 7,
+          "relapse_0": 8,
+          "relapse_1": 2
+        }
+      },
+      "P": {
+        "n": 25,
+        "physical": 25,
+        "started_off": 9,
+        "at_anchor": 25,
+        "verified": 24,
+        "actual_return": 8,
+        "return_not_near": 7,
+        "resume": 0,
+        "success_on_away": 1,
+        "mean_arc_gain": -0.8183205800860528,
+        "judge_vs_final": {
+          "relapse_0": 13,
+          "relapse_1": 6,
+          "unknown_1": 1,
+          "progress_0": 2,
+          "unknown_0": 3
+        },
+        "judge_vs_local": {
+          "relapse_0": 13,
+          "relapse_1": 6,
+          "unknown_1": 2,
+          "progress_0": 2,
+          "unknown_0": 2
+        }
+      },
+      "H": {
+        "n": 25,
+        "physical": 25,
+        "started_off": 9,
+        "at_anchor": 25,
+        "verified": 24,
+        "actual_return": 8,
+        "return_not_near": 7,
+        "resume": 0,
+        "success_on_away": 1,
+        "mean_arc_gain": -0.8183205800860528,
+        "judge_vs_final": {
+          "relapse_0": 11,
+          "relapse_1": 3,
+          "progress_0": 3,
+          "unknown_1": 6,
+          "unknown_0": 2
+        },
+        "judge_vs_local": {
+          "relapse_0": 11,
+          "relapse_1": 3,
+          "progress_0": 3,
+          "unknown_0": 4,
+          "unknown_1": 4
+        }
+      }
+    }
+  },
+  "holdout": {
+    "n": 100,
+    "primary": {
+      "n": 100,
+      "control": "native",
+      "arm": "online",
+      "base": {
+        "n": 100,
+        "success": 60,
+        "sr": 0.6,
+        "spl": 0.5560092987193973
+      },
+      "method": {
+        "n": 100,
+        "success": 60,
+        "sr": 0.6,
+        "spl": 0.5560092987193973
+      },
+      "win": 0,
+      "loss": 0,
+      "delta_sr": 0,
+      "delta_spl": 0.0,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "mean_scene_delta": 0
+    },
+    "native_departures": 45,
+    "alarms": 35,
+    "off": 7,
+    "native_failed_alerts": 19,
+    "alerted_after": 8,
+    "deployed": {
+      "n": 35,
+      "physical": 0,
+      "started_off": 0,
+      "at_anchor": 0,
+      "verified": 0,
+      "actual_return": 0,
+      "return_not_near": 0,
+      "resume": 0,
+      "success_on_away": 0,
+      "mean_arc_gain": null,
+      "judge_vs_final": {
+        "unknown_0": 11,
+        "progress_1": 6,
+        "relapse_1": 2,
+        "relapse_0": 4,
+        "progress_0": 4,
+        "unknown_1": 8
+      },
+      "judge_vs_local": {
+        "unknown_1": 10,
+        "progress_1": 6,
+        "unknown_0": 9,
+        "relapse_0": 5,
+        "progress_0": 4,
+        "relapse_1": 1
+      }
+    },
+    "by_arm": {
+      "A": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "unknown_0": 11,
+          "progress_1": 6,
+          "relapse_1": 2,
+          "relapse_0": 4,
+          "progress_0": 4,
+          "unknown_1": 8
+        },
+        "judge_vs_local": {
+          "unknown_1": 10,
+          "progress_1": 6,
+          "unknown_0": 9,
+          "relapse_0": 5,
+          "progress_0": 4,
+          "relapse_1": 1
+        }
+      },
+      "D": {
+        "n": 10,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "progress_1": 2,
+          "relapse_1": 2,
+          "unknown_0": 3,
+          "relapse_0": 2,
+          "progress_0": 1
+        },
+        "judge_vs_local": {
+          "progress_1": 2,
+          "relapse_0": 4,
+          "unknown_0": 3,
+          "progress_0": 1
+        }
+      },
+      "C": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 15,
+          "progress_1": 4,
+          "unknown_1": 6,
+          "unknown_0": 6,
+          "relapse_1": 3,
+          "progress_0": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 17,
+          "progress_1": 4,
+          "relapse_1": 1,
+          "unknown_1": 8,
+          "unknown_0": 4,
+          "progress_0": 1
+        }
+      },
+      "W": {
+        "n": 35,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "unknown_1": 8,
+          "progress_0": 6,
+          "progress_1": 5,
+          "relapse_0": 5,
+          "relapse_1": 1,
+          "unknown_0": 10
+        },
+        "judge_vs_local": {
+          "unknown_1": 10,
+          "progress_0": 6,
+          "progress_1": 5,
+          "relapse_0": 4,
+          "relapse_1": 2,
+          "unknown_0": 8
+        }
+      },
+      "P": {
+        "n": 23,
+        "physical": 23,
+        "started_off": 6,
+        "at_anchor": 22,
+        "verified": 20,
+        "actual_return": 6,
+        "return_not_near": 6,
+        "resume": 3,
+        "success_on_away": 4,
+        "mean_arc_gain": -0.46276030635271437,
+        "judge_vs_final": {
+          "relapse_1": 10,
+          "relapse_0": 7,
+          "progress_1": 1,
+          "unknown_1": 2,
+          "unknown_0": 3
+        },
+        "judge_vs_local": {
+          "relapse_1": 6,
+          "relapse_0": 11,
+          "progress_1": 1,
+          "unknown_1": 3,
+          "unknown_0": 2
+        }
+      },
+      "H": {
+        "n": 23,
+        "physical": 23,
+        "started_off": 6,
+        "at_anchor": 22,
+        "verified": 20,
+        "actual_return": 6,
+        "return_not_near": 6,
+        "resume": 0,
+        "success_on_away": 1,
+        "mean_arc_gain": -0.46276030635271437,
+        "judge_vs_final": {
+          "relapse_1": 6,
+          "relapse_0": 7,
+          "progress_1": 1,
+          "unknown_1": 2,
+          "progress_0": 1,
+          "unknown_0": 6
+        },
+        "judge_vs_local": {
+          "relapse_0": 8,
+          "progress_1": 1,
+          "relapse_1": 5,
+          "unknown_1": 4,
+          "progress_0": 1,
+          "unknown_0": 4
+        }
+      }
+    }
+  },
+  "paired_transfer": {
+    "n": 200,
+    "primary": {
+      "n": 200,
+      "control": "native",
+      "arm": "online",
+      "base": {
+        "n": 200,
+        "success": 119,
+        "sr": 0.595,
+        "spl": 0.5419170736553333
+      },
+      "method": {
+        "n": 200,
+        "success": 119,
+        "sr": 0.595,
+        "spl": 0.5419170736553333
+      },
+      "win": 0,
+      "loss": 0,
+      "delta_sr": 0,
+      "delta_spl": 0.0,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 11,
+      "mean_scene_delta": 0
+    },
+    "native_departures": 107,
+    "alarms": 68,
+    "off": 21,
+    "native_failed_alerts": 36,
+    "alerted_after": 22,
+    "deployed": {
+      "n": 68,
+      "physical": 0,
+      "started_off": 0,
+      "at_anchor": 0,
+      "verified": 0,
+      "actual_return": 0,
+      "return_not_near": 0,
+      "resume": 0,
+      "success_on_away": 0,
+      "mean_arc_gain": null,
+      "judge_vs_final": {
+        "relapse_0": 15,
+        "progress_1": 12,
+        "unknown_1": 15,
+        "relapse_1": 5,
+        "unknown_0": 15,
+        "progress_0": 6
+      },
+      "judge_vs_local": {
+        "relapse_0": 17,
+        "progress_0": 7,
+        "progress_1": 11,
+        "unknown_1": 18,
+        "relapse_1": 3,
+        "unknown_0": 12
+      }
+    },
+    "by_arm": {
+      "A": {
+        "n": 68,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 15,
+          "progress_1": 12,
+          "unknown_1": 15,
+          "relapse_1": 5,
+          "unknown_0": 15,
+          "progress_0": 6
+        },
+        "judge_vs_local": {
+          "relapse_0": 17,
+          "progress_0": 7,
+          "progress_1": 11,
+          "unknown_1": 18,
+          "relapse_1": 3,
+          "unknown_0": 12
+        }
+      },
+      "D": {
+        "n": 22,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 10,
+          "unknown_1": 2,
+          "progress_0": 2,
+          "relapse_1": 3,
+          "progress_1": 2,
+          "unknown_0": 3
+        },
+        "judge_vs_local": {
+          "relapse_0": 12,
+          "unknown_1": 2,
+          "progress_0": 2,
+          "relapse_1": 1,
+          "progress_1": 2,
+          "unknown_0": 3
+        }
+      },
+      "C": {
+        "n": 68,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "relapse_0": 28,
+          "progress_0": 4,
+          "unknown_1": 12,
+          "unknown_0": 10,
+          "progress_1": 6,
+          "relapse_1": 8
+        },
+        "judge_vs_local": {
+          "relapse_0": 32,
+          "progress_0": 3,
+          "progress_1": 7,
+          "unknown_1": 14,
+          "unknown_0": 8,
+          "relapse_1": 4
+        }
+      },
+      "W": {
+        "n": 68,
+        "physical": 0,
+        "started_off": 0,
+        "at_anchor": 0,
+        "verified": 0,
+        "actual_return": 0,
+        "return_not_near": 0,
+        "resume": 0,
+        "success_on_away": 0,
+        "mean_arc_gain": null,
+        "judge_vs_final": {
+          "unknown_0": 21,
+          "progress_1": 12,
+          "relapse_0": 12,
+          "relapse_1": 4,
+          "unknown_1": 12,
+          "progress_0": 7
+        },
+        "judge_vs_local": {
+          "unknown_0": 16,
+          "progress_0": 9,
+          "progress_1": 10,
+          "unknown_1": 17,
+          "relapse_0": 12,
+          "relapse_1": 4
+        }
+      },
+      "P": {
+        "n": 48,
+        "physical": 48,
+        "started_off": 15,
+        "at_anchor": 47,
+        "verified": 44,
+        "actual_return": 14,
+        "return_not_near": 13,
+        "resume": 3,
+        "success_on_away": 5,
+        "mean_arc_gain": -0.6479479489221615,
+        "judge_vs_final": {
+          "relapse_0": 20,
+          "relapse_1": 16,
+          "unknown_1": 3,
+          "progress_0": 2,
+          "unknown_0": 6,
+          "progress_1": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 24,
+          "relapse_1": 12,
+          "unknown_1": 5,
+          "progress_0": 2,
+          "unknown_0": 4,
+          "progress_1": 1
+        }
+      },
+      "H": {
+        "n": 48,
+        "physical": 48,
+        "started_off": 15,
+        "at_anchor": 47,
+        "verified": 44,
+        "actual_return": 14,
+        "return_not_near": 13,
+        "resume": 0,
+        "success_on_away": 2,
+        "mean_arc_gain": -0.6479479489221615,
+        "judge_vs_final": {
+          "relapse_0": 18,
+          "relapse_1": 9,
+          "progress_0": 4,
+          "unknown_1": 8,
+          "unknown_0": 8,
+          "progress_1": 1
+        },
+        "judge_vs_local": {
+          "relapse_0": 19,
+          "relapse_1": 8,
+          "progress_0": 4,
+          "unknown_0": 8,
+          "unknown_1": 8,
+          "progress_1": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "r2r": {
+    "n": 100,
+    "alarms": 24,
+    "retained": 10,
+    "moves": 360,
+    "ordered": 0.3888888888888889,
+    "positive": 6,
+    "negative": 6,
+    "legs": {
+      "native": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5483948120253517
+      },
+      "live": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5314786455261804
+      },
+      "admitted_score": {
+        "n": 100,
+        "success": 63,
+        "sr": 0.63,
+        "spl": 0.5395095191802332
+      }
+    },
+    "vs": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5314786455261804
+        },
+        "method": {
+          "n": 100,
+          "success": 63,
+          "sr": 0.63,
+          "spl": 0.5395095191802332
+        },
+        "win": 3,
+        "loss": 4,
+        "delta_sr": -0.01,
+        "delta_spl": 0.008030873654052745,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": -0.013569763569763568,
+        "scene_bootstrap95": [
+          -0.046296296296296294,
+          0.02247191011235955
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5483948120253517
+        },
+        "method": {
+          "n": 100,
+          "success": 63,
+          "sr": 0.63,
+          "spl": 0.5395095191802332
+        },
+        "win": 2,
+        "loss": 3,
+        "delta_sr": -0.01,
+        "delta_spl": -0.00888529284511848,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": -0.015734265734265732,
+        "scene_bootstrap95": [
+          -0.047058823529411764,
+          0.02127659574468085
+        ]
+      }
+    }
+  },
+  "open": {
+    "n": 100,
+    "alarms": 34,
+    "retained": 16,
+    "moves": 659,
+    "ordered": 0.5142857142857142,
+    "positive": 7,
+    "negative": 5,
+    "legs": {
+      "native": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "live": {
+        "n": 100,
+        "success": 54,
+        "sr": 0.54,
+        "spl": 0.45561766639755713
+      },
+      "admitted_score": {
+        "n": 100,
+        "success": 53,
+        "sr": 0.53,
+        "spl": 0.45944244547322577
+      }
+    },
+    "vs": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.45561766639755713
+        },
+        "method": {
+          "n": 100,
+          "success": 53,
+          "sr": 0.53,
+          "spl": 0.45944244547322577
+        },
+        "win": 4,
+        "loss": 5,
+        "delta_sr": -0.01,
+        "delta_spl": 0.0038247790756686675,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": -0.022007575757575757,
+        "scene_bootstrap95": [
+          -0.07058823529411765,
+          0.045454545454545456
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 52,
+          "sr": 0.52,
+          "spl": 0.45576659239783296
+        },
+        "method": {
+          "n": 100,
+          "success": 53,
+          "sr": 0.53,
+          "spl": 0.45944244547322577
+        },
+        "win": 2,
+        "loss": 1,
+        "delta_sr": 0.01,
+        "delta_spl": 0.0036758530753928185,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0.00909090909090909,
+        "scene_bootstrap95": [
+          0.0,
+          0.03296703296703297
+        ]
+      }
+    }
+  },
+  "rxr": {
+    "n": 100,
+    "alarms": 31,
+    "retained": 10,
+    "moves": 326,
+    "ordered": 0.225,
+    "positive": 10,
+    "negative": 4,
+    "legs": {
+      "native": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.36589817784146467
+      },
+      "live": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.3799945647800238
+      },
+      "admitted_score": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.37067461156370757
+      }
+    },
+    "vs": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "method": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.37067461156370757
+        },
+        "win": 2,
+        "loss": 8,
+        "delta_sr": -0.06,
+        "delta_spl": -0.009319953216316216,
+        "p_episode": 0.109375,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "mean_scene_delta": -0.061176477843144506,
+        "scene_bootstrap95": [
+          -0.11206896551724138,
+          0.0
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.36589817784146467
+        },
+        "method": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.37067461156370757
+        },
+        "win": 2,
+        "loss": 2,
+        "delta_sr": 0,
+        "delta_spl": 0.004776433722242888,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": 0.0088961510530138,
+        "scene_bootstrap95": [
+          -0.041237113402061855,
+          0.058823529411764705
+        ]
+      }
+    }
+  }
+}

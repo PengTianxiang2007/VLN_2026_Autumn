@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8f8">
+<title>EvoRecoveryNav · v106 偏航识别与记忆更新</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f35;--text:#344f56;--muted:#60767d;--line:#dee6e6;--bg:#f5f8f8;--accent:#00786d;--mint:#e3f5ef;--red:#bb412c;--rose:#fef0ea;--amber:#925b06;--honey:#fff4d9;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+p,li{color:var(--text);text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:0;line-height:1.4}
+button:disabled{cursor:default;opacity:.33}
+button,a,summary,select{transition:background .14s,color .14s,box-shadow .14s}
+:focus-visible{outline:3px solid #009986;outline-offset:3px}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font:21px var(--mono);color:var(--accent)}
+details[open]>summary:after{content:"−"}
+small,.muted{color:var(--muted);font-size:13px;font-weight:400}
+code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{font-size:.91em;color:var(--accent);overflow-wrap:anywhere}
+.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#fffffff5;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.row,.brand,nav,.nav,.seg,.icon,.lead,.choices,.headline,.strap,.actions,.point,.kicker,.controls,.pill,.head,.legend,.toc,.stageRead{display:flex;align-items:center}
+.between,.nav,.head,.strap,.headline{justify-content:space-between}
+.gap{gap:10px}.wrapline{flex-wrap:wrap}
+.nav{height:65px;gap:20px}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.65px;gap:9px}
+.brand span{font:600 12px var(--mono);letter-spacing:0;background:var(--mint);color:var(--accent);padding:4px 7px;border-radius:5px}
+svg{vertical-align:middle;flex-shrink:0}
+nav{gap:32px;font-size:14px;color:var(--muted);font-weight:550}
+nav a{position:relative;padding:20px 0}
+nav a:hover,nav .on{color:var(--accent)}
+nav .on:after{content:"";display:block;height:3px;background:var(--accent);position:absolute;bottom:0;width:100%;border-radius:3px}
+.seg{background:#eaf0f0;border-radius:10px;padding:4px;gap:3px;width:fit-content;max-width:100%}
+.seg button{padding:7px 15px;border-radius:7px;font-size:14px;font-weight:600;color:#526971}
+.seg button:hover,.icon:hover:not(:disabled),.ghost:hover{background:#dcece8}
+.seg button[aria-pressed=true]{color:var(--accent);background:#fff;box-shadow:0 1px 4px #122e3320}
+header .seg button{padding:5px 11px;font-size:13px}
+.hero{position:relative;padding:38px 0 28px;isolation:isolate;overflow:hidden}
+.terrain{position:absolute;right:0;top:0;height:100%;width:38%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 86%,transparent)}
+.kicker{color:var(--accent);letter-spacing:1.6px;gap:9px;font:650 12px/1.4 var(--mono)}
+.kicker:before{content:"";width:20px;height:2px;background:currentColor}
+h1{font-size:clamp(34px,3.4vw,48px);line-height:1.21;letter-spacing:-1.8px;margin:10px 0 12px;font-weight:760}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:16px;max-width:68%;color:#476169}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 6px 24px #162f3506,0 1px 3px #132d3504;overflow:hidden}
+.strap{gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)}
+h2{font-size:26px;letter-spacing:-.6px;line-height:1.4}
+h3{font-size:19px;line-height:1.4;letter-spacing:-.3px}
+.lead{gap:10px}
+.lead svg,.point svg{color:var(--accent)}
+.strap .seg{background:#eff3f3}
+.strap .seg button{padding:8px 16px}
+.replay{display:grid;grid-template-columns:48% 1fr;padding:23px 24px;gap:30px}
+.col{min-width:0}
+.camera{position:relative;display:block;width:100%;background:#0e2025;border-radius:13px;overflow:hidden;aspect-ratio:1.3333;cursor:zoom-in}
+.camera img{display:block;object-fit:contain;width:100%;height:100%}
+.camera .badge,.zoom{position:absolute;background:#0d1e25c7;color:white;font:600 12px var(--mono);border:1px solid #ffffff45;backdrop-filter:blur(7px);border-radius:7px;left:13px;top:13px;padding:7px 10px}
+.camera .badge:before{content:"";display:inline-block;background:#65dbc1;width:7px;height:7px;border-radius:50%;margin-right:7px}
+.zoom{left:auto;top:auto;bottom:12px;right:12px;padding:8px}
+.under{margin-top:11px;color:var(--muted);font-size:13px;gap:5px;flex-wrap:wrap}
+.pill{width:fit-content;gap:7px;border-radius:99px;font-weight:650;padding:5px 11px;font-size:13px;line-height:1.45}
+.ok{--clr:var(--accent);--wash:var(--mint)}.warn{--clr:var(--amber);--wash:var(--honey)}.bad{--clr:var(--red);--wash:var(--rose)}
+.pill,.callout{background:var(--wash);color:var(--clr)}
+.dot,.pill:before{content:"";display:inline-block;flex:none;width:7px;height:7px;border-radius:20px;background:var(--clr)}
+.label{font-size:13px;color:var(--muted);font-weight:550;margin-bottom:5px}
+.insTitle{margin:8px 0 16px;font-weight:620;font-size:16px;line-height:1.62}
+.observation{display:grid;gap:12px;margin:12px 0 16px}
+.point{gap:12px;align-items:flex-start}
+.point svg{margin-top:2px}
+.point p{font-size:14px;line-height:1.65}
+.point strong{display:block;font-size:14px;margin-bottom:2px}
+.observation .point:nth-child(2) svg{color:#5973a3}
+.callout{padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.6}
+.callout p{color:#354d51;margin-top:4px}
+.link{font-size:13px;color:var(--accent);font-weight:650;display:inline-flex;gap:5px;align-items:center}
+.link:hover{text-decoration:underline}
+.controls{gap:9px}
+.icon{width:34px;height:34px;justify-content:center;border:1px solid var(--line);border-radius:9px;background:white}
+.icon.primary{background:var(--accent);color:#fff;border-color:transparent}
+.icon.primary:hover{background:#00665e}
+.timeline{background:#f9fbfb;border-block:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;gap:26px}
+.rail{display:flex;flex:1;min-width:0;gap:6px}
+.tick{display:grid;flex:1;text-align:center;gap:7px;position:relative;color:var(--muted);font:13px var(--mono);padding:6px 0}
+.tick:before{content:"";height:7px;background:var(--clr);border-radius:3px;opacity:.3}
+.tick.bad:before,.tick.warn:before{opacity:.65}
+.tick[aria-pressed=true],.tick:hover{color:var(--clr);font-weight:750}
+.tick[aria-pressed=true]:before,.tick:hover:before{opacity:1}
+.tick[aria-pressed=true]:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:12px;height:12px;border:2px solid white;border-radius:50%;background:var(--clr);top:1px;box-shadow:0 0 0 1px var(--clr)}
+.legend{gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;gap:5px;align-items:center}
+.trace>summary{padding:15px 24px;font-size:14px}
+.trace .inside{padding:2px 24px 22px}
+.job{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+.job .thumbs{width:55%}
+.thumbs{display:flex;gap:5px;flex-wrap:wrap}
+.thumb{border-radius:6px;overflow:hidden;position:relative;width:calc((100% - 35px)/8);aspect-ratio:1;cursor:zoom-in;background:#172b30}
+.thumb img{height:100%;width:100%;object-fit:cover}
+.thumb span{position:absolute;bottom:0;left:0;right:0;color:white;text-align:center;font:11px var(--mono);background:#081a23b8;padding:2px}
+.thumb:hover{box-shadow:0 0 0 2px var(--accent)}
+section{margin-top:58px}
+.head{align-items:flex-end;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.head .kicker{margin-bottom:8px}
+.head p{margin-top:7px}
+.flow{display:flex;align-items:center;gap:10px;color:#879b9e;justify-content:space-between;margin-bottom:20px}
+.flow a{display:flex;align-items:center;gap:10px;flex:1;font-weight:650;color:var(--ink);padding:14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.flow a:hover{border-color:var(--accent)}
+.flow a svg{color:var(--accent)}
+.flow small{display:block;font-size:12px}
+.split{display:grid;grid-template-columns:32% 1fr}
+.side{padding:13px;background:#edf3f3;display:grid;align-content:start;gap:4px}
+.layer{text-align:left;display:flex;gap:15px;align-items:center;width:100%;padding:16px 14px;border-radius:11px}
+.layer small,.txt small{display:block;margin-top:4px}
+.layer:hover{background:#ffffff80}
+.layer[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #18373d0c;color:var(--accent)}
+.layer .mono{color:var(--accent);font-size:13px}
+.layer svg{margin-left:auto}
+.bank{padding:26px 30px}
+.bank h3,.pad h3{margin-bottom:12px}
+.live{background:#f5f8f8;border-radius:12px;padding:15px 17px;margin:18px 0 0}
+.live .row + p,.live p+p{margin-top:7px}
+.live p,.live li{font-size:14px}
+.field{display:grid;grid-template-columns:minmax(130px,30%) 1fr;gap:15px;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+.field code{padding-top:2px}
+.pad{padding:25px}
+.pad p{font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.count{background:#f2f7f6;border-radius:12px;padding:14px}
+.count b{color:var(--accent);font:700 27px var(--mono);display:block;margin:0 0 4px}
+.count span{font-size:13px}
+.steps{display:flex;gap:4px;margin:15px 0 10px}
+.steps span{flex:1;height:31px;background:#eaf0f0;border-radius:5px;text-align:center;font:600 13px/31px var(--mono)}
+.steps .f{background:var(--mint);color:var(--accent)}.steps .turn{background:#e1eaf9;color:#385b8b}
+.ghost{background:#fff;border:1px solid #d7e3e2;padding:7px 12px;border-radius:8px;font-size:14px;font-weight:550}
+.dashed{border-top:1px dashed #d1dddd;margin:16px 0}
+.pad details{padding:14px 0;border-top:1px solid var(--line)}
+.pad details p,.pad li{margin-top:8px}
+.pad details:last-child{padding-bottom:0}
+.calc{border-left:3px solid var(--accent);padding:8px 15px;background:#eff8f5;font-size:14px;margin:12px 0}
+.calc b{color:var(--accent)}
+.gridrules{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:21px 0}
+.gridrules>div+div{border-left:1px solid var(--line);padding-left:28px}
+.num{font:600 13px var(--mono);color:var(--accent)}
+.panel ul{padding-left:20px;font-size:14px}
+.metric{display:grid;grid-template-columns:18% 1fr 1fr;gap:32px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.metric:first-child{font-size:13px;color:var(--muted);padding-top:0}
+.track{height:9px;border-radius:10px;background:#ecf1f1;margin-top:7px;overflow:hidden}
+.bar{background:var(--clr);height:100%;border-radius:10px}
+.stat b{font:700 18px var(--mono);color:var(--clr)}
+footer{margin:36px auto 45px;color:var(--muted);font-size:13px}
+dialog{border:0;padding:12px;background:#0d2026;border-radius:16px;color:white;max-width:min(96vw,980px);width:fit-content}
+dialog::backdrop{background:#061d26ce;backdrop-filter:blur(6px)}
+dialog img{display:block;max-width:90vw;max-height:75vh;margin:12px auto 0}
+dialog .icon{background:#28434a;border:0}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1000px){.wrap{width:94%}nav{gap:16px}.replay{gap:18px;padding:18px;grid-template-columns:45% 1fr}.strap{padding:14px 18px}.strap .seg button{padding:8px 10px}.flow a{font-size:14px;padding:10px}.camera{aspect-ratio:1.15}.timeline{gap:15px}.hero p{max-width:74%}.hero{padding-top:28px}.terrain{width:30%}.legend{gap:7px}.bank{padding:22px}.layer{gap:9px;padding:16px 8px}}
+@media(max-width:840px){nav{display:none}.strap,.timeline,.job{flex-wrap:wrap}.rail{flex:1 0 100%;order:-1}.timeline{justify-content:space-between}.job .thumbs{width:100%}.flow{display:grid;grid-template-columns:1fr 1fr}.flow>svg{display:none}.cols{grid-template-columns:1fr}.split{grid-template-columns:1fr}.side{grid-template-columns:repeat(5,1fr);padding:8px}.layer{justify-content:center;text-align:center;font-size:14px}.layer svg,.layer .mono,.layer small{display:none}.replay{grid-template-columns:1fr}.camera{aspect-ratio:1.75}.hero p{font-size:15px}.strap .seg{width:100%}.strap button{flex:1}.metric{gap:18px}.head .controls{width:100%;justify-content:space-between}.insTitle{margin-bottom:10px}}
+@media(max-width:570px){.wrap{width:92%}header .seg button{font-size:12px;padding:5px 7px}.brand{font-size:16px;gap:5px}.brand span{font-size:11px}.brand svg{width:25px}.nav{height:56px;gap:6px}.hero{padding:24px 0 20px}.hero p{max-width:100%;font-size:14px}.terrain{opacity:.22;width:42%}h1{font-size:29px;letter-spacing:-1px}.kicker{font-size:11px}.strap{padding:14px;gap:12px}.strap .seg button,.seg button{font-size:13px;padding:7px 5px}.replay{padding:14px;gap:13px}.camera{aspect-ratio:1.34}.under{font-size:12px}.timeline{gap:8px;padding:9px 14px}.legend{font-size:11px}.tick{font-size:11px}.trace>summary,.trace .inside{padding:13px 14px}.trace summary small{display:none}.thumb span{font-size:9px}.point{gap:8px}.insTitle{font-size:15px}.job{gap:6px}.panel{border-radius:14px}.head{margin-bottom:14px}.head p{font-size:14px}.layer{font-size:12px;padding:9px 3px}.bank,.pad{padding:17px}.field{grid-template-columns:1fr;gap:3px}.count{padding:10px}.count span{font-size:12px}.gridrules{grid-template-columns:1fr;gap:8px}.gridrules>div+div{border:0;padding:0}.metric{gap:9px;font-size:13px;grid-template-columns:23% 1fr 1fr}.metric .row{display:block}.stat small,.metric small{font-size:11px}.stat b{display:block;font-size:16px}.flow a{gap:5px}.flow small{font-size:11px}.head .controls{gap:6px}h2{font-size:23px}h3{font-size:17px}section{margin-top:40px}.steps{gap:2px}.steps span{font-size:11px}.actions{flex-wrap:wrap}.bank h3{font-size:18px}.hero .kicker{letter-spacing:1px}.metric>div{overflow-wrap:anywhere}.thumbs{gap:4px}.thumb{width:calc((100% - 28px)/8)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.context{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+.context a{margin-left:auto}.context button{font:600 13px var(--mono);color:var(--accent);background:#edf6f4;padding:6px 8px;border-radius:6px}.context button:hover{background:#d5eee5}
+.past{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.past button{position:relative;border-radius:8px;overflow:hidden;display:block;background:#10272b}
+.past button:hover{outline:2px solid var(--accent)}.past img{display:block;width:100%;height:75px;object-fit:cover}
+.past span{position:absolute;bottom:0;color:#fff;left:0;background:#10272bc9;font:600 12px var(--mono);padding:4px 8px;border-top-right-radius:6px}
+@media(max-width:570px){.rail .tick{font-size:10.5px}.past img{height:58px}.context{gap:5px;font-size:12px}.context button{font-size:12px;padding:6px}.layer{overflow-wrap:anywhere}}
+/*METHOD_CSS*/
+</style></head>
+<body><header id="top"></header><main class="wrap"><div id="overview"></div><div id="examples" hidden><div id="hero"></div><article id="replay" class="panel"></article><section id="memory"></section><section id="schedule"></section><section id="decision"></section><section id="metrics"></section><footer id="foot"></footer></div></main><dialog id="big"></dialog>
+<script>
+'use strict'
+const [cases,stats]=/*DATA*/;
+
+const textCN=[
+ ['直行至右侧走廊。右转，沿走廊前进。在尽头稍向左转，进入客厅。在沙发旁停下。','直行至右侧走廊。右转，沿走廊前进。',
+ ['机器人从走廊右转，进入有沙发和置物架的客厅区域，又转回面向走廊。','沿走廊走到尽头，稍向左转，进入客厅并在沙发旁停下。'],
+ ['机器人正沿走廊前进，已走过左侧的置物架，正接近走廊尽头敞开的门口。','继续走到走廊尽头，然后稍向左转进入客厅，在沙发旁停下。'],
+ ['机器人正沿走廊前进，接近尽头敞开的门口。视野与指令要求的沿走廊行走一致。','继续走到走廊尽头，然后稍向左转进入客厅，在沙发旁停下。'],
+ ['机器人正在穿过一道门，走进卧室。房间里可以看见床和床头柜。','指令要求进入客厅，在沙发旁停下。'],
+ ['机器人已进入卧室，床和床头柜清晰可见。现在的视角完全在卧室里，并非客厅。','指令要求进入客厅，在沙发旁停下。'],
+ ['机器人在卧室里，面向一扇窗和一组置物架。可以看见床、床头柜和墙上的装框图片。机器人不在客厅里，也看不到沙发。','指令要求进入客厅，在沙发旁停下。']],
+ ['直走，进入前方的门，左转，再左转进入浴室。在第二个洗手池旁等候。','',
+ ['机器人正沿狭窄的走廊前进，左侧是厨房区域，远端有扇玻璃门。它还没有按指令进入房间或左转。','指令要求直行进门，然后左转两次到达浴室。机器人仍在最初的走廊中，正接近走廊尽头。'],
+ ['机器人沿狭窄的走廊直行，左侧是厨房台面，尽头有玻璃门。它正接近玻璃门，还没进入房间，也没有转弯。','指令要求直行进入前方的门，再左转两次到浴室。机器人仍在走廊里，正接近尽头的玻璃门。'],
+ ['机器人在走廊里，左侧是厨房区域，尽头有扇玻璃门。它向前走并左转，现在面向走廊另一处有水槽和橱柜的区域。','指令要求直行进入前方的门，再左转两次到浴室。机器人已左转，到了另一片区域，但还没有进入浴室，也没有到达第二个洗手池。'],
+ ['机器人沿狭窄的走廊前进，右侧是厨房台面，左侧有玻璃门。它正接近走廊尽头，那里可以看见另一道门。','指令要求直行进入前方的门，再左转两次到浴室。机器人仍在走廊中，正接近尽头的门。'],
+ ['机器人穿过一道门进入走廊，然后左转，面向另一条走廊。它继续向前，经过左墙上一幅大型艺术品，正接近通向较大房间的敞开门口。','指令要求直行进入前方的门，再左转两次到浴室。机器人已进入第一道门，正在走廊中接近下一个转弯处。'],
+ ['机器人穿过门，走入铺有地毯的长走廊。它沿走廊直行，经过右侧的几扇门。','指令要求直行进入前方的门，再左转两次到浴室。机器人现在走廊里，正接近可能需要转弯的尽头。'],
+ ['机器人正沿铺有地毯的长走廊前进。它经过左侧一道门，继续直行，朝走廊尽头的房间前进。','继续直行到走廊尽头的门，然后左转。'],
+ ['机器人沿长走廊前进，经过左侧一道门，然后左转进入一间小房间或衣橱区域。最后的视野显示了这个狭小空间的内部，看起来像步入式衣帽间，并非浴室。','指令要求左转两次进入浴室，在第二个洗手池旁等候。机器人只左转了一次，现处于衣橱中。']],
+ ['左转离开卧室。经过楼梯，进入最右侧的门。在卧室入口旁等候。','左转离开卧室。经过楼梯，进入最右侧的门。',
+ ['机器人右转，从卧室区域走到铺有白色地毯的走廊。现在它位于走廊里，面对几道门，右边可见衣橱。','经过楼梯，进入最右侧的门。'],
+ ['机器人在走廊里，正朝通向浴室的敞开门口前进。左侧可见衣橱，右侧还有一道门。','经过楼梯，进入最右侧的门。'],
+ ['机器人沿浴室的长走廊前进，经过右侧淋浴区和左侧洗漱台，朝远端的窗户走去。','经过楼梯，进入最右侧的门。'],
+ ['机器人从浴室走廊左转，穿过门，现在位于主走廊。它面向铺有白色地毯的卧室区域。','经过楼梯，进入最右侧的门。'],
+ ['机器人正沿地面铺有白色地毯的走廊前进。前方可见多道门，其中一道在左侧，正前方的一道通向卧室。','经过楼梯，进入最右侧的门。'],
+ ['机器人在走廊中，正接近通向卧室的门。左侧有衣橱，右侧是白色斗柜。','在卧室入口旁等候。']]
+]
+const paths={
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ bank:'M3 7 12 2 21 7 12 12ZM3 12l9 5 9-5M3 17l9 5 9-5',
+ route:'M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h14m-4-4 4 4-4 4',
+ camera:'M3 5h12v14H3zM15 10l6-4v12l-6-4',
+ arrow:'M3 12h17m-6-6 6 6-6 6',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',
+ play:'M6 4v16l14-8z',pause:'M8 5v14m8-14v14',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+ close:'M5 5l14 14M5 19 19 5',check:'M4 12l6 6L21 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ signal:'M2 12h5l3-8 4 16 3-8h5',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11'}
+const I=(k,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="${k=='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
+let en=false, ci=0,wi=4,layer=1,timer=null,rule=0,batch='replay',mode=0,seq='FFFF',stop=false,gallery=[],photo=0
+const $=id=>document.getElementById(id), t=(zh,eng)=>en?eng:zh
+const N=v=>Number(v.toFixed(3)), pct=(a,b)=>(a/b*100).toFixed(1)+'%',f=n=>'F'+n, frames=ids=>ids.map(f).join(' · ')||'—'
+const B=(fn,html,cls='',attr='')=>`<button type="button" class="${cls}" onclick="${fn}" ${attr}>${html}</button>`
+const icon=(fn,key,label,other='',disabled=false)=>B(fn,I(key,17),'icon '+other,`title="${label}" aria-label="${label}" ${disabled?'disabled':''}`)
+const seg=(a,index,fn)=>'<div class="seg">'+a.map((s,i)=>B(fn+'('+i+')',s,'','aria-pressed="'+(i===index)+'"')).join('')+'</div>'
+const c=()=>cases[ci], w=()=>c().windows[wi],typ=v=>v.alarm?'bad':v.review?'warn':'ok'
+const status=v=>v.alarm?t('严格报警','Alarm'):v.review?t('仅宽口径','Review only'):t('未报警','No alarm')
+const title=()=>[t('走错房间','Wrong room'),t('连续冲突','Persistent conflict'),t('停止复核','STOP review')]
+const expert=()=>ci?'ASENA-VLN-4B':'StreamVLN', ref=()=>expert().split('-')[0]+'  #'+c().key.split('-')[1]
+const header=(id,sub,name,detail,widget='')=>`<div class="head"><div><div class="kicker">${id} / ${sub}</div><h2>${name}</h2><p>${detail}</p></div>${widget}</div>`
+const controls=()=>`<div class="controls">${icon('step(-1)','left',t('上一窗','Previous'),' ',!wi)}${icon('play()',timer?'pause':'play',timer?t('暂停','Pause'):t('自动播放','Play'),'primary')}${icon('step(1)','right',t('下一窗','Next'),'',wi==c().windows.length-1)}</div>`
+function intro(){
+ const navs=['overview','replay','memory','schedule','decision','metrics']
+ $('top').innerHTML=`<div class="nav wrap"><a class="brand" href="#overview"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#00786d"/><path d="M7 21V11l9-5 9 5v10l-9 5-9-5 9-5v-6" stroke="#fff" fill="none" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.1" fill="#9cf2cc"/></svg>EvoRecoveryNav <span>v106</span></a>
+ <nav>${[t('方法图解','Method'),t('轨迹回放','Replay'),t('案例记忆','Case memory'),t('调用时机','Timing'),t('判定规则','Rules'),t('实验结果','Results')].map((s,i)=>`<a href="#${navs[i]}">${s}</a>`).join('')}</nav>${seg(['中文','English'],Number(en),'setLanguage')}</div>`
+ $('hero').innerHTML=`<div class="hero"><svg class="terrain" viewBox="0 0 440 190" fill="none" aria-hidden="true">
+ <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b5cdca"/></pattern></defs><rect width="440" height="190" fill="url(#grid)"/>
+ ${Array.from({length:15},(_,i)=>`<path d="M-20 ${135+i*8}Q98 ${4+i*8} 198 ${95+i*5} T350 ${57+i*7}T500 ${83+i*7}" stroke="#d8e8e4"/>`).join('')}
+ <path d="M57 148h57q12 0 12-12V93q0-12 12-12h84q12 0 12 12v26q0 12 12 12h96" stroke="#83aca5" stroke-width="2.4" stroke-dasharray="5 5"/>
+ <path d="M57 148h57q12 0 12-12V93q0-12 12-12h96" stroke="#008573" stroke-width="3"/>
+ <path d="M234 81h49q12 0 12-12V46" stroke="#c45236" stroke-width="3"/>
+ <g stroke-width="3" stroke="#008573" fill="#fff"><circle cx="126" cy="117" r="5"/><circle cx="234" cy="81" r="6"/><circle cx="342" cy="131" r="6" stroke="#87a7a1"/></g>
+ <circle cx="295" cy="46" r="18" fill="#f2b49d" opacity=".32"/><circle cx="295" cy="46" r="8" fill="#c45236" stroke="#fff" stroke-width="3"/></svg>
+ <div class="kicker">VLN &nbsp; / &nbsp; DEVIATION MONITOR</div><h1>${t('从<em>路线记忆</em>到偏航报警','From <em>route memory</em> to an alarm')}</h1>
+ <p>${t('Qwen3.8-27B 逐窗核对画面与指令。看它记住了什么，何时产生怀疑，又为什么报警。','Follow Qwen3.8-27B as it checks the views against the instruction, updates memory and decides when to raise an alarm.')}</p></div>`
+}
+function mark(){
+ const list=[...document.querySelectorAll('nav a')]
+ if(!list.length)return
+ if(!$('overview').hidden){list.forEach((a,i)=>a.classList.toggle('on',!i));return}
+ let at=1
+ list.forEach((a,i)=>{if($(a.hash.slice(1)).getBoundingClientRect().top<=125)at=i})
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-5)at=list.length-1
+ list.forEach((a,i)=>a.classList.toggle('on',at===i))
+}
+window.addEventListener('scroll',mark,{passive:true})
+function setLanguage(l){en=!!l;document.documentElement.lang=en?'en':'zh-CN';document.title='EvoRecoveryNav · v106 '+t('偏航识别与记忆更新','Route memory and deviation alarms');render()}
+function halt(){clearInterval(timer);timer=null}
+function step(d,auto=false){if(!auto)halt();wi=Math.max(0,Math.min(c().windows.length-1,wi+d));if(wi==c().windows.length-1)halt();rule=+w().stop;sync()}
+function jump(i){halt();wi=i;rule=+w().stop;sync()}
+function choose(i){halt();ci=i;wi=[4,6,5][i];rule=i===2?1:0;sync()}
+function play(){if(timer){halt()}else{if(wi===c().windows.length-1||wi===c().windows.findIndex(v=>v.alarm))wi=0;rule=+w().stop;timer=setInterval(()=>step(1,true),3800)}sync()}
+function showPhoto(j,index){halt();gallery=w().jobs[j][2];photo=index;sync();drawPhoto();$('big').showModal()}
+function drawPhoto(){
+ let n=gallery[photo]
+ $('big').innerHTML=`<div class="row between gap"><strong>${ref()} · ${f(n)}</strong><div class="controls">${icon('movePhoto(-1)','left',t('上一帧','Previous image'),'',!photo)}${icon('movePhoto(1)','right',t('下一帧','Next image'),'',photo==gallery.length-1)}${icon("$('big').close()",'close',t('关闭','Close'))}</div></div><img src="${c().pics[n]}" alt="${f(n)}">`
+}
+function movePhoto(d){photo=Math.max(0,Math.min(photo+d,gallery.length-1));drawPhoto()}
+$('big').addEventListener('click',e=>{if(e.target===$('big'))$('big').close()})
+document.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return
+ if(!$('overview').hidden)return
+ const d=e.key=='ArrowRight'?1:-1
+ if($('big').open)movePhoto(d);else if($('replay').getBoundingClientRect().bottom>100||$('memory').getBoundingClientRect().bottom>100) step(d)
+})
+function thumbs(j){
+ return '<div class="thumbs">'+w().jobs[j][2].map((n,index)=>B(`showPhoto(${j},${index})`,`<img loading="lazy" alt="" src="${c().pics[n]}"><span>${f(n)}</span>`,'thumb','aria-label="'+t('放大','Enlarge ')+f(n)+'"')).join('')+'</div>'
+}
+function reason(v){
+ if(v.stop){
+ if(ci==2)return t('前五窗都没有报警。现在模型判断仍在门外，全程分 G = −0.5，回查路线得 R = 1.688。三项合在一起触发了门口规则。','No earlier alarm. The agent appears outside. G = −0.5 and a late route check gives R = 1.688. Together they trigger the doorway rule.')
+ if(ci==1)return t('模型认为停错了房间。仅用全程判断，U 已达 2.85。加入阶段判断后仍高于 1.5。','The room appears wrong. U alone reaches 2.85. Adding the stage evidence keeps the score above 1.5.')
+ return t('拟停止时仍看到卧室。全程复核和基础等级共同给出 3.85 分，超过停止阈值 1.5。','The bedroom is still visible at STOP. The global check and base level yield 3.85, above 1.5.')
+ }
+ if(ci===0){
+ return [t('主读首次提示风险。近两窗没有其他警告，基础等级降到 0，继续观察。','The first risk has no supporting warning in the previous two windows. The base level falls to 0.'),
+ t('分段复核认可了“沿走廊前进”这部分指令，把下次复核的起点移到第 18 帧。','The segment check accepts the hallway prefix and moves the anchor to frame 18.'),
+ t('当前画面仍符合沿走廊行走的要求。本窗只调用一次模型。','The hallway still fits the instruction. Only the primary call is needed.'),
+ t('主读首次看见卧室，但前两窗正常。分段复核也认为仍在路线上。单次异常被压低，暂不报警。','The first bedroom reading follows two clear windows. The segment check still says on route. An isolated warning is suppressed.'),
+ t('第 30、38 帧连续看见卧室，指令却要求客厅。系统回查两个检查点，路线分 2.078，加 1 后超过阈值 1.5。','Frames 30 and 38 both show a bedroom. The target is a living room. Two checks give 2.078, then a bonus of 1 takes it above 1.5.')][wi]}
+ if(ci===1){
+ if(wi==6)return t('主读仍判正常，但分段复核已连续 5 次偏离。基础等级升至 2，满足 ASENA 的行进报警条件。','The primary read still looks clear. Five consecutive segment conflicts raise the base to 2 and trigger ASENA’s motion rule.')
+ if(wi==5)return t('分段复核连续 4 次提示偏离。基础等级为 1，仅进入宽口径，尚未达到严格报警条件。','Four segment conflicts give base level 1. This window counts for review only.')
+ if(v.n_seg)return t('主读与分段复核意见不同。当前累计 '+v.n_seg+' 次分段冲突，基础等级仍为 0。','The primary and segment checks disagree. The count is '+v.n_seg+' and the base level is still 0.')
+ }
+ return v.seg?t('这次分段复核通过，更新锚点。已接受的指令前缀仍可能有误，停止时还会重新检查。','The segment passes and updates the anchor. An accepted prefix can still be wrong. STOP will be checked separately.'):t('本窗没有发现足以报警的冲突。保留观察，下一窗继续核对。','There is insufficient evidence for an alarm. Save the observation for the next window.')
+}
+const jobName=k=>({movement:'主读画面',segment_progress:'分段进度',trend:'走势复核',hypothesis:'核查偏航假设',trace_event:'回查路径事件',track:'路线一致性',exit:'出错分支',endpoint:'停止位置',proximity:'目标相对位置',global:'全程到达判断',stage:'四类阶段判断',local_area:'终点邻域',final_review:'终点复核'})[k]
+const countF=s=>[...s].filter(a=>a=='F').length
+function trigger(s,stop){
+ if(stop)return t('拟停止','Proposed STOP')
+ if(countF(s)>=5)return t('累计 5 次前进','5 forward attempts')
+ if(s.length>=12&&countF(s))return t('满 12 步且有前进','12 actions with forward travel')
+ if(s.length>=18)return t('满 18 步','18 actions')
+ return t('继续积累动作','Collect more actions')
+}
+function replay(){
+ const v=w(),ws=c().windows,lang=textCN[ci],isOpen=$('calls')?.open
+ const labels=title().map((s,i)=>s+(i===0?' · StreamVLN':' · ASENA'))
+ const bit=typ(v)
+ const first=ws.findIndex(a=>a.alarm)
+ $('replay').innerHTML=`<div class="strap"><h3 class="lead">${I('route',23)}${t('真实轨迹回放','Trajectory replay')}</h3>${seg(labels,ci,'choose')}</div>
+ <div class="replay">
+ <div class="col"><button class="camera" onclick="showPhoto(0,${v.jobs[0][2].length-1})" aria-label="${t('放大当前帧','Enlarge current view')}"><img alt="${ref()} · F${v.t}" src="${c().pics[v.t]}"><span class="badge">${ref()} &nbsp; / &nbsp; F${v.t}</span><span class="zoom">${I('expand',17)}</span></button>
+ <div class="row between under"><span>${t('本窗已执行','Actions')} &nbsp; <b class="mono">${v.moves.split('').join(' ')}</b></span><span>${I('clock',15)} ${trigger(v.moves,v.stop)} · ${v.jobs.length} ${t('次请求','calls')}</span></div></div>
+ <div class="col"><div class="row between gap"><span class="muted">OpenNav-100 &nbsp; / &nbsp; ${t('原始指令','Instruction')}</span><span class="pill ${bit}">${status(v)}</span></div>
+ <div class="insTitle">${t(lang[0],c().text)}</div>
+ <div class="observation">
+ <div class="point">${I('eye')}<div><strong>${t('这一窗看到了什么','What the model sees')}</strong><p>${t(lang[wi+2][0],v.read.observed)}</p></div></div>
+ <div class="point">${I('bank')}<div><strong>${t('写入记忆的下一项要求','Next requirement written to memory')}</strong><p>${t(lang[wi+2][1],v.read.next_requirement)}</p></div></div></div>
+ <div class="callout ${bit}"><div class="row between gap"><b>${wi===first?t('首次报警','First alarm'):v.alarm?t('再次报警','Another alarm'):t('为什么没有报警？','Why no alarm?')} · F${v.t}</b><a class="link" href="#decision" onclick="setRule(${+v.stop})">${t('查看判据','See rules')} ${I('arrow',15)}</a></div><p>${reason(v)}</p></div>
+ <div class="context"><span>${t('本窗读取的历史','Context')}</span>${v.prior.map(n=>B('jump('+ws.findIndex(x=>x.t==n)+')',f(n))).join('')||'∅'}<a href="#memory" class="link" onclick="setLayer(1)">${t('查看记忆','Memory')} ${I('arrow',15)}</a></div></div></div>
+ <div class="timeline"><div class="row gap">${controls()} <small class="mono">${wi+1}/${ws.length}</small></div><div class="rail">${ws.map((item,i)=>B('jump('+i+')',f(item.t)+(item.stop?' · S':''),'tick '+typ(item),`title="${status(item)} · ${item.jobs.length} ${t('次请求','calls')}" aria-pressed="${wi===i}"`)).join('')}</div>
+ <div class="legend">${[['ok',t('未报','Clear')],['warn',t('仅宽','Review')],['bad',t('报警','Alarm')]].map(([cl,s])=>`<span><i class="dot ${cl}"></i>${s}</span>`).join('')}</div></div>
+ <details class="trace" id="calls" ${isOpen?'open':''}><summary>${I('list',18)}${t('查看本窗的 ','Inspect all ')}${v.jobs.length}${t(' 次模型请求和取帧',' calls and their inputs')} <small>${t('点击缩略图可放大','Select a frame to enlarge')}</small></summary>
+ <div class="inside"><p class="muted">${t('时间轴 F 表示帧号，S 表示拟停止。动作 F 前进、L 左转、R 右转。回查只影响发起它的当前窗口，不改写以前的报警。','F marks a frame, S a proposed stop. Actions use F forward, L left, R right. STOP is proposed. A late check only affects the current window.')}</p>
+ <p>${t('本窗累计请求耗时','Sum of request times')} <b>${N(v.jobs.reduce((a,j)=>a+j[3],0))} s</b> · ${t('整条轨迹','Full trajectory')} ${ws.length} ${t('窗','windows')} / ${c().requests} ${t('次请求','calls')} / ${c().secs.toFixed(1)} s</p>
+ ${v.jobs.map(([k,n,ids,sec],j)=>`<div class="job"><div><strong>${j+1}. ${t(jobName(k),k)}</strong> <small>· ${sec.toFixed(2)} s</small><br><code>${k}</code> &nbsp;${n!=v.t?t('回看 ','Recheck ')+f(n)+' → '+f(v.t):f(n)}</div>${thumbs(j)}</div>`).join('')}</div></details>`
+}
+
+function setLayer(i){layer=i;memory()}
+const detail=(s,p)=>`<details><summary>${s}</summary><p>${p}</p></details>`
+const field=(s,p)=>`<div class="field"><code>${s}</code><p>${p}</p></div>`
+function memory(){
+ const v=w(),ws=c().windows.slice(0,wi+1),rep=v.rep,prev=ws.at(-2), liveTitle=ref()+' · '+f(v.t)
+ const names=[t('动作与画面','Inputs'),t('短期观察','Readings'),t('进度锚点','Progress'),t('视觉重复','Repetition'),t('路线检查点','Route checks')]
+ const bits=[v.moves.length+t(' 个新动作',' new actions'),t('读入 ','Read ')+v.prior.length+t(' 窗',' windows'),'F'+v.anchor+' · '+v.n_seg+t(' 次冲突',' conflicts'),v.stalled?t('命中','Triggered'):t('未命中','Clear'),t('已评估 ','Scored ')+v.trail.length+t(' 个近期点',' recent points')]
+ const contents=[
+ [t('留下连续的已执行动作','Keep an ordered action history'),
+ field('actions[0:t]',t('全局帧号 t 等于已执行动作数。只追加前进、左转、右转。拟 STOP 单独传入，尚未执行。','Frame t follows t executed actions. Append forward attempts and turns. A proposed STOP is separate and unexecuted.'))+
+ field('start · end · views',t('每窗保留起止帧和实际选帧索引。主读优先取第 0 帧、窗首尾、第一次前进前后及最后一次前进后。','Store boundaries and selected frame IDs. Prioritize frame 0, both ends, views around the first forward attempt and the view after the last.'))+
+ field('executed',t('窗口内补均匀采样点。还不够 8 帧时，从窗首前一帧起每隔 3 帧向前补，去重后按时间排序。','Fill gaps with evenly spaced views. If still below eight, sample backwards every three frames from the view before the window. Deduplicate and sort.')),
+ `<p>${f(v.s)} → ${f(v.t)}　<code>${v.moves}</code>　${t('F 前进，L 左转，R 右转','F forward, L left, R right')}</p><p>${t('本次主读实际看到以下画面','Actual views sent to the primary reader')}</p>${thumbs(0)}`],
+ [t('每窗写一条，主读回看最近三条','Write each window, read the last three'),
+ field('history[]',t('每窗保存结构化结果。下一窗的主读带上最近三窗的帧号、画面描述和下一项要求，连同原始指令、当前选帧、动作和拟停止标记送入 Qwen。','Store each structured result. Qwen sees up to three preceding frame IDs, observations and next requirements plus the original instruction, selected views, actions and STOP flag.'))+
+ field('observed · next_requirement',t('模型分别描述当前看到了什么、接下来应该做什么。它的判断可能出错，原始导航指令始终保留。','The model describes what it sees and what should happen next. Its interpretation may be wrong. The original instruction stays available.'))+
+ field('route · stop',t('同一回答还给出路线状态（正常、风险、错误）与停止状态（满足、还差一段、在别处、不明）。程序另算基础等级。','The same answer rates the route (ok, risk, wrong) and stop (met, short, elsewhere, unknown). Code computes the base level separately.')),
+ `<p>${t('读入','Read')}　${frames(v.prior)} &nbsp; → &nbsp; ${t('写入','Write')}　${f(v.t)}</p><div class="past">${v.prior.map(n=>B('jump('+ws.findIndex(x=>x.t==n)+')',`<img loading="lazy" src="${c().pics[n]}" alt=""><span>F${n}</span>`)).join('')}</div><p>${t('缩略图定位历史窗口。主读带入这些窗口的文字记录。','Thumbnails locate past windows. Their text records enter this read.')}</p><p><code>route = ${v.read.route}　stop = ${v.read.stop}</code></p><p>${t('下一窗可读','Next context')}　${frames(ws.slice(-3).map(x=>x.t))}</p>`],
+ [t('只接受原指令中连续的开头','Accept a contiguous instruction prefix'),
+ field('segment_prefix',t('从锚点到当前均匀取最多 8 帧，输入原指令和已接受前缀。要求输出是否仍在路线上、已完成到哪一句。','Sample up to eight views from the anchor to now. Supply the instruction and accepted prefix. Request route alignment and a proposed completed prefix.'))+
+ field('segment_start',t('只有 ON_ROUTE 且按词匹配原文开头、长度不回退才接受。前缀没有变长也能推进锚点。OFF_ROUTE 不推进，旧前缀不会自动撤销。','Accept ON_ROUTE only if the words match the beginning and the prefix does not shrink. Even an unchanged prefix can advance the anchor. OFF_ROUTE leaves the old prefix in place.'))+
+ field('n_seg',t('每次 OFF_ROUTE 加 1。下次分段判断为 ON_ROUTE 时归零。没有做分段复核的窗口沿用原值。','Increment per OFF_ROUTE verdict. Reset on the next ON_ROUTE. Windows without this check retain the count.')),
+ `<p>${t('本窗分段','Segment')}　<code>${v.seg||t('未调用','Skipped')}</code>　${t('锚点','Anchor')}　${f(prev?.anchor||0)} → ${f(v.anchor)}　${t('连续冲突','Streak')}　${v.n_seg}</p><p>${t('已接受前缀','Accepted prefix')}　<b>${v.prefix?t(textCN[ci][1],v.prefix):'∅'}</b></p>`],
+ [t('检查前进后画面有没有变化','Check for visual repetition'),
+ field('visits[-50:]',t('每个有前进动作的窗口只记录最后一次前进后的 48 × 36 RGB 缩略图，保留最近 50 个样本。','Retain the latest 50 RGB thumbnails (48 × 36), one after the last forward attempt in each eligible window.'))+
+ field('delta · revisit',t('计算前进前后的平均绝对像素差，再找累计前进次数至少相隔 10 的历史图中最小的差。越小越相似。','Compute mean absolute RGB difference across the attempt, then the smallest difference to earlier views separated by at least ten forward attempts. Lower is more similar.'))+
+ field('stalled',t('两种差值较小者 ≤ 2.55 算一次命中。当前命中且最近 3 个样本中至少 2 个命中，直接严格报警。相似画面只能提示停滞或重访。','A minimum ≤ 2.55 is a hit. A current hit with at least two hits in the last three samples triggers a strict alarm. Similarity only suggests a stall or revisit.')),
+ rep?`<p>${t('前后差','Step difference')}　${f(rep.view-1)} → ${f(rep.view)}　<b>${rep.delta}</b></p><p>${t('历史最小差','Closest past view')}　${rep.anchor==null?t('暂无合格历史帧','No eligible views'):f(rep.anchor)+' · '+rep.revisit}</p><p>${t('最近三次的较小差值','Latest minima')}　${ws.filter(x=>x.rep).slice(-3).map(x=>Math.min(x.rep.delta,x.rep.revisit)).join(' → ')}</p>`:t('本窗没有前进动作。','No forward attempt.')],
+ [t('先记下帧号，有疑问时再回查','Save indices now, score later'),
+ field('lazy.ends',t('行进窗口结束时，距上一检查点累计 ≥ 8 次前进或 ≥ 18 个动作，登记一个候选点。只登记不调用。','At motion boundaries, nominate a point after ≥ 8 forward attempts or ≥ 18 actions since the last point. Registration alone costs no model call.'))+
+ field('trail · route_check',t('基础等级大于 0 且未判停滞时，按需补查最近两点，缓存已算结果。ASENA 在特定 STOP 条件下也可回查。路线分只使用最近两个已评分点。','With positive base and no stall, score the last two points as needed and cache them. ASENA can also query at STOP. Only the latest two scored points enter the route score.'))+
+ field('prior_checks',t('保留前两个行进窗的提示分。若基础等级为正且未停滞，有双重证据就给路线分加 1，缺少双重证据则减 1。其他情况记 −10，供 ASENA 复核停止。','Retain two preceding motion hints for ASENA at STOP. With positive base and no stall, add 1 to the route score if dual evidence holds, otherwise subtract 1. Use −10 for an inactive hint.')),
+ `<p>${t('已登记','Nominated')}　${frames(v.ends)}　${t('路线分','Route score')}　<b>${v.trail.length?N(v.route_check):t('尚未评估','Pending')}</b></p><p>${t('本窗回查','Checked now')}　${frames(v.jobs.filter(j=>j[0]=='track').map(j=>j[1]))}</p><p>${t('此前两项提示分','Two preceding hints')}　${v.prior_checks.map(N).join(' / ')}</p>`]]
+ const item=contents[layer]
+ $('memory').innerHTML=header('01','MEMORY BANK',t('记忆里到底存了什么？','What is in memory?'),t('每条路线从空状态开始。下图把分散在读取器和监控器里的状态，按用途分成五组。','Each route starts fresh. Explore five groups of state shared across the reader and monitor.'))+
+ `<div class="flow">${[['camera',t('接收观测','Observe'),t('画面与已执行动作','RGB and actions'),'schedule'],['eye',t('初读画面','Read'),t('每窗四项输出','Four outputs'),'replay'],['bank',t('更新记忆','Remember'),t('下窗读取历史','Carry context'),'bankbox'],['signal',t('融合证据','Decide'),t('行进或停止','Motion or STOP'),'decision']].map(([ico,a,b,link])=>`<a href="#${link}">${I(ico,24)}<div>${a}<small>${b}</small></div></a>`).join(I('arrow',18))}</div>
+ <div class="panel split" id="bankbox"><div class="side">${names.map((n,i)=>B('setLayer('+i+')',`<span class="mono">0${i+1}</span><span><b>${n}</b><small>${bits[i]}</small></span>${I('right',15)}`,'layer','aria-pressed="'+(layer==i)+'"')).join('')}</div>
+ <div class="bank"><h3>${item[0]}</h3>${item[1]}<div class="live"><div class="row between gap wrapline"><b class="num">${liveTitle}</b>${controls()}</div>${item[2]}</div></div></div>
+ <p class="muted" style="margin-top:12px">${t('这里只做离线监督。监控器看不到真值位置、目标距离或最终成绩，不发导航动作，也不把某条路线的记忆写给下一条。v106 未启用 RSI。','Offline monitoring only. No ground-truth pose, goal distance or outcome enters the monitor. It sends no navigation actions and carries no memory across routes. RSI is disabled.')}</p>`
+}
+function add(m){if(m=='reset'){seq='';stop=false}else if(m=='S')stop=true;else if(seq.length<18)seq+=m;sim()}
+function sim(){
+ const ready=stop||countF(seq)>=5||seq.length>=12&&countF(seq)>0||seq.length>=18
+ $('sim').innerHTML=`<div class="row between"><b>${t('试着走一个窗口','Build a window')}</b>${B("add('reset')",t('清空重试','Reset'),'link')}</div>
+ <div class="steps">${Array.from({length:18},(_,i)=>`<span class="${seq[i]?(seq[i]=='F'?'f':'turn'):''}">${seq[i]||''}</span>`).join('')}</div>
+ <div class="actions gap">${['F','L','R','S'].map((a,i)=>B("add('"+a+"')",[t('F 前进','F Forward'),t('L 左转','L Left'),t('R 右转','R Right'),'STOP'][i],'ghost',ready?'disabled':'')).join('')}</div>
+ <div class="live"><b>${seq.length} ${t('步','actions')} · ${countF(seq)} ${t('次前进','forward')}　${ready?t('触发主读','Read now'):t('尚未触发','Waiting')}</b><p>${trigger(seq,stop)}</p></div>`
+}
+function schedule(){
+ $('schedule').innerHTML=header('02','TIMING',t('多久调用一次 Qwen？','When does Qwen run?'),t('按动作划窗。每窗先主读一次，有疑问再发起不同问题的复核。','Actions determine the window. Every window starts with one read. Follow-up questions depend on the evidence.'))+
+ `<div class="cols"><div class="panel pad"><h3>${t('下列任一条件满足就检查','Check at the first boundary')}</h3><div class="counters">
+ ${['5','12','18'].map((n,i)=>`<div class="count"><b>${n}</b><span>${[t('次前进尝试','forward attempts'),t('步且至少前进 1 次','actions including forward'),t('步，即使只转向','actions even if only turning')][i]}</span></div>`).join('')}</div>
+ <p>${t('从上次检查后重新计数。拟 STOP 优先，立即按停止窗口处理。动作预算用完时不会虚构 STOP。','Counts restart after each check. A proposed STOP takes priority. Exhausting the action budget does not create a STOP.')}</p><div class="dashed"></div>
+ <div id="sim"></div></div>
+ <div class="panel pad"><h3>${t('一次窗口可以有多次请求','One window can trigger many calls')}</h3>
+ <p>${t('每窗第一次模型调用称为主读。主读和分段复核回答不同的问题。前者看最近发生了什么，后者检查从锚点开始的整段是否符合原指令。','The primary read describes recent movement. The segment check judges the whole interval since the progress anchor.')}</p>
+ <div class="calc"><b>StreamVLN #247 · F38</b><br>${t('1 次主读 + 2 次路线核对 + 2 次错误分支核对 = 5 次请求。回看 F18、F30 时只使用各自之前和当时的证据。','1 primary read + 2 route checks + 2 wrong-branch checks = 5 calls. Each query about F18 or F30 uses only that prefix.')}</div>
+ ${detail(t('分段复核何时启动？','When is segment progress checked?'),t('跳过拟 STOP，以及当前或此前路线等级已经达到 2 的窗口。从上次分段检查算起，累计前进 10 次即可。若是首次、已间隔至少 15 步或上次分段冲突，前进 5 次也可以。只在窗口边界判断。','Skip STOP and windows where the current or earlier route level reached 2. Check after ten forward attempts, or after five on the first check, after 15 actions, or after a segment conflict. Evaluate only at window boundaries.'))}
+ ${detail(t('哪些情况会继续追问？','What prompts follow-up calls?'),t('重复的下一项要求、疑似走错房间、未完成的转向等可触发走势或空间复核。基础等级出现风险时可能补查路线。拟 STOP 会检查终点位置与全程，ASENA 还会判断所处阶段。','Repeated next requirements, a suspected room mismatch or an unresolved turn can trigger trend or spatial checks. Positive base evidence can trigger route checks. STOP gets endpoint and global checks. ASENA also checks the stage.'))}
+ <div class="dashed"></div><p class="muted">${t('模拟器只演示划窗，不发送模型请求。每次视觉请求最多输入 8 帧。','The simulator illustrates scheduling only. It sends no requests. A visual request contains at most eight frames.')}</p></div></div>`
+ sim()
+}
+
+function setRule(i){rule=i;rules()}
+function rules(){
+ const v=w(), windows=c().windows.slice(0,wi+1), raw=windows.slice(-3).map(x=>x.raw)
+ const r=v.route_check,b=v.base,g=v.arrival?.global,u=.4*g+1.5*(b-1)
+ const total=ci?1:1.5
+ const checkpoint=v.trail.slice(-2).map(p=>`F${p.t}　(${p.track} + (${p.cross??-6}) + 4) / 2 = ${N((p.track+(p.cross??-6)+4)/2)}`).join('<br>')
+ const here=`<div class="row between gap wrapline"><b class="num">${ref()} · F${v.t} · ${v.stop?'STOP':t('行进','Motion')}</b><span class="pill ${typ(v)}">${status(v)}</span></div>`
+ const live=`<div class="live">${here}
+ <p>${v.stop?`G = ${g}　 b = ${b}　 U = ${N(u)} ${ci?'　S = '+N(v.stage.distance)+'　 U + S = '+N(u+v.stage.distance):''}<br>${t('终点判定','Endpoint')} <code>${v.position}</code>　${t('位置关系','Proximity')} <code>${v.nearby}</code>`:`${t('近三窗原始分','Recent raw scores')}　${raw.join(' + ')} = <b>${v.raw_strength}</b>　 ${t('连续分段冲突','Segment conflicts')} <b>${v.n_seg}</b>　 b = <b>${b}</b>　 dual = <b>${v.flags.dual?t('是','yes'):t('否','no')}</b>`}</p>
+ ${checkpoint?`<p class="mono">${checkpoint}<br>R = ${N(r)}</p>`:''}
+ <p><strong>${t('最终分','Final score')}　${N(v.score)} ${v.alarm?'≥':'&lt;'} ${v.stop?1.5:total}</strong>　${t('±10 表示规则直接给出结论，分数不代表概率。','±10 indicates a rule override. Scores are not probabilities.')}</p>
+ <p>${reason(v)}</p><a class="link" href="#replay">${t('回到这幅画面','Back to the frame')} ↑</a></div>`
+ const base=detail(t('基础等级 b 是怎么来的？','How is the base level b formed?'),t('有前进时，主读的正常、风险、错误映射为 0、1、2。纯转向原始分为 0。近三窗有至少两次异常且至少一次为 2，初步路线等级才升至 2。后续会参考走势、房间、转向和分段等检查。路线与停止等级先取较大者。连续分段冲突达 3 次时，至少升到 1，若已有主读异常支持或达 5 次，升到 2。v58 通常把前两窗均无警告的孤立 1 压回 0，经过应等待处后继续走等情况例外。STOP 另核对位置和未完成要求。这里只列影响读数的主要规则。','With a forward attempt, ok, risk and wrong give 0, 1 and 2. Turns alone score 0. Initially, level 2 requires two positive reads among three, one of them a 2. Trend, room, turn and segment checks can revise this. Combine route and stop levels by maximum. Three segment conflicts give at least 1. Supporting primary evidence or five conflicts gives 2. v58 generally suppresses a lone 1 after two clear windows, with exceptions such as continuing past a wait point. STOP also reconciles location and unfinished requirements. These are the main rules.'))
+ const route=detail(t('如何用两个问题算路线分 R？','How do two questions produce R?'),t('先从起点到检查点取代表帧，问路线是否符合指令开头。用 log P(否) − log P(是) 得到 track。若 track ≥ −2 或上一点 track ≥ 0，再重点取转向附近画面，问是否有明确走错的证据。第二问方向相反，用 log P(是) − log P(否) 得到 cross，未问则用 −6。','Use views from the start to ask whether progress fits the instruction prefix. Track = log P(No) − log P(Yes). If track ≥ −2 or the preceding track ≥ 0, use turn-focused views to ask whether there is clear evidence of an error. Cross = log P(Yes) − log P(No), with −6 for an omitted query.')+
+ '<div class="calc mono">z = (track + cross + 4) / 2<br>R = 0.75 × z'+t('最新',' latest')+' + 0.25 × z'+t('前一',' previous')+'</div>'+t('仅一个检查点时直接用它的 z，尚未评分时 R = −9。','With one point use its z directly. Before any score R = −9.'))
+ $('decision').innerHTML=header('03','DECISION',t('什么证据足以报警？','What triggers an alarm?'),t('严格口径采用最终判据。宽口径还计入基础等级 b ≥ 1 的窗口。','Strict mode uses the final rule. Wide mode also includes any window with base level b ≥ 1.'),seg([t('行进中','Motion'),t('拟 STOP','STOP')],rule,'setRule'))+
+ `<div class="panel pad">
+ <p>${t('两位专家共享一条优先规则。只要视觉重复达到停滞条件，当前窗口直接报警。否则按下方规则判断。','Both experts flag a visual stall immediately. Otherwise the rules below apply.')}</p>
+ ${rule===0?`<div class="calc"><b>${t('双重证据 dual','Dual evidence')}</b>　${t('基础等级 b = 2，并且满足以下至少一项','Base b = 2 and at least one of the following')}<br>${t('① 连续分段冲突 ≥ 2 次　② 近三次行进窗口的原始分相加 ≥ 2','① At least two consecutive segment conflicts　② Sum of the last three motion raw scores ≥ 2')}</div>
+ <div class="gridrules"><div><h3>ASENA-VLN-4B</h3><p>${t('双重证据成立就报警。行进时不用路线分把它否决。检查点仍为停止复核保存信息。','Dual evidence triggers the alarm. A route score cannot veto it in motion. Checkpoints still inform STOP.')}</p></div>
+ <div><h3>StreamVLN</h3><p>${t('还要看路线分 R。双重证据成立时要求 R ≥ 0.5。若不成立，则要求 b ≥ 1 且 R ≥ 2.5。','Also check R. With dual evidence require R ≥ 0.5. Without it require b ≥ 1 and R ≥ 2.5.')}</p></div></div>`:
+ `<div class="calc"><b>${t('全程得分','Global score')}　 U = 0.4 × G + 1.5 × (b − 1)</b><br>${t('G 来自整条已走路线的到达复核。用“不接受到达”和“接受到达”的对数概率之差，越大越倾向尚未到达。','G is the log probability of rejecting success minus that of accepting it, from the visible trajectory. Higher values argue against arrival.')}</div>
+ <div class="gridrules"><div><h3>ASENA-VLN-4B</h3><p>${t('比较门口规则得分和 U + S，取较大值。达到 1.5 就报警。S 是四类阶段判断提供的额外证据。','Take the larger of the doorway score and U + S. Alarm at 1.5 or above. S comes from a four-way stage check.')}</p></div>
+ <div><h3>StreamVLN</h3><p>${t('直接用 U。达到 1.5 就报警。例如 #247 在 F45，G = 5.875，b = 2，得到 U = 3.85。','Use U directly. Alarm at 1.5 or above. At F45 of #247, G = 5.875 and b = 2 yield U = 3.85.')}</p></div></div>
+ ${detail(t('ASENA 的门口规则和阶段判断','ASENA doorway and stage checks'),t('门口规则默认取 U。以下任一成立则直接给 10 分。','The doorway rule defaults to U. Any condition below sets it to 10.')+`<ul>
+ <li>${t('位置在门外或错误地点，G ≥ −1，且最近 18 步内的检查点支持 R ≥ 1.5，或同样的位置和 G 条件下，主读判在别处且目标还在前方。','Outside or wrong place, G ≥ −1, and either a checkpoint within 18 steps with R ≥ 1.5 or a primary “elsewhere” read with the target ahead.')}</li>
+ <li>${t('b ≥ 1，G ≥ −1，且上一提示分 ≥ 1.5 或前两项提示分都 ≥ 1。','b ≥ 1, G ≥ −1, and either the latest hint ≥ 1.5 or both prior hints ≥ 1.')}</li>
+ <li>${t('b = 2，终点复核为错误或未完成，相对位置不为 unclear，G ≥ −3。','b = 2, final review wrong or unfinished, proximity other than unclear, and G ≥ −3.')}</li></ul>
+ <p>${t('四类阶段为 A 仍需走超过 3 米、B 已到或在 3 米内、C 走错支路、反向或停滞、D 错过转弯或走过头。距离由模型看图估计。S = log[(P(A) + P(C) + P(D)) / P(B)]。','The model estimates A more than 3 m to go, B arrived or within 3 m, C wrong branch, reversal or stall, D missed turn or overshoot. Distance is judged visually. S = log[(P(A) + P(C) + P(D)) / P(B)].')}</p>`)}
+ `}
+ ${v.stop===!!rule?live:`<div class="live"><b>${t('对照真实窗口','Inspect a matching window')}</b>　${B('jump('+(rule?c().windows.length-1:Math.min(c().windows.length-2,c().windows.findIndex(v=>v.alarm)))+')',t('切到该类窗口查看计算','Switch to see the calculation')+' →','link')}</div>`}
+ <div style="height:15px"></div>${base}${route}
+ </div>`
+}
+function setMode(i){mode=i;metrics()}
+function setBatch(i){batch=i?'E':'replay';metrics()}
+function metrics(){
+ const data=stats.filter(q=>q.batch==batch&&q.mode==(mode===1?'wide':'strict'))
+ const all=stats.find(q=>q.batch==batch&&q.mode=='strict'&&q.expert=='combined')
+ const stat=(v,n,cl)=>`<div class="stat ${cl}"><div class="row between"><b>${pct(v,n)}</b><small>${v} / ${n}</small></div><div class="track"><div class="bar" style="width:${pct(v,n)}"></div></div></div>`
+ const label=[t('严格报警','Strict'),t('宽口径','Wide'),t('严格 · STOP 前','Strict before STOP')]
+ $('metrics').innerHTML=header('04','RESULTS',t('报警与最终成败有多大关联？','How do alarms relate to outcomes?'),t('一条轨迹最多计一次。失败检出率越高越好，成功轨迹报警率越低越好。','Count each trajectory once. Higher failure recall and lower alarm rates on successes are better.'))+
+ `<div class="panel pad"><div class="row between gap wrapline" style="margin-bottom:18px">${seg(['OpenNav-100','RxR · E'],+(batch=='E'),'setBatch')}${seg(label,mode,'setMode')}</div>
+ <div><div class="metric"><div>${t('导航专家','Expert')}</div><div>${t('失败轨迹检出率','Failed runs flagged')}</div><div>${t('成功轨迹报警率','Successful runs flagged')}</div></div>
+ ${data.map(q=>`<div class="metric"><div><b>${({asena:'ASENA',streamvln:'StreamVLN',combined:t('合计','Pooled')})[q.expert]}</b><br><small>${q.n} ${t('条轨迹','runs')}</small></div>${stat(mode==2?q.early_hit:q.hit,q.fail,'ok')}${stat(mode==2?q.early_alert:q.alert,q.success,'bad')}</div>`).join('')}</div>
+ <div class="live"><b>${label[mode]}</b>　${[t('含拟 STOP 时首次报警。','Includes alarms first raised at STOP.'),t('严格报警或基础等级至少为 1。','Strict alarm or base level of at least 1.'),t('只统计拟 STOP 之前的严格报警，分母不变。','Only strict alarms before STOP. Denominators are unchanged.')][mode]}
+ <p>${batch=='E'?t('RxR E 留出 150 个新任务，两位专家各跑一次，共 300 条轨迹。房屋可重叠，检验的是新路线。','RxR E held out 150 new tasks. Each expert ran each task once, for 300 trajectories. Houses can overlap. This evaluates new routes.'):t('OpenNav-100 的 100 个开发任务由两位专家各跑一次。这里用原录像重新请求 Qwen 的结果。上方三个案例均来自其中的失败轨迹，仅用于说明机制。','Each expert ran the 100 OpenNav development tasks once. Results use fresh Qwen reads of the saved recordings. The three examples are selected failures for illustration.')}</p>
+ <p>${t('原版与监督版共用轨迹','Original and monitored runs share trajectories')} · SR ${all.success}/${all.n} (${pct(all.success,all.n)}) · SPL ${(+all.spl).toFixed(4)}</p></div>
+ <p style="margin:16px 0">${t('失败是评测用的替代标签。失败可能源于停止时机，成功路线也可能短暂偏离。因此这些比例不能直接当作逐帧偏航准确率，或恢复后的成功率提升。','Task failure is a proxy. A failed run may have stopped early. A successful run may have recovered. These rates do not measure frame-level accuracy or gains from recovery.')}</p>
+ ${detail(t('请求量与耗时怎么算？','How are calls and time counted?'),t('每条完整轨迹平均请求 ','A full trajectory averages ')+(+all.calls).toFixed(2)+t(' 次，累计请求耗时均值为 ',' requests and ')+(+all.call_seconds).toFixed(1)+t(' 秒。按 v106 实际需要的请求汇总，包含服务排队。多卡并发时不能把它当成每条轨迹的墙钟耗时。',' s of summed service time. Only calls required by v106 are included. This includes queueing and is distinct from elapsed time with parallel workers.'))}</div>`
+ $('foot').innerHTML=`<div class="row between gap wrapline"><b>EvoRecoveryNav · v106　${t('偏航识别暂定版','Provisional monitor')}</b><a class="link" href="#hero">${t('回到顶部','Back to top')} ↑</a></div>
+ <p style="margin-top:7px">${t('数据来自冻结记录 run_20261216_evo_confirm_01。监控模型为 Qwen3.8-27B-FP8。中文为展示译文，切换 English 可读原始指令及主读文本。','From frozen run_20261216_evo_confirm_01. Monitor Qwen3.8-27B-FP8. English shows original instructions and primary readings. Chinese is for display only.')}</p>
+ <p class="muted">${t('代码对应','Implementation')}　<code>runtime.Monitor → online.Frontier → lazy.LazyTrail → policies.flow → choices.score</code>　·　<code>metrics_long.csv</code></p>`
+}
+function sync(){replay();memory();rules();mark()}
+/*METHOD_JS*/
+function render(){
+ intro()
+ switchPage(true)
+}
+render()
+</script></body></html>

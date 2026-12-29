@@ -89,16 +89,16 @@ def image_part(path):
     return {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + data}}
 
 
-def complete(session, key, model, messages, effort=None):
+def complete(session, key, model, messages, effort=None, *, tools=None, timeout=None):
     # Retry only inference. Robot actions run after a response has been accepted.
-    body = dict(model=model, messages=messages, tools=TOOLS, tool_choice="required",
+    body = dict(model=model, messages=messages, tools=TOOLS if tools is None else tools, tool_choice="required",
                 thinking={"type": "disabled"}, max_tokens=2048)
     if effort:
         body.update(thinking={"type": "enabled"}, reasoning_effort=effort, max_tokens=32768)
     for attempt in range(3):
         try:
             res = session.post("https://api.deepseek.com/chat/completions", json=body,
-                               headers={"Authorization": "Bearer " + key}, timeout=(15, 600 if effort else 150),
+                               headers={"Authorization": "Bearer " + key}, timeout=(15, timeout or (600 if effort else 150)),
                                allow_redirects=False)
         except (requests.Timeout, requests.ConnectionError):
             if attempt == 2:
@@ -107,7 +107,7 @@ def complete(session, key, model, messages, effort=None):
             if res.status_code == 200:
                 return res.json()
             if res.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise RuntimeError(f"DeepSeek HTTP {res.status_code}: {res.text[:400]}")
+                raise RuntimeError(f"DeepSeek HTTP {res.status_code}: {res.text.replace(key, '[redacted]')[:400]}")
         delay = 2 ** attempt
         if 'res' in locals() and res.status_code == 429:
             retry_after = res.headers.get("Retry-After", "")

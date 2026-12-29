@@ -3,6 +3,12 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CHECKPOINTS = {
+    'streamvln': 'StreamVLN_R2R_v1_3',
+    'janusvln': 'JanusVLN_Extra',
+    'asenavln': 'asenavln-4b',
+}
+VLNVERSE_METHODS = {'streamvln': 'StreamVLN', 'janusvln': 'JanusVLN', 'asenavln': 'ASENAVLN'}
 
 
 def resource_root():
@@ -14,7 +20,7 @@ def output_root():
 
 
 def model_root(name):
-    if name not in ('streamvln', 'janusvln'):
+    if name not in CHECKPOINTS:
         raise ValueError('Unknown backbone: ' + name)
     return PROJECT_ROOT / 'backbone' / name
 
@@ -35,7 +41,9 @@ def isaac_root():
 def model_environment(name, gpu=None):
     root = model_root(name)
     habitat = PROJECT_ROOT / 'benchmarks/habitat_ce/habitat-lab-v0.2.4'
-    paths = [root / ('streamvln' if name == 'streamvln' else 'src'), root,
+    source = (resource_root() / 'software/asena/upstream' if name == 'asenavln'
+              else root / ('streamvln' if name == 'streamvln' else 'src'))
+    paths = [source, root,
              habitat / 'habitat-lab', habitat / 'habitat-baselines', PROJECT_ROOT]
     env = os.environ.copy()
     env.update(PYTHONPATH=os.pathsep.join(map(str, paths)), PYTHONDONTWRITEBYTECODE='1',
@@ -45,6 +53,11 @@ def model_environment(name, gpu=None):
                VLN_RESOURCE_ROOT=str(resource_root()), VLN_OUTPUT_ROOT=str(output_root()),
                VLNVERSE_VENV=str(simulation_python().parent.parent), PENG_ISAAC_ROOT=str(isaac_root()))
     env[name.upper() + '_VENV'] = str(model_python(name).parent.parent)
+    if name == 'asenavln':
+        cache = resource_root() / 'cache/asenavln'
+        env.update(CUDA_DEVICE_ORDER='PCI_BUS_ID', XDG_CACHE_HOME=str(cache),
+                   HF_HOME=str(cache / 'huggingface'), TORCH_HOME=str(cache / 'torch'),
+                   CUDA_CACHE_PATH=str(cache / 'cuda'), MPLCONFIGDIR=str(cache / 'matplotlib'))
     if gpu is not None:
         env['CUDA_VISIBLE_DEVICES'] = str(gpu)
     return env
@@ -77,7 +90,7 @@ def ensure_data_links(name, benchmark=None):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description='Link installed Habitat annotations and scenes.')
-    parser.add_argument('--backbone', choices=['streamvln', 'janusvln'])
+    parser.add_argument('--backbone', choices=CHECKPOINTS)
     parser.add_argument('--benchmark', choices=['r2r', 'rxr'])
     args = parser.parse_args()
     for model in ([args.backbone] if args.backbone else ['streamvln', 'janusvln']):

@@ -1,0 +1,897 @@
+{
+  "expert": "streamvln",
+  "version": "M19",
+  "alarm": {
+    "frame": 61,
+    "stop": false,
+    "alarm": true,
+    "wide": true,
+    "reason": "disputed_after_turn",
+    "queried": true
+  },
+  "evidence_end": 61,
+  "context": {
+    "at": 61,
+    "proposal": null,
+    "budget_left": 439,
+    "instruction": "Turn right, and then make a right again entering the room that is on the right of the painting placed on the wall. Walk inside the room, and stop next to the mirror sliding closet doors.",
+    "target": {
+      "id": 2,
+      "span": "and stop next to the mirror sliding closet doors.",
+      "end_word": 36,
+      "relation": [
+        "stop",
+        "ordinal"
+      ],
+      "prerequisites": [
+        0,
+        1
+      ],
+      "status": "disputed",
+      "reference_visit": 13,
+      "support": [
+        39
+      ],
+      "contradict": [
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        51,
+        53,
+        56,
+        57,
+        61
+      ]
+    },
+    "prerequisites": [
+      {
+        "id": 0,
+        "span": "Turn right, and then make a right again entering the room that is on the right of the painting placed on the wall.",
+        "end_word": 23,
+        "relation": [
+          "turn",
+          "reference"
+        ],
+        "prerequisites": [],
+        "status": "confirmed",
+        "reference_visit": 4,
+        "support": [
+          0,
+          3,
+          5,
+          8,
+          10,
+          12,
+          13,
+          15,
+          18
+        ],
+        "contradict": []
+      },
+      {
+        "id": 1,
+        "span": "Walk inside the room,",
+        "end_word": 27,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [
+          0
+        ],
+        "status": "confirmed",
+        "reference_visit": 4,
+        "support": [
+          0,
+          3,
+          5,
+          8,
+          10,
+          13,
+          15,
+          18
+        ],
+        "contradict": []
+      }
+    ],
+    "remaining": [
+      {
+        "id": 2,
+        "span": "and stop next to the mirror sliding closet doors.",
+        "end_word": 36,
+        "relation": [
+          "stop",
+          "ordinal"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "disputed",
+        "reference_visit": 13,
+        "support": [
+          39
+        ],
+        "contradict": [
+          33,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          48,
+          49,
+          51,
+          53,
+          56,
+          57,
+          61
+        ]
+      }
+    ],
+    "unresolved_after": 18,
+    "anchor": {
+      "frame": 18,
+      "place": 2,
+      "heading": "right",
+      "heading_reference": 13,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 7,
+          "label": "living room",
+          "place": 2,
+          "visit": 4,
+          "t": 18,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 8,
+          "label": "tv",
+          "place": 2,
+          "visit": 4,
+          "t": 18,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 9,
+          "label": "sofa",
+          "place": 2,
+          "visit": 4,
+          "t": 18,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [],
+      "departures": [
+        {
+          "id": 2,
+          "source": 2,
+          "target": 3,
+          "from_visit": 4,
+          "to_visit": 5,
+          "side": "unknown",
+          "state": "traversed",
+          "evidence": [
+            19
+          ]
+        }
+      ],
+      "view": 4,
+      "physical_visit": 2
+    },
+    "current": {
+      "frame": 61,
+      "place": 14,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 33,
+          "label": "hallway",
+          "place": 14,
+          "visit": 21,
+          "t": 61,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 34,
+          "label": "door",
+          "place": 14,
+          "visit": 21,
+          "t": 61,
+          "side": "unknown",
+          "relation": "approach",
+          "observation_frames": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 35,
+          "label": "painting",
+          "place": 14,
+          "visit": 21,
+          "t": 61,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 36,
+          "label": "door",
+          "place": 14,
+          "visit": 21,
+          "t": 61,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 20,
+          "source": 14,
+          "target": null,
+          "from_visit": 21,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "door",
+          "evidence": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "mention": 34
+        },
+        {
+          "id": 21,
+          "source": 14,
+          "target": null,
+          "from_visit": 21,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "door",
+          "evidence": [
+            0,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "mention": 36
+        }
+      ],
+      "departures": [],
+      "view": 21,
+      "physical_visit": 14
+    },
+    "path_observations": [
+      {
+        "id": 2,
+        "source": 2,
+        "target": 3,
+        "from_visit": 4,
+        "to_visit": 5,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          19
+        ]
+      },
+      {
+        "id": 3,
+        "source": 3,
+        "target": 4,
+        "from_visit": 6,
+        "to_visit": 7,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "id": 4,
+        "source": 4,
+        "target": 5,
+        "from_visit": 7,
+        "to_visit": 8,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          28,
+          29
+        ]
+      },
+      {
+        "id": 5,
+        "source": 5,
+        "target": 6,
+        "from_visit": 9,
+        "to_visit": 10,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          31,
+          32,
+          33
+        ]
+      },
+      {
+        "id": 6,
+        "source": 6,
+        "target": 7,
+        "from_visit": 10,
+        "to_visit": 11,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          34,
+          35
+        ]
+      },
+      {
+        "id": 7,
+        "source": 7,
+        "target": 8,
+        "from_visit": 12,
+        "to_visit": 13,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          37,
+          38,
+          39
+        ]
+      },
+      {
+        "id": 9,
+        "source": 8,
+        "target": 9,
+        "from_visit": 13,
+        "to_visit": 14,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          40,
+          41,
+          42
+        ]
+      },
+      {
+        "id": 10,
+        "source": 9,
+        "target": 10,
+        "from_visit": 15,
+        "to_visit": 16,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          44
+        ]
+      },
+      {
+        "id": 11,
+        "source": 10,
+        "target": 11,
+        "from_visit": 17,
+        "to_visit": 18,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          46
+        ]
+      },
+      {
+        "id": 13,
+        "source": 11,
+        "target": 12,
+        "from_visit": 18,
+        "to_visit": 19,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ]
+      },
+      {
+        "id": 16,
+        "source": 12,
+        "target": 13,
+        "from_visit": 19,
+        "to_visit": 20,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          52,
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      {
+        "id": 19,
+        "source": 13,
+        "target": 14,
+        "from_visit": 20,
+        "to_visit": 21,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          57,
+          58,
+          59,
+          60,
+          61
+        ]
+      }
+    ],
+    "transitions": [],
+    "unresolved_connections": [],
+    "return_verified": false,
+    "retrieved": {
+      "frames": [
+        0,
+        18,
+        19,
+        23,
+        46,
+        51,
+        56,
+        61
+      ],
+      "focus": "and stop next to the mirror sliding closet doors.",
+      "goal": "and stop next to the mirror sliding closet doors.",
+      "goal_terms": [
+        "closet",
+        "door",
+        "mirror"
+      ],
+      "focus_relations": [
+        "stop",
+        "ordinal"
+      ],
+      "goal_candidate": 56,
+      "left": false,
+      "advanced_since_goal": 5,
+      "same_goal_label": true,
+      "anchor": 18,
+      "first_conflict": 46,
+      "conflict_windows": 4,
+      "distinct_places": 2,
+      "conflict_travel": 15,
+      "repeated_visits": 2,
+      "confirmed_revisit": false,
+      "revisit_pair": [],
+      "candidate_transition": [],
+      "held_windows": 8,
+      "turns": 2,
+      "stop": false
+    },
+    "decision": {
+      "observed_at": 61,
+      "decided_at": 61,
+      "effective_at": null,
+      "active": 2,
+      "position": 14,
+      "physical_visit": 14,
+      "view": 21,
+      "proposed_stop": false,
+      "evidence_end": 61,
+      "views": [
+        11,
+        16,
+        18,
+        19,
+        23,
+        25,
+        46,
+        61
+      ],
+      "decision": {
+        "alarm": true,
+        "wide": true,
+        "reason": "disputed_after_turn",
+        "queried": true
+      }
+    },
+    "conflicting_requirements": [
+      {
+        "id": 2,
+        "span": "and stop next to the mirror sliding closet doors.",
+        "end_word": 36,
+        "relation": [
+          "stop",
+          "ordinal"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "disputed",
+        "reference_visit": 13,
+        "support": [
+          39
+        ],
+        "contradict": [
+          33,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          48,
+          49,
+          51,
+          53,
+          56,
+          57,
+          61
+        ]
+      }
+    ],
+    "last_relative_turn": {
+      "start": 44,
+      "end": 45,
+      "side": "right",
+      "observed": true
+    },
+    "candidate_returns": [],
+    "landmark_candidates": {
+      "t": 61,
+      "target": {
+        "label": "mirror sliding closet doors",
+        "peak": 11,
+        "peak_view": 1,
+        "peak_place": 0,
+        "best": -5.714,
+        "current": -9.643,
+        "recent": -9.643,
+        "recent_frame": 61,
+        "advanced_after": 41,
+        "approach_gain": 5.873,
+        "drop": 3.929,
+        "weak": true,
+        "nearby": false,
+        "gone": false,
+        "multi_place": false,
+        "support": [],
+        "mention": 3,
+        "clause": 2,
+        "ambiguous": true
+      },
+      "active": {
+        "label": "mirror sliding closet doors",
+        "peak": 11,
+        "peak_view": 1,
+        "peak_place": 0,
+        "best": -5.714,
+        "current": -9.643,
+        "recent": -9.643,
+        "recent_frame": 61,
+        "advanced_after": 41,
+        "approach_gain": 5.873,
+        "drop": 3.929,
+        "weak": true,
+        "nearby": false,
+        "gone": false,
+        "multi_place": false,
+        "support": [],
+        "mention": 3,
+        "clause": 2,
+        "ambiguous": true
+      },
+      "approach": false,
+      "departed": false,
+      "turns": [
+        {
+          "start": 0,
+          "end": 13,
+          "net": -12,
+          "observed": 11,
+          "forward": 2,
+          "confirmed_at": 15,
+          "side": "right"
+        },
+        {
+          "start": 19,
+          "end": 23,
+          "net": -4,
+          "observed": 4,
+          "forward": 2,
+          "confirmed_at": 25,
+          "side": "right"
+        }
+      ],
+      "candidates": [
+        {
+          "label": "entering",
+          "peak": 35,
+          "peak_view": 11,
+          "peak_place": 7,
+          "best": -2.036,
+          "current": -3.303,
+          "recent": -3.303,
+          "recent_frame": 61,
+          "advanced_after": 23,
+          "approach_gain": 5.937,
+          "drop": 1.267,
+          "weak": false,
+          "nearby": false,
+          "gone": false,
+          "multi_place": true,
+          "support": [
+            29,
+            30,
+            33,
+            35,
+            36,
+            39,
+            42,
+            43
+          ]
+        },
+        {
+          "label": "painting placed",
+          "peak": 39,
+          "peak_view": 13,
+          "peak_place": 8,
+          "best": -5.167,
+          "current": -7.273,
+          "recent": -7.273,
+          "recent_frame": 61,
+          "advanced_after": 20,
+          "approach_gain": 1.631,
+          "drop": 2.106,
+          "weak": true,
+          "nearby": false,
+          "gone": false,
+          "multi_place": false,
+          "support": []
+        },
+        {
+          "label": "wall",
+          "peak": 0,
+          "peak_view": 0,
+          "peak_place": 0,
+          "best": -2.606,
+          "current": -6.106,
+          "recent": -6.106,
+          "recent_frame": 61,
+          "advanced_after": 41,
+          "approach_gain": 0.0,
+          "drop": 3.5,
+          "weak": false,
+          "nearby": false,
+          "gone": true,
+          "multi_place": false,
+          "support": [
+            0
+          ]
+        },
+        {
+          "label": "mirror sliding closet doors",
+          "peak": 11,
+          "peak_view": 1,
+          "peak_place": 0,
+          "best": -5.714,
+          "current": -9.643,
+          "recent": -9.643,
+          "recent_frame": 61,
+          "advanced_after": 41,
+          "approach_gain": 5.873,
+          "drop": 3.929,
+          "weak": true,
+          "nearby": false,
+          "gone": false,
+          "multi_place": false,
+          "support": []
+        }
+      ]
+    },
+    "text_references": [
+      {
+        "label": "entering",
+        "clause": 0,
+        "span": "entering",
+        "offset": [
+          40,
+          48
+        ],
+        "ordinal": false,
+        "vague": false,
+        "at_stop": false,
+        "mention": 0,
+        "goal": false,
+        "repeated": false
+      },
+      {
+        "label": "painting placed",
+        "clause": 0,
+        "span": "painting placed",
+        "offset": [
+          86,
+          101
+        ],
+        "ordinal": false,
+        "vague": false,
+        "at_stop": false,
+        "mention": 1,
+        "goal": false,
+        "repeated": false
+      },
+      {
+        "label": "wall",
+        "clause": 0,
+        "span": "wall",
+        "offset": [
+          109,
+          113
+        ],
+        "ordinal": false,
+        "vague": true,
+        "at_stop": false,
+        "mention": 2,
+        "goal": false,
+        "repeated": false
+      },
+      {
+        "label": "mirror sliding closet doors",
+        "clause": 2,
+        "span": "mirror sliding closet doors",
+        "offset": [
+          21,
+          48
+        ],
+        "ordinal": true,
+        "vague": false,
+        "at_stop": true,
+        "mention": 3,
+        "goal": true,
+        "repeated": false
+      }
+    ],
+    "goal_role": "direct"
+  }
+}

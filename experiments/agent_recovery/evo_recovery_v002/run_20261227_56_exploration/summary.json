@@ -1,0 +1,392 @@
+{
+  "theta": 60,
+  "reference": 60,
+  "matched": true,
+  "open": {
+    "arms": {
+      "explore": {
+        "n": 100,
+        "success": 54,
+        "sr": 0.54,
+        "spl": 0.45561766639755713
+      },
+      "live": {
+        "n": 100,
+        "success": 54,
+        "sr": 0.54,
+        "spl": 0.45561766639755713
+      },
+      "native": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "ninety": {
+        "n": 100,
+        "success": 57,
+        "sr": 0.57,
+        "spl": 0.4638388346628422
+      }
+    },
+    "comparison": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.45561766639755713
+        },
+        "method": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.45561766639755713
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 52,
+          "sr": 0.52,
+          "spl": 0.45576659239783296
+        },
+        "method": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.45561766639755713
+        },
+        "win": 7,
+        "loss": 5,
+        "delta_sr": 0.02,
+        "delta_spl": -0.00014892600027584856,
+        "p_episode": 0.7744140625,
+        "p_scene": 0.78125,
+        "scenes": 10,
+        "mean_scene_delta": 0.031098484848484848,
+        "scene_bootstrap95": [
+          -0.042735042735042736,
+          0.09333333333333334
+        ]
+      },
+      "ninety": {
+        "n": 100,
+        "control": "ninety",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.4638388346628422
+        },
+        "method": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.45561766639755713
+        },
+        "win": 0,
+        "loss": 3,
+        "delta_sr": -0.03,
+        "delta_spl": -0.008221168265285073,
+        "p_episode": 0.25,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": -0.015,
+        "scene_bootstrap95": [
+          -0.07964601769911504,
+          0.0
+        ]
+      }
+    },
+    "sources": {
+      "live": 100
+    },
+    "drift": 0,
+    "additional_seconds": 0.0,
+    "retries": 0,
+    "archives": 0,
+    "changed": 0,
+    "explore_moves": 1391,
+    "explore_takeovers": 34,
+    "live_moves": 1391,
+    "live_takeovers": 34
+  },
+  "r2r": {
+    "arms": {
+      "explore": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5314786455261804
+      },
+      "live": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5314786455261804
+      },
+      "native": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5483948120253517
+      },
+      "ninety": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5304812625612186
+      }
+    },
+    "comparison": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5314786455261804
+        },
+        "method": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5314786455261804
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5483948120253517
+        },
+        "method": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5314786455261804
+        },
+        "win": 6,
+        "loss": 6,
+        "delta_sr": 0,
+        "delta_spl": -0.016916166499171225,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": -0.0021645021645021645,
+        "scene_bootstrap95": [
+          -0.041237113402061855,
+          0.04
+        ]
+      },
+      "ninety": {
+        "n": 100,
+        "control": "ninety",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5304812625612186
+        },
+        "method": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5314786455261804
+        },
+        "win": 3,
+        "loss": 3,
+        "delta_sr": 0,
+        "delta_spl": 0.0009973829649617446,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0.01515151515151515,
+        "scene_bootstrap95": [
+          -0.03896103896103896,
+          0.043010752688172046
+        ]
+      }
+    },
+    "sources": {
+      "live": 100
+    },
+    "drift": 0,
+    "additional_seconds": 0.0,
+    "retries": 0,
+    "archives": 0,
+    "changed": 0,
+    "explore_moves": 923,
+    "explore_takeovers": 24,
+    "live_moves": 923,
+    "live_takeovers": 24
+  },
+  "rxr": {
+    "arms": {
+      "explore": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.3799945647800238
+      },
+      "live": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.3799945647800238
+      },
+      "native": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.36589817784146467
+      },
+      "ninety": {
+        "n": 100,
+        "success": 48,
+        "sr": 0.48,
+        "spl": 0.36433596625138226
+      }
+    },
+    "comparison": {
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      },
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.36589817784146467
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "win": 10,
+        "loss": 4,
+        "delta_sr": 0.06,
+        "delta_spl": 0.014096386938559103,
+        "p_episode": 0.1795654296875,
+        "p_scene": 0.265625,
+        "scenes": 9,
+        "mean_scene_delta": 0.07007262889615831,
+        "scene_bootstrap95": [
+          -0.010309278350515464,
+          0.12941176470588237
+        ]
+      },
+      "ninety": {
+        "n": 100,
+        "control": "ninety",
+        "arm": "explore",
+        "base": {
+          "n": 100,
+          "success": 48,
+          "sr": 0.48,
+          "spl": 0.36433596625138226
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "win": 5,
+        "loss": 2,
+        "delta_sr": 0.03,
+        "delta_spl": 0.015658598528641546,
+        "p_episode": 0.453125,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "mean_scene_delta": 0.04828042328042328,
+        "scene_bootstrap95": [
+          0.0,
+          0.075
+        ]
+      }
+    },
+    "sources": {
+      "live": 100
+    },
+    "drift": 0,
+    "additional_seconds": 0.0,
+    "retries": 0,
+    "archives": 0,
+    "changed": 0,
+    "explore_moves": 932,
+    "explore_takeovers": 31,
+    "live_moves": 932,
+    "live_takeovers": 31
+  }
+}

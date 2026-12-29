@@ -18,6 +18,28 @@ case "$model" in
     export JANUSVLN_VENV="${JANUSVLN_VENV:-$project/backbone/janusvln/.venv}"
     bash "$project/backbone/janusvln/scripts/setup_eval_uv.sh"
     ;;
+  asenavln)
+    resources="${VLN_RESOURCE_ROOT:?Set VLN_RESOURCE_ROOT to your personal resources directory}"
+    venv="${ASENAVLN_VENV:-$(dirname "$resources")/envs/asenavln}"
+    if [[ ! -x "$venv/bin/python" ]]; then
+      ensure_python
+      uv venv "$venv" --python 3.9.25 --no-python-downloads
+    fi
+    uv_install --python "$venv/bin/python" \
+      -r "$resources/software/asena/upstream/asena_vln/requirements.txt" \
+      -r "$project/backbone/asenavln/requirements-habitat.txt"
+    archive="$resources/software/StreamVLN/habitat-sim-0.2.4-py3.9-headless-bullet.tar.bz2"
+    if [[ ! -f "$venv/lib/python3.9/site-packages/habitat_sim.pth" ]]; then
+      echo "5e833354536f8e2b69995b58d737fa115ef2df4c56dd8e5c082867f91696facd  $archive" | sha256sum -c -
+      tar -xjf "$archive" -C "$venv" --keep-old-files lib/python3.9/site-packages
+    fi
+    link="$project/backbone/asenavln/.venv"
+    if [[ ! -e "$link" && ! -L "$link" ]]; then
+      ln -s "$venv" "$link"
+    elif [[ ! "$link" -ef "$venv" ]]; then
+      echo "Preserving existing environment at $link. Set ASENAVLN_VENV=$venv when running." >&2
+    fi
+    ;;
   vlnverse)
     bash "$project/benchmarks/vlnverse/runner/setup_uv.sh"
     exit
@@ -38,7 +60,7 @@ case "$model" in
     uv_install --python "$n1/bin/python" --no-deps -r "$project/migration/internvla_n1_overlay.txt"
     exit
     ;;
-  *) echo 'Usage: bash scripts/setup.sh {streamvln|janusvln} [r2r|rxr] | vlnverse | internvla_n1' >&2; exit 2 ;;
+  *) echo 'Usage: bash scripts/setup.sh {streamvln|janusvln|asenavln} [r2r|rxr] | vlnverse | internvla_n1' >&2; exit 2 ;;
 esac
 if [[ -n "$benchmark" ]]; then
   python3 "$project/core/paths.py" --backbone "$model" --benchmark "$benchmark"

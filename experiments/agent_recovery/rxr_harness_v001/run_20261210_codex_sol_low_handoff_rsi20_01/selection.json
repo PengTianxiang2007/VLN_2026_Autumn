@@ -1,0 +1,621 @@
+{
+  "cohort": 500,
+  "eligible_failures_with_alarm": 79,
+  "with_scored_full_control": 71,
+  "sampling_seed": 100,
+  "order": "Random sample of case-sorted eligible records, then case order",
+  "source_sha256": {
+    "summary500.json:online500_20261201": "eacc93f2da6fd02216472954bf86422d744d49549f1832f0b66f7a944667ee12",
+    "capture_index.csv:online500_20261201": "891301b8f6ea595d119bbfdeb1af8b66d1313e65b7b60617ee58cb3b451bcf8e",
+    "selection.json:run_20261203_sol_xhigh_full126_01": "954f235587738cc84a11cce487b72f88560ccd4c67fd700575f66bbacc7c1193",
+    "summary.json:run_20261203_sol_xhigh_full126_01": "d198443d5b6bfc7db9af05962c1c449a33247af6fbbd78361e609df24c5bede7"
+  },
+  "cases": [
+    {
+      "case": "R017",
+      "episode_id": "9275",
+      "batch": "run_20261201_online_qwen50_timing_01",
+      "frames": "501",
+      "bytes": "171431755",
+      "part": "rxr500-part-002-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen50_timing_01/online/capture/QUCTc6BB5sX/9275/attempt_n7m7c3al",
+      "alarm": {
+        "A": 0,
+        "B": 40,
+        "robot_frame": 47,
+        "in_flight_to": null,
+        "seconds": 14.172484874725342
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "838055287704757e0428e7fa92216ec50850fcdaf7fff4a3cb1e8c611da72e81",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.3276125589193995,
+        "moves": 220,
+        "timing": {
+          "recovery_s": 1045.785021805,
+          "worker_wall_s": 1098.4915868230164
+        }
+      }
+    },
+    {
+      "case": "R052",
+      "episode_id": "45",
+      "batch": "run_20261201_online_qwen100_timing_01",
+      "frames": "172",
+      "bytes": "59121039",
+      "part": "rxr500-part-005-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen100_timing_01/online/capture/2azQ1b91cZZ/45/attempt__h1cd4nq",
+      "alarm": {
+        "A": 134,
+        "B": 171,
+        "robot_frame": 171,
+        "in_flight_to": null,
+        "seconds": 56.42671659961343
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "29f1f1a71c51a2608d29fac8f70697ca924dadab271903f3bd5aa27034aea854",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.52614515448302,
+        "moves": 204,
+        "timing": {
+          "started_utc": "2026-12-03T12:34:21.005841+00:00",
+          "ended_utc": "2026-12-03T12:43:11.092106+00:00",
+          "worker_wall_s": 530.0862865485251,
+          "recovery_s": 489.320584024
+        }
+      }
+    },
+    {
+      "case": "R060",
+      "episode_id": "3563",
+      "batch": "run_20261201_online_qwen100_timing_01",
+      "frames": "103",
+      "bytes": "48625913",
+      "part": "rxr500-part-006-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen100_timing_01/online/capture/EU6Fwq7SyZv/3563/attempt_otwobeph",
+      "alarm": {
+        "A": 77,
+        "B": 102,
+        "robot_frame": 102,
+        "in_flight_to": null,
+        "seconds": 48.32881544157863
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "5943c0a546b7461e3b4aabdeaf0a82fc6c99b39ecda2830a18aa1c857788bc88",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.5921941921673352,
+        "moves": 39,
+        "timing": {
+          "recovery_s": 220.060093122,
+          "worker_wall_s": 268.5860212184489
+        }
+      }
+    },
+    {
+      "case": "R115",
+      "episode_id": "10462",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "209",
+      "bytes": "70631923",
+      "part": "rxr500-part-010-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/2azQ1b91cZZ/10462/attempt_dcpafm5l",
+      "alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 16,
+        "in_flight_to": null,
+        "seconds": 5.060986507683992
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "d06ace1c994b2163c6e2900e5790fb1d3dee93f6a6baa38b60d5eb86fbbdac22",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.7385420188057782,
+        "moves": 210,
+        "timing": {
+          "recovery_s": 916.315340902,
+          "worker_wall_s": 947.2412513568997
+        }
+      }
+    },
+    {
+      "case": "R130",
+      "episode_id": "10897",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "110",
+      "bytes": "29138898",
+      "part": "rxr500-part-011-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/2azQ1b91cZZ/10897/attempt_zjrm6dlm",
+      "alarm": {
+        "A": 100,
+        "B": 109,
+        "robot_frame": 109,
+        "in_flight_to": null,
+        "seconds": 59.08048238232732
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "e88abd6e23d93d4ca0aef979c956467666ab227ab632733db1d0c766f1b4915e",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 300,
+        "timing": {
+          "recovery_s": 2887.669350879,
+          "worker_wall_s": 2926.41222640872
+        }
+      }
+    },
+    {
+      "case": "R141",
+      "episode_id": "9625",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "145",
+      "bytes": "42786078",
+      "part": "rxr500-part-013-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/2azQ1b91cZZ/9625/attempt_zddz_5qc",
+      "alarm": {
+        "A": 47,
+        "B": 58,
+        "robot_frame": 61,
+        "in_flight_to": null,
+        "seconds": 26.780054200440645
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "dc77668092057cde5be6ae68a66ead0e84190814bb704d471c832c1cde859553",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.31814234807218084,
+        "moves": 300,
+        "timing": {
+          "recovery_s": 1172.568285929,
+          "worker_wall_s": 1207.9870132431388
+        }
+      }
+    },
+    {
+      "case": "R165",
+      "episode_id": "1467",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "501",
+      "bytes": "197467220",
+      "part": "rxr500-part-015-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/2azQ1b91cZZ/1467/attempt_09dusr3f",
+      "alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.4766110256314278
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "0c5d81ab7a4e3001635f0e8ed7e40e5685b70ebf15036e3853e64d73e4ca72ac",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 52,
+        "timing": {
+          "recovery_s": 190.362456909,
+          "worker_wall_s": 224.38455513864756
+        }
+      }
+    },
+    {
+      "case": "R183",
+      "episode_id": "10627",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "501",
+      "bytes": "219925576",
+      "part": "rxr500-part-017-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/EU6Fwq7SyZv/10627/attempt_oj2gc0gs",
+      "alarm": {
+        "A": 29,
+        "B": 83,
+        "robot_frame": 88,
+        "in_flight_to": null,
+        "seconds": 33.81134981662035
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "92dfac06bbcf36f368dea30b02d61471675d84a12e6b33932a7cce9128b1079a",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.347827140101999,
+        "moves": 118,
+        "timing": {
+          "recovery_s": 1452.32053219,
+          "worker_wall_s": 1481.1420416980982
+        }
+      }
+    },
+    {
+      "case": "R184",
+      "episode_id": "8759",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "52",
+      "bytes": "23490677",
+      "part": "rxr500-part-017-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/EU6Fwq7SyZv/8759/attempt_vz2vpyvx",
+      "alarm": {
+        "A": 0,
+        "B": 17,
+        "robot_frame": 23,
+        "in_flight_to": null,
+        "seconds": 8.547641217708588
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "4a448463e6c1635501abc32d42e30fe89cdbe9f3d7504619c506199004ac3964",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.5515151145807762,
+        "moves": 152,
+        "timing": {
+          "started_utc": "2026-12-03T12:34:21.005975+00:00",
+          "ended_utc": "2026-12-03T12:49:05.014745+00:00",
+          "worker_wall_s": 884.0087884627283,
+          "recovery_s": 850.282694173
+        }
+      }
+    },
+    {
+      "case": "R235",
+      "episode_id": "6133",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "501",
+      "bytes": "138587725",
+      "part": "rxr500-part-022-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/QUCTc6BB5sX/6133/attempt_qp2b8kk1",
+      "alarm": {
+        "A": 180,
+        "B": 251,
+        "robot_frame": 256,
+        "in_flight_to": null,
+        "seconds": 102.70212410390377
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "db5d4688be6f0ba6a0b061e7e937e21b965d0bc71d821753f302c9294ac67657",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 297,
+        "timing": {
+          "recovery_s": 3204.359271007,
+          "worker_wall_s": 3236.9101470932364
+        }
+      }
+    },
+    {
+      "case": "R249",
+      "episode_id": "414",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "125",
+      "bytes": "43890373",
+      "part": "rxr500-part-023-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/QUCTc6BB5sX/414/attempt_rbvn2ag2",
+      "alarm": {
+        "A": 59,
+        "B": 124,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 57.12756821513176
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "a47da214af9b65edcd48f7ad143d2929b1e15f32ee76816117941ce9a9cd5a70",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.44971687759048434,
+        "moves": 83,
+        "timing": {
+          "recovery_s": 549.93916885,
+          "worker_wall_s": 585.9978498853743
+        }
+      }
+    },
+    {
+      "case": "R293",
+      "episode_id": "491",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "72",
+      "bytes": "13639323",
+      "part": "rxr500-part-026-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/TbHJrupSAjP/491/attempt_7b86g4t_",
+      "alarm": {
+        "A": 0,
+        "B": 5,
+        "robot_frame": 11,
+        "in_flight_to": null,
+        "seconds": 3.2864289954304695
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "3a69b9d8055c245e25b1dd0e672f68517ccb57970c3e7dc2cc1e93070d43356b",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.7885560523403453,
+        "moves": 192,
+        "timing": {
+          "recovery_s": 1405.448620584,
+          "worker_wall_s": 1431.973038110882
+        }
+      }
+    },
+    {
+      "case": "R298",
+      "episode_id": "1504",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "85",
+      "bytes": "23450304",
+      "part": "rxr500-part-026-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/TbHJrupSAjP/1504/attempt_rfjc0car",
+      "alarm": {
+        "A": 0,
+        "B": 11,
+        "robot_frame": 14,
+        "in_flight_to": null,
+        "seconds": 5.302660197019577
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "02b81df4f9c67b53913f1039d014deed896973eeb6518704bbd567dbb687eb3b",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.7834851774178536,
+        "moves": 212,
+        "timing": {
+          "recovery_s": 1580.119501546,
+          "worker_wall_s": 1611.7644987925887
+        }
+      }
+    },
+    {
+      "case": "R300",
+      "episode_id": "2589",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "38",
+      "bytes": "9661319",
+      "part": "rxr500-part-026-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/TbHJrupSAjP/2589/attempt_0u80y33y",
+      "alarm": {
+        "A": 30,
+        "B": 37,
+        "robot_frame": 37,
+        "in_flight_to": null,
+        "seconds": 21.247738867998123
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "ab82dcc4dff4db77be65b8753339440d3b3bb45978308c5e0145c00b4222b734",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 67,
+        "timing": {
+          "recovery_s": 197.060980998,
+          "worker_wall_s": 221.11376007273793
+        }
+      }
+    },
+    {
+      "case": "R325",
+      "episode_id": "874",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "81",
+      "bytes": "25174942",
+      "part": "rxr500-part-027-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/TbHJrupSAjP/874/attempt_cdml_9hg",
+      "alarm": {
+        "A": 50,
+        "B": 63,
+        "robot_frame": 71,
+        "in_flight_to": null,
+        "seconds": 36.07593607157469
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "3a4426b81d3043512cb495d71ab44065c947551a0749752dfa4b6beed201cf8b",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.48697937296481364,
+        "moves": 49,
+        "timing": {
+          "recovery_s": 1058.800911057,
+          "worker_wall_s": 1083.2097419798374
+        }
+      }
+    },
+    {
+      "case": "R343",
+      "episode_id": "976",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "97",
+      "bytes": "16247741",
+      "part": "rxr500-part-028-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/X7HyMhZNoso/976/attempt_cpnyvhwc",
+      "alarm": {
+        "A": 48,
+        "B": 96,
+        "robot_frame": 96,
+        "in_flight_to": null,
+        "seconds": 32.72774405032396
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "59fbd6f82345c5395db6a8fd560019d23462eeb7fc55543a2844c4b0b0d73357",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 300,
+        "timing": {
+          "recovery_s": 1338.948567957,
+          "worker_wall_s": 1368.4242541901767
+        }
+      }
+    },
+    {
+      "case": "R456",
+      "episode_id": "9604",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "501",
+      "bytes": "114949198",
+      "part": "rxr500-part-039-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/x8F5xyUWy9e/9604/attempt_0y2_s_mh",
+      "alarm": {
+        "A": 144,
+        "B": 152,
+        "robot_frame": 160,
+        "in_flight_to": null,
+        "seconds": 61.04036831110716
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "d2a97f0256b0f78b1f37fb34e523e370b09f2acbfd29177f4069e1eb26c199f9",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 39,
+        "timing": {
+          "started_utc": "2026-12-03T12:34:21.005829+00:00",
+          "ended_utc": "2026-12-03T12:36:54.953240+00:00",
+          "worker_wall_s": 153.9474354684353,
+          "recovery_s": 123.344476754
+        }
+      }
+    },
+    {
+      "case": "R462",
+      "episode_id": "5552",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "96",
+      "bytes": "22485221",
+      "part": "rxr500-part-039-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/zsNo4HB9uLZ/5552/attempt_b53gaxr0",
+      "alarm": {
+        "A": 33,
+        "B": 58,
+        "robot_frame": 64,
+        "in_flight_to": null,
+        "seconds": 23.698794100433588
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "2ed3e5318131178f59b6c2a327c86a543fe41c69cd0633982755d1684a862993",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.29609319084887986,
+        "moves": 148,
+        "timing": {
+          "recovery_s": 902.197760603,
+          "worker_wall_s": 922.719623554498
+        }
+      }
+    },
+    {
+      "case": "R476",
+      "episode_id": "10020",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "127",
+      "bytes": "28287971",
+      "part": "rxr500-part-040-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/zsNo4HB9uLZ/10020/attempt_wmbp0gdp",
+      "alarm": {
+        "A": 83,
+        "B": 119,
+        "robot_frame": 124,
+        "in_flight_to": null,
+        "seconds": 50.77452489361167
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "824d13aa8f8e7597a36882dbef77ddd934a06517fbee2bc7eab4a57cda12efb6",
+      "full_control": {
+        "success": 1.0,
+        "spl": 0.355793520389631,
+        "moves": 182,
+        "timing": {
+          "recovery_s": 1518.331772815,
+          "worker_wall_s": 1538.8413377404213
+        }
+      }
+    },
+    {
+      "case": "R499",
+      "episode_id": "6741",
+      "batch": "run_20261201_online_qwen400_01",
+      "frames": "53",
+      "bytes": "8862198",
+      "part": "rxr500-part-041-of-041.tar",
+      "capture_path": "outputs/deviation_progress/rxr30_v006/run_20261201_online_qwen400_01/online/capture/zsNo4HB9uLZ/6741/attempt_84mhzl90",
+      "alarm": {
+        "A": 23,
+        "B": 29,
+        "robot_frame": 35,
+        "in_flight_to": null,
+        "seconds": 11.745890196412802
+      },
+      "baseline": {
+        "success": 0,
+        "spl": 0.0
+      },
+      "checkpoints_sha256": "c1dde3a1b64fce02a87dc4026e47c427f249b036f1e47a69f09605b733d28cab",
+      "full_control": {
+        "success": 0.0,
+        "spl": 0.0,
+        "moves": 57,
+        "timing": {
+          "recovery_s": 486.691450884,
+          "worker_wall_s": 512.8660750873387
+        }
+      }
+    }
+  ]
+}

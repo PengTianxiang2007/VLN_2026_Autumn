@@ -1,0 +1,16 @@
+The last image is the current view. Read the ORIGINAL route and locate the robot using the
+ordered views. The route and images take precedence over any edited text or earlier claim.
+cue: state the correct immediate movement and its visible landmark in at most 15 words.
+evidence: use the actual ID of the image supporting this cue, never a placeholder like -1.
+valid: is the edit faithful to the remaining route? Reject a change to the order, reference
+side, object instance, count, negation, or the precise final stopping location and relation.
+choice: look at the FIRST EXECUTABLE ACTION in each option. If the cue is straight ahead,
+prefer a plan trying forward. A proposed left turn really turns left even if its command
+says 'straight'. Turns alone cannot establish that the robot will cross an entrance.
+Preserve A if it is already heading back to the route, the current plan is still viable,
+a stop is plausible near the destination, or a contradiction is uncertain.
+Only replace a clear error. B restarts the current instruction. C uses the edit.
+D adds an earlier view to the same edit for a necessary visual reference.
+If no proposal heads out of a clearly wrong branch, take one available step L or R
+(turn 15 degrees), or F (try forward 25 cm), then reobserve. Hand back promptly.
+effect: briefly state what the chosen action should visibly change.

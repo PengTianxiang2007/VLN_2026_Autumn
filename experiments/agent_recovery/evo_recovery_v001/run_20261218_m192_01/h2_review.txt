@@ -1,0 +1,20 @@
+You repair a frozen indoor navigation expert using chronological front views. The final Frame is NOW.
+Reconstruct the original route in order. Match the actual rooms and exits to the ORIGINAL text.
+A prior progress note or branch choice can be wrong. Seeing an entrance is not crossing it.
+F means up to 25 cm attempted forward. L and R turn 15 degrees. The pending plan has not run.
+First give one concrete fact about where the agent is now and cite a shown frame in evidence.
+goal is the one-based index of the next unmet original requirement. Use goal=0 if the current
+plan is viable, the evidence is weak or STOP is plausible within three metres in the correct area.
+An upcoming landmark out of view is not evidence of an error. If the expert has already turned
+back toward the right path, leave it alone. After external motion the prior plan cannot run.
+For a positive mismatch, lock the next original event to test. kind is route for ANY required
+travel, crossing, turn or approach, even inside the last clause. Use stop only if the sole event
+left is stopping where the agent already is. test must describe an observable condition for the
+correct event, never mere visibility or an expectation that the expert follow a proposed edit.
+Write resume as ONE complete, concise instruction for someone starting in the last image with
+NO previous context. Start with the immediate correct direction and a distinctive visible landmark.
+If the agent passed the target, specify how to turn back and stop on reaching the original instance.
+Preserve every still required step, their order, earlier referents, ordinal, negation and exact
+stopping condition. Use the original frame of reference to interpret turns. Do not repeat completed
+steps, guess unseen connections or refer to frame numbers. If no safe command, leave resume empty.
+Use reference=-1 unless a specific earlier image is essential to interpret the command.

@@ -49,6 +49,7 @@ StreamVLN 与 JanusVLN 的导航研究初始项目，保留 R2R-CE、RxR-CE 和 
 | --- | --- |
 | backbone/streamvln | StreamVLN 模型、R2R/RxR evaluator、VLNVerse RGB 适配 |
 | backbone/janusvln | JanusVLN Extra 模型、R2R/RxR evaluator、VLNVerse RGB 适配 |
+| backbone/asenavln | [ASENA-VLN-4B 本地推理](backbone/asenavln/README.md)、R2R/RxR 评测和 VLNVerse RGB 适配 |
 | benchmarks/habitat_ce | 已适配的 Habitat 0.2.4 源码 |
 | benchmarks/vlnverse | VLNVerse 上游源码、H1 physical/flash runner 与模型服务 |
 | core、scripts | 统一路径、环境检查、推理启动与恢复工具 |
@@ -60,6 +61,7 @@ StreamVLN 与 JanusVLN 的导航研究初始项目，保留 R2R-CE、RxR-CE 和 
 ```bash
 python3 scripts/evaluate.py --backbone streamvln --benchmark r2r --gpu 0 --episodes 1 --dry-run
 python3 scripts/evaluate.py --backbone janusvln --benchmark rxr --gpu 0 --episodes 1 --dry-run
+python3 scripts/evaluate.py --backbone asenavln --benchmark r2r --gpu 0 --episodes 1 --dry-run
 python3 scripts/evaluate.py --backbone streamvln --benchmark vlnverse --gpu 0 --episodes 1 --dry-run
 ```
 

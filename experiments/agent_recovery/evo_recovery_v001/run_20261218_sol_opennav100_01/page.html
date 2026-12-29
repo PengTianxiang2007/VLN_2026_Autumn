@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenNav-100 · EvoRecoveryNav V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#142d2c;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,94%);margin:auto;padding:26px 0 60px}h1{font-size:clamp(26px,4vw,44px);line-height:1.17;letter-spacing:-.04em;margin:32px 0 10px}h2{font-size:22px}p{color:#455c58;margin:8px 0}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font-weight:650;color:#125e56}nav{margin:22px 0}a,button,select,input{border:1px solid #cbd6cf;border-radius:7px;color:#174c45;background:white;text-decoration:none;padding:8px 13px;font:inherit}button,select,a{cursor:pointer}input{width:130px}a:hover,button:hover{border-color:#138073}a.primary,button.active{background:#115f54;color:white;border-color:#115f54}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:18px 0}.box,article{background:white;border:1px solid #dce2dc;border-radius:13px;padding:20px}.box small,.sub{font-size:13px;color:#546761}.box strong{display:block;font-size:33px;line-height:1.45}.pos{color:#0e7163}.neg{color:#a73e2c}.plot{display:flex;overflow:hidden;border-radius:4px;height:13px;margin:16px 0 8px}.plot span{transition:width .18s}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.legend{display:flex;gap:16px;flex-wrap:wrap}.line{justify-content:space-between}.filters{display:flex;gap:8px;flex-wrap:wrap}.scroll{max-height:64vh;overflow:auto;margin:16px -4px 0}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #e6ebe6}th{position:sticky;top:0;background:#eef3ee;font-size:13px;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;font-weight:700;background:#f7f9f6;z-index:1}th:first-child{z-index:3;background:#e9efe8}tbody tr:hover{background:#f3f8f5}footer{padding:18px 3px 0}em{font-style:normal;font-size:13px;color:#536863}b{font-weight:650}
+@media(max-width:680px){.grid{grid-template-columns:1fr 1fr;gap:8px}.box,article{padding:12px}.box:last-child{grid-column:1 / -1}.box strong{font-size:25px}a,button,select,input{padding:6px 9px;font-size:14px}.legend{font-size:13px;gap:8px}h1{margin-top:19px}header{font-size:13px}main{padding-top:15px}.scroll{max-height:55vh}}
+</style>
+<main>
+<header>EvoRecoveryNav　/　OpenNav-100 <button id="lang">中文 / English</button></header>
+<h1>StreamVLN + Codex Recovery V2</h1>
+<p id="intro"></p>
+<nav><a class="primary" download id="guide" href="@DOC@"></a><a id="csv" href="OpenNav100.csv" download></a><a id="zip" href="Results.zip" download></a></nav>
+<div class="line"><b id="head"></b><select id="scope"></select></div>
+<div class="grid" id="cards"></div>
+<div id="plot" class="plot"></div><div id="legend" class="legend"></div>
+<p id="note" class="sub"></p>
+<article>
+<div class="line"><h2 id="title"></h2><div class="filters"><select id="type"></select><input id="id" inputmode="numeric" autocomplete="off"></div></div>
+<p id="help" class="sub"></p>
+<div class="scroll"><table><thead id="heads"></thead><tbody id="body"></tbody></table></div>
+<p id="count" aria-live="polite"></p>
+</article>
+<footer class="sub" id="foot"></footer>
+</main>
+<script>
+const data=@DATA@, el=id=>document.getElementById(id), sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+let en=false;
+const t=(zh,eng)=>en?eng:zh, texts=(id,a,b)=>el(id).textContent=t(a,b), p=v=>Number((100*v).toFixed(1))+'%';
+const colors=['#18806f','#c15c3f','#617b95','#d1d8d2'];
+function options(id,items){
+ const node=el(id),v=node.value||'0';node.innerHTML=items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join(''); node.value=v;
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ texts('intro','每条路线从头导航一次，Qwen 持续监督。Codex 复核警报并按需交还。版本全程冻结，未使用 RSI。','One fresh run per route, with ongoing Qwen supervision and Codex recovery on alarms. V2 stayed frozen throughout. No RSI.');
+ texts('guide','下载方法说明 .md','Method guide .md (Chinese)'); texts('csv','逐条成绩 CSV','Episode scores CSV');texts('zip','完整资料 ZIP','All files ZIP');
+ texts('head','同一批任务的配对结果','Paired results');
+ const labels=t(['救回','误伤','两版成功','两版失败'],['Recovered','Regressed','Both succeeded','Both failed']);
+ options('scope',t(['全部 100 条','原留出 50 条','专项测验 9 条','开发难例 17 条','原开发 50 条'],['All 100','Original holdout (50)','Hard holdout (9)','Development hard cases (17)','Original development (50)']));
+ options('type',[t('全部结果','All outcomes'),...labels,t('发生接管','With intervention'),t('从未报警','No alarm')]);
+ const a=data.filter(r=>r.groups.includes(+el('scope').value)),n=a.length,b=sum(a,'b'),v=sum(a,'v'),d=v-b;
+ const outcome=r=>r.v>r.b?0:r.v<r.b?1:r.v?2:3,counts=labels.map((_,i)=>a.filter(r=>outcome(r)===i).length);
+ const box=(lab,num,desc,cls='')=>'<div class="box"><small>'+lab+'</small><strong class="'+cls+'">'+num+'</strong>'+desc+'</div>';
+ el('cards').innerHTML=box(t('原版 StreamVLN','StreamVLN alone'),p(b/n),b+' / '+n+'　SPL '+(sum(a,'bs')/n).toFixed(4))+
+ box('StreamVLN + V2',p(v/n),v+' / '+n+'　SPL '+(sum(a,'vs')/n).toFixed(4),'pos')+
+ box(t('净增成功任务','Net change in successes'),(d>0?'+':'')+d,labels[0]+' '+counts[0]+'　'+labels[1]+' '+counts[1],d>=0?'pos':'neg');
+ el('plot').innerHTML=counts.map((c,i)=>'<span style="width:'+c*100/n+'%;background:'+colors[i]+'"></span>').join('');
+ el('legend').innerHTML=labels.map((l,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+l+' '+counts[i]+'</span>').join('');
+ texts('note','子集有重叠。原版取同任务、同 seed 的第二轮 R2。SPL 包含失败。每条路线的两次独立运行可能存在波动。','Subsets overlap. The baseline is original round R2, paired by episode and seed. Mean SPL includes failures. Independent runs may vary.');
+ texts('title','逐条核对','Episode details'); el('id').placeholder=t('输入任务 ID','Episode ID');
+ texts('help','结果栏同时列出成败和 SPL。原地接管记 0 步。“接管后用时”从首次实际接管算至最终评分。','Result columns show success and SPL. A stationary intervention costs zero moves. Time from first intervention includes all subsequent navigation through scoring.');
+ const headers=t(['任务','变化','原版 / SPL','V2 / SPL','复核','接管','各次外部步数','累计','接管后用时','总步数','总用时'],['ID','Outcome','Base / SPL','V2 / SPL','Reviews','Interventions','Moves per intervention','Sum','From first intervention','Steps','Total time']);
+ el('heads').innerHTML='<tr>'+headers.map(l=>'<th>'+l+'</th>').join('')+'</tr>';
+ const kind=+el('type').value, q=el('id').value.trim(),fmt=(x,s)=>(x?t('成功','Pass'):t('失败','Fail'))+' · '+s.toFixed(3),sec=x=>x==null?'—':x.toFixed(1)+' s';
+ const rows=a.filter(r=>(!kind||(kind<5?outcome(r)==kind-1:kind==5?r.n>0:!r.a))&&r.id.includes(q));
+ el('body').innerHTML=rows.map(r=>{const k=outcome(r);return '<tr>'+[r.id,'<b class="'+(k==0?'pos':k==1?'neg':'')+'">'+labels[k]+'</b>',fmt(r.b,r.bs),fmt(r.v,r.vs),r.a,r.n,r.moves||'—',r.m,sec(r.from),r.steps,sec(r.s)].map(l=>'<td>'+l+'</td>').join('')+'</tr>'}).join('');
+ el('count').textContent=rows.length+' / '+n+t(' 条',' episodes');
+ texts('foot','每条最多 500 步、3 次接管，每次至多 24 个外部动作。前进尝试和转向均计步。没有同条件的 Sol 完全代走记录。','500 steps per episode, up to 3 interventions of up to 24 external actions each. Turns and attempted forward moves count. No matched run with full Sol takeover is available.');
+}
+el('lang').onclick=()=>{en=!en;render()};el('id').oninput=render;el('type').onchange=render;el('scope').onchange=render;render();
+if(location.hash==='#download')el('guide').click();
+</script>
+</html>

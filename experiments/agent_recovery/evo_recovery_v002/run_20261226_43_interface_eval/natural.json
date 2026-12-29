@@ -1,0 +1,2258 @@
+{
+  "arrival": {
+    "all": {
+      "feasible": {
+        "n": 79,
+        "scores": {
+          "native": {
+            "n": 79,
+            "success": 18,
+            "sr": 0.22784810126582278,
+            "spl": 0.1667671671304847
+          },
+          "cold": {
+            "n": 79,
+            "success": 27,
+            "sr": 0.34177215189873417,
+            "spl": 0.14886861820845343
+          },
+          "history": {
+            "n": 79,
+            "success": 27,
+            "sr": 0.34177215189873417,
+            "spl": 0.15926047174799718
+          },
+          "chosen": {
+            "n": 79,
+            "success": 27,
+            "sr": 0.34177215189873417,
+            "spl": 0.15926047174799718
+          },
+          "pooled": {
+            "n": 79,
+            "success": 27,
+            "sr": 0.34177215189873417,
+            "spl": 0.15926047174799718
+          },
+          "fixed_rule": {
+            "n": 79,
+            "success": 27,
+            "sr": 0.34177215189873417,
+            "spl": 0.15926047174799718
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 79,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 18,
+              "sr": 0.22784810126582278,
+              "spl": 0.1667671671304847
+            },
+            "method": {
+              "n": 79,
+              "success": 27,
+              "sr": 0.34177215189873417,
+              "spl": 0.15926047174799718
+            },
+            "win": 18,
+            "loss": 9,
+            "delta_sr": 0.11392405063291139,
+            "delta_spl": -0.007506695382487529,
+            "p_episode": 0.12207812070846558,
+            "p_scene": 0.140625,
+            "scenes": 11,
+            "mean_scene_delta": 0.028554778554778556,
+            "scene_bootstrap95": [
+              0.0,
+              0.18681318681318682
+            ]
+          },
+          "cold": {
+            "n": 79,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 27,
+              "sr": 0.34177215189873417,
+              "spl": 0.14886861820845343
+            },
+            "method": {
+              "n": 79,
+              "success": 27,
+              "sr": 0.34177215189873417,
+              "spl": 0.15926047174799718
+            },
+            "win": 13,
+            "loss": 13,
+            "delta_sr": 0,
+            "delta_spl": 0.010391853539543727,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 11,
+            "mean_scene_delta": -0.26395271395271397,
+            "scene_bootstrap95": [
+              -0.22727272727272727,
+              0.1592920353982301
+            ]
+          },
+          "history": {
+            "n": 79,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 27,
+              "sr": 0.34177215189873417,
+              "spl": 0.15926047174799718
+            },
+            "method": {
+              "n": 79,
+              "success": 27,
+              "sr": 0.34177215189873417,
+              "spl": 0.15926047174799718
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 11,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 79
+        },
+        "cells": {
+          "straight": 79
+        },
+        "same_as_manual": 79,
+        "heading_observed": 79,
+        "matches_heading_band": 19
+      },
+      "returned": {
+        "n": 47,
+        "scores": {
+          "native": {
+            "n": 47,
+            "success": 9,
+            "sr": 0.19148936170212766,
+            "spl": 0.1299018000345615
+          },
+          "cold": {
+            "n": 47,
+            "success": 19,
+            "sr": 0.40425531914893614,
+            "spl": 0.18254022456228966
+          },
+          "history": {
+            "n": 47,
+            "success": 18,
+            "sr": 0.3829787234042553,
+            "spl": 0.19159772638625813
+          },
+          "chosen": {
+            "n": 47,
+            "success": 18,
+            "sr": 0.3829787234042553,
+            "spl": 0.19159772638625813
+          },
+          "pooled": {
+            "n": 47,
+            "success": 18,
+            "sr": 0.3829787234042553,
+            "spl": 0.19159772638625813
+          },
+          "fixed_rule": {
+            "n": 47,
+            "success": 18,
+            "sr": 0.3829787234042553,
+            "spl": 0.19159772638625813
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 47,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 9,
+              "sr": 0.19148936170212766,
+              "spl": 0.1299018000345615
+            },
+            "method": {
+              "n": 47,
+              "success": 18,
+              "sr": 0.3829787234042553,
+              "spl": 0.19159772638625813
+            },
+            "win": 12,
+            "loss": 3,
+            "delta_sr": 0.19148936170212766,
+            "delta_spl": 0.06169592635169663,
+            "p_episode": 0.03515625,
+            "p_scene": 0.0625,
+            "scenes": 10,
+            "mean_scene_delta": 0.15555555555555556,
+            "scene_bootstrap95": [
+              0.08,
+              0.325
+            ]
+          },
+          "cold": {
+            "n": 47,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 19,
+              "sr": 0.40425531914893614,
+              "spl": 0.18254022456228966
+            },
+            "method": {
+              "n": 47,
+              "success": 18,
+              "sr": 0.3829787234042553,
+              "spl": 0.19159772638625813
+            },
+            "win": 7,
+            "loss": 8,
+            "delta_sr": -0.02127659574468085,
+            "delta_spl": 0.009057501823968476,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 10,
+            "mean_scene_delta": -0.17777777777777778,
+            "scene_bootstrap95": [
+              -0.25,
+              0.14814814814814814
+            ]
+          },
+          "history": {
+            "n": 47,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 18,
+              "sr": 0.3829787234042553,
+              "spl": 0.19159772638625813
+            },
+            "method": {
+              "n": 47,
+              "success": 18,
+              "sr": 0.3829787234042553,
+              "spl": 0.19159772638625813
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 10,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 47
+        },
+        "cells": {
+          "straight": 47
+        },
+        "same_as_manual": 47,
+        "heading_observed": 47,
+        "matches_heading_band": 12
+      }
+    },
+    "dev": {
+      "feasible": {
+        "n": 26,
+        "scores": {
+          "native": {
+            "n": 26,
+            "success": 6,
+            "sr": 0.23076923076923078,
+            "spl": 0.20498869907572984
+          },
+          "cold": {
+            "n": 26,
+            "success": 8,
+            "sr": 0.3076923076923077,
+            "spl": 0.1390192914967524
+          },
+          "history": {
+            "n": 26,
+            "success": 11,
+            "sr": 0.4230769230769231,
+            "spl": 0.1968550577781392
+          },
+          "chosen": {
+            "n": 26,
+            "success": 11,
+            "sr": 0.4230769230769231,
+            "spl": 0.1968550577781392
+          },
+          "pooled": {
+            "n": 26,
+            "success": 11,
+            "sr": 0.4230769230769231,
+            "spl": 0.1968550577781392
+          },
+          "fixed_rule": {
+            "n": 26,
+            "success": 11,
+            "sr": 0.4230769230769231,
+            "spl": 0.1968550577781392
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 26,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 6,
+              "sr": 0.23076923076923078,
+              "spl": 0.20498869907572984
+            },
+            "method": {
+              "n": 26,
+              "success": 11,
+              "sr": 0.4230769230769231,
+              "spl": 0.1968550577781392
+            },
+            "win": 7,
+            "loss": 2,
+            "delta_sr": 0.19230769230769232,
+            "delta_spl": -0.008133641297590628,
+            "p_episode": 0.1796875,
+            "p_scene": 0.25,
+            "scenes": 8,
+            "mean_scene_delta": 0.175,
+            "scene_bootstrap95": [
+              0.0,
+              0.4
+            ]
+          },
+          "cold": {
+            "n": 26,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 8,
+              "sr": 0.3076923076923077,
+              "spl": 0.1390192914967524
+            },
+            "method": {
+              "n": 26,
+              "success": 11,
+              "sr": 0.4230769230769231,
+              "spl": 0.1968550577781392
+            },
+            "win": 6,
+            "loss": 3,
+            "delta_sr": 0.11538461538461539,
+            "delta_spl": 0.0578357662813868,
+            "p_episode": 0.5078125,
+            "p_scene": 0.625,
+            "scenes": 8,
+            "mean_scene_delta": 0.0875,
+            "scene_bootstrap95": [
+              -0.19047619047619047,
+              0.4
+            ]
+          },
+          "history": {
+            "n": 26,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 11,
+              "sr": 0.4230769230769231,
+              "spl": 0.1968550577781392
+            },
+            "method": {
+              "n": 26,
+              "success": 11,
+              "sr": 0.4230769230769231,
+              "spl": 0.1968550577781392
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 8,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 26
+        },
+        "cells": {
+          "straight": 26
+        },
+        "same_as_manual": 26,
+        "heading_observed": 26,
+        "matches_heading_band": 7
+      },
+      "returned": {
+        "n": 13,
+        "scores": {
+          "native": {
+            "n": 13,
+            "success": 1,
+            "sr": 0.07692307692307693,
+            "spl": 0.07692307692307693
+          },
+          "cold": {
+            "n": 13,
+            "success": 4,
+            "sr": 0.3076923076923077,
+            "spl": 0.1521944163161435
+          },
+          "history": {
+            "n": 13,
+            "success": 7,
+            "sr": 0.5384615384615384,
+            "spl": 0.2640657212778736
+          },
+          "chosen": {
+            "n": 13,
+            "success": 7,
+            "sr": 0.5384615384615384,
+            "spl": 0.2640657212778736
+          },
+          "pooled": {
+            "n": 13,
+            "success": 7,
+            "sr": 0.5384615384615384,
+            "spl": 0.2640657212778736
+          },
+          "fixed_rule": {
+            "n": 13,
+            "success": 7,
+            "sr": 0.5384615384615384,
+            "spl": 0.2640657212778736
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 13,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 1,
+              "sr": 0.07692307692307693,
+              "spl": 0.07692307692307693
+            },
+            "method": {
+              "n": 13,
+              "success": 7,
+              "sr": 0.5384615384615384,
+              "spl": 0.2640657212778736
+            },
+            "win": 6,
+            "loss": 0,
+            "delta_sr": 0.46153846153846156,
+            "delta_spl": 0.18714264435479666,
+            "p_episode": 0.03125,
+            "p_scene": 0.125,
+            "scenes": 7,
+            "mean_scene_delta": 0.4523809523809524,
+            "scene_bootstrap95": [
+              0.15384615384615385,
+              0.75
+            ]
+          },
+          "cold": {
+            "n": 13,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 4,
+              "sr": 0.3076923076923077,
+              "spl": 0.1521944163161435
+            },
+            "method": {
+              "n": 13,
+              "success": 7,
+              "sr": 0.5384615384615384,
+              "spl": 0.2640657212778736
+            },
+            "win": 4,
+            "loss": 1,
+            "delta_sr": 0.23076923076923078,
+            "delta_spl": 0.11187130496173008,
+            "p_episode": 0.375,
+            "p_scene": 0.5,
+            "scenes": 7,
+            "mean_scene_delta": 0.09523809523809523,
+            "scene_bootstrap95": [
+              -0.2,
+              0.5714285714285714
+            ]
+          },
+          "history": {
+            "n": 13,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 7,
+              "sr": 0.5384615384615384,
+              "spl": 0.2640657212778736
+            },
+            "method": {
+              "n": 13,
+              "success": 7,
+              "sr": 0.5384615384615384,
+              "spl": 0.2640657212778736
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 7,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 13
+        },
+        "cells": {
+          "straight": 13
+        },
+        "same_as_manual": 13,
+        "heading_observed": 13,
+        "matches_heading_band": 4
+      }
+    },
+    "open": {
+      "feasible": {
+        "n": 32,
+        "scores": {
+          "native": {
+            "n": 32,
+            "success": 7,
+            "sr": 0.21875,
+            "spl": 0.13658728260332473
+          },
+          "cold": {
+            "n": 32,
+            "success": 9,
+            "sr": 0.28125,
+            "spl": 0.12480114397330482
+          },
+          "history": {
+            "n": 32,
+            "success": 10,
+            "sr": 0.3125,
+            "spl": 0.14829097783568115
+          },
+          "chosen": {
+            "n": 32,
+            "success": 10,
+            "sr": 0.3125,
+            "spl": 0.14829097783568115
+          },
+          "pooled": {
+            "n": 32,
+            "success": 10,
+            "sr": 0.3125,
+            "spl": 0.14829097783568115
+          },
+          "fixed_rule": {
+            "n": 32,
+            "success": 10,
+            "sr": 0.3125,
+            "spl": 0.14829097783568115
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 32,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 7,
+              "sr": 0.21875,
+              "spl": 0.13658728260332473
+            },
+            "method": {
+              "n": 32,
+              "success": 10,
+              "sr": 0.3125,
+              "spl": 0.14829097783568115
+            },
+            "win": 8,
+            "loss": 5,
+            "delta_sr": 0.09375,
+            "delta_spl": 0.01170369523235643,
+            "p_episode": 0.5810546875,
+            "p_scene": 0.5,
+            "scenes": 6,
+            "mean_scene_delta": 0.12202380952380952,
+            "scene_bootstrap95": [
+              -0.044444444444444446,
+              0.2857142857142857
+            ]
+          },
+          "cold": {
+            "n": 32,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 9,
+              "sr": 0.28125,
+              "spl": 0.12480114397330482
+            },
+            "method": {
+              "n": 32,
+              "success": 10,
+              "sr": 0.3125,
+              "spl": 0.14829097783568115
+            },
+            "win": 5,
+            "loss": 4,
+            "delta_sr": 0.03125,
+            "delta_spl": 0.02348983386237634,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 6,
+            "mean_scene_delta": -0.125,
+            "scene_bootstrap95": [
+              -0.16,
+              0.16279069767441862
+            ]
+          },
+          "history": {
+            "n": 32,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 10,
+              "sr": 0.3125,
+              "spl": 0.14829097783568115
+            },
+            "method": {
+              "n": 32,
+              "success": 10,
+              "sr": 0.3125,
+              "spl": 0.14829097783568115
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 6,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 32
+        },
+        "cells": {
+          "straight": 32
+        },
+        "same_as_manual": 32,
+        "heading_observed": 32,
+        "matches_heading_band": 7
+      },
+      "returned": {
+        "n": 20,
+        "scores": {
+          "native": {
+            "n": 20,
+            "success": 5,
+            "sr": 0.25,
+            "spl": 0.15563971154836967
+          },
+          "cold": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.13843704142819505
+          },
+          "history": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.16072734392936827
+          },
+          "chosen": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.16072734392936827
+          },
+          "pooled": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.16072734392936827
+          },
+          "fixed_rule": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.16072734392936827
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 20,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 5,
+              "sr": 0.25,
+              "spl": 0.15563971154836967
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.16072734392936827
+            },
+            "win": 4,
+            "loss": 3,
+            "delta_sr": 0.05,
+            "delta_spl": 0.005087632380998605,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": 0.2,
+            "scene_bootstrap95": [
+              -0.09523809523809523,
+              0.3
+            ]
+          },
+          "cold": {
+            "n": 20,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.13843704142819505
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.16072734392936827
+            },
+            "win": 2,
+            "loss": 2,
+            "delta_sr": 0,
+            "delta_spl": 0.022290302501173233,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": -0.06666666666666667,
+            "scene_bootstrap95": [
+              -0.21428571428571427,
+              0.10714285714285714
+            ]
+          },
+          "history": {
+            "n": 20,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.16072734392936827
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.16072734392936827
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 20
+        },
+        "cells": {
+          "straight": 20
+        },
+        "same_as_manual": 20,
+        "heading_observed": 20,
+        "matches_heading_band": 3
+      }
+    },
+    "transfer": {
+      "feasible": {
+        "n": 21,
+        "scores": {
+          "native": {
+            "n": 21,
+            "success": 5,
+            "sr": 0.23809523809523808,
+            "spl": 0.16543366590632974
+          },
+          "cold": {
+            "n": 21,
+            "success": 10,
+            "sr": 0.47619047619047616,
+            "spl": 0.19773726916221454
+          },
+          "history": {
+            "n": 21,
+            "success": 6,
+            "sr": 0.2857142857142857,
+            "spl": 0.1294302131008743
+          },
+          "chosen": {
+            "n": 21,
+            "success": 6,
+            "sr": 0.2857142857142857,
+            "spl": 0.1294302131008743
+          },
+          "pooled": {
+            "n": 21,
+            "success": 6,
+            "sr": 0.2857142857142857,
+            "spl": 0.1294302131008743
+          },
+          "fixed_rule": {
+            "n": 21,
+            "success": 6,
+            "sr": 0.2857142857142857,
+            "spl": 0.1294302131008743
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 21,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 5,
+              "sr": 0.23809523809523808,
+              "spl": 0.16543366590632974
+            },
+            "method": {
+              "n": 21,
+              "success": 6,
+              "sr": 0.2857142857142857,
+              "spl": 0.1294302131008743
+            },
+            "win": 3,
+            "loss": 2,
+            "delta_sr": 0.047619047619047616,
+            "delta_spl": -0.03600345280545544,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 9,
+            "mean_scene_delta": 0.07407407407407407,
+            "scene_bootstrap95": [
+              -0.15,
+              0.2727272727272727
+            ]
+          },
+          "cold": {
+            "n": 21,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 10,
+              "sr": 0.47619047619047616,
+              "spl": 0.19773726916221454
+            },
+            "method": {
+              "n": 21,
+              "success": 6,
+              "sr": 0.2857142857142857,
+              "spl": 0.1294302131008743
+            },
+            "win": 2,
+            "loss": 6,
+            "delta_sr": -0.19047619047619047,
+            "delta_spl": -0.06830705606134024,
+            "p_episode": 0.2890625,
+            "p_scene": 0.2890625,
+            "scenes": 9,
+            "mean_scene_delta": -0.28703703703703703,
+            "scene_bootstrap95": [
+              -0.4444444444444444,
+              0.05
+            ]
+          },
+          "history": {
+            "n": 21,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 6,
+              "sr": 0.2857142857142857,
+              "spl": 0.1294302131008743
+            },
+            "method": {
+              "n": 21,
+              "success": 6,
+              "sr": 0.2857142857142857,
+              "spl": 0.1294302131008743
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 9,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 21
+        },
+        "cells": {
+          "straight": 21
+        },
+        "same_as_manual": 21,
+        "heading_observed": 21,
+        "matches_heading_band": 5
+      },
+      "returned": {
+        "n": 14,
+        "scores": {
+          "native": {
+            "n": 14,
+            "success": 3,
+            "sr": 0.21428571428571427,
+            "spl": 0.14232788361835697
+          },
+          "cold": {
+            "n": 14,
+            "success": 9,
+            "sr": 0.6428571428571429,
+            "spl": 0.2737230224109891
+          },
+          "history": {
+            "n": 14,
+            "success": 5,
+            "sr": 0.35714285714285715,
+            "spl": 0.16840656321102931
+          },
+          "chosen": {
+            "n": 14,
+            "success": 5,
+            "sr": 0.35714285714285715,
+            "spl": 0.16840656321102931
+          },
+          "pooled": {
+            "n": 14,
+            "success": 5,
+            "sr": 0.35714285714285715,
+            "spl": 0.16840656321102931
+          },
+          "fixed_rule": {
+            "n": 14,
+            "success": 5,
+            "sr": 0.35714285714285715,
+            "spl": 0.16840656321102931
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 14,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 3,
+              "sr": 0.21428571428571427,
+              "spl": 0.14232788361835697
+            },
+            "method": {
+              "n": 14,
+              "success": 5,
+              "sr": 0.35714285714285715,
+              "spl": 0.16840656321102931
+            },
+            "win": 2,
+            "loss": 0,
+            "delta_sr": 0.14285714285714285,
+            "delta_spl": 0.026078679592672353,
+            "p_episode": 0.5,
+            "p_scene": 0.5,
+            "scenes": 8,
+            "mean_scene_delta": 0.1875,
+            "scene_bootstrap95": [
+              0.0,
+              0.38461538461538464
+            ]
+          },
+          "cold": {
+            "n": 14,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 9,
+              "sr": 0.6428571428571429,
+              "spl": 0.2737230224109891
+            },
+            "method": {
+              "n": 14,
+              "success": 5,
+              "sr": 0.35714285714285715,
+              "spl": 0.16840656321102931
+            },
+            "win": 1,
+            "loss": 5,
+            "delta_sr": -0.2857142857142857,
+            "delta_spl": -0.1053164591999598,
+            "p_episode": 0.21875,
+            "p_scene": 0.21875,
+            "scenes": 8,
+            "mean_scene_delta": -0.34375,
+            "scene_bootstrap95": [
+              -0.5833333333333334,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 14,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 5,
+              "sr": 0.35714285714285715,
+              "spl": 0.16840656321102931
+            },
+            "method": {
+              "n": 14,
+              "success": 5,
+              "sr": 0.35714285714285715,
+              "spl": 0.16840656321102931
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 8,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "choices": {
+          "history": 14
+        },
+        "cells": {
+          "straight": 14
+        },
+        "same_as_manual": 14,
+        "heading_observed": 14,
+        "matches_heading_band": 5
+      }
+    }
+  },
+  "correction": {
+    "all": {
+      "feasible": {
+        "n": 79,
+        "scores": {
+          "native": {
+            "n": 79,
+            "success": 18,
+            "sr": 0.22784810126582278,
+            "spl": 0.1667671671304847
+          },
+          "cold": {
+            "n": 79,
+            "success": 24,
+            "sr": 0.3037974683544304,
+            "spl": 0.13688379630512865
+          },
+          "history": {
+            "n": 79,
+            "success": 19,
+            "sr": 0.24050632911392406,
+            "spl": 0.10684577986468427
+          },
+          "chosen": {
+            "n": 79,
+            "success": 24,
+            "sr": 0.3037974683544304,
+            "spl": 0.13766880944134613
+          },
+          "pooled": {
+            "n": 79,
+            "success": 19,
+            "sr": 0.24050632911392406,
+            "spl": 0.10684577986468427
+          },
+          "fixed_rule": {
+            "n": 79,
+            "success": 24,
+            "sr": 0.3037974683544304,
+            "spl": 0.13766880944134613
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 79,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 18,
+              "sr": 0.22784810126582278,
+              "spl": 0.1667671671304847
+            },
+            "method": {
+              "n": 79,
+              "success": 24,
+              "sr": 0.3037974683544304,
+              "spl": 0.13766880944134613
+            },
+            "win": 15,
+            "loss": 9,
+            "delta_sr": 0.0759493670886076,
+            "delta_spl": -0.029098357689138578,
+            "p_episode": 0.30745625495910645,
+            "p_scene": 0.31640625,
+            "scenes": 11,
+            "mean_scene_delta": 0.10685980685980685,
+            "scene_bootstrap95": [
+              -0.038461538461538464,
+              0.20833333333333334
+            ]
+          },
+          "cold": {
+            "n": 79,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 24,
+              "sr": 0.3037974683544304,
+              "spl": 0.13688379630512865
+            },
+            "method": {
+              "n": 79,
+              "success": 24,
+              "sr": 0.3037974683544304,
+              "spl": 0.13766880944134613
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0007850131362174842,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 11,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 79,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 79,
+              "success": 19,
+              "sr": 0.24050632911392406,
+              "spl": 0.10684577986468427
+            },
+            "method": {
+              "n": 79,
+              "success": 24,
+              "sr": 0.3037974683544304,
+              "spl": 0.13766880944134613
+            },
+            "win": 16,
+            "loss": 11,
+            "delta_sr": 0.06329113924050633,
+            "delta_spl": 0.030823029576661845,
+            "p_episode": 0.44206833839416504,
+            "p_scene": 0.3125,
+            "scenes": 11,
+            "mean_scene_delta": -0.08354978354978355,
+            "scene_bootstrap95": [
+              -0.030303030303030304,
+              0.14285714285714285
+            ]
+          }
+        },
+        "choices": {
+          "original": 77,
+          "history": 2
+        },
+        "cells": {
+          "turned": 77,
+          "straight": 2
+        },
+        "same_as_manual": 79,
+        "heading_observed": 79,
+        "matches_heading_band": 56
+      },
+      "returned": {
+        "n": 47,
+        "scores": {
+          "native": {
+            "n": 47,
+            "success": 9,
+            "sr": 0.19148936170212766,
+            "spl": 0.1299018000345615
+          },
+          "cold": {
+            "n": 47,
+            "success": 14,
+            "sr": 0.2978723404255319,
+            "spl": 0.1374536358602588
+          },
+          "history": {
+            "n": 47,
+            "success": 9,
+            "sr": 0.19148936170212766,
+            "spl": 0.085123366668975
+          },
+          "chosen": {
+            "n": 47,
+            "success": 14,
+            "sr": 0.2978723404255319,
+            "spl": 0.13877312602539033
+          },
+          "pooled": {
+            "n": 47,
+            "success": 9,
+            "sr": 0.19148936170212766,
+            "spl": 0.085123366668975
+          },
+          "fixed_rule": {
+            "n": 47,
+            "success": 14,
+            "sr": 0.2978723404255319,
+            "spl": 0.13877312602539033
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 47,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 9,
+              "sr": 0.19148936170212766,
+              "spl": 0.1299018000345615
+            },
+            "method": {
+              "n": 47,
+              "success": 14,
+              "sr": 0.2978723404255319,
+              "spl": 0.13877312602539033
+            },
+            "win": 8,
+            "loss": 3,
+            "delta_sr": 0.10638297872340426,
+            "delta_spl": 0.008871325990828806,
+            "p_episode": 0.2265625,
+            "p_scene": 0.1875,
+            "scenes": 10,
+            "mean_scene_delta": 0.15,
+            "scene_bootstrap95": [
+              0.0,
+              0.25806451612903225
+            ]
+          },
+          "cold": {
+            "n": 47,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 14,
+              "sr": 0.2978723404255319,
+              "spl": 0.1374536358602588
+            },
+            "method": {
+              "n": 47,
+              "success": 14,
+              "sr": 0.2978723404255319,
+              "spl": 0.13877312602539033
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.001319490165131516,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 10,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 47,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 47,
+              "success": 9,
+              "sr": 0.19148936170212766,
+              "spl": 0.085123366668975
+            },
+            "method": {
+              "n": 47,
+              "success": 14,
+              "sr": 0.2978723404255319,
+              "spl": 0.13877312602539033
+            },
+            "win": 11,
+            "loss": 6,
+            "delta_sr": 0.10638297872340426,
+            "delta_spl": 0.05364975935641531,
+            "p_episode": 0.332305908203125,
+            "p_scene": 0.28125,
+            "scenes": 10,
+            "mean_scene_delta": 0.075,
+            "scene_bootstrap95": [
+              -0.02857142857142857,
+              0.2777777777777778
+            ]
+          }
+        },
+        "choices": {
+          "original": 45,
+          "history": 2
+        },
+        "cells": {
+          "turned": 45,
+          "straight": 2
+        },
+        "same_as_manual": 47,
+        "heading_observed": 47,
+        "matches_heading_band": 33
+      }
+    },
+    "dev": {
+      "feasible": {
+        "n": 26,
+        "scores": {
+          "native": {
+            "n": 26,
+            "success": 6,
+            "sr": 0.23076923076923078,
+            "spl": 0.20498869907572984
+          },
+          "cold": {
+            "n": 26,
+            "success": 7,
+            "sr": 0.2692307692307692,
+            "spl": 0.12227567616093464
+          },
+          "history": {
+            "n": 26,
+            "success": 5,
+            "sr": 0.19230769230769232,
+            "spl": 0.07676141730132281
+          },
+          "chosen": {
+            "n": 26,
+            "success": 7,
+            "sr": 0.2692307692307692,
+            "spl": 0.12227567616093464
+          },
+          "pooled": {
+            "n": 26,
+            "success": 5,
+            "sr": 0.19230769230769232,
+            "spl": 0.07676141730132281
+          },
+          "fixed_rule": {
+            "n": 26,
+            "success": 7,
+            "sr": 0.2692307692307692,
+            "spl": 0.12227567616093464
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 26,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 6,
+              "sr": 0.23076923076923078,
+              "spl": 0.20498869907572984
+            },
+            "method": {
+              "n": 26,
+              "success": 7,
+              "sr": 0.2692307692307692,
+              "spl": 0.12227567616093464
+            },
+            "win": 4,
+            "loss": 3,
+            "delta_sr": 0.038461538461538464,
+            "delta_spl": -0.08271302291479518,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 8,
+            "mean_scene_delta": 0.1,
+            "scene_bootstrap95": [
+              -0.07407407407407407,
+              0.2
+            ]
+          },
+          "cold": {
+            "n": 26,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 7,
+              "sr": 0.2692307692307692,
+              "spl": 0.12227567616093464
+            },
+            "method": {
+              "n": 26,
+              "success": 7,
+              "sr": 0.2692307692307692,
+              "spl": 0.12227567616093464
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 8,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 26,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 26,
+              "success": 5,
+              "sr": 0.19230769230769232,
+              "spl": 0.07676141730132281
+            },
+            "method": {
+              "n": 26,
+              "success": 7,
+              "sr": 0.2692307692307692,
+              "spl": 0.12227567616093464
+            },
+            "win": 5,
+            "loss": 3,
+            "delta_sr": 0.07692307692307693,
+            "delta_spl": 0.045514258859611835,
+            "p_episode": 0.7265625,
+            "p_scene": 0.625,
+            "scenes": 8,
+            "mean_scene_delta": 0.13125,
+            "scene_bootstrap95": [
+              -0.06060606060606061,
+              0.25
+            ]
+          }
+        },
+        "choices": {
+          "original": 26
+        },
+        "cells": {
+          "turned": 26
+        },
+        "same_as_manual": 26,
+        "heading_observed": 26,
+        "matches_heading_band": 19
+      },
+      "returned": {
+        "n": 13,
+        "scores": {
+          "native": {
+            "n": 13,
+            "success": 1,
+            "sr": 0.07692307692307693,
+            "spl": 0.07692307692307693
+          },
+          "cold": {
+            "n": 13,
+            "success": 2,
+            "sr": 0.15384615384615385,
+            "spl": 0.07023741203464336
+          },
+          "history": {
+            "n": 13,
+            "success": 1,
+            "sr": 0.07692307692307693,
+            "spl": 0.0359759306264183
+          },
+          "chosen": {
+            "n": 13,
+            "success": 2,
+            "sr": 0.15384615384615385,
+            "spl": 0.07023741203464336
+          },
+          "pooled": {
+            "n": 13,
+            "success": 1,
+            "sr": 0.07692307692307693,
+            "spl": 0.0359759306264183
+          },
+          "fixed_rule": {
+            "n": 13,
+            "success": 2,
+            "sr": 0.15384615384615385,
+            "spl": 0.07023741203464336
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 13,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 1,
+              "sr": 0.07692307692307693,
+              "spl": 0.07692307692307693
+            },
+            "method": {
+              "n": 13,
+              "success": 2,
+              "sr": 0.15384615384615385,
+              "spl": 0.07023741203464336
+            },
+            "win": 1,
+            "loss": 0,
+            "delta_sr": 0.07692307692307693,
+            "delta_spl": -0.0066856648884335715,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 7,
+            "mean_scene_delta": 0.14285714285714285,
+            "scene_bootstrap95": [
+              0.0,
+              0.3
+            ]
+          },
+          "cold": {
+            "n": 13,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 2,
+              "sr": 0.15384615384615385,
+              "spl": 0.07023741203464336
+            },
+            "method": {
+              "n": 13,
+              "success": 2,
+              "sr": 0.15384615384615385,
+              "spl": 0.07023741203464336
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 7,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 13,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 13,
+              "success": 1,
+              "sr": 0.07692307692307693,
+              "spl": 0.0359759306264183
+            },
+            "method": {
+              "n": 13,
+              "success": 2,
+              "sr": 0.15384615384615385,
+              "spl": 0.07023741203464336
+            },
+            "win": 2,
+            "loss": 1,
+            "delta_sr": 0.07692307692307693,
+            "delta_spl": 0.03426148140822505,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 7,
+            "mean_scene_delta": 0.14285714285714285,
+            "scene_bootstrap95": [
+              -0.16666666666666666,
+              0.375
+            ]
+          }
+        },
+        "choices": {
+          "original": 13
+        },
+        "cells": {
+          "turned": 13
+        },
+        "same_as_manual": 13,
+        "heading_observed": 13,
+        "matches_heading_band": 9
+      }
+    },
+    "open": {
+      "feasible": {
+        "n": 32,
+        "scores": {
+          "native": {
+            "n": 32,
+            "success": 7,
+            "sr": 0.21875,
+            "spl": 0.13658728260332473
+          },
+          "cold": {
+            "n": 32,
+            "success": 8,
+            "sr": 0.25,
+            "spl": 0.11624202306542965
+          },
+          "history": {
+            "n": 32,
+            "success": 7,
+            "sr": 0.21875,
+            "spl": 0.10435658351134848
+          },
+          "chosen": {
+            "n": 32,
+            "success": 8,
+            "sr": 0.25,
+            "spl": 0.11624202306542965
+          },
+          "pooled": {
+            "n": 32,
+            "success": 7,
+            "sr": 0.21875,
+            "spl": 0.10435658351134848
+          },
+          "fixed_rule": {
+            "n": 32,
+            "success": 8,
+            "sr": 0.25,
+            "spl": 0.11624202306542965
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 32,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 7,
+              "sr": 0.21875,
+              "spl": 0.13658728260332473
+            },
+            "method": {
+              "n": 32,
+              "success": 8,
+              "sr": 0.25,
+              "spl": 0.11624202306542965
+            },
+            "win": 6,
+            "loss": 5,
+            "delta_sr": 0.03125,
+            "delta_spl": -0.02034525953789508,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 6,
+            "mean_scene_delta": 0.05952380952380953,
+            "scene_bootstrap95": [
+              -0.1111111111111111,
+              0.22727272727272727
+            ]
+          },
+          "cold": {
+            "n": 32,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 8,
+              "sr": 0.25,
+              "spl": 0.11624202306542965
+            },
+            "method": {
+              "n": 32,
+              "success": 8,
+              "sr": 0.25,
+              "spl": 0.11624202306542965
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 6,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 32,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 32,
+              "success": 7,
+              "sr": 0.21875,
+              "spl": 0.10435658351134848
+            },
+            "method": {
+              "n": 32,
+              "success": 8,
+              "sr": 0.25,
+              "spl": 0.11624202306542965
+            },
+            "win": 7,
+            "loss": 6,
+            "delta_sr": 0.03125,
+            "delta_spl": 0.01188543955408116,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 6,
+            "mean_scene_delta": -0.10416666666666667,
+            "scene_bootstrap95": [
+              -0.10526315789473684,
+              0.125
+            ]
+          }
+        },
+        "choices": {
+          "original": 31,
+          "history": 1
+        },
+        "cells": {
+          "turned": 31,
+          "straight": 1
+        },
+        "same_as_manual": 32,
+        "heading_observed": 32,
+        "matches_heading_band": 24
+      },
+      "returned": {
+        "n": 20,
+        "scores": {
+          "native": {
+            "n": 20,
+            "success": 5,
+            "sr": 0.25,
+            "spl": 0.15563971154836967
+          },
+          "cold": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.14898733447614804
+          },
+          "history": {
+            "n": 20,
+            "success": 5,
+            "sr": 0.25,
+            "spl": 0.11429360905412933
+          },
+          "chosen": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.14898733447614804
+          },
+          "pooled": {
+            "n": 20,
+            "success": 5,
+            "sr": 0.25,
+            "spl": 0.11429360905412933
+          },
+          "fixed_rule": {
+            "n": 20,
+            "success": 6,
+            "sr": 0.3,
+            "spl": 0.14898733447614804
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 20,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 5,
+              "sr": 0.25,
+              "spl": 0.15563971154836967
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.14898733447614804
+            },
+            "win": 4,
+            "loss": 3,
+            "delta_sr": 0.05,
+            "delta_spl": -0.006652377072221641,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": 0.1,
+            "scene_bootstrap95": [
+              -0.10526315789473684,
+              0.25
+            ]
+          },
+          "cold": {
+            "n": 20,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.14898733447614804
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.14898733447614804
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 20,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 20,
+              "success": 5,
+              "sr": 0.25,
+              "spl": 0.11429360905412933
+            },
+            "method": {
+              "n": 20,
+              "success": 6,
+              "sr": 0.3,
+              "spl": 0.14898733447614804
+            },
+            "win": 5,
+            "loss": 4,
+            "delta_sr": 0.05,
+            "delta_spl": 0.03469372542201869,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 5,
+            "mean_scene_delta": 0.03333333333333333,
+            "scene_bootstrap95": [
+              0.0,
+              0.125
+            ]
+          }
+        },
+        "choices": {
+          "original": 19,
+          "history": 1
+        },
+        "cells": {
+          "turned": 19,
+          "straight": 1
+        },
+        "same_as_manual": 20,
+        "heading_observed": 20,
+        "matches_heading_band": 13
+      }
+    },
+    "transfer": {
+      "feasible": {
+        "n": 21,
+        "scores": {
+          "native": {
+            "n": 21,
+            "success": 5,
+            "sr": 0.23809523809523808,
+            "spl": 0.16543366590632974
+          },
+          "cold": {
+            "n": 21,
+            "success": 9,
+            "sr": 0.42857142857142855,
+            "spl": 0.18642417094414823
+          },
+          "history": {
+            "n": 21,
+            "success": 7,
+            "sr": 0.3333333333333333,
+            "spl": 0.14788614700535777
+          },
+          "chosen": {
+            "n": 21,
+            "success": 9,
+            "sr": 0.42857142857142855,
+            "spl": 0.18937731559944257
+          },
+          "pooled": {
+            "n": 21,
+            "success": 7,
+            "sr": 0.3333333333333333,
+            "spl": 0.14788614700535777
+          },
+          "fixed_rule": {
+            "n": 21,
+            "success": 9,
+            "sr": 0.42857142857142855,
+            "spl": 0.18937731559944257
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 21,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 5,
+              "sr": 0.23809523809523808,
+              "spl": 0.16543366590632974
+            },
+            "method": {
+              "n": 21,
+              "success": 9,
+              "sr": 0.42857142857142855,
+              "spl": 0.18937731559944257
+            },
+            "win": 5,
+            "loss": 1,
+            "delta_sr": 0.19047619047619047,
+            "delta_spl": 0.023943649693112842,
+            "p_episode": 0.21875,
+            "p_scene": 0.3125,
+            "scenes": 9,
+            "mean_scene_delta": 0.1574074074074074,
+            "scene_bootstrap95": [
+              -0.05,
+              0.4
+            ]
+          },
+          "cold": {
+            "n": 21,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 9,
+              "sr": 0.42857142857142855,
+              "spl": 0.18642417094414823
+            },
+            "method": {
+              "n": 21,
+              "success": 9,
+              "sr": 0.42857142857142855,
+              "spl": 0.18937731559944257
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.0029531446552943453,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 9,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 21,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 21,
+              "success": 7,
+              "sr": 0.3333333333333333,
+              "spl": 0.14788614700535777
+            },
+            "method": {
+              "n": 21,
+              "success": 9,
+              "sr": 0.42857142857142855,
+              "spl": 0.18937731559944257
+            },
+            "win": 4,
+            "loss": 2,
+            "delta_sr": 0.09523809523809523,
+            "delta_spl": 0.04149116859408481,
+            "p_episode": 0.6875,
+            "p_scene": 0.75,
+            "scenes": 9,
+            "mean_scene_delta": -0.009259259259259264,
+            "scene_bootstrap95": [
+              -0.125,
+              0.3
+            ]
+          }
+        },
+        "choices": {
+          "original": 20,
+          "history": 1
+        },
+        "cells": {
+          "turned": 20,
+          "straight": 1
+        },
+        "same_as_manual": 21,
+        "heading_observed": 21,
+        "matches_heading_band": 13
+      },
+      "returned": {
+        "n": 14,
+        "scores": {
+          "native": {
+            "n": 14,
+            "success": 3,
+            "sr": 0.21428571428571427,
+            "spl": 0.14232788361835697
+          },
+          "cold": {
+            "n": 14,
+            "success": 6,
+            "sr": 0.42857142857142855,
+            "spl": 0.18339198853277425
+          },
+          "history": {
+            "n": 14,
+            "success": 3,
+            "sr": 0.21428571428571427,
+            "spl": 0.08908849672970004
+          },
+          "chosen": {
+            "n": 14,
+            "success": 6,
+            "sr": 0.42857142857142855,
+            "spl": 0.18782170551571578
+          },
+          "pooled": {
+            "n": 14,
+            "success": 3,
+            "sr": 0.21428571428571427,
+            "spl": 0.08908849672970004
+          },
+          "fixed_rule": {
+            "n": 14,
+            "success": 6,
+            "sr": 0.42857142857142855,
+            "spl": 0.18782170551571578
+          }
+        },
+        "paired": {
+          "native": {
+            "n": 14,
+            "control": "native",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 3,
+              "sr": 0.21428571428571427,
+              "spl": 0.14232788361835697
+            },
+            "method": {
+              "n": 14,
+              "success": 6,
+              "sr": 0.42857142857142855,
+              "spl": 0.18782170551571578
+            },
+            "win": 3,
+            "loss": 0,
+            "delta_sr": 0.21428571428571427,
+            "delta_spl": 0.045493821897358795,
+            "p_episode": 0.25,
+            "p_scene": 0.5,
+            "scenes": 8,
+            "mean_scene_delta": 0.15625,
+            "scene_bootstrap95": [
+              0.0,
+              0.5
+            ]
+          },
+          "cold": {
+            "n": 14,
+            "control": "cold",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 6,
+              "sr": 0.42857142857142855,
+              "spl": 0.18339198853277425
+            },
+            "method": {
+              "n": 14,
+              "success": 6,
+              "sr": 0.42857142857142855,
+              "spl": 0.18782170551571578
+            },
+            "win": 0,
+            "loss": 0,
+            "delta_sr": 0,
+            "delta_spl": 0.004429716982941518,
+            "p_episode": 1.0,
+            "p_scene": 1.0,
+            "scenes": 8,
+            "mean_scene_delta": 0,
+            "scene_bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "history": {
+            "n": 14,
+            "control": "history",
+            "arm": "chosen",
+            "base": {
+              "n": 14,
+              "success": 3,
+              "sr": 0.21428571428571427,
+              "spl": 0.08908849672970004
+            },
+            "method": {
+              "n": 14,
+              "success": 6,
+              "sr": 0.42857142857142855,
+              "spl": 0.18782170551571578
+            },
+            "win": 4,
+            "loss": 1,
+            "delta_sr": 0.21428571428571427,
+            "delta_spl": 0.09873320878601573,
+            "p_episode": 0.375,
+            "p_scene": 0.5,
+            "scenes": 8,
+            "mean_scene_delta": 0.09375,
+            "scene_bootstrap95": [
+              -0.16666666666666666,
+              0.5
+            ]
+          }
+        },
+        "choices": {
+          "original": 13,
+          "history": 1
+        },
+        "cells": {
+          "turned": 13,
+          "straight": 1
+        },
+        "same_as_manual": 14,
+        "heading_observed": 14,
+        "matches_heading_band": 11
+      }
+    }
+  }
+}

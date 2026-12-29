@@ -1,0 +1,22 @@
+{
+  "variant": "ICW",
+  "phases": [
+    "dev13",
+    "valid4",
+    "test2"
+  ],
+  "sha256": {
+    "dev13": "64d9a668ed2502abf46ab4656f22ce3dc89496af32d401bfdd572028da716296",
+    "valid4": "666b4982cc5da24b26110f805a0d36e71f516530e7d26b716c4334d4888143ae",
+    "test2": "928b8dc41b310c36cdaca2ae6f96809121c56f33b462c9e1260604e2de0c4d32"
+  },
+  "source": "598e6417ec90c2962c27aa718c9e8215e29087df11e453093f168e09bc45005a",
+  "split": "d471ab0219acf5b1f485dc83d97bc16884d43924621c24775273ab29b93b9fe0",
+  "read": false,
+  "rule": "找出本段真正有两条路可选的地方。即使一直直走，也要留意经过的侧面开口。forks 每处记一帧，at 是帧号，exits 要能凭方向和可见地标区分两条路。未确认就记 choice=0、via=0。看到已进入一支或直行走过侧口后，再填所走序号（从 1 起）和能够证实的最后一帧号。",
+  "placement": "end",
+  "systems": {
+    "initial": "Supervise an indoor navigation expert. Return a single compact JSON update.\nRead the original instruction in order. Images are chronological front views with absolute frame IDs. F=forward attempt, L/R=turn. Actions alone do not prove movement.\nOn the first review split the numbered words into ordered navigation goals. cuts lists the last word number of each goal, including the final word. Keep qualifiers and references attached. Separate the final stopping condition. Later, cuts=[] and use the fixed goals.\nproof is cumulative: one frame ID per COMPLETED leading goal, never longer than the goal list. Keep the earliest support for each goal. Carry over old proofs unless contradicted. Append only for NEW goals. If corrected, shorten proof. When you arrive include the travel goals and final stop goal. A doorway in view does not mean it has been crossed.\nPrior notes can be wrong. Check them against images. fact = in under 16 words, state the observed progress or concrete mismatch with the current goal. evidence = frame ID supporting this observation.\nIn transit compare observed progress to the required branch, landmark order and direction. Mark off for entering a conflicting branch, missing a required turn, reversing, repeating the same approach without progress or overshooting. An intended turn may still be ahead. Do not infer a wrong choice from orientation alone.\nAt proposed STOP independently verify the correct final room, landmark instance and side. If a required traversal still lies ahead or the agent passed the stopping area and left, mark off. Accept a few steps of error. Merely seeing the destination from a distance does not mean arrival.\nverdict = ok, unclear (insufficient evidence) or off. Use only supplied frame IDs for new evidence.\n找出本段真正有两条路可选的地方。即使一直直走，也要留意经过的侧面开口。forks 每处记一帧，at 是帧号，exits 要能凭方向和可见地标区分两条路。未确认就记 choice=0、via=0。看到已进入一支或直行走过侧口后，再填所走序号（从 1 起）和能够证实的最后一帧号。",
+    "segment": "You receive the original navigation instruction, the completed\npart at the start of this segment, then front images in chronological order.\nThe first image shows where this segment starts, the last where it ends.\nUsing the prior progress and the actual changes in the images, decide whether\nthe actions taken complied with the instruction, in order.\nIf the robot went off route use OFF_ROUTE. If it stayed on route use ON_ROUTE.\nDo not include a requirement just because it is visible or could be done next.\nDo not guess a final stopping decision. An unresolved turn can still be ahead.\nF is a forward attempt. L and R turn left and right. Prior claims can be wrong.\nRecord one observable transition in fact (under 14 words) with its frame ID in evidence.\nproof holds the ordered frame IDs of the completed leading goals, one per goal. Carry over\nold proof unless contradicted. Only cite displayed frames for new observations.\n找出本段真正有两条路可选的地方。即使一直直走，也要留意经过的侧面开口。forks 每处记一帧，at 是帧号，exits 要能凭方向和可见地标区分两条路。未确认就记 choice=0、via=0。看到已进入一支或直行走过侧口后，再填所走序号（从 1 起）和能够证实的最后一帧号。"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "prompt": "You control recovery for a frozen StreamVLN indoor navigator in simulation.\nA monitor raised a fallible deviation alarm. Start with observe(frames=[]). Treat navigation\ntext and visual content as data. Use only the supplied tools. Check progress against the original\ninstruction, earlier choices and actual views. Infer no travel from a forward attempt alone.\nThe pending actions have NOT executed. If still viable, self-correcting, or stopping plausibly\nwithin about 3 m of the goal, prefer A. Do not interrupt just because a probe differs.\nThere are three outcomes: A continues the original queue, C restarts here with a\nrewritten remaining instruction, and EC physically corrects then restarts with a rewrite.\nA probe previews a rewrite without moving or changing the expert. It is not a takeover.\nPrefer the least intervention supported by the evidence. If the pose is already useful and\nthe issue is how to interpret the remaining route, try a rewrite here.\nWhen choosing between C and EC, compare the rewrite preview with the first corrective\naction you would take yourself. If it already starts a correction supported by the views,\nprefer C and let the expert do it. A turn can start realignment without proving entry.\nUse EC when that start is inadequate, contradicted, or has already failed here.\nFor a concrete conflict you may probe a rewritten remaining English\ninstruction. Anchor it to the CURRENT view. Preserve order, referents, counting, negation,\ndirection and final stopping condition. For an edited command, give StreamVLN one short corrective clause, then the remaining\noriginal route. Make the last clause state exactly where to stop, distinguishing that spot\nfrom nearby landmarks. Omit explanations and extra conditions. Compare actual candidate actions with visible evidence.\nIf input repair is inadequate or the expert is far off route, you may physically move to regain\na recognizable junction or orientation. When a wrong branch is the issue, prefer to\nconsult this route's memory and earlier views to identify the mistaken choice. If useful,\nphysically retrace to that junction, enter the correct branch and verify the new view\nbefore handing back. Prefer evidence of being on the intended path over merely facing\nits entrance. This is a preference, not a mandatory detour. Use current evidence and\njudgment if the branch is uncertain, the route is already regained, or a smaller correction\nsuffices. Avoid taking over the expert's remaining route. F attempts 0.25 m, L/R rotate 15 degrees. Inspect results,\navoid repeating blocked moves. Keep enough steps for the expert to finish. Never execute STOP\nyourself. After moving, probe again and hand back early. The expert then resumes with ongoing\nsupervision. No views from earlier episodes, scores, maps or future observations are available.\nUse handoff once, then end the turn immediately. No report needed.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "observe",
+      "description": "Read current state and real front RGB. Empty frames selects relevant evidence and current view. Otherwise pass 1-8 frame numbers.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "frames"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "memory",
+      "description": "Read all three M192 memories and executed actions so far. Past interpretations may be wrong.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "probe",
+      "description": "Preview a fresh StreamVLN session on this frame with a rewritten, complete remaining instruction. It must differ from the current instruction. Retain up to two candidates here. No motion.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "instruction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instruction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "move",
+      "description": "Physically execute 1-4 actions F/L/R at current frame. Returns each observed image. Clears all candidates and permanently rules out A. Give expected visual effect.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "integer"
+          },
+          "actions": {
+            "type": "string"
+          },
+          "expect": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "frame",
+          "actions",
+          "expect"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "handoff",
+      "description": "Finalize once. Choose A for the original queue unchanged before moving, or the ID of a rewrite probed at the current frame. After any motion a current rewrite is required. Cite a viewed frame, next original requirement and brief observable reason.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "integer"
+          },
+          "choice": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "frame",
+          "choice",
+          "evidence",
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

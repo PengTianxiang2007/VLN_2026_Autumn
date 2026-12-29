@@ -1,0 +1,50 @@
+"""Score paired outputs after replay. The model never reads these tables."""
+import csv
+import json
+from experiment import HERE, OUT, G, load, save, tag
+from core.evo_recovery.m192_memory import history, junctions
+
+def measure(folder, c, r, v):
+    data = load(folder/'result.json')
+    assert data['sha']==c['sha'] and data['checks']==c['fixed10'] and int(r['seed'])==100
+    rows = history(data['memory'])
+    forks = junctions(data['memory'])
+    errors = [e for w in rows for e in w['errors']]
+    return dict(tag=tag(c), variant=v, success=int(r['success']), spl=float(r['spl']),
+                alarm=int(bool(data['first'])), early=int(data['early']),
+                checks=data['checks'], calls=data['calls'], retries=data['technical_retries'],
+                with_forks=int(bool(forks)), with_choice=int(any(f['choice'] for f in forks)),
+                forks=len(forks), choices=sum(bool(f['choice']) for f in forks),
+                fork_windows=sum(bool(w['forks']) for w in rows),
+                rejected=errors.count('invalid_fork'), downgraded=errors.count('unverified_choice'),
+                unsupported=errors.count('invalid_evidence'))
+
+def summarize(rows):
+    total = len(rows)
+    res = {k:sum(float(r[k]) if k=='spl' else int(r[k]) for r in rows) for k in list(rows[0])[2:]}
+    res['spl'] /= total
+    for k in ('alarm','early'):
+        res[k+'_success'] = sum(int(r[k])*int(r['success']) for r in rows)
+        res[k+'_failure'] = res[k]-res[k+'_success']
+    return dict(total=total, **res)
+
+def score(phase, tasks, arms):
+    if phase.startswith('screen'):
+        from screen import report
+        return report(phase,arms)
+    labels = {tag(r):r for r in csv.DictReader((G/'paired.csv').open())}
+    folder = HERE/phase
+    folder.mkdir(exist_ok=True)
+    rows = []
+    report = {}
+    for v in ['original', *arms]:
+        src = OUT.with_name(G.name)/'fixed10' if v=='original' else OUT/phase/v
+        records = [measure(src/tag(c), c, labels[tag(c)], v) for c in tasks]
+        report[v] = summarize(records)
+        rows.extend(records)
+    with (folder/'paired.csv').open('w') as f:
+        w = csv.DictWriter(f,fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    save(folder/'summary.json',report)
+    print(json.dumps(report),flush=True)

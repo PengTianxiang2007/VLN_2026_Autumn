@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>M192 · 导航记忆回放 | EvoRecoveryNav</title>
+<style>@style.css@</style></head>
+<body>
+<header><div id="mast" class="wrap"></div></header>
+<main class="wrap">
+  <section id="overview"></section>
+  <div id="layout">
+    <div id="stage">
+      <section class="surface views">
+        <div class="pair">
+          <div class="view"><div id="camHead" class="vhead"></div>
+            <button id="viewer" data-go="photo" class="viewer"><img id="front" alt=""><span class="glass bottomL" id="action"></span><span class="glass bottomR" id="zoomPic"></span><span id="mediaStatus" class="glass"></span></button>
+          </div>
+          <div class="view"><div id="mapHead" class="vhead"></div>
+            <div id="plan"><canvas id="map"></canvas><div id="pins"></div><div id="maptools"></div><div id="scale"></div></div>
+          </div>
+        </div>
+        <div id="mapbar"></div>
+        <div id="playback"></div>
+      </section>
+      <section class="surface temporal" id="timeline"></section>
+      <section class="surface" id="history"></section>
+    </div>
+    <aside id="memory">
+      <section class="surface" id="decision"></section>
+      <section class="surface" id="progress"></section>
+      <section class="surface" id="spatial"></section>
+    </aside>
+  </div>
+  <footer id="foot"></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dlgTitle"><div id="dlgInner"></div></dialog>
+<div id="toast" role="status"></div>
+<script>const DATA=@data@; const EMBED=@media-bank@; const ARCHIVE="@archive@";</script>
+<script>@app.js@
+@map.js@
+@detail.js@
+boot();</script>
+</body></html>

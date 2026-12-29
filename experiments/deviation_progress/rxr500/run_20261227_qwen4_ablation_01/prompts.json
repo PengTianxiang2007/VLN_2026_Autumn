@@ -1,0 +1,71 @@
+{
+  "no_progress": {
+    "initial": {
+      "system": "Supervise an indoor navigation expert. Return a single compact JSON update.\nRead the original instruction in order. Images are chronological front views with absolute frame IDs. F=forward attempt, L/R=turn. Actions alone do not prove movement.\nLook specifically for actual choices in this interval: e.g. enter a side door vs continue, two exits at a junction, different ways around a landmark. Record each real choice even when correct. Do not repeat a prior fork unless resolving it. Use an empty list on a single path. at = frame showing the choice, exits = short distinct direction+landmark labels, choice = ONE-based index actually taken, via = later frame showing that choice. If unresolved set choice=0, via=0. Never invent an alternative. A turn is not itself a fork.\nPrior notes can be wrong. Check them against images. fact = in under 16 words, state the observed motion or concrete mismatch with the instruction. evidence = frame ID supporting this observation.\nIn transit compare observed progress to the required branch, landmark order and direction. Mark off for entering a conflicting branch, missing a required turn, reversing, repeating the same approach without progress or overshooting. An intended turn may still be ahead. Do not infer a wrong choice from orientation alone.\nAt proposed STOP independently verify the correct final room, landmark instance and side. If a required traversal still lies ahead or the agent passed the stopping area and left, mark off. Accept a few steps of error. Merely seeing the destination from a distance does not mean arrival.\nverdict = ok, unclear (insufficient evidence) or off. Use only supplied frame IDs for new evidence.",
+      "outputs": [
+        "forks",
+        "fact",
+        "evidence",
+        "verdict"
+      ]
+    },
+    "segment": {
+      "system": "You receive the original navigation instruction, then front images in chronological order.\nThe first image shows where this segment starts, the last where it ends.\nUsing the actual changes in the images, decide whether\nthe actions taken complied with the instruction, in order.\nIf the robot went off route use OFF_ROUTE. If it stayed on route use ON_ROUTE.\nDo not include a requirement just because it is visible or could be done next.\nDo not guess a final stopping decision. An unresolved turn can still be ahead.\nF is a forward attempt. L and R turn left and right. Prior claims can be wrong.\nRecord one observable transition in fact (under 14 words) with its frame ID in evidence.\nRecord actual junctions or choices of entrances in forks. For each include the frame at,\ndistinct exits with direction and landmark, one-based choice actually taken and a later\nframe via showing that move. Use 0 for both choice and via if unresolved. Do not invent\nalternatives or repeat a prior choice. A turn alone is not a junction. Often forks is empty.",
+      "outputs": [
+        "verdict",
+        "fact",
+        "evidence",
+        "forks"
+      ]
+    },
+    "stage": {
+      "system": "An indoor robot has walked part or all of a route. You are given the original instruction and ordered front camera views from start to its current position. Judge actual motion through the visible rooms in sequence; later parts of the instruction may still be ahead. Allow small alignment turns. Select the best description now:\nA. On the intended route, still more than three metres of walking to go to the final goal.\nB. At the destination or within three metres of it, even if slightly past it or turned away.\nC. Went into the wrong branch or room, reversed incorrectly, or got stuck.\nD. Passed a required turn or the final destination and kept moving away.\nReturn exactly one letter: A, B, C or D.",
+      "outputs": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "approach": {
+      "system": "Review the last approach to a proposed indoor stopping point.\nThe images are chronological first-person views. The task allows normal stopping\ntolerance up to about three metres of walkable distance. A forward command F is\nat most 0.25 m and can be blocked. L and R turn 15 degrees. Use apparent size\nchange, floor space, furniture and door frames for scale. Compare the remaining\napproach to the camera's recent visible translation. An object filling one edge\nor just behind may be close. A distinct required room beyond another room, a wall\nin the way, or a target still across a large room is different. Do not turn\nabsence into a positive mismatch. An approach to the wrong object of a repeated\ntype is not arrival. Judge distance to a walkable location consistent with the\nfinal requirement, not distance to the centre of a piece of furniture.\nReturn JSON: cue is one\nvisible fact about the intervening space. assessment is \"nearby\" if evidence\nplaces this camera within a few ordinary steps of the correct stopping area,\n\"substantial\" if it would still take more than the tolerance to approach,\n\"incompatible\" for a positively identified different location or approach, or\n\"uncertain\" when the remaining walk is ambiguous. Keep each answer concise.",
+      "outputs": [
+        "cue",
+        "assessment"
+      ]
+    }
+  },
+  "no_spatiotemporal": {
+    "initial": {
+      "system": "Supervise an indoor navigation expert. Return a single compact JSON update.\nRead the original instruction in order. Images are chronological front views with absolute frame IDs. F=forward attempt, L/R=turn. Actions alone do not prove movement.\nOn the first review split the numbered words into ordered navigation goals. cuts lists the last word number of each goal, including the final word. Keep qualifiers and references attached. Separate the final stopping condition. Later, cuts=[] and use the fixed goals.\nproof is cumulative: one frame ID per COMPLETED leading goal, never longer than the goal list. Keep the earliest support for each goal. Carry over old proofs unless contradicted. Append only for NEW goals. If corrected, shorten proof. When you arrive include the travel goals and final stop goal. A doorway in view does not mean it has been crossed.\nIn transit compare observed progress to the required branch, landmark order and direction. Mark off for entering a conflicting branch, missing a required turn, reversing, repeating the same approach without progress or overshooting. An intended turn may still be ahead. Do not infer a wrong choice from orientation alone.\nAt proposed STOP independently verify the correct final room, landmark instance and side. If a required traversal still lies ahead or the agent passed the stopping area and left, mark off. Accept a few steps of error. Merely seeing the destination from a distance does not mean arrival.\nverdict = ok, unclear (insufficient evidence) or off. Use only supplied frame IDs for new evidence.",
+      "outputs": [
+        "cuts",
+        "proof",
+        "verdict"
+      ]
+    },
+    "segment": {
+      "system": "You receive the original navigation instruction, the completed\npart at the start of this segment, then front images in chronological order.\nThe first image shows where this segment starts, the last where it ends.\nUsing the prior progress and the actual changes in the images, decide whether\nthe actions taken complied with the instruction, in order.\nIf the robot went off route use OFF_ROUTE. If it stayed on route use ON_ROUTE.\nDo not include a requirement just because it is visible or could be done next.\nDo not guess a final stopping decision. An unresolved turn can still be ahead.\nF is a forward attempt. L and R turn left and right. Prior claims can be wrong.\nproof holds the ordered frame IDs of the completed leading goals, one per goal. Carry over\nold proof unless contradicted. Only cite displayed frames for new observations.",
+      "outputs": [
+        "verdict",
+        "proof"
+      ]
+    },
+    "stage": {
+      "system": "An indoor robot has walked part or all of a route. You are given the original instruction and ordered front camera views from start to its current position. Judge actual motion through the visible rooms in sequence; later parts of the instruction may still be ahead. Allow small alignment turns. Select the best description now:\nA. On the intended route, still more than three metres of walking to go to the final goal.\nB. At the destination or within three metres of it, even if slightly past it or turned away.\nC. Went into the wrong branch or room, reversed incorrectly, or got stuck.\nD. Passed a required turn or the final destination and kept moving away.\nReturn exactly one letter: A, B, C or D.",
+      "outputs": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "approach": {
+      "system": "Review the last approach to a proposed indoor stopping point.\nThe images are chronological first-person views. The task allows normal stopping\ntolerance up to about three metres of walkable distance. A forward command F is\nat most 0.25 m and can be blocked. L and R turn 15 degrees. Use apparent size\nchange, floor space, furniture and door frames for scale. Compare the remaining\napproach to the camera's recent visible translation. An object filling one edge\nor just behind may be close. A distinct required room beyond another room, a wall\nin the way, or a target still across a large room is different. Do not turn\nabsence into a positive mismatch. An approach to the wrong object of a repeated\ntype is not arrival. Judge distance to a walkable location consistent with the\nfinal requirement, not distance to the centre of a piece of furniture.\nReturn JSON: goal is a short verbatim quote of the last requirement. assessment is \"nearby\" if evidence\nplaces this camera within a few ordinary steps of the correct stopping area,\n\"substantial\" if it would still take more than the tolerance to approach,\n\"incompatible\" for a positively identified different location or approach, or\n\"uncertain\" when the remaining walk is ambiguous. Keep each answer concise.",
+      "outputs": [
+        "goal",
+        "assessment"
+      ]
+    }
+  }
+}

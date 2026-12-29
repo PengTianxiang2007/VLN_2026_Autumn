@@ -1,0 +1,299 @@
+{
+  "locked_at": "2026-12-16T18:38:21+00:00",
+  "scope": "OpenNav-100 development and RxR A/B validation. Each selected option must be below 20 percent on each expert validation batch. Only declare generalization after checking both new D expert groups, separately. Retain unsuccessful candidates and the v58/v72/v82 comparators.",
+  "policies": {
+    "v58": {
+      "asena": {
+        "motion": "v58",
+        "cutoff": 2,
+        "end": "v58",
+        "threshold": 2
+      },
+      "streamvln": {
+        "motion": "v58",
+        "cutoff": 2,
+        "end": "v58",
+        "threshold": 2
+      }
+    },
+    "v72": {
+      "asena": {
+        "motion": "v72",
+        "cutoff": 1,
+        "end": "global",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "v72",
+        "cutoff": 1,
+        "end": "global",
+        "threshold": 1.5
+      }
+    },
+    "v82": {
+      "asena": {
+        "motion": "v82",
+        "cutoff": 1.5,
+        "end": "global",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "v82",
+        "cutoff": 1.5,
+        "end": "global",
+        "threshold": 1.5
+      }
+    },
+    "v101": {
+      "asena": {
+        "motion": "v62",
+        "cutoff": 1,
+        "end": "staged",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "patrol",
+        "cutoff": 2,
+        "end": "remaining",
+        "threshold": 1.5
+      }
+    },
+    "v102": {
+      "asena": {
+        "motion": "v62",
+        "cutoff": 1,
+        "end": "ordered_review",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "patrol",
+        "cutoff": 2,
+        "end": "outside",
+        "threshold": 1.5
+      }
+    },
+    "v103": {
+      "asena": {
+        "motion": "proactive",
+        "cutoff": 1,
+        "end": "staged",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "joint",
+        "cutoff": 1.5,
+        "end": "approach",
+        "threshold": 1.5
+      }
+    },
+    "v104": {
+      "asena": {
+        "motion": "joint",
+        "cutoff": 1.5,
+        "end": "staged",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "checkpoint",
+        "cutoff": 2,
+        "end": "supported",
+        "threshold": 1.5
+      }
+    },
+    "v100": {
+      "asena": {
+        "motion": "joint",
+        "cutoff": 1.5,
+        "end": "doorway",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "joint",
+        "cutoff": 1.5,
+        "end": "doorway",
+        "threshold": 1.5
+      }
+    },
+    "v98": {
+      "asena": {
+        "motion": "patrol",
+        "cutoff": 2,
+        "end": "remaining",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "patrol",
+        "cutoff": 2,
+        "end": "remaining",
+        "threshold": 1.5
+      }
+    },
+    "v96": {
+      "asena": {
+        "motion": "renew",
+        "cutoff": 2,
+        "end": "approach",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "renew",
+        "cutoff": 2,
+        "end": "approach",
+        "threshold": 1.5
+      }
+    },
+    "v94": {
+      "asena": {
+        "motion": "checkpoint",
+        "cutoff": 2,
+        "end": "remaining",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "checkpoint",
+        "cutoff": 2,
+        "end": "remaining",
+        "threshold": 1.5
+      }
+    },
+    "v84": {
+      "asena": {
+        "motion": "v62",
+        "cutoff": 1,
+        "end": "short",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "consecutive",
+        "cutoff": 2,
+        "end": "short",
+        "threshold": 1.5
+      }
+    },
+    "v93": {
+      "asena": {
+        "motion": "renew",
+        "cutoff": 2,
+        "end": "supported",
+        "threshold": 1.5
+      },
+      "streamvln": {
+        "motion": "checkpoint",
+        "cutoff": 2,
+        "end": "supported",
+        "threshold": 1.5
+      }
+    }
+  },
+  "features": [
+    "destination",
+    "global",
+    "repeat",
+    "stage_stop",
+    "trail"
+  ],
+  "pre_test_primary": "v101",
+  "sources": {
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/plan.py": "1246489fa61fb21a99b09f753b58fcb60bdf2da78651236d6e21ede00c309c21",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/repetition.py": "e76350b8b4bda0dd4777e31210cf146f7f30af0fae88f0f451d41d212ff82e48",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/stage.py": "525a128dd6fe6d59572ba2fef3345aa74c66c9e9d67ec78948dc56f1d156a636",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/seal.py": "86ae04487b071de0bc1887d96097959c0802cc95061fb41c7ad2d0d92a2131eb",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/replay_one.py": "1e5a6f810f8f0851f57375248c64be4ac0262d0901eba0f20b92bfbd1a1aecd3",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/run.py": "1ded2381692be02d288495517bc7160618bcb661415d480ca9ea0e02bd766679",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/geometry_audit.py": "62018ec0ea928d6c56a8475cdc1bb652c59a00c3b2400249ca0cfec6ab883dfa",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/policies.py": "6512a7ef9d7eff786d8414855c0a121c5346850161715e386bd0f12668e37d77",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/collect.py": "7d8f91c7518aa9d216fec268fab7e050169a947e02daba474d8f623397412459",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/assess.py": "1c1579fadbcd568c65e9e9912a50070f9e019b9bc191ab6faf56f7f30735eb35",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/operating.py": "f2c5b998d1274a1b72ee95d50ca09ba0497b5a10b93950d0a1919dac0dc226e0",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/stability.py": "9b8ba95bcbe48e1a09574d3eb7f6b1032a68732ac53c26db95e23056bc608eae",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/probe.py": "f7d0e7d5b5ebba86814d22198d00249fdc4fe4e8f7cd98f5e93821075d49c7bf",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/meter.py": "55438c7ae06ad2017c23b4b04dd549e20acada2a99942c7e8bc501e741ac7f84",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/native.py": "f3441b67b69c7d8aedbfc7994659122fe92fda5a38fafa78a04fd6ab997ed07d",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/grade_final.py": "2a64fa2333a2c6bedbf59deba8ee3a2c24296ff0e3dac29c5a74df4f55503b43",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/final_replay.py": "08d526c158eecc0ea4731435b74ad4269188004ee6c179e25d5067da738bc63b",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/analysis_end.py": "07c4dd6d6063a2535b44b52a115723c04a8b60763c44e7f7dd334c725e256b03",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/trail.py": "84280688a6f7291d740e1174740f7d93903bdf6a1c40629773eb234076fa4fef",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/recurrence.py": "d260141f16d037bfb6d2af6c894c45390fb2ca12df633522a7ed80a689bd0015",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/inputs.py": "c8fd20a8861efb6f70923f3a28cff2b6a3f4fbd7a021adb6f8d0d2f4350e3846",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/workload.py": "9d5229837742c65d77d79533c707f4ee2aad360972163eace36103888b057227",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/candidate.py": "d3cdaa55f1fdaac2beae7d1b2cadfe2808963977f5661c23af5aa086d9e54f73",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/lazy.py": "7db3bed0061ad5289259718e6906bb021ff4de2c0b13e69bb28be244b84d007c",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/replay_check.py": "b558c546e51d1c1c1f429346478382c71af234e9d4fda7d6d382b2375dbfda5d",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/ledger.py": "e0439975771f77a90a7b6bee4521e12f2d8550479797beb2d59a207f3c434659",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/compare.py": "fb5706c319131b7c7a739f9de0e1351c688fced2ee2fdfb05be3463bcbb49e06",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/shortlist.py": "d5459e4646555759a8e6da80bce65e7278616f499c2faf5582b6073d682547d3",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/online.py": "8ebeac36ec671fb61f95c94d0d3fbbd40cc0608f48a7004a1647c4a023b3dce2",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/publish.py": "ecc69eb7e69d5708df31fec057fb9ffe95c3ad7104a25e4f30b0ec4ac445ebee",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/evidence.py": "f3cef68e9521402fa82ff1a13dc361180dff8f1b181fb02a03a1a47c693240d4",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/replicas.py": "7c443082d5bb4357ec8a65443e23cdb7cbb2ff012703e4db770a098d992a9919",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/selected.json": "28c43419e5bece61a803322643474858847d4aa1bf761e0016a26cc8064020b2",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_01/frozen.json": "b81af279ab1c3a0a6e60049e89ad04ff6443b6c37db701fae9efd00501bd76ec",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_02/frozen.json": "a39675e2bcd58aa27bd388f59a4e32c4833d9f3bf2dbd91ee87144705849a135",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/locked.json": "92b8b058041be81dacb9f8cc916991996fa59d27d443124d21d3d8a9038ab216",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_micro_01/methods.py": "b92a01ec779ba39614b5077679f3fa70f78ad0f94ba25ddfd2d53e3742f985eb",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v35.py": "6df85956ea449d5a708f0ebb2dd96ad888ea529d84366ee55368a30da5c46ecf",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v36.py": "197be9681debbb856b5e2f6c13096fa7fd32f30ec5de0363226a0917191b1b9d",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v37.py": "8dcbeeb52dddd81afb9d893b2ad84480680de94e8a4490e55f5216edbb7ec835",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v38.py": "0b9a6616c9d5fb65f01e70dc53f086d57010d69f1b7990427b405b2c6d4c1d03",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/replay.py": "11f547b4f6afb35195090000f0e02a83059642947a468e47afb460363c5e9489",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/rest.py": "f1a9ae768b9dc4b2b5d5468904051bca5c083f0b0bd9850946c503ab77ca3b5f",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/score.py": "a0a09e8a49d2d539ee3b3c5841ff5f1962a720bfa16d274879785819fe0c9d47",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/paired.py": "142a36ad56cc77c8ee7da67841b388c534c0cda0a1fdc4274a70b2ca9a2f5836",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/eligibility.py": "eae78445e54108c8dcc8a08d828f3b9fec6f0f7d76e803336bb95e3291d7ee8e",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/selection.md": "ae8cccdd09462270a1cfcc3d0353f992a5ca8e2f0b4e9e07d8e13bada486950f",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/plan.json": "2ec83ac0b1544b79629bd9387a32549a9c6a2e6c9a361dfeaeecd0169ea97a69",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v38_selection.json": "0aa97ba99c293bc65178ed0bbeee736880611d7bf3a18d11c2e8c22ff63c2b93",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/audit.py": "2dead17dc6cb63bd51102f20e39effd0da9da32ef59cc1fbb7c8464ce8179dd3",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/diagnostic.py": "2e1608a95373903582cbe538c97dbb87dc62f6e4406fcef8410f76edfe3f129a",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/reserved.json": "8f76c7b6590d837c77453fb2cf7d837af76311ccafb5b5c2a0733c4ebce34df5",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/reserve.py": "fa1277126d9934ee1aa7cb66a30f9414c078221136ee2461753f7d065b9957b8",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/lock.py": "7c1702bf290cbdac921431ec2bb5a63bfc23e9025fce0f362dc484a797b3494c",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/run_primary.py": "ec3e1fd4ba1b9f275e67fdbee0088102416a3b8e6fd57d2a5f09d8e38802cb18",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_01/engine.py": "c04904b479bd7cbc7ffa5ff1d8aa0fdbd1ed67279c4ac76135c61be9ec913d55",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_01/common.py": "3d57bff0b578c7029d19be3118547e83e5fe4b7b3ac7829eda963623faee6a7b",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_01/policy.py": "bf7570e82af4071b1e874b0c9a1818a99436123c6cb0bf3d46097c62707c2740",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_01/transfer.py": "2ba99a2b4e6091b08bf844df84dd451ed39e09edcfea7cec9baafe85548c37bf",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/run_rxr.py": "b29b64bfc5c0d5a589698ed3b211ab15f69d5851092946313499b5e03876d6e1",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_02/setup_paths.py": "91ff00528f09a1287d48e61576c146a6a9d436a2fd16fc0aabd3fd8262164489",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_transfer_02/reconcile.py": "913330ecfca29854e4215c938d5cac491621a36d0503c9e9fc00692e0c8b3774",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/families.py": "eec2838c3ae4bdfb3b4fb19d19a0858461b63a2d0091f97925d01969fb8a49a1",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/paired_geometry.py": "977dd925e3549d207ad06233effe7fd754f485a17ecdff3b2b606a1148235a98",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/screen.py": "040bf65e9f11f3a494bce6d65dc317b2d18f34eb574f2642a15ace90ab74e049",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/vote_pass.py": "89a740a151491822065002d1ff6b784eb5faa2696395c826ca1b0f0a1d2f2377",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/evaluate_profiles.py": "4c1faf8b05123b43c132e199f6dff14810d78a152004f7cb2f4dca30e45f9ade",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/data_options.py": "d04490b9a8fdd79b71ea5b9d9d7d68a9e1b318bc056560714805ab79d633911e",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/release.py": "8241bd7f4ace5c0402f07d30d36afb8ec6041ba9fac2b606b1aedc929f0fc0bf",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/recordings.py": "4080b8d11a825cae2b23bdaeee9811eb333d0f1dd7dfc3d014af3859473e5108",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/compare_view.py": "3f85a92f6e029d5ca76953e35a655aeaaaf0d9db61754dcf90d44880717525f7",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/replay_policy.py": "37cea10c0796a125b6d2e9177990665044be45077b2fe791fd15c68fa2fa123a",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/runtime.py": "8c1a5698b52eea70a3793b3c1e17b920b5e4882c108144feaee407426fb772b8",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/report.py": "7294b4dad82631f45a73cb7796ae6c7e5d48f15a4385d9c6ff856e08c769135e",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/supervise.py": "b4d671de36e0fd7ddbe84eff96607b0c9db4f43247742360753aff2257d8aa1d",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/place.py": "03e811a20c01186a14e66b97afab1955ce58422543c35d1c2ba1a2a285b710fb",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/capture.py": "8ba0d71452152df54b46f259652c5577ec3dec49fb690267f74e83a756676dbf",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/local_server.py": "8c7e3beb1a18f266be8f8781abefaaec2eda871b6a80b0b3f2a0eebf1443bbc6",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/route_debt.py": "e7d04677ca48008be96cdc67183c352421486da643a130df00d329496fd64f00",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/debt_screen.py": "b4c105020fabe6485cd20ba8570e400bbe68100bbb05be84d079f5acd92803c5",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/compare_prefix.py": "23e0858c43048d1364ccb6fec19725085fa8e5189bce43f7e9994ea2b89e93cd",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/cohort_overlap.py": "d017f38f36206b5eecf55b7cea14544ae8758ee8f5807d48f3044157c960be12",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/observations.py": "f916577e85a767a290099c465318e0d0b71a26d7e05b125388d738b4b59e3f4c",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/choices.py": "0514a8f88708d2bc66d52531bde8c37779e86a29c045c4bd8d171649b75537bc",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/integrity.py": "ae8c3bb27929268b687388569bf0c948190fff16f34f0fb37c9c4efa27eedba1",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/cohorts.py": "d70e3032c2144a641bc23a3946e2f8f38e8f302e30c86ca9a7779e6d6709e36a",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/routes.json": "58e9f1df7011cb1d6b519c7a122bdc385090b4bb70e9814fa064a439b54f6cf8",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/selection.json": "2129901133549a4c3daae0134e6909016a14b88dff93d94c4974effde1d446cf",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_guard_01/locked.json": "73c44494e700e8a3c48b9ba38ac66a2205d2aa57afb5f48060bca29f31661641",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/validation_sealed.json": "3080f09939c1126139799dc89e8857166b403db5893ed9ea530b2e1350e44fa5",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/screened_metrics.csv": "64204a7cb2962cd5d8554cb20837c6256fef1bf651540940b4f6d1b1155c7c24",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/overlap_flags.json": "9de346e5a9cecae50c1ad598fe6a483f6ed7733799fc7654884dfae0496ecd83",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/nominations.csv": "87b6c8266b8e0cc52c2949c994670c75f91bfd5c9f5d9b7983556faa597627c9",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/transfer_rank.csv": "5048f162a8399588203c0d1040ed5d47fbab5a8baecd87e8812e9786948ee0d2",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/transfer.csv": "fc3e01aafc42ce03cacc5a703114865a3d5fa6cac72ec3623398233f7e05aa85"
+  },
+  "plan": "58e9f1df7011cb1d6b519c7a122bdc385090b4bb70e9814fa064a439b54f6cf8",
+  "guard": "73c44494e700e8a3c48b9ba38ac66a2205d2aa57afb5f48060bca29f31661641",
+  "model": "Qwen3.8-27B-FP8",
+  "navigation_seed": 100,
+  "supervisor_seed": 2,
+  "temperature": 0
+}

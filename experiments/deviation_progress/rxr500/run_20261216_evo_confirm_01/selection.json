@@ -1,0 +1,106 @@
+{
+  "choices": [
+    {
+      "id": "v105",
+      "label": "顺序地标复核与连续分段证据",
+      "asena": "v102",
+      "streamvln": "v84"
+    },
+    {
+      "id": "v106",
+      "label": "阶段复核与 v82 保守分段判断",
+      "asena": "v101",
+      "streamvln": "v82"
+    },
+    {
+      "id": "v107",
+      "label": "多窗分段确认并核实提前停止",
+      "asena": "v102",
+      "streamvln": {
+        "motion": "consecutive",
+        "cutoff": 2,
+        "end": "verified",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v108",
+      "label": "仅对原有强警补查路线",
+      "asena": "v101",
+      "streamvln": {
+        "motion": "route_agreement",
+        "cutoff": 1,
+        "end": "supported",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v109",
+      "label": "允许新的强分段矛盾提前报警",
+      "asena": "v102",
+      "streamvln": {
+        "motion": "fresh_segment",
+        "cutoff": 1,
+        "end": "pending",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v110",
+      "label": "联合分段和路线证据，过滤停步疑点",
+      "asena": "v101",
+      "streamvln": {
+        "motion": "route_agreement",
+        "cutoff": 1,
+        "end": "verified",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v111",
+      "label": "连续强警才报，减少复核",
+      "asena": "v84",
+      "streamvln": {
+        "motion": "successive_strong",
+        "cutoff": 1,
+        "end": "short",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v112",
+      "label": "限制途中强警和终点误报",
+      "asena": "v104",
+      "streamvln": {
+        "motion": "v82",
+        "cutoff": 1.5,
+        "end": "supported",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v113",
+      "label": "多窗与路线复核联合确认",
+      "asena": "v102",
+      "streamvln": {
+        "motion": "two_sources",
+        "cutoff": 1,
+        "end": "pending",
+        "threshold": 1.5
+      }
+    },
+    {
+      "id": "v114",
+      "label": "重复提示与近期停步分歧",
+      "asena": "v104",
+      "streamvln": {
+        "motion": "segment_vote",
+        "cutoff": 1,
+        "end": "pending",
+        "threshold": 1.5
+      }
+    }
+  ],
+  "pre_test_primary": "v105",
+  "scope": "Use observed D aggregates to keep procedures conservative on StreamVLN. D scores for newly assembled versions are retrospective. Require success alarms strictly below 20 percent per expert on new E. Report A/B, D and E separately. Keep all failures of the threshold visible."
+}

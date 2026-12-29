@@ -1,0 +1,152 @@
+{
+  "study": "calibration",
+  "input": "d664ba8d3bcada4291850d69afe2e4677f231f3dc99bc49f3cb8a7e2859afcd2",
+  "full": {
+    "scores": {
+      "admitted_score": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.37067461156370757
+      },
+      "native": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.36589817784146467
+      },
+      "live": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.3799945647800238
+      }
+    },
+    "comparisons": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.36589817784146467
+        },
+        "method": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.37067461156370757
+        },
+        "win": 2,
+        "loss": 2,
+        "delta_sr": 0,
+        "delta_spl": 0.004776433722242888,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": 0.0088961510530138
+      },
+      "live": {
+        "n": 100,
+        "control": "live",
+        "arm": "admitted_score",
+        "base": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.3799945647800238
+        },
+        "method": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.37067461156370757
+        },
+        "win": 2,
+        "loss": 8,
+        "delta_sr": -0.06,
+        "delta_spl": -0.009319953216316216,
+        "p_episode": 0.109375,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "mean_scene_delta": -0.061176477843144506
+      }
+    }
+  },
+  "connected": {
+    "scores": {
+      "admitted_score": {
+        "n": 95,
+        "success": 45,
+        "sr": 0.47368421052631576,
+        "spl": 0.39018380164600797
+      },
+      "native": {
+        "n": 95,
+        "success": 45,
+        "sr": 0.47368421052631576,
+        "spl": 0.385155976675226
+      },
+      "live": {
+        "n": 95,
+        "success": 51,
+        "sr": 0.5368421052631579,
+        "spl": 0.3999942787158145
+      }
+    },
+    "comparisons": {
+      "native": {
+        "n": 95,
+        "control": "native",
+        "arm": "admitted_score",
+        "base": {
+          "n": 95,
+          "success": 45,
+          "sr": 0.47368421052631576,
+          "spl": 0.385155976675226
+        },
+        "method": {
+          "n": 95,
+          "success": 45,
+          "sr": 0.47368421052631576,
+          "spl": 0.39018380164600797
+        },
+        "win": 2,
+        "loss": 2,
+        "delta_sr": 0,
+        "delta_spl": 0.005027824970781987,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": 0.0088961510530138
+      },
+      "live": {
+        "n": 95,
+        "control": "live",
+        "arm": "admitted_score",
+        "base": {
+          "n": 95,
+          "success": 51,
+          "sr": 0.5368421052631579,
+          "spl": 0.3999942787158145
+        },
+        "method": {
+          "n": 95,
+          "success": 45,
+          "sr": 0.47368421052631576,
+          "spl": 0.39018380164600797
+        },
+        "win": 2,
+        "loss": 8,
+        "delta_sr": -0.06315789473684211,
+        "delta_spl": -0.009810477069806542,
+        "p_episode": 0.109375,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "mean_scene_delta": -0.05456272122938789
+      }
+    }
+  }
+}

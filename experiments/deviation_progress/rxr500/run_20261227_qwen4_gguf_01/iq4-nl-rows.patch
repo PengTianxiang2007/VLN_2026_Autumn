@@ -1,0 +1,43 @@
+--- a/ggml/src/ggml-cuda/getrows.cu
++++ b/ggml/src/ggml-cuda/getrows.cu
+@@ -5,6 +5,17 @@
+ #include "dequantize.cuh"
+ #include "convert.cuh"
+ 
++// Gather one IQ4_NL block at a time for rows shorter than a 256-value superblock.
++// The low and high nibble encode the first and second halves of one 32-value block.
++static __device__ __forceinline__ void dequantize_iq4_nl_pair(
++        const void * vx, const int64_t ib, const int iqs, float2 & v) {
++    const auto & block = static_cast<const block_iq4_nl *>(vx)[ib];
++    const uint8_t q = block.qs[iqs];
++    const float scale = (float)block.d;
++    v.x = scale * kvalues_iq4nl[q & 15];
++    v.y = scale * kvalues_iq4nl[q >> 4];
++}
++
+ template<int qk, int qr, dequantize_kernel_t dequantize_kernel, typename dst_t>
+ static __global__ void k_get_rows(
+         const void * __restrict__ src0, const int32_t * __restrict__ src1, dst_t * __restrict__ dst,
+@@ -408,6 +419,12 @@
+                 ne00, nb01, nb02, nb03, ne10, ne11, ne12, nb10, nb11, nb12, nb1, nb2, nb3, stream);
+             break;
+         case GGML_TYPE_IQ4_NL:
++            if (ne00 % QK_K != 0) {
++                GGML_ASSERT(ne00 % QK4_NL == 0);
++                get_rows_cuda_q<QK4_NL, QR4_NL, dequantize_iq4_nl_pair>(src0_d, src1_d, dst_d,
++                    ne00, nb01, nb02, nb03, ne10, ne11, ne12, nb10, nb11, nb12, nb1, nb2, nb3, stream);
++                break;
++            }
+             get_rows_cuda_kq<32, dst_t, dequantize_iq4_nl<dst_t>>(src0_d, src1_d, dst_d,
+                 ne00, nb01, nb02, nb03, ne10, ne11, ne12, nb10, nb11, nb12, nb1, nb2, nb3, stream);
+             break;
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -3795,6 +3795,7 @@
+                     case GGML_TYPE_IQ4_XS:
+                         return true;
+                     case GGML_TYPE_IQ4_NL:
++                        return op->src[0]->ne[0] % QK4_NL == 0;
+                     case GGML_TYPE_MXFP4:
+                     case GGML_TYPE_TQ1_0:
+                     case GGML_TYPE_TQ2_0:

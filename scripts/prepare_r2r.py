@@ -17,7 +17,7 @@ import zlib
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
-from core.paths import resource_root
+from core.paths import CHECKPOINTS, resource_root
 
 EPISODES = 'R2R_VLNCE_v1-3'
 EPISODES_SHA = 'e2a81331524a6ca9a987d014a1affcb3b7174240cfae3647532bbaf68ef18404'
@@ -124,6 +124,12 @@ def software(root, backbone):
     fetch(root / 'software/StreamVLN/habitat-sim-0.2.4-py3.9-headless-bullet.tar.bz2',
           '5e833354536f8e2b69995b58d737fa115ef2df4c56dd8e5c082867f91696facd',
           ['https://conda.anaconda.org/aihabitat/linux-64/' + package])
+    if backbone == 'asenavln':
+        code = json.loads((PROJECT / 'migration/asenavln.json').read_text())['inference']
+        base = f"https://raw.githubusercontent.com/{code['repo']}/{code['revision']}/asena_vln/"
+        for filename, expected in code['sha256'].items():
+            fetch(root / 'software/asena/upstream/asena_vln' / filename, expected, [base + filename])
+        return
     directory, version, torch_version, expected = FLASH[backbone]
     wheel = f'flash_attn-{version}+cu12torch{torch_version}cxx11abiFALSE-cp39-cp39-linux_x86_64.whl'
     url = f'https://github.com/Dao-AILab/flash-attention/releases/download/v{version}/{quote(wheel)}'
@@ -131,6 +137,12 @@ def software(root, backbone):
 
 
 def weights(root, backbone):
+    if backbone == 'asenavln':
+        model = json.loads((PROJECT / 'migration/asenavln.json').read_text())['weights']
+        base = f"https://huggingface.co/{model['repo']}/resolve/{model['revision']}/"
+        for filename, expected in model['sha256'].items():
+            fetch(root / 'models' / CHECKPOINTS[backbone] / filename, expected, [base + filename])
+        return
     if backbone == 'janusvln':
         subprocess.run([sys.executable, str(PROJECT / 'backbone/janusvln/scripts/download_checkpoint.py')], check=True)
         return
@@ -156,7 +168,7 @@ def weights(root, backbone):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('component', choices=['data', 'software', 'weights'])
-    parser.add_argument('--backbone', choices=FLASH, default='streamvln')
+    parser.add_argument('--backbone', choices=CHECKPOINTS, default='streamvln')
     parser.add_argument('--mp3d-archive', type=Path, help='Licensed Habitat scene ZIP containing mp3d/<id>/')
     args = parser.parse_args()
     root = resource_root()

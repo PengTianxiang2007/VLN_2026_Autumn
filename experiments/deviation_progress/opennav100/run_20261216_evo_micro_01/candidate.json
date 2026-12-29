@@ -1,0 +1,21 @@
+{
+  "selected_at": "2026-12-16T10:11:38+00:00",
+  "version": "v11",
+  "scope": "offline supervision only",
+  "selection_set": "development including both former holdouts",
+  "trajectory_count": 18,
+  "route_ids": 12,
+  "model": "Qwen3.8-27B-FP8",
+  "navigation_seed": 100,
+  "runner_sha256": {
+    "dev": "d629ea693d3a094f090101b3aecb5514f5e273b5c8b475e7928816f35d52b354",
+    "holdout": "d629ea693d3a094f090101b3aecb5514f5e273b5c8b475e7928816f35d52b354",
+    "check": "d629ea693d3a094f090101b3aecb5514f5e273b5c8b475e7928816f35d52b354"
+  },
+  "tables_sha256": {
+    "all_cases.csv": "0eb55399568046dd162263979d57297dbdcd74ab7addaa1251878cb7cd332b44",
+    "all_summary.csv": "e9a62d7285abe05973d1ffd91da17b919e20886dd999846ae12b223e1139c951"
+  },
+  "reason": "All strict first alert frames match v14. Same coverage on both criteria. Fewer full requests (214 vs 251).",
+  "fresh_test": false
+}

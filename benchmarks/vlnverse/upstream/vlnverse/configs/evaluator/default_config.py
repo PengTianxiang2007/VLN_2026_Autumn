@@ -303,7 +303,7 @@ def get_config(evaluator_cfg: EvalCfg):
     elif evaluator_cfg.agent.model_name == 'seq2seq_clip':
         model_settings = seq2seq_clip_cfg.model_dump()
 
-    elif evaluator_cfg.agent.model_name in ['streamvln_rgb', 'janusvln']:
+    elif evaluator_cfg.agent.model_name in ['streamvln_rgb', 'janusvln', 'asenavln']:
         model_settings = {}
     else:
         raise ValueError(f'Unknown model: {evaluator_cfg.agent.model_name}')

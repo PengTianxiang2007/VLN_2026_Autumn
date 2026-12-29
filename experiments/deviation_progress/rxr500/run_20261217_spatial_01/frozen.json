@@ -1,0 +1,122 @@
+{
+  "locked_at": "2026-12-17T08:00:57+00:00",
+  "primary": "M3",
+  "policies": {
+    "M1": {
+      "prompt": "",
+      "moving": true,
+      "endpoint": "",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": false,
+      "min_route": 1.0
+    },
+    "M2": {
+      "prompt": "spatial",
+      "moving": true,
+      "endpoint": "specific",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": false,
+      "min_route": 1.0
+    },
+    "M3": {
+      "prompt": "spatial",
+      "moving": true,
+      "endpoint": "specific",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": true,
+      "min_route": 1.0
+    },
+    "M4": {
+      "prompt": "spatial",
+      "moving": true,
+      "endpoint": "specific",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": 2.0,
+      "guard": true,
+      "min_route": 1.0
+    },
+    "M5": {
+      "prompt": "spatial",
+      "moving": true,
+      "endpoint": "specific",
+      "threshold": 2.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": true,
+      "min_route": 0.0
+    },
+    "M3_uniform": {
+      "prompt": "uniform",
+      "moving": true,
+      "endpoint": "specific",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": true,
+      "min_route": 1.0
+    },
+    "M3_no_probe": {
+      "prompt": "",
+      "moving": true,
+      "endpoint": "",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": true,
+      "min_route": 1.0
+    },
+    "M3_no_continuity": {
+      "prompt": "spatial",
+      "moving": false,
+      "endpoint": "specific",
+      "threshold": 3.0,
+      "step_threshold": 1.0,
+      "veto": -100.0,
+      "guard": true,
+      "min_route": 1.0
+    }
+  },
+  "model": "Qwen3.8-27B-FP8",
+  "visual": "siglip-so400m-patch14-384",
+  "temperature": 0,
+  "seed": 2,
+  "parent": {
+    "asena": {
+      "motion": "v62",
+      "cutoff": 1,
+      "end": "staged",
+      "threshold": 1.5
+    },
+    "streamvln": {
+      "motion": "v82",
+      "cutoff": 1.5,
+      "end": "global",
+      "threshold": 1.5
+    }
+  },
+  "files": {
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/adapter.py": "d03f07a8aa24738c191a1dcaf36898ce3957b6e253264fc22abf49cd9ac2e142",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/ask.py": "eb740922863fe21b079a2f2e78007562f235752c464c4cf9f23366338cd39553",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/ablate.py": "e3f84e00feaf7c32c67972927b50daba1dde3eaee5f697a0195c112b266be13e",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/replay.py": "0223afa2d0cdedd435ea91cd9e95b32d3447d80b9a643baa5b44ae0c9496f269",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/detector.py": "e86fc000d6be6adb87aa32df35c328f3033043420572f9448ce25b9d6075b278",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/extract.py": "dfa18e983b8aa0dc6355fc4dd116e2a4b2cb461db958851afb3c3e5eaf28dbfb",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/inquiry.py": "fbec5e2c685a02f27a9ddfa4c3a1bd4ebf44104e1f24a0dce70360e41de9d200",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/sources.py": "c0f4eb7e4f507316fd91f268f9a41a817b05b0340bd599af6cd10f808221f03d",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/freeze.py": "f2f1c0d109db6e6c54ff76cb514155179e49f56865a4744bb6aaaf96c2284fa8",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_confirm_01/frozen.json": "761ca94dc56ee613c8e72b7947472e5bf4437051c7167675a4ec16f99f16dcb8",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_confirm_01/routes.json": "03bd0563d6ceab1213f6802ea8afcfbbffaee0dc5c2bcb8cfbd2c9128097be55",
+    "experiments/deviation_progress/rxr500/run_20261216_evo_options_01/routes.json": "58e9f1df7011cb1d6b519c7a122bdc385090b4bb70e9814fa064a439b54f6cf8",
+    "core/evo_recovery/spatial.py": "28b9b9174afa832a4f4ecb0f54c992c11a150207b39015d2e1e6fe5bbf0d2730"
+  },
+  "selection": "OpenNav-100 only, both experts. Prior archive weights and v106 unchanged.",
+  "evaluation": "Paired RxR batches D and E. Previously reported for v106. No updating in validation.",
+  "acceptance": "Each batch and expert: fraction of successful trajectories with any strict alarm < 0.20. Primary performance: proportion of unsuccessful trajectories flagged and pre-STOP subset."
+}

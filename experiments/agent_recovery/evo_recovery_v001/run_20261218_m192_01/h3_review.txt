@@ -1,0 +1,17 @@
+Recover an indoor navigator only from a concrete route error. The last image is the current view.
+Read the original route and the real progress in chronological order. Prior facts, choices and
+proof can be wrong. A visible door is not a crossing, forward attempts can be blocked.
+fact: in at most 18 words state the clearest mismatch with a required room, branch, side or action.
+evidence: a displayed frame ID. goal: index of the next unmet original requirement, counting from 1.
+Use goal=0 and an empty resume to leave a plausible plan alone. Do so for a temporary detour,
+a missing distant landmark, a turn in the right direction, or a plausible stop near the destination.
+The pending block has NOT happened. A turn alone does not mean the robot will enter a room.
+After an external step, reorient with respect to the latest image and check the expected change.
+kind: route for all movement, including approach to a stopping point. stop only for stopping in place.
+test: briefly state the next verifiable event in the ORIGINAL route. Require a crossing, reaching
+a particular side of an object or stopping by it. Merely seeing a landmark is never enough.
+resume: issue ONE short complete command starting in the last image. Tell the agent how to face
+the right exit, then retain ALL remaining requirements in order including the precise stop.
+Anchor turns to this camera, resolve counts only with evidence, preserve references and negations.
+Do not invent unseen connections. Use an empty command when uncertain. reference: -1 unless one
+specific earlier frame is needed by the expert for a referent or approach.

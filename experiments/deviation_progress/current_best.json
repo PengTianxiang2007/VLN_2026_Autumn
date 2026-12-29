@@ -1,0 +1,130 @@
+{
+  "version": "M192",
+  "status": "provisional_best",
+  "selected_on": "2026-12-18",
+  "selection_basis": "用户指定保留 M192，标记为偏航识别暂定最优版。",
+  "scope": "双专家离线偏航监督，含时间、空间和进度记忆，不含 Recovery 或 RSI。",
+  "entrypoint": "scripts/run_memory_supervision.py",
+  "version_args": ["--version", "M192"],
+  "default_control": "M13-simple",
+  "run": "experiments/deviation_progress/rxr500/run_20261217_memory_04",
+  "lock": "experiments/deviation_progress/rxr500/run_20261217_memory_04/locked.json",
+  "lock_sha256": "9ca53ede23b1bedccd8e985d4f247f6c8f44cc9d9b4c6a5c496c9b0f1e637589",
+  "source_snapshot": "outputs/deviation_progress/rxr500/run_20261217_memory_04/frozen_sources.zip",
+  "source_snapshot_sha256": "e865cea43f82379c20cc3dd325cd5cf22f15edb0065507140c51edfd46b7d8e4",
+  "known_limitation": "RxR F 成功轨迹报警率为 39/190（20.5%），尚未降至 20% 以下。",
+  "q4_provisional": {
+    "status": "provisional",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M",
+    "version": "M192",
+    "arm": "fixed10",
+    "manifest": "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/provisional_fixed10.json",
+    "sha256": "3ffe50f22370d672d56f138b692ea5c738ec59a3cfa9c81abea455b12875970c",
+    "memory_readback": {
+      "spatiotemporal": [
+        "prior.last_fact"
+      ],
+      "progress": [
+        "goals",
+        "prior.proof"
+      ]
+    },
+    "selected_on": "2026-12-29",
+    "selection_basis": "用户指定 AJ 完整版与 MDW 完整版并列暂定，均保留时空和进度记忆回读。",
+    "variants": {
+      "AJ": {
+        "variant": "AJ",
+        "status": "provisional",
+        "label": "暂定空间记忆简化版",
+        "selected_on": "2026-12-28",
+        "forks": {
+          "mode": "write_only",
+          "fields": [
+            "at"
+          ],
+          "readback": false,
+          "storage": "spatiotemporal[].forks",
+          "run": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01",
+          "candidate": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/final/candidate_AJ.json",
+          "candidate_sha256": "335877f81759c0acd54ad4a544b545029e948692b37d18bea9d73f58478e850d",
+          "prompt": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/prompts.py",
+          "prompt_sha256": "d41ed4d528176829516a546003294e17058cddf9f65df407272681b14c7b4f18",
+          "variants": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/variants.py",
+          "variants_sha256": "cc45c5cd5c15c32c322400357e03008f77ba4ae8344daf6ab8e24866f22b854e",
+          "implementation": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/experiment.py",
+          "implementation_sha256": "cdc15faeb7096c838c3a9d069752c071e9e83673eed19f00cd556f6118874e40"
+        },
+        "comparison": "experiments/deviation_progress/rxr500/run_20261228_qwen4_aj_memory_read_01/full1/comparison.md"
+      },
+      "MDW": {
+        "variant": "MDW",
+        "status": "provisional",
+        "label": "暂定空间记忆复杂版",
+        "selected_on": "2026-12-29",
+        "forks": {
+          "mode": "write_only",
+          "fields": [
+            "at",
+            "exits",
+            "choice",
+            "via"
+          ],
+          "readback": false,
+          "storage": "spatiotemporal[].forks",
+          "run": "experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01",
+          "candidate": "experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01/final/candidate_MDW.json",
+          "candidate_sha256": "bf5498c401d16db5bc2ef3cb1929baa2f7e680fa42b1abf6b3126be4c1b1f8bb",
+          "prompt": "experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01/rules.json",
+          "prompt_sha256": "657e8d68761e592785940e0118e5fdcc5257e4dd8919a6b60d907c405cde4ed6",
+          "prompt_key": "MD",
+          "implementation": "experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01/experiment.py",
+          "implementation_sha256": "598e6417ec90c2962c27aa718c9e8215e29087df11e453093f168e09bc45005a"
+        },
+        "comparison": "experiments/deviation_progress/rxr500/run_20261229_qwen4_mdw_memory_read_01/full1/comparison.md"
+      }
+    }
+  },
+  "q4_previous_provisional": {
+    "status": "superseded",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M",
+    "version": "M192",
+    "arm": "fixed10",
+    "variant": "T",
+    "selected_on": "2026-12-28",
+    "forks": {
+      "mode": "read_write",
+      "fields": [
+        "at",
+        "exits",
+        "choice",
+        "via"
+      ],
+      "readback": "prior.latest_fork",
+      "storage": "spatiotemporal[].forks",
+      "run": "experiments/deviation_progress/rxr500/run_20261228_qwen4_forkst500_01",
+      "candidate": "experiments/deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/candidate.json",
+      "candidate_sha256": "5e70ca870ea984207f780d8b41a4286334c42bdf2b4bae36e78d311b771c8c0f",
+      "prompt": "experiments/deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/prompts.py",
+      "prompt_sha256": "c15163f6dbfc69ddb9dd29572e23780bf0ebfbdb900a42148d6cbcfe6546c630",
+      "implementation": "experiments/deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/experiment.py",
+      "implementation_sha256": "6dc43085ce4a786873b8cb389f199f5c3e428170fef622ca8d5f9f1c8d5956a5"
+    },
+    "manifest": "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/provisional_fixed10.json",
+    "sha256": "3ffe50f22370d672d56f138b692ea5c738ec59a3cfa9c81abea455b12875970c",
+    "superseded_by": "AJ"
+  },
+  "q4_fork_simplified": {
+    "label": "fork精简版",
+    "variant": "AJ",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M",
+    "version": "M192",
+    "arm": "fixed10",
+    "fields": [
+      "at"
+    ],
+    "readback": false,
+    "run": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01",
+    "candidate": "experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/final/candidate_AJ.json",
+    "candidate_sha256": "335877f81759c0acd54ad4a544b545029e948692b37d18bea9d73f58478e850d"
+  }
+}

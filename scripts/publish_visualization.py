@@ -1,5 +1,6 @@
 """Publish an HTML and explicitly selected assets; verify remote and public SHA256."""
 import argparse
+import base64
 from datetime import datetime, timezone
 import gzip
 import hashlib
@@ -10,6 +11,7 @@ import re
 import shlex
 import subprocess
 import tempfile
+import uuid
 import tarfile
 from urllib.parse import quote
 from urllib.request import ProxyHandler, Request, build_opener
@@ -99,6 +101,92 @@ for row in p['files']:
 """
 
 
+# Windows OpenSSH uses the login profile as its default working directory.
+# Stage the tar outside the public site and expose the validated directory in one move.
+WINDOWS_TRANSFER = r"""
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$manifest = Join-Path $env:USERPROFILE 'MANIFEST_NAME'
+try {
+    if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne 'MANIFEST_SHA') { throw 'Bad manifest' }
+    $p = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+} finally { Remove-Item -LiteralPath $manifest }
+$root = Get-Item -LiteralPath $p.remote_root
+if (!$root.PSIsContainer -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Invalid project root' }
+$target = Join-Path $root.FullName $p.name
+$stage = Join-Path $env:USERPROFILE $p.stage
+$archive = $stage + '.tar'
+if ($p.action -eq 'reserve') {
+    if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $archive)) { throw 'Existing release or archive' }
+    New-Item -ItemType Directory -Path $stage -ErrorAction Stop | Out-Null
+    exit 0
+}
+if ($p.action -eq 'finalize') {
+    if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $p.archive_hash) { throw 'Archive checksum mismatch' }
+    & tar.exe -xf $archive -C $stage
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot extract release' }
+    $folder = $stage
+} elseif ($p.action -eq 'verify') {
+    $folder = $target
+} else { throw 'Unknown operation' }
+$sha = [Security.Cryptography.SHA256]::Create()
+try {
+    foreach ($row in $p.files) {
+        $file = [IO.Path]::Combine($folder, $row.path)
+        $stream = [IO.File]::OpenRead($file)
+        try {
+            $digest = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+            if ($stream.Length -ne $row.bytes -or $digest -ne $row.sha256) { throw "Invalid file $file" }
+        } finally { $stream.Dispose() }
+    }
+} finally { $sha.Dispose() }
+if ($p.action -eq 'finalize') {
+    # Grant read access only on this new tree to IIS_IUSRS and IUSR.
+    & icacls.exe $stage /grant '*S-1-5-32-568:(OI)(CI)(RX)' '*S-1-5-17:(OI)(CI)(RX)' | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot grant static read access' }
+    [IO.Directory]::Move($stage, $target)
+    Remove-Item -LiteralPath $archive
+}
+"""
+
+
+def windows_publish(payload, base, temp, host, options, ssh_env, verify_only, uploading):
+    names = [payload['name'], *(row['path'] for row in payload['files'])]
+    reserved = re.compile(r'(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?', re.I)
+    if (len({p.lower() for p in names[1:]}) != len(names) - 1 or
+            any(part.endswith('.') or reserved.fullmatch(part) for p in names for part in p.split('/'))):
+        raise ValueError('Conflicting or unsupported Windows path')
+    stage = 'vln-upload-' + uuid.uuid4().hex
+    def remote(action, **more):
+        data = dict(payload, stage=stage, action=action, **more)
+        # Windows OpenSSH can stall while reading a long JSON request from stdin.
+        manifest = Path(temp) / (stage + '-' + action + '.json')
+        manifest.write_bytes(json.dumps(data).encode('ascii'))
+        source = WINDOWS_TRANSFER.replace('MANIFEST_NAME', manifest.name).replace(
+            'MANIFEST_SHA', hashlib.sha256(manifest.read_bytes()).hexdigest())
+        command = 'powershell.exe -NoProfile -NonInteractive -EncodedCommand ' + base64.b64encode(
+            source.encode('utf-16-le')).decode('ascii')
+        subprocess.run(['scp', *options, str(manifest), host + ':' + manifest.name],
+                       check=True, timeout=180, env=ssh_env)
+        subprocess.run(['ssh', *options, host, command], stdin=subprocess.DEVNULL,
+                       check=True, timeout=600, env=ssh_env)
+
+    if verify_only:
+        remote('verify')
+        return
+    archive = Path(temp) / 'assets.tar'
+    with tarfile.open(archive, 'w') as tar:
+        for row in payload['files']:
+            tar.add(base / row['path'], arcname=row['path'], recursive=False)
+    with archive.open('rb') as stream:
+        archive_hash = digest(stream)
+    remote('reserve')
+    uploading()
+    subprocess.run(['scp', *options, str(archive), host + ':' + stage + '.tar'],
+                   check=True, timeout=1800, env=ssh_env)
+    remote('finalize', archive_hash=archive_hash)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--html', type=Path, required=True)
@@ -169,13 +257,18 @@ def main():
             subprocess.run(['ssh', *options, host, 'python3 -c ' + shlex.quote(code)],
                            input=json.dumps(payload), text=True, check=True, timeout=180, env=ssh_env)
 
+        def uploading():
+            record['phase'] = 'uploading'
+            save()
+
         try:
-            if args.verify_only:
+            if config.get('platform') == 'windows':
+                windows_publish(payload, base, temp, host, options, ssh_env, args.verify_only, uploading)
+            elif args.verify_only:
                 remote(VERIFY)
             else:
                 remote(RESERVE)
-                record['phase'] = 'uploading'
-                save()
+                uploading()
                 if len(files) > 1:
                     archive = Path(temp) / 'assets.tar'
                     with tarfile.open(archive, 'w') as tar:

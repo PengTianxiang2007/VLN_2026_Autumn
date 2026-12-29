@@ -6,10 +6,11 @@ from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image
+from core.paths import VLNVERSE_METHODS
 from core.seeding import configured_seed, episode_seed
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--method', choices=['StreamVLN', 'JanusVLN'], required=True)
+parser.add_argument('--method', choices=VLNVERSE_METHODS.values(), required=True)
 parser.add_argument('--checkpoint', required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--port', type=int, default=0)

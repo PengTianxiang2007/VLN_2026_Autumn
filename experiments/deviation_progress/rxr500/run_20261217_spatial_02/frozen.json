@@ -1,0 +1,141 @@
+{
+  "created": "2026-12-17T08:28:50+00:00",
+  "primary": "M9",
+  "alternatives": {
+    "M6": {
+      "arm": "",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": false,
+      "spatial_guard": true
+    },
+    "M7": {
+      "arm": "graph",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": false,
+      "spatial_guard": true
+    },
+    "M8": {
+      "arm": "graph",
+      "move": "corroborated",
+      "endpoint": "agreement",
+      "persistence": "checked",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": false,
+      "spatial_guard": true
+    },
+    "M9": {
+      "arm": "graph",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": true,
+      "spatial_guard": true
+    },
+    "M10": {
+      "arm": "graph",
+      "move": "delayed",
+      "endpoint": "agreement",
+      "persistence": "strong",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": false,
+      "spatial_guard": true
+    },
+    "M11": {
+      "arm": "",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": true,
+      "spatial_guard": true
+    }
+  },
+  "diagnostic": {
+    "M9_even": {
+      "arm": "even",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": true,
+      "frontier": true,
+      "spatial_guard": true
+    },
+    "M9_no_sequence": {
+      "arm": "graph",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": false,
+      "frontier": true,
+      "spatial_guard": true
+    },
+    "recalibrated": {
+      "arm": "",
+      "move": "stable",
+      "endpoint": "verified",
+      "persistence": "base",
+      "margin": 0.0,
+      "stop_margin": 0.0,
+      "continuity": false,
+      "frontier": false,
+      "spatial_guard": false
+    }
+  },
+  "at_most_checks_per_episode": 3,
+  "parent": "v106",
+  "model": "Qwen3.8-27B-FP8",
+  "selector": "siglip-so400m-patch14-384",
+  "temperature": 0,
+  "seed": 2,
+  "split": "OpenNav-100 (both experts) development only. Earlier M3 result on D/E known. D/E are retrospective, not validation. No individual D/E cases inspected for M6-M11 development. F is the only reserved paired confirmation. Original F navigation and read-only common v106 JSON extraction can overlap development. F outcomes are sealed until decisions are fixed.",
+  "target": "Strict success alert fraction under 20% per expert on F. Also report every earlier D/E subgroup and both experts. Never replace the named primary based on a confirmation result. Rank the other passing candidates descriptively by failed trajectories flagged, then early flags.",
+  "files": {
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/base_pass.py": "a062d1f862c7c799fb937de26e72a93f2833e9d209f770ccf5e24102cb32309f",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/context_api.py": "b267688e48b0f90e64710cdfbd2ba442ce084635e7b84d57aeb974a7ee5f3358",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/decisions.py": "4fe73a2fb248075968e6fddbe27f3bdbf6449e59a0a61fd173cd5bcd78236c24",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/context_queries.py": "8cee3e392076a084a1572ff3a9293edd6930b093bdb86cf19494a7ec88356389",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/cues.py": "d04de11daca22d96589c4ca57af312f2fb891dc5308cf0022e24d472f00dc0c9",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/native_pair.py": "830ec18a376b80527b6776f9c0fbd522cd80ce1afb63ebd76909adb8070fcbea",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/panel.py": "ba0e2cbf729896ce30c9ef2cd709e785eece39572a6bed8dcc897019ab33c412",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/policy_runtime.py": "cd2c54e3817bd918941788b0feecdf346c72cc31f6512ef0e24f3a0dd9735c4d",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/read_fronts.py": "e99176dc1c639a68ca44e49b8439efbceaa05adb01c4548da1b7460c1216100d",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/review_open.py": "a682deef6ff3e389267e210f5dd8cf6b99614dcbc37e0e07cdf8e230a0b5aa91",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/run_recording.py": "09109124a73135b7327750dde0187803093321ca98362082f2466dcc1bb7d427",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/lock_panel.py": "262869fc47ef5c21815dc842249bd9985d73a17c4175e20a11f91b2577b1041f",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/observations.json": "4b9f9f3f942bdea336491e9e98c650062cd31943af9b5eb82267fb2c197ec269",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/development.csv": "d5907c1b0855ec4bf3252a10df0ecf3e448b5000a39860341ad6bc0eecdb5e72",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/routes.json": "489c226355976bb02067b85628f43e3f2cb23fec7301a8902ac6cc760912bc4c",
+    "core/evo_recovery/spatial.py": "28b9b9174afa832a4f4ecb0f54c992c11a150207b39015d2e1e6fe5bbf0d2730",
+    "core/evo_recovery/relations.py": "c35e4b2a542b5e3fc365cbb7736aebc4dc0c07a1e56c7f96b8858c5af51cb1fc",
+    "core/evo_recovery/navigation_bank.py": "cbb09b11296e767213f2cac97f00cff48d99eb6a931b35cdd4617152602a1ec4",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/detector.py": "e86fc000d6be6adb87aa32df35c328f3033043420572f9448ce25b9d6075b278",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/extract.py": "dfa18e983b8aa0dc6355fc4dd116e2a4b2cb461db958851afb3c3e5eaf28dbfb",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/sources.py": "c0f4eb7e4f507316fd91f268f9a41a817b05b0340bd599af6cd10f808221f03d",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/inquiry.py": "fbec5e2c685a02f27a9ddfa4c3a1bd4ebf44104e1f24a0dce70360e41de9d200",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/adapter.py": "d03f07a8aa24738c191a1dcaf36898ce3957b6e253264fc22abf49cd9ac2e142",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_01/frozen.json": "9a0ebf09cf8a14b719ad6655c7ab882f2e33f669a10d02541480c1228bcb9bad"
+  }
+}

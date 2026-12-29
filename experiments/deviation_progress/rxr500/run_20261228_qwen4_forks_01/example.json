@@ -1,0 +1,166 @@
+{
+  "trajectory": "open_asena-1139",
+  "frame_directory": "outputs/reproduction/asenavln_opennav100/run_20261212_01/capture/QUCTc6BB5sX/1139/attempt_or9qxfpi",
+  "frames": [
+    "0014.png",
+    "0020.png"
+  ],
+  "runs": [
+    {
+      "variant": "T",
+      "folder": "outputs/deviation_progress/rxr500/run_20261228_qwen4_forks_01/dev6/T/open_asena-1139",
+      "memory_file": "result.json",
+      "path": "memory.spatiotemporal[1].forks",
+      "stored_row": {
+        "start": 10,
+        "end": 20,
+        "stop": false,
+        "executed": "LLFFFFFFFF",
+        "views": [
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20
+        ],
+        "proof": [
+          9,
+          20
+        ],
+        "forks": [
+          {
+            "at": 14,
+            "exits": [
+              "Left opening into room with wooden cabinets",
+              "Straight ahead through arched doorway"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        ],
+        "fact": "Robot exits bedroom and walks straight down the hallway.",
+        "evidence": 20,
+        "verdict": "ok",
+        "alarm": false,
+        "errors": [],
+        "reason": null
+      },
+      "request_path": "input.data.prior.latest_fork",
+      "read_back": [
+        {
+          "file": "call-0002.json",
+          "window": [
+            20,
+            30
+          ],
+          "latest_fork": {
+            "at": 14,
+            "exits": [
+              "Left opening into room with wooden cabinets",
+              "Straight ahead through arched doorway"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        }
+      ]
+    },
+    {
+      "variant": "AA",
+      "folder": "outputs/deviation_progress/rxr500/run_20261228_qwen4_forks_01/dev6/AA/open_asena-1139",
+      "memory_file": "result.json",
+      "path": "memory.spatiotemporal[1].forks",
+      "stored_row": {
+        "start": 10,
+        "end": 20,
+        "stop": false,
+        "executed": "LLFFFFFFFF",
+        "views": [
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20
+        ],
+        "proof": [
+          10,
+          20
+        ],
+        "forks": [
+          {
+            "at": 14,
+            "exits": [
+              "left: open doorway into room with wooden cabinets",
+              "straight: arched doorway into room with wooden floor"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        ],
+        "fact": "Robot walked straight across the hallway toward the far arched doorway.",
+        "evidence": 20,
+        "verdict": "ok",
+        "alarm": false,
+        "errors": [],
+        "reason": null
+      },
+      "request_path": "input.data.prior.latest_fork",
+      "read_back": [
+        {
+          "file": "call-0002.json",
+          "window": [
+            20,
+            30
+          ],
+          "latest_fork": {
+            "at": 14,
+            "exits": [
+              "left: open doorway into room with wooden cabinets",
+              "straight: arched doorway into room with wooden floor"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        },
+        {
+          "file": "call-0003.json",
+          "window": [
+            30,
+            40
+          ],
+          "latest_fork": {
+            "at": 14,
+            "exits": [
+              "left: open doorway into room with wooden cabinets",
+              "straight: arched doorway into room with wooden floor"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        },
+        {
+          "file": "call-0004.json",
+          "window": [
+            40,
+            50
+          ],
+          "latest_fork": {
+            "at": 14,
+            "exits": [
+              "left: open doorway into room with wooden cabinets",
+              "straight: arched doorway into room with wooden floor"
+            ],
+            "choice": 2,
+            "via": 20
+          }
+        }
+      ]
+    }
+  ]
+}

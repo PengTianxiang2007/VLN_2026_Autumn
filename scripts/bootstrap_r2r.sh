@@ -3,8 +3,8 @@
 set -euo pipefail
 project="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 model="${1:-streamvln}"
-if [[ "$model" != streamvln && "$model" != janusvln ]]; then
-  echo "Usage: bash scripts/bootstrap_r2r.sh {streamvln|janusvln} [--mp3d-archive FILE]" >&2
+if [[ "$model" != streamvln && "$model" != janusvln && "$model" != asenavln ]]; then
+  echo "Usage: bash scripts/bootstrap_r2r.sh {streamvln|janusvln|asenavln} [--mp3d-archive FILE]" >&2
   exit 2
 fi
 if (( $# )); then shift; fi

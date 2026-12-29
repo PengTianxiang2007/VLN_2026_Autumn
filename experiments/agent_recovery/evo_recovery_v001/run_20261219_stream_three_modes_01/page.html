@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamVLN · OpenNav-100 · Three recovery options</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#142d2c;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,94%);margin:auto;padding:26px 0 60px}h1{font-size:clamp(26px,4vw,44px);line-height:1.17;letter-spacing:-.04em;margin:32px 0 10px}h2{font-size:22px}p{color:#455c58;margin:8px 0}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font-weight:650;color:#125e56}nav{margin:22px 0}a,button,select,input{border:1px solid #cbd6cf;border-radius:7px;color:#174c45;background:white;text-decoration:none;padding:8px 13px;font:inherit}button,select,a{cursor:pointer}input{width:130px}a:hover,button:hover{border-color:#138073}a.primary,button.active{background:#115f54;color:white;border-color:#115f54}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:18px 0}.box,article{background:white;border:1px solid #dce2dc;border-radius:13px;padding:20px}.box small,.sub{font-size:13px;color:#546761}.box strong{display:block;font-size:33px;line-height:1.45}.pos{color:#0e7163}.neg{color:#a73e2c}.plot{display:flex;overflow:hidden;border-radius:4px;height:13px;margin:16px 0 8px}.plot span{transition:width .18s}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.legend{display:flex;gap:16px;flex-wrap:wrap}.line{justify-content:space-between}.filters{display:flex;gap:8px;flex-wrap:wrap}.scroll{max-height:64vh;overflow:auto;margin:16px -4px 0}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #e6ebe6}th{position:sticky;top:0;background:#eef3ee;font-size:13px;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;font-weight:700;background:#f7f9f6;z-index:1}th:first-child{z-index:3;background:#e9efe8}tbody tr:hover{background:#f3f8f5}footer{padding:18px 3px 0}em{font-style:normal;font-size:13px;color:#536863}b{font-weight:650}
+@media(max-width:680px){.grid{grid-template-columns:1fr 1fr;gap:8px}.box,article{padding:12px}.box:last-child{grid-column:1 / -1}.box strong{font-size:25px}a,button,select,input{padding:6px 9px;font-size:14px}.legend{font-size:13px;gap:8px}h1{margin-top:19px}header{font-size:13px}main{padding-top:15px}.scroll{max-height:55vh}}
+article{margin-top:16px}
+.reviews{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.reviews strong{display:block;font-size:28px;line-height:1.35}.reviews div+div{border-left:1px solid #e7ece8;padding-left:16px}
+.trace{padding:12px 16px;background:#f3f6f2;border-radius:9px}.trace span{display:inline-block;margin:4px;padding:3px 8px;border:1px solid #cbd6cf;border-radius:5px;background:white}.trace .alert{color:#953e27;border-color:#dbad9e}.trace .ctrl{background:#125e56;color:white}.trace .ret{background:#d8eae3;color:#124f46}
+.case{font-weight:bold;background:transparent;padding:3px 9px}
+.case[aria-pressed=true]{background:#115f54;color:white}
+#plot{gap:0}h2{margin:4px 0 10px}
+@media(max-width:680px){.reviews{grid-template-columns:1fr 1fr;gap:10px}.reviews div:last-child{grid-column:1/-1;padding:10px 0 0;border-top:1px solid #e7ece8;border-left:0}.reviews strong{font-size:23px}.trace{padding:8px}.filters{width:100%}}
+.grid{grid-template-columns:repeat(4,1fr)}.box:last-child{background:#e3f2ec;border-color:#8ebcab}
+#choices{font-size:14px;background:#f3f6f2;border-radius:8px;padding:10px 16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.box:last-child{grid-column:auto}}
+</style>
+<main>
+<header>EvoRecoveryNav　/　OpenNav-100 <button id="lang">中文 / English</button></header>
+<h1 id="name"></h1>
+<p id="intro"></p>
+<nav><a class="primary" download id="guide" href="@DOC@"></a><a id="csv" href="OpenNav100.csv" download></a><a id="zip" href="Results.zip" download></a></nav>
+<div class="line"><b id="head"></b><div class="filters"><select id="model" aria-label="配对参照 / Comparison"></select><select id="scope" aria-label="范围 / Scope"></select></div></div>
+<div class="grid" id="cards"></div>
+<div id="plot" class="plot"></div><div id="legend" class="legend"></div>
+<p id="note" class="sub"></p>
+<article>
+<h2 id="reviewtitle"></h2>
+<div class="reviews" id="reviews"></div>
+<p id="partition"></p><p id="choices"></p>
+<p id="grain" class="sub"></p><div class="scroll"><table><thead id="costheads"></thead><tbody id="cost"></tbody></table></div>
+</article>
+<article>
+<div class="line"><h2 id="title"></h2><div class="filters"><select id="type" aria-label="结果 / Outcome"></select><input id="id" inputmode="numeric" autocomplete="off" aria-label="任务 / Episode"></div></div>
+<p id="help" class="sub"></p>
+<div id="trace" class="trace" aria-live="polite"></div>
+<div class="scroll"><table><thead id="heads"></thead><tbody id="body"></tbody></table></div>
+<p id="count" aria-live="polite"></p>
+</article>
+<footer class="sub" id="foot"></footer>
+</main>
+<script>
+const data=@DATA@, el=id=>document.getElementById(id), sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+let en=false,selected='';
+const t=(zh,eng)=>en?eng:zh, texts=(id,a,b)=>el(id).textContent=t(a,b), p=v=>Number((100*v).toFixed(1))+'%';
+const ratio=(a,n)=>n?a+' / '+n+' · '+p(a/n):'—';
+const colors=['#18806f','#c15c3f','#617b95','#d1d8d2'];
+function options(id,items){
+ const node=el(id),v=node.value||'0';node.innerHTML=items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');node.value=v;
+}
+function showTrace(r){
+ if(!r){el('trace').textContent=t('没有匹配任务','No matching episode');return}
+ const cells=r.trace.split(' ').map(mark=>{
+  const frame=parseInt(mark),flags=mark.slice(String(frame).length);
+  const txt=flags.includes('T')?t('接管','Takeover'):flags.includes('H')?t('交还','Handback'):
+    (flags.includes('S')?t('拟停','STOP review'):t('监督','Review'))+(flags.includes('!')?t(' · 报警',' · Alarm'):'');
+  const cls=flags.includes('T')?'ctrl':flags.includes('H')?'ret':flags.includes('!')?'alert':'';
+  return '<span class="'+cls+'">'+frame+'　'+txt+'</span>';
+ });
+ el('trace').innerHTML='<b>#'+r.id+t('　按帧查看在线监督和交接','　Reviews and control changes by frame')+'</b><br>'+
+ cells.join('')+'<span>'+r.steps+t('　终局','　End')+'</span>'+
+  (r.options.length?'<br>'+r.options.map(([frame,kind])=>frame+' · '+({A:t('放行','Continue'),C:t('改写','Rewrite'),EC:t('移动后改写','Move and rewrite')})[kind]).join('　'):'');
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ const names=t(['原版 StreamVLN','Codex V2','直接接管','新版 · 三种处理'],['StreamVLN alone','Codex V2','Direct takeover','New · Three options']);
+ texts('name','StreamVLN · 放行、改写与物理纠偏','StreamVLN · Continue, rewrite or correct the route');
+ texts('intro','新版保留试读。确认走错支路时，优先查记忆、退回分岔，实际走入正确支路后交还。是否需要回退由 Codex 根据现场判断。所有恢复版都从起点实跑，交还后继续监督，无 RSI。','The new policy keeps expert previews. For a wrong branch, it favors consulting memory, retracing to the junction and entering the intended path before handback. Codex decides whether backtracking is useful. All recovery runs start from scratch and continue supervision after handback. No RSI.');
+ texts('guide','下载报告 .md','Report .md (Chinese)');texts('csv','逐条成绩 CSV','Episode scores CSV');texts('zip','完整资料 ZIP','All files ZIP');
+ texts('head','同任务配对结果','Paired episode results');
+ options('model',t(['新版 vs V2','新版 vs 直接接管','新版 vs 原版'],['New vs V2','New vs direct','New vs baseline']));
+ options('scope',t(['全部 100 条','原留出 50 条','原开发 50 条','新版与 V2 首报前缀一致','三种恢复首报前缀一致','新版有报警'],['All 100','Original holdout (50)','Original development (50)','New and V2 first alarm matched','First alarm matched across all three','Alarm under new policy']));
+ const comparison=+el('model').value,ref=['v','x','b'][comparison],baseline=names[[1,2,0][comparison]];
+ const labels=t(['仅新版成功','仅参照成功','两版成功','两版失败'],['New only','Reference only','Both succeeded','Both failed']);
+ options('type',[t('全部结果','All outcomes'),...labels,t('新版仅原地改写','Rewrite only'),t('新版有外部移动','Physical motion'),t('新版只放行','Continued throughout'),t('新版未报警','No alarm')]);
+ const a=data.filter(r=>r.groups.includes(+el('scope').value)),n=a.length;
+ const outcome=r=>r.d>r[ref]?0:r.d<r[ref]?1:r.d?2:3,counts=labels.map((_,i)=>a.filter(r=>outcome(r)===i).length);
+ const box=(lab,k,spl)=>'<div class="box"><small>'+lab+'</small><strong>'+ (n?p(sum(a,k)/n):'—') +'</strong>'+sum(a,k)+' / '+n+'　SPL '+(n?(sum(a,spl)/n).toFixed(4):'—')+'</div>';
+ el('cards').innerHTML=box(names[0],'b','bs')+box(names[1],'v','vs')+box(names[2],'x','xs')+box(names[3],'d','ds');
+ el('plot').innerHTML=counts.map((c,i)=>'<span style="width:'+c*100/(n||1)+'%;background:'+colors[i]+'"></span>').join('');
+ el('legend').innerHTML=labels.map((l,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+l+' '+counts[i]+'</span>').join('');
+ texts('note','本图参照组为 '+baseline+'。任务与 seed 配对，平均 SPL 含失败。子集有重叠。','The reference is '+baseline+'. Paired by episode and seed. Mean SPL includes failures. Subsets overlap.');
+ texts('reviewtitle','新版报警后，原版失败的任务救回多少？','How many baseline failures did the new policy rescue after an alarm?');
+ const alarm=a.filter(r=>r.a),failed=alarm.filter(r=>!r.b),rescued=sum(failed,'d'),loss=alarm.filter(r=>r.b&&!r.d).length;
+ const metric=(lab,value)=>'<div><small>'+lab+'</small><strong>'+value+'</strong></div>';
+ el('reviews').innerHTML=metric(t('报警任务','Alarm raised'),ratio(alarm.length,n))+
+ metric(t('报警后最终成功','Succeeded after alarm'),ratio(sum(alarm,'d'),alarm.length))+
+ metric(t('报警且原版失败，最终救回','Rescued among alerted baseline failures'),ratio(rescued,failed.length));
+ texts('partition','报警任务中，原版失败 '+failed.length+' 条，救回 '+rescued+' 条。原版成功 '+(alarm.length-failed.length)+' 条，误伤 '+loss+' 条。','Of '+failed.length+' baseline failures with alarms, '+rescued+' were rescued. Of '+(alarm.length-failed.length)+' baseline successes with alarms, '+loss+' regressed.');
+ texts('choices','按复核次数统计。放行 '+(sum(a,'a')-sum(a,'n'))+' 次，原地改写 '+sum(a,'z')+' 次，物理纠偏后改写 '+(sum(a,'n')-sum(a,'z'))+' 次。','Per review, '+(sum(a,'a')-sum(a,'n'))+' continued, '+sum(a,'z')+' rewrote in place and '+(sum(a,'n')-sum(a,'z'))+' moved then rewrote.');
+ texts('grain','报警按任务去重。原版失败且新版成功记为救回。报警由监督器判断，缺少人工偏航标注。','Alarm counts refer to distinct episodes. A rescue is a baseline failure and a new-policy success. There are no manual deviation labels.');
+ const row=(cells,key='td')=>'<tr>'+cells.map(k=>'<'+key+'>'+k+'</'+key+'>').join('')+'</tr>';
+ el('costheads').innerHTML=row(t(['版本','报警任务','接管任务','接管次数','零步次数','外部动作','试读','总步数'],['Version','Alarm episodes','Intervened episodes','Takeovers','Zero moves','External steps','Previews','Total steps']),'th');
+ el('cost').innerHTML=[['v',1],['x',2],['',3]].map(([k,i])=>row([names[i],a.filter(r=>r[k+'a']).length,a.filter(r=>r[k+'n']).length,...['n','z','m','p','steps'].map(j=>sum(a,k+j))])).join('');
+ texts('title','逐条核对','Episode details');el('id').placeholder=t('输入任务 ID','Episode ID');
+ texts('help','点击 ID 查看新版时序。表中成本按 V2 / 直接接管 / 新版列出。时间从首次接管算至评分。','Select an ID for the new timeline. Costs are ordered V2 / direct / new. Elapsed time runs from the first takeover to final scoring.');
+ el('heads').innerHTML=row(t(['任务','相对参照','原版 / SPL','V2 / SPL','直接接管 / SPL','新版 / SPL','接管次数','各次外部步数','累计','接管后秒数','总步数'],['ID','vs reference','Base / SPL','V2 / SPL','Direct / SPL','New / SPL','Interventions','Moves per intervention','Sum','Seconds from takeover','Steps']),'th');
+ const kind=+el('type').value,q=el('id').value.trim(),fmt=(x,s)=>(x?t('成功','Pass'):t('失败','Fail'))+' · '+s.toFixed(3),sec=x=>x==null?'—':x.toFixed(1);
+ const test=[r=>true,...labels.map((_,i)=>r=>outcome(r)===i),r=>r.n&&!r.m,r=>r.m,r=>r.a&&!r.n,r=>!r.a];
+ const rows=a.filter(r=>test[kind](r)&&r.id.includes(q));
+ const active=rows.find(r=>r.id===selected)||rows.find(r=>r.n&&r.d!==r[ref])||rows.find(r=>r.n)||rows[0];
+ if(active)selected=active.id;
+ showTrace(active);
+ const trio=(x,y,z)=>[x,y,z].join(' / ');
+ el('body').innerHTML=rows.map(r=>{const k=outcome(r);return row(['<button class="case" data-ep="'+r.id+'" aria-pressed="'+(r.id===selected)+'">'+r.id+'</button>','<b class="'+(k==0?'pos':k==1?'neg':'')+'">'+labels[k]+'</b>',fmt(r.b,r.bs),fmt(r.v,r.vs),fmt(r.x,r.xs),fmt(r.d,r.ds),trio(r.vn,r.xn,r.n),trio(r.vmoves||'—',r.xmoves||'—',r.moves||'—'),trio(r.vm,r.xm,r.m),trio(sec(r.vtime),sec(r.xtime),sec(r.time)),trio(r.vsteps,r.xsteps,r.steps)])}).join('');
+ el('count').textContent=rows.length+' / '+n+t(' 条',' episodes');
+ texts('foot','统一 500 步，每条最多 3 次接管，每次至多 24 个外部动作。前进尝试和转向均计步。无同条件的 Sol 完全代走结果。','500 steps per episode, at most 3 interventions and up to 24 external actions each. Turns and attempted forward moves count. No matched full Sol takeover run is available.');
+}
+el('body').onclick=e=>{if(e.target.dataset.ep){selected=e.target.dataset.ep;render()}};
+el('lang').onclick=()=>{en=!en;render()};el('id').oninput=render;el('type').onchange=render;el('scope').onchange=render;el('model').onchange=render;render();
+if(location.hash==='#download')el('guide').click();
+</script>
+</html>

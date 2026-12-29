@@ -1,5 +1,29 @@
 # 外部 Agent 独立 R2R 纠错
 
+2026-12-26 · [EvoRecoveryNav v002](evo_recovery_v002/README.md) 截至 2026-12-27 12:17 UTC，实验 64 的 OpenNav-100 同 M192 对照完成。原版 52/100（SPL 0.4558），机械回退冷启 55/100（0.4285），补本题历史 54/100（0.4299），原 V2 主动恢复 69/100（0.5492）。两项楼宇检验校正后 p 均为 0.25。400 条轨迹已复核，5 张卡全部释放。其余研究保持暂停。
+
+2026-12-22 · [StreamVLN 第一层 RSI，OpenNav 开发集 50 条](evo_recovery_v001/run_20261222_rsi50_01/README.md) 已启动。固定 50 条，G0 至 G4 各跑一轮。Codebot Sol high 在线恢复，个人 Codex Astra xhigh 整轮复盘并更新 R1–R5。进展按输出 status.json 与各代 scored.json 汇总。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](evo_recovery_v001/run_20261221_async20_success_01/README.md) 预选原版成功 20 条，全部再次成功。扣除 STOP 相关等待，平均途中等待 9.92 秒，增幅 46.05%。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](evo_recovery_v001/run_20261221_async40_01/README.md) 40 条计划已取消，未进入评测。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](evo_recovery_v001/run_20261221_async10_01/README.md) OpenNav-100 前 10 条已完成。原版与异步版均为 3/10（30%），平均 SPL 0.260090。49 个普通窗口均与移动重叠，43 次等到下一检查点。
+
+2026-12-18 · [M192 在线恢复与冻结专家交还](evo_recovery_v001/run_20261218_m192_01/README.md) 已按用户要求停止迭代。H9 在开发区 50 个任务 × 双专家中，原版 63/100（63%，平均 SPL 0.572275），恢复后 69/100（69%，平均 SPL 0.597599），救回 7、误伤 1。未启动恢复留出评测。
+
+2026-12-16 · [EvoRecoveryNav v001](evo_recovery_v001/README.md) 新增单任务监督、最小干预、同前缀配对和盲验收。未加载跨任务记忆。见[专家适配验证](evo_recovery_v001/run_20261216_adapters_01/README.md)。
+
+[ASENA + 自建 Harness，单队列三进程评测](opennav100/run_20261213_terra_w7_shared_01/README.md) 于 2026-12-13 10:56 UTC 因 Terra 账号额度不足中断，GPU 已释放。冻结 W7，已评分 93/100。原版 ASENA 为 73/93（78.49%）、SPL 0.7332，自建版 80/93（86.02%）、0.7737，Codex 第八轮 81/93（87.10%）、0.7732。剩余 7 个任务待续跑。
+
+[ASENA · Sol 六轮 RSI](opennav100/run_20261212_asena_sol_xhigh_rsi6/README.md) 2026-12-12 21:17 UTC 完成六轮，本组 ASENA 和 Qwen 均已释放。第 6 轮成功 86/100（86%），平均 SPL 0.7627。同批 ASENA 原版成功 76/100（76%），平均 SPL 0.7063。
+
+[ASENA-VLN-4B · OpenNav100 Terra RSI](opennav100/run_20261212_asena_rsi6/README.md) 2026-12-12 18:40 UTC 完成全部十轮。第 10 轮成功 86/100（86%），平均 SPL 0.7482。第 8 轮两项最高，成功 88/100（88%），平均 SPL 0.7579。同批 ASENA 原版成功 76/100（76%），平均 SPL 0.7063。
+
+[OpenNav100 十轮 RSI v2，仅用成功标签复盘](opennav100/run_20261212_success_only_rsi6/README.md) 已于 2026-12-12 UTC 暂停在第 7 轮，45 例已评分，剩余 55 例保留在队列。
+
+[OpenNav100 六轮 RSI](opennav100/run_20261212_terra_fast_rsi6/README.md) 已于 2026-12-12 08:21 UTC 按用户要求停止，保留原始输出。
+
 [RxR 独立 recovery harness 与 DeepSeek 单例验证](rxr_harness_v001/README.md)
 
 [自建 harness 的三条 DeepSeek 预算终止记录与补评](rxr_harness_v001/run_20261203_direct_deepseek_budget_debug3_01/README.md)。

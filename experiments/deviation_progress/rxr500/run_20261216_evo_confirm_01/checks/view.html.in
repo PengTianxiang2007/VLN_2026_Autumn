@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvoRecoveryNav · 冻结版本对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#172f38;font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:30px 4% 64px}header,section,nav,.foot{margin-bottom:22px}
+h1{font-size:clamp(23px,3.2vw,36px);line-height:1.3;margin:6px 0 10px;letter-spacing:-.03em}
+h2{margin:0 0 3px;font-size:19px}p{margin:5px 0;color:#52656c}
+.brand{font-size:13px;letter-spacing:.055em;font-weight:700;color:#176264}
+.line{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end}label{font-size:13px;color:#46616b}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #becbcb;cursor:pointer;border-radius:7px;padding:8px 11px}
+select{display:block;margin-top:3px;font-size:14px;max-width:100%}input{accent-color:#14655c}
+button:focus-visible,select:focus-visible{outline:3px solid #44b0b6}
+.strip{background:#103f43;color:#e3fcf9;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:18px 22px;border-radius:12px}
+.strip b{font-size:25px;color:white;display:block;line-height:1.36}.strip small{color:#b4d8d3;font-size:13px}
+.box{overflow:auto;border-radius:10px;border:1px solid #d8e1e2;background:white;margin:10px 0;max-height:78vh}
+table{border-spacing:0;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{border-bottom:1px solid #e4ebec;padding:10px 12px}
+th{background:#e8efef;position:sticky;top:0;z-index:2;font-size:13px;color:#354f5a}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1}
+th:first-child{z-index:3;background:#e8efef}tr:last-child td{border-bottom:0}
+tr.selected td{background:#e9f7f5}tr:hover td{background:#f1f7fa}
+.ver{color:#165973;font-weight:700;padding:4px 9px}.ver[aria-pressed=true]{color:white;background:#125c61;border-color:#125c61}
+td small{display:block;color:#607683;font-size:12px;white-space:normal}
+td.method{text-align:left;white-space:normal;min-width:148px;max-width:245px}
+.meter{background:#e7edef;border-radius:5px;height:4px;margin-top:5px;min-width:85px;position:relative}
+.meter span{background:#347a9b;border-radius:5px;height:4px;display:block}
+.meter.warn span{background:#b74d2b}.meter.good span{background:#288278}
+.warn{color:#a64022}.good{color:#14685c}.muted{color:#5e737b}
+.details{margin-top:24px;border-top:1px solid #cedade;padding-top:20px}
+.split{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.foot{max-width:1000px;font-size:14px}strong{font-weight:680}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}
+.picks button{font-size:14px;padding:7px 10px;border-radius:18px}
+.picks button[aria-pressed=true]{color:white;background:#125c61;border-color:#125c61}
+@media(max-width:760px){main{padding:22px 14px}.strip{grid-template-columns:1fr 1fr;gap:14px;padding:14px}.strip b{font-size:21px}.line{gap:10px 13px}th,td{padding:9px;font-size:13px}nav label{flex:1 1 auto}select{width:100%}}
+</style>
+<main>
+<header><div class="brand">EvoRecoveryNav　/　Qwen3.8-27B-FP8</div>
+<h1>哪些版本能检出更多失败，又少报成功轨迹？</h1>
+<p id="intro"></p>
+<p>每一批 RxR 中，每位专家的成功轨迹严格报警率均须低于 20%。点击版本号查看各批表现。</p>
+<div class="picks" id="picks" aria-label="按优先级选择版本"></div></header>
+<section id="stats" class="strip" aria-live="polite"></section>
+<nav class="line">
+<label>轨迹批次<select id="batch">
+<option value="E">RxR E · 新路线复测</option>
+<option value="replay">OpenNav-100 · 重新推理</option>
+<option value="cached">OpenNav-100 · 开发缓存</option>
+<option value="D">RxR D · 回顾</option><option value="A">RxR A · 验证</option>
+<option value="B">RxR B · 验证</option></select></label>
+<label>专家<select id="expert"><option value="combined">两位合计</option>
+<option value="asena">ASENA</option><option value="streamvln">StreamVLN</option></select></label>
+<label>观察范围<select id="mode"><option value="strict">严格报警</option>
+<option value="wide">宽松复核</option></select></label>
+<label>时间<select id="timing"><option value="all">包含拟 STOP</option>
+<option value="early">仅拟 STOP 前</option></select></label>
+<label>排序<select id="sort"><option value="hit">失败检出多</option>
+<option value="alert">成功报警少</option><option value="margin">最差组报警少</option>
+<option value="calls">请求数少</option><option value="version">版本号</option></select></label>
+<label><input type="checkbox" id="passed" checked> 达标版与 v72</label>
+</nav>
+<section><div class="split"><h2 id="scope"></h2><span class="muted" id="nav"></span></div>
+<div class="box"><table><thead><tr><th>版本</th><th style="text-align:left">判断变化</th>
+<th>失败检出 ↑</th><th>成功报警 ↓</th><th>报警中失败占比</th><th>请求 / 条</th><th>RxR 最差组</th><th>各批总判定</th></tr></thead>
+<tbody id="list"></tbody></table></div>
+<p id="note"></p></section>
+<section id="detail" class="details">
+<div class="split"><h2 id="selected"></h2><span id="decision"></span></div>
+<p id="diagnosis"></p>
+<div class="box"><table><thead><tr><th>批次 · 专家</th><th>失败检出</th><th>成功报警</th><th>拟停前检出</th>
+<th>拟停前成功报警</th><th>请求 / 条</th><th>平均耗时</th><th>SR</th><th>平均 SPL</th></tr></thead>
+<tbody id="groups"></tbody></table></div>
+<p id="checks"></p></section>
+<div class="foot"><h2>读表说明</h2>
+<p>主方案 v105 在 E 监督开始前固定。补充方案 v115 至 v117 在原生采集期间单独冻结，事先首选 v115。两组均在评分前封存预测。其他达标选项可作比较，事后排名无法替代独立复测。</p>
+<p>OpenNav 的两列来自相同的 100 条任务和两位专家的 200 条导航录像。开发缓存参与调参，重新推理检验同一录像上模型输出的变化。A、B 用于筛选，D 影响后续设计，E 为本轮留出的 150 条新路线，每条各有两位专家各自的原生轨迹，共 300 条。房屋可与历史批次重合。</p>
+<p>仅监督，不接管。成功或失败以专家原生终局为准。成功轨迹也可能发生短暂偏航。任一窗口出现报警即记一次。宽松复核还包含基础弱提示。严格报警和宽松复核都有单独的拟停前统计。</p>
+<p>以 v106 为例，OpenNav 重跑中 ASENA 相比 v72 多识别的 5 条失败均在拟停时才发出首报，成功报警多 4 条。在 E 上，两位专家合计的失败检出多 1 条，成功报警总量相同。两个数据集上的增益幅度差异很大。</p>
+<p>总判定始终使用严格报警并含拟 STOP。最差组取 RxR 共七个分组的最大成功报警率。平均耗时为版本实际需要的全轨模型响应时间之和再按轨迹平均，含排队。没有独立计时的历史记录标为横线。</p>
+<button type="button" id="download">下载全部汇总 CSV</button></div>
+</main>
+<script>
+const db = PAYLOAD;
+const $=id=>document.getElementById(id);
+const pct=x=>(x*100).toFixed(1)+'%';
+const groups={E:'RxR E',D:'RxR D',A:'RxR A',B:'RxR B',cached:'OpenNav 缓存',replay:'OpenNav 重跑'};
+const experts={asena:'ASENA',streamvln:'StreamVLN',combined:'两位合计'};
+const idx=new Map(db.metrics.map(r=>[[r.version,r.batch,r.expert,r.mode].join('/'),r]));
+const get=(v,b,e='combined',m='strict')=>idx.get([v,b,e,m].join('/'));
+const alias=s=>s.replace('-asena',' · ASENA').replace('-streamvln',' · StreamVLN');
+const tx=x=>x===''?'—':Number(x).toFixed(1);
+const amount=(k,n)=>pct(k/n)+' <small>'+k+' / '+n+'</small>';
+const bar=(k,n,warn=false)=>'<b>'+amount(k,n)+'</b><div class="meter '+(warn?(k*5<n?'good':'warn'):'')+'"><span style="width:'+pct(k/n)+'"></span></div>';
+const names=db.versions, ok=names.filter(r=>r.qualifies), fresh=ok.filter(r=>r.panel!=='control');
+const labels={control:'历史对照',main:'主组',early:'提前报警补充组'};
+const chosen=names.find(r=>r.primary);
+let selected=chosen.version;
+const shortcuts=[['v105','事先首选'],['v106','新集检出优先'],['v116','OpenNav 检出优先'],
+  ['v107','跨批报警余量大'],['v114','少报 ASENA 成功轨迹'],['v84','低调用量对照']];
+$('intro').textContent='本轮新方案 '+names.filter(r=>r.panel!=='control').length+' 个，其中 '+fresh.length+' 个各批均达标。首选 '+chosen.version+'。原版与仅监督版使用完全相同的导航轨迹。';
+function draw(){
+  const b=$('batch').value, m=$('mode').value, pre=$('timing').value==='early'?'early_':'';
+  const exp=$('expert');
+  for(const option of exp.options) option.disabled=!get(selected,b,option.value,m);
+  if(!get(selected,b,exp.value,m)) exp.value=b==='B'?'streamvln':'asena';
+  const e=exp.value, sort=$('sort').value, f=v=>get(v.version,b,e,m);
+  const hit=v=>f(v)[pre+'hit'], a=v=>f(v)[pre+'alert'];
+  const count=v=>get(v.version,b,e).calls;
+  const rows=names.filter(v=>!$('passed').checked||v.qualifies||v.version==='v72');
+  const cmp={hit:(x,y)=>hit(y)-hit(x)||a(x)-a(y),alert:(x,y)=>a(x)-a(y)||hit(y)-hit(x),
+    margin:(x,y)=>x.max_rate-y.max_rate,calls:(x,y)=>count(x)-count(y),version:()=>0};
+  rows.sort((x,y)=>cmp[sort](x,y)||parseInt(x.version.slice(1))-parseInt(y.version.slice(1)));
+  if(!rows.some(r=>r.version===selected)) selected=rows[0].version;
+  $('picks').innerHTML=shortcuts.map(([v,hint])=>'<button type="button" data-v="'+v+
+    '" aria-pressed="'+(v===selected)+'"><strong>'+v+'</strong>　'+hint+'</button>').join('');
+  const pick=names.find(r=>r.version===selected), r=f(pick), best=get('v72',b,e,m);
+  $('stats').innerHTML='<div>正在查看<b>'+selected+'</b><small>'+groups[b]+' · '+experts[e]+'</small></div>'+
+    '<div>失败检出<b>'+pct(hit(pick)/r.fail)+'</b><small>'+hit(pick)+' / '+r.fail+'　v72 为 '+best[pre+'hit']+' 条</small></div>'+
+    '<div>成功报警<b>'+pct(a(pick)/r.success)+'</b><small>'+a(pick)+' / '+r.success+'　v72 为 '+best[pre+'alert']+' 条</small></div>'+
+    '<div>RxR 最高成功报警率<b>'+pct(pick.max_rate)+'</b><small>'+alias(pick.worst_batch)+' · 严格全程</small></div>';
+  $('scope').textContent=groups[b]+' · '+experts[e]+'　'+(m==='wide'?'宽松复核':'严格报警')+(pre?'，仅拟停前':'，含拟停');
+  $('nav').textContent='原版与仅监督版　SR '+r.success+'/'+r.n+'（'+pct(r.success/r.n)+'）　平均 SPL '+r.spl.toFixed(4);
+  $('list').innerHTML=rows.map(v=>{
+    const p=f(v), h=hit(v), alarm=a(v);
+    return '<tr class="'+(selected===v.version?'selected':'')+'"><td><button type="button" class="ver" data-v="'+v.version+
+      '" aria-pressed="'+(selected===v.version)+'">'+v.version+'</button></td><td class="method">'+v.method+
+      '<small>'+(v.primary?'主组首选':v.version==='v115'?'补充组首选':labels[v.panel])+'</small></td><td>'+bar(h,p.fail)+'</td><td>'+
+      bar(alarm,p.success,true)+'</td><td>'+(alarm+h?pct(h/(alarm+h)):'—')+'</td><td>'+tx(count(v))+'</td><td>'+
+      pct(v.max_rate)+'<small>'+alias(v.worst_batch)+'</small></td><td class="'+(v.qualifies?'good':'warn')+'">'+(v.qualifies?'达标':'超限')+
+      '<small>'+(v.qualifies?'最少余量 '+v.min_spare+' 条':'至少超 '+(-v.min_spare)+' 条')+'</small></td></tr>';
+  }).join('');
+  $('note').textContent='余量按各组可再报警的成功轨迹数取最小值。切换复核、拟停前或轨迹批次时，版本总判定保持不变。';
+  $('selected').textContent=selected+' 各批分项 · '+(m==='strict'?'严格报警':'宽松复核');
+  $('decision').textContent=pick.qualifies?'全部 7 组低于 20%':'超限组　'+pick.failed_groups.split(' ').map(alias).join('、');
+  $('diagnosis').textContent='OpenNav 重新推理与开发缓存的严格整轨报警判定一致 '+pick.OpenNav_agreed+'/200。两次都识别出的失败有 '+pick.OpenNav_combined_hit_both_runs+'/75，至少一次收到警报的成功轨迹有 '+pick.OpenNav_combined_alert_either_run+'/125。E 上严格检出的 '+pick.E_combined_hit+
+    ' 条失败中，有 '+pick.E_combined_early_hit+' 条在拟停前首次报警，另有 '+(pick.E_combined_hit-pick.E_combined_early_hit)+' 条到拟停时才识别。';
+  let lines=[];
+  for(const group of ['E','D','A','B','replay','cached']) for(const expert of ['asena','streamvln','combined']){
+    const z=get(selected,group,expert,m), cost=get(selected,group,expert);
+    if(!z) continue;
+    const style=(group===b&&expert===e)?'selected':'';
+    lines.push('<tr class="'+style+'"><td>'+groups[group]+' · '+experts[expert]+'</td><td>'+amount(z.hit,z.fail)+'</td><td class="'+
+      (5*z.alert<z.success?'good':'warn')+'">'+amount(z.alert,z.success)+'</td><td>'+amount(z.early_hit,z.fail)+'</td><td>'+
+      amount(z.early_alert,z.success)+'</td><td>'+tx(cost.calls)+'</td><td>'+(cost.call_seconds===''?'—':tx(cost.call_seconds)+' 秒')+
+      '</td><td>'+amount(z.success,z.n)+'</td><td>'+z.spl.toFixed(4)+'</td></tr>');
+  }
+  $('groups').innerHTML=lines.join('');
+  $('checks').textContent='RxR E 严格全程的按房屋重抽样 95% 区间　'+['asena','streamvln'].map(e=>experts[e]+' 成功报警 '+
+    pct(pick['E_'+e+'_success_alarm_lo'])+' 至 '+pct(pick['E_'+e+'_success_alarm_hi'])).join('，')+'。样本过线无法保证下一批也过线。';
+}
+for(const name of ['batch','expert','mode','timing','sort','passed']) $(name).onchange=draw;
+$('list').onclick=$('picks').onclick=event=>{
+  const v=event.target.closest('button[data-v]');
+  if(!v) return;
+  selected=v.dataset.v;
+  draw();
+  const container=event.currentTarget===document.getElementById('picks')?'picks':'list';
+  document.querySelector('#'+container+' button[data-v="'+selected+'"]').focus({preventScroll:true});
+};
+$('download').onclick=()=>{
+  const keys=Object.keys(db.metrics[0]);
+  const text=[keys.join(','),...db.metrics.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='EvoRecoveryNav_metrics.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+draw();
+</script>
+</html>

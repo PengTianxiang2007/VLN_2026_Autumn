@@ -1,0 +1,196 @@
+{
+ "files": {
+  "experiments/agent_recovery/evo_recovery_v002/run_20261227_61_progress_probe/scan.py": "0ca43fbc6f73aa012c369170208fda875d4480738fbf72b35aa68b231f50de15",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261227_61_progress_probe/sites.py": "e0a5845ccae5c7f98970b0fb3e9a6cb8ec75a087d05a622f4db1688f4e1d1ba7",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261227_61_progress_probe/measure.py": "e91d6098581e593ac23723b74ee795b42b814d8f400608c2a65ec396f6757291",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261227_61_progress_probe/sites.csv": "170e85dea5325cf7a5b3b709046855871650d29241201eb3110d883ae598b042",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261227_61_progress_probe/start.sh": "c01f2720aa89348e044575bf78e2cce88129c20ea95678192850fe482a2b9ac1",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261226_32b_prompt/probe.py": "2d776144875f5937707f323859f6421931025af2ca30f70778269dc24a2970e9",
+  "experiments/agent_recovery/evo_recovery_v002/paired.py": "0a388ee046fd729c173c826a976fa3145ee6fb10425be94e36cb7bf582c549c2",
+  "experiments/agent_recovery/evo_recovery_v002/geometry.py": "3ad038a468864cbaf7be293f2eee1fe02d599cc8dd0601fe723b02e412f29f07",
+  "experiments/agent_recovery/evo_recovery_v002/run_20261226_04_crossed/report.py": "c1d533d0b398af186d359d547851e93fb24824604745404b8082b5e5792ce137",
+  "core/evo_handoff/stream.py": "54dde079397d66f5b51675d8da95c7e12330adae4ced65e4829bf358f1fa204a",
+  "scripts/evo_episodes.py": "425776275dbfe9fe7e1658dd18f69958ccf4f30f3dc1c84ccb0dfd218686d23a",
+  "scripts/evo_replay.py": "a60819c718d93e4ccc05d08575e8393cb2ea76d40f804088ad7cd2dd397e38e2",
+  "backbone/streamvln/streamvln/model/stream_video_vln.py": "2acb1e8c99602818c0371023e5ad9186a1788cb68cf11d7c7d039d71b34877f3"
+ },
+ "episodes": [
+  "10",
+  "121",
+  "157",
+  "271",
+  "325",
+  "328",
+  "1264",
+  "1393",
+  "1621",
+  "1078",
+  "319",
+  "484",
+  "772",
+  "886",
+  "151",
+  "1114",
+  "1426",
+  "1537",
+  "1615",
+  "814",
+  "601",
+  "853",
+  "1153",
+  "1186",
+  "1567",
+  "559",
+  "592",
+  "625",
+  "667",
+  "1027",
+  "1249",
+  "1297",
+  "1696",
+  "109",
+  "466",
+  "478",
+  "508",
+  "691",
+  "1045",
+  "1402",
+  "1546",
+  "1792",
+  "412",
+  "1777",
+  "7",
+  "229",
+  "982",
+  "1594",
+  "253",
+  "1198",
+  "1765"
+ ],
+ "schedule": [
+  {
+   "order": "LR",
+   "kind": "full",
+   "stage": 1,
+   "last": "L",
+   "instruction": "Turn left in a complete circle. Then turn right in a complete circle. Walk straight ahead.",
+   "target": "right"
+  },
+  {
+   "order": "LR",
+   "kind": "suffix",
+   "stage": 1,
+   "last": "L",
+   "instruction": "Then turn right in a complete circle. Walk straight ahead.",
+   "target": "right"
+  },
+  {
+   "order": "LR",
+   "kind": "full",
+   "stage": 2,
+   "last": "R",
+   "instruction": "Turn left in a complete circle. Then turn right in a complete circle. Walk straight ahead.",
+   "target": "forward"
+  },
+  {
+   "order": "LR",
+   "kind": "suffix",
+   "stage": 2,
+   "last": "R",
+   "instruction": "Walk straight ahead.",
+   "target": "forward"
+  },
+  {
+   "order": "LR",
+   "kind": "repeat",
+   "stage": 0,
+   "last": "copy",
+   "instruction": "Turn left in a complete circle. Then turn right in a complete circle. Walk straight ahead.",
+   "target": null
+  },
+  {
+   "order": "RL",
+   "kind": "full",
+   "stage": 1,
+   "last": "R",
+   "instruction": "Turn right in a complete circle. Then turn left in a complete circle. Walk straight ahead.",
+   "target": "left"
+  },
+  {
+   "order": "RL",
+   "kind": "suffix",
+   "stage": 1,
+   "last": "R",
+   "instruction": "Then turn left in a complete circle. Walk straight ahead.",
+   "target": "left"
+  },
+  {
+   "order": "RL",
+   "kind": "full",
+   "stage": 2,
+   "last": "L",
+   "instruction": "Turn right in a complete circle. Then turn left in a complete circle. Walk straight ahead.",
+   "target": "forward"
+  },
+  {
+   "order": "RL",
+   "kind": "suffix",
+   "stage": 2,
+   "last": "L",
+   "instruction": "Walk straight ahead.",
+   "target": "forward"
+  },
+  {
+   "order": "RL",
+   "kind": "repeat",
+   "stage": 0,
+   "last": "copy",
+   "instruction": "Turn right in a complete circle. Then turn left in a complete circle. Walk straight ahead.",
+   "target": null
+  }
+ ],
+ "rotations": {
+  "L": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21
+  ],
+  "R": [
+   0,
+   21,
+   18,
+   15,
+   12,
+   9,
+   6,
+   3
+  ]
+ },
+ "clock": 24,
+ "slots": [
+  0,
+  3,
+  6,
+  9,
+  12,
+  15,
+  18,
+  21
+ ],
+ "header": [
+  151644,
+  77091,
+  198
+ ],
+ "seed": 100,
+ "budget": 500,
+ "source": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+ "expert": "streamvln",
+ "source_phases": 2,
+ "task": "first decision only"
+}

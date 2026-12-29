@@ -2,7 +2,7 @@
 import argparse,json,os,signal
 from pathlib import Path
 ap=argparse.ArgumentParser()
-ap.add_argument('--method',choices=['StreamVLN','JanusVLN'],required=True)
+ap.add_argument('--method',choices=['StreamVLN','JanusVLN','ASENAVLN'],required=True)
 ap.add_argument('--run-id',required=True)
 a=ap.parse_args()
 if not a.run_id.startswith('peng_fine_') or '/' in a.run_id: ap.error('Invalid run ID')

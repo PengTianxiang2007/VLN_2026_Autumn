@@ -6,7 +6,7 @@ ROOT=RUNNER.parent/"upstream"
 PROJECT=RUNNER.parents[2]
 import sys
 sys.path.insert(0,str(PROJECT))
-from core.paths import output_root, model_python, resource_root, model_environment, simulation_python, isaac_root
+from core.paths import CHECKPOINTS, VLNVERSE_METHODS, output_root, model_python, resource_root, model_environment, simulation_python, isaac_root
 from core.seeding import SEED_SCHEME
 from core.vlnverse_runtime import RuntimeFailure, OOMLogMonitor, failure_record, wait_for_model_ready, ExistingModelService
 from core.vlnverse_reproduction import digest_json, select_complete_scenes, verify_resume
@@ -35,8 +35,8 @@ def check_serial_chunk(settings, returncode, completed, before):
         raise RuntimeError('Codex serial run interrupted; automatic episode/chunk retry is disabled. Inspect halt.json and evaluator.log.')
 
 def write_config(path,method,port,task,dataset,mode,review=None,jev_live=None,codex_serial=None):
-    model='streamvln_rgb' if method=='StreamVLN' else 'janusvln'
-    ckpt='StreamVLN_R2R_v1_3' if method=='StreamVLN' else 'JanusVLN_Extra'
+    model='streamvln_rgb' if method=='StreamVLN' else method.lower()
+    ckpt=CHECKPOINTS[method.lower()]
     # Official defaults: 25k physics ticks; the official fine flash configs use 500 ticks.
     max_step=25000 if mode=='physical' else 500
     path.write_text(f"""from vlnverse.configs.agent import AgentCfg
@@ -53,7 +53,7 @@ eval_cfg=EvalCfg(
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--method',choices=['StreamVLN','JanusVLN'],required=True)
+    ap.add_argument('--method',choices=VLNVERSE_METHODS.values(),required=True)
     ap.add_argument('--gpu',type=int,required=True,help='Model GPU')
     ap.add_argument('--sim-gpu',type=int,help='Simulator GPU; defaults to model GPU')
     ap.add_argument('--mode',choices=['physical','flash'],default='physical')
@@ -228,7 +228,7 @@ def main():
     tmp_dir=output/'tmp'
     tmp_dir.mkdir(parents=True,exist_ok=True)
     eval_env.update(TMPDIR=str(tmp_dir),TEMP=str(tmp_dir),TMP=str(tmp_dir))
-    checkpoint=RESOURCE/'models'/('StreamVLN_R2R_v1_3' if a.method=='StreamVLN' else 'JanusVLN_Extra')
+    checkpoint=RESOURCE/'models'/CHECKPOINTS[a.method.lower()]
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     server=evaluator=None; failures=0
     try:

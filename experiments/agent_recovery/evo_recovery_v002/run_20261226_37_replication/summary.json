@@ -1,0 +1,4561 @@
+{
+  "all": {
+    "n": 106,
+    "native": {
+      "n": 106,
+      "success": 36,
+      "sr": 0.33962264150943394,
+      "spl": 0.2710033679356988
+    },
+    "scenes": 11,
+    "capped": 22,
+    "aliases": 15,
+    "drift": 1.1920928955078125e-07,
+    "spin": 5.886792452830188,
+    "moves": 21.70754716981132,
+    "forward": {
+      "off_original": 11,
+      "off_prefix": 92,
+      "off_repeat": 94,
+      "heading_original": 8,
+      "heading_prefix": 54,
+      "heading_repeat": 66,
+      "restored_original": 24,
+      "restored_prefix": 89,
+      "restored_repeat": 93
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 106,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 106,
+          "success": 40,
+          "sr": 0.37735849056603776,
+          "spl": 0.2463093133423832
+        },
+        "method": {
+          "n": 106,
+          "success": 32,
+          "sr": 0.3018867924528302,
+          "spl": 0.24177057318603667
+        },
+        "win": 21,
+        "loss": 29,
+        "delta_sr": -0.07547169811320754,
+        "delta_spl": -0.0045387401563465185,
+        "p_episode": 0.3222363203575469,
+        "p_scene": 0.2890625,
+        "scenes": 11,
+        "mean_scene_delta": -0.06804104985923168
+      },
+      "off_repeat": {
+        "n": 106,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 106,
+          "success": 20,
+          "sr": 0.18867924528301888,
+          "spl": 0.12113640048996063
+        },
+        "method": {
+          "n": 106,
+          "success": 32,
+          "sr": 0.3018867924528302,
+          "spl": 0.24177057318603667
+        },
+        "win": 22,
+        "loss": 10,
+        "delta_sr": 0.11320754716981132,
+        "delta_spl": 0.12063417269607604,
+        "p_episode": 0.050102459732443094,
+        "p_scene": 0.0703125,
+        "scenes": 11,
+        "mean_scene_delta": 0.09970559743287015
+      },
+      "heading_original": {
+        "n": 106,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 106,
+          "success": 33,
+          "sr": 0.3113207547169811,
+          "spl": 0.21381087797764287
+        },
+        "method": {
+          "n": 106,
+          "success": 70,
+          "sr": 0.660377358490566,
+          "spl": 0.5175856815982326
+        },
+        "win": 45,
+        "loss": 8,
+        "delta_sr": 0.3490566037735849,
+        "delta_spl": 0.3037748036205898,
+        "p_episode": 2.3683513772354559e-07,
+        "p_scene": 0.001953125,
+        "scenes": 11,
+        "mean_scene_delta": 0.3235105803287621
+      },
+      "heading_repeat": {
+        "n": 106,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 106,
+          "success": 42,
+          "sr": 0.39622641509433965,
+          "spl": 0.29859336829206007
+        },
+        "method": {
+          "n": 106,
+          "success": 70,
+          "sr": 0.660377358490566,
+          "spl": 0.5175856815982326
+        },
+        "win": 33,
+        "loss": 5,
+        "delta_sr": 0.2641509433962264,
+        "delta_spl": 0.21899231330617253,
+        "p_episode": 4.255962267052382e-06,
+        "p_scene": 0.0048828125,
+        "scenes": 11,
+        "mean_scene_delta": 0.2412125753034844
+      },
+      "restored_original": {
+        "n": 106,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 106,
+          "success": 24,
+          "sr": 0.22641509433962265,
+          "spl": 0.16337969933943874
+        },
+        "method": {
+          "n": 106,
+          "success": 79,
+          "sr": 0.7452830188679245,
+          "spl": 0.5681929030027321
+        },
+        "win": 58,
+        "loss": 3,
+        "delta_sr": 0.5188679245283019,
+        "delta_spl": 0.4048132036632933,
+        "p_episode": 3.2857397358476703e-14,
+        "p_scene": 0.0009765625,
+        "scenes": 11,
+        "mean_scene_delta": 0.5124723761087397
+      },
+      "restored_repeat": {
+        "n": 106,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 106,
+          "success": 46,
+          "sr": 0.4339622641509434,
+          "spl": 0.32643393234991697
+        },
+        "method": {
+          "n": 106,
+          "success": 79,
+          "sr": 0.7452830188679245,
+          "spl": 0.5681929030027321
+        },
+        "win": 41,
+        "loss": 8,
+        "delta_sr": 0.3113207547169811,
+        "delta_spl": 0.2417589706528151,
+        "p_episode": 1.9646537765538596e-06,
+        "p_scene": 0.0009765625,
+        "scenes": 11,
+        "mean_scene_delta": 0.3045492386401477
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 106,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 106,
+            "success": 40,
+            "sr": 0.37735849056603776,
+            "spl": 0.2463093133423832
+          },
+          "method": {
+            "n": 106,
+            "success": 24,
+            "sr": 0.22641509433962265,
+            "spl": 0.16337969933943874
+          },
+          "win": 8,
+          "loss": 24,
+          "delta_sr": -0.1509433962264151,
+          "delta_spl": -0.08292961400294445,
+          "p_episode": 0.0070003666914999485,
+          "p_scene": 0.0234375,
+          "scenes": 11,
+          "mean_scene_delta": -0.13299427844882392
+        },
+        "prefix": {
+          "n": 106,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 106,
+            "success": 32,
+            "sr": 0.3018867924528302,
+            "spl": 0.24177057318603667
+          },
+          "method": {
+            "n": 106,
+            "success": 79,
+            "sr": 0.7452830188679245,
+            "spl": 0.5681929030027321
+          },
+          "win": 49,
+          "loss": 2,
+          "delta_sr": 0.44339622641509435,
+          "delta_spl": 0.3264223298166954,
+          "p_episode": 1.1786127629420662e-12,
+          "p_scene": 0.0009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.4475191475191475
+        },
+        "repeat": {
+          "n": 106,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 106,
+            "success": 20,
+            "sr": 0.18867924528301888,
+            "spl": 0.12113640048996063
+          },
+          "method": {
+            "n": 106,
+            "success": 46,
+            "sr": 0.4339622641509434,
+            "spl": 0.32643393234991697
+          },
+          "win": 33,
+          "loss": 7,
+          "delta_sr": 0.24528301886792453,
+          "delta_spl": 0.20529753185995633,
+          "p_episode": 4.2277022657799534e-05,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.24267550631186993
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 106,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 106,
+            "success": 40,
+            "sr": 0.37735849056603776,
+            "spl": 0.2463093133423832
+          },
+          "method": {
+            "n": 106,
+            "success": 33,
+            "sr": 0.3113207547169811,
+            "spl": 0.21381087797764287
+          },
+          "win": 12,
+          "loss": 19,
+          "delta_sr": -0.0660377358490566,
+          "delta_spl": -0.032498435364740334,
+          "p_episode": 0.28104151505976915,
+          "p_scene": 0.375,
+          "scenes": 11,
+          "mean_scene_delta": -0.05785123966942149
+        },
+        "prefix": {
+          "n": 106,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 106,
+            "success": 32,
+            "sr": 0.3018867924528302,
+            "spl": 0.24177057318603667
+          },
+          "method": {
+            "n": 106,
+            "success": 70,
+            "sr": 0.660377358490566,
+            "spl": 0.5175856815982326
+          },
+          "win": 39,
+          "loss": 1,
+          "delta_sr": 0.3584905660377358,
+          "delta_spl": 0.275815108412196,
+          "p_episode": 7.457856554538012e-11,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.3337003905185723
+        },
+        "repeat": {
+          "n": 106,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 106,
+            "success": 20,
+            "sr": 0.18867924528301888,
+            "spl": 0.12113640048996063
+          },
+          "method": {
+            "n": 106,
+            "success": 42,
+            "sr": 0.39622641509433965,
+            "spl": 0.29859336829206007
+          },
+          "win": 30,
+          "loss": 8,
+          "delta_sr": 0.20754716981132076,
+          "delta_spl": 0.17745696780209946,
+          "p_episode": 0.0004719867429230362,
+          "p_scene": 0.009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.1921934126479581
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 106,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 106,
+            "success": 33,
+            "sr": 0.3113207547169811,
+            "spl": 0.21381087797764287
+          },
+          "method": {
+            "n": 106,
+            "success": 24,
+            "sr": 0.22641509433962265,
+            "spl": 0.16337969933943874
+          },
+          "win": 9,
+          "loss": 18,
+          "delta_sr": -0.08490566037735849,
+          "delta_spl": -0.05043117863820411,
+          "p_episode": 0.12207812070846558,
+          "p_scene": 0.1875,
+          "scenes": 11,
+          "mean_scene_delta": -0.07514303877940241
+        },
+        "prefix": {
+          "n": 106,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 106,
+            "success": 70,
+            "sr": 0.660377358490566,
+            "spl": 0.5175856815982326
+          },
+          "method": {
+            "n": 106,
+            "success": 79,
+            "sr": 0.7452830188679245,
+            "spl": 0.5681929030027321
+          },
+          "win": 13,
+          "loss": 4,
+          "delta_sr": 0.08490566037735849,
+          "delta_spl": 0.05060722140449945,
+          "p_episode": 0.049041748046875,
+          "p_scene": 0.01953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.11381875700057519
+        },
+        "repeat": {
+          "n": 106,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 106,
+            "success": 42,
+            "sr": 0.39622641509433965,
+            "spl": 0.29859336829206007
+          },
+          "method": {
+            "n": 106,
+            "success": 46,
+            "sr": 0.4339622641509434,
+            "spl": 0.32643393234991697
+          },
+          "win": 19,
+          "loss": 15,
+          "delta_sr": 0.03773584905660377,
+          "delta_spl": 0.027840564057856895,
+          "p_episode": 0.6075913612730801,
+          "p_scene": 0.4375,
+          "scenes": 11,
+          "mean_scene_delta": 0.05048209366391184
+        }
+      }
+    },
+    "off_original": {
+      "n": 106,
+      "success": 40,
+      "sr": 0.37735849056603776,
+      "spl": 0.2463093133423832
+    },
+    "off_prefix": {
+      "n": 106,
+      "success": 32,
+      "sr": 0.3018867924528302,
+      "spl": 0.24177057318603667
+    },
+    "off_repeat": {
+      "n": 106,
+      "success": 20,
+      "sr": 0.18867924528301888,
+      "spl": 0.12113640048996063
+    },
+    "heading_original": {
+      "n": 106,
+      "success": 33,
+      "sr": 0.3113207547169811,
+      "spl": 0.21381087797764287
+    },
+    "heading_prefix": {
+      "n": 106,
+      "success": 70,
+      "sr": 0.660377358490566,
+      "spl": 0.5175856815982326
+    },
+    "heading_repeat": {
+      "n": 106,
+      "success": 42,
+      "sr": 0.39622641509433965,
+      "spl": 0.29859336829206007
+    },
+    "restored_original": {
+      "n": 106,
+      "success": 24,
+      "sr": 0.22641509433962265,
+      "spl": 0.16337969933943874
+    },
+    "restored_prefix": {
+      "n": 106,
+      "success": 79,
+      "sr": 0.7452830188679245,
+      "spl": 0.5681929030027321
+    },
+    "restored_repeat": {
+      "n": 106,
+      "success": 46,
+      "sr": 0.4339622641509434,
+      "spl": 0.32643393234991697
+    },
+    "restored_minus_off_vs_original": {
+      "n": 106,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.5943396226415094,
+      "delta_spl": 0.40935194381963985,
+      "wins": 52,
+      "losses": 2,
+      "ties": 52,
+      "p_episode": 9.71445146547012e-14,
+      "p_scene": 0.0009765625,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.5051546391752577,
+        0.6796116504854369
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 106,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.19811320754716982,
+      "delta_spl": 0.12112479795673906,
+      "wins": 28,
+      "losses": 9,
+      "ties": 69,
+      "p_episode": 0.0017567507456988096,
+      "p_scene": 0.0078125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.12037037037037036,
+        0.27956989247311825
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 106,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.42452830188679247,
+      "delta_spl": 0.30831354377693626,
+      "wins": 42,
+      "losses": 5,
+      "ties": 59,
+      "p_episode": 1.0635517355694901e-08,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.3302752293577982,
+        0.504950495049505
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 106,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.1509433962264151,
+      "delta_spl": 0.0983581406100965,
+      "wins": 21,
+      "losses": 7,
+      "ties": 78,
+      "p_episode": 0.008508771657943726,
+      "p_scene": 0.0078125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.07894736842105263,
+        0.22522522522522523
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 106,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.16981132075471697,
+      "delta_spl": 0.10103840004270356,
+      "wins": 26,
+      "losses": 10,
+      "ties": 70,
+      "p_episode": 0.012718740967102349,
+      "p_scene": 0.0078125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.08256880733944955,
+        0.27102803738317754
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 106,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": 0.04716981132075472,
+      "delta_spl": 0.022766657346642558,
+      "wins": 20,
+      "losses": 14,
+      "ties": 72,
+      "p_episode": 0.5122694247402251,
+      "p_scene": 0.34375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.021052631578947368,
+        0.12612612612612611
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.001953125,
+        "heading": 0.001953125
+      },
+      "p_episode": {
+        "restored": 1.942890293094024e-13,
+        "heading": 1.0635517355694901e-08
+      }
+    }
+  },
+  "moving": {
+    "n": 63,
+    "native": {
+      "n": 63,
+      "success": 13,
+      "sr": 0.20634920634920634,
+      "spl": 0.16059806044368413
+    },
+    "scenes": 11,
+    "capped": 14,
+    "aliases": 6,
+    "drift": 1.1920928955078125e-07,
+    "spin": 6.873015873015873,
+    "moves": 21.80952380952381,
+    "forward": {
+      "off_original": 6,
+      "off_prefix": 54,
+      "off_repeat": 57,
+      "heading_original": 7,
+      "heading_prefix": 32,
+      "heading_repeat": 37,
+      "restored_original": 20,
+      "restored_prefix": 52,
+      "restored_repeat": 56
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 63,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 63,
+          "success": 30,
+          "sr": 0.47619047619047616,
+          "spl": 0.3438489614480386
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 24,
+        "delta_sr": -0.36507936507936506,
+        "delta_spl": -0.26461674291041715,
+        "p_episode": 1.5497207641601562e-06,
+        "p_scene": 0.001953125,
+        "scenes": 11,
+        "mean_scene_delta": -0.3912337662337662
+      },
+      "off_repeat": {
+        "n": 63,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 63,
+          "success": 14,
+          "sr": 0.2222222222222222,
+          "spl": 0.15841271676424917
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 8,
+        "delta_sr": -0.1111111111111111,
+        "delta_spl": -0.07918049822662769,
+        "p_episode": 0.0390625,
+        "p_scene": 0.03125,
+        "scenes": 11,
+        "mean_scene_delta": -0.09956709956709957
+      },
+      "heading_original": {
+        "n": 63,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 24,
+          "sr": 0.38095238095238093,
+          "spl": 0.2812618784363152
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 17,
+        "loss": 6,
+        "delta_sr": 0.1746031746031746,
+        "delta_spl": 0.16181801237851218,
+        "p_episode": 0.03468966484069824,
+        "p_scene": 0.0078125,
+        "scenes": 11,
+        "mean_scene_delta": 0.15367965367965367
+      },
+      "heading_repeat": {
+        "n": 63,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 29,
+          "sr": 0.4603174603174603,
+          "spl": 0.3715559447765595
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 9,
+        "loss": 3,
+        "delta_sr": 0.09523809523809523,
+        "delta_spl": 0.0715239460382679,
+        "p_episode": 0.14599609375,
+        "p_scene": 0.109375,
+        "scenes": 11,
+        "mean_scene_delta": 0.08495670995670995
+      },
+      "restored_original": {
+        "n": 63,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 21,
+          "sr": 0.3333333333333333,
+          "spl": 0.25715507735452614
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 23,
+        "loss": 3,
+        "delta_sr": 0.31746031746031744,
+        "delta_spl": 0.25719449627931057,
+        "p_episode": 8.797645568847656e-05,
+        "p_scene": 0.015625,
+        "scenes": 11,
+        "mean_scene_delta": 0.2727272727272727
+      },
+      "restored_repeat": {
+        "n": 63,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 37,
+          "sr": 0.5873015873015873,
+          "spl": 0.4653471968386981
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 11,
+        "loss": 7,
+        "delta_sr": 0.06349206349206349,
+        "delta_spl": 0.04900237679513866,
+        "p_episode": 0.480682373046875,
+        "p_scene": 0.46875,
+        "scenes": 11,
+        "mean_scene_delta": -0.01406926406926407
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 7,
+          "loss": 16,
+          "delta_sr": -0.14285714285714285,
+          "delta_spl": -0.08669388409351243,
+          "p_episode": 0.0931396484375,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": -0.1158008658008658
+        },
+        "prefix": {
+          "n": 63,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 35,
+          "loss": 1,
+          "delta_sr": 0.5396825396825397,
+          "delta_spl": 0.43511735509621524,
+          "p_episode": 1.076841726899147e-09,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.5481601731601732
+        },
+        "repeat": {
+          "n": 63,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 26,
+          "loss": 3,
+          "delta_sr": 0.36507936507936506,
+          "delta_spl": 0.3069344800744489,
+          "p_episode": 1.5236437320709229e-05,
+          "p_scene": 0.0009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.46266233766233766
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "win": 8,
+          "loss": 14,
+          "delta_sr": -0.09523809523809523,
+          "delta_spl": -0.06258708301172337,
+          "p_episode": 0.28627872467041016,
+          "p_scene": 0.25,
+          "scenes": 11,
+          "mean_scene_delta": -0.07683982683982683
+        },
+        "prefix": {
+          "n": 63,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "win": 29,
+          "loss": 1,
+          "delta_sr": 0.4444444444444444,
+          "delta_spl": 0.36384767227720594,
+          "p_episode": 5.774199962615967e-08,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.4680735930735931
+        },
+        "repeat": {
+          "n": 63,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "win": 20,
+          "loss": 5,
+          "delta_sr": 0.23809523809523808,
+          "delta_spl": 0.21314322801231037,
+          "p_episode": 0.004077315330505371,
+          "p_scene": 0.02734375,
+          "scenes": 11,
+          "mean_scene_delta": 0.28354978354978355
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 63,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 8,
+          "loss": 11,
+          "delta_sr": -0.047619047619047616,
+          "delta_spl": -0.02410680108178907,
+          "p_episode": 0.6476058959960938,
+          "p_scene": 0.625,
+          "scenes": 11,
+          "mean_scene_delta": -0.03896103896103896
+        },
+        "prefix": {
+          "n": 63,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 8,
+          "loss": 2,
+          "delta_sr": 0.09523809523809523,
+          "delta_spl": 0.07126968281900932,
+          "p_episode": 0.109375,
+          "p_scene": 0.1484375,
+          "scenes": 11,
+          "mean_scene_delta": 0.08008658008658008
+        },
+        "repeat": {
+          "n": 63,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 15,
+          "loss": 7,
+          "delta_sr": 0.12698412698412698,
+          "delta_spl": 0.09379125206213855,
+          "p_episode": 0.13380050659179688,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": 0.1791125541125541
+        }
+      }
+    },
+    "off_original": {
+      "n": 63,
+      "success": 30,
+      "sr": 0.47619047619047616,
+      "spl": 0.3438489614480386
+    },
+    "off_prefix": {
+      "n": 63,
+      "success": 7,
+      "sr": 0.1111111111111111,
+      "spl": 0.07923221853762147
+    },
+    "off_repeat": {
+      "n": 63,
+      "success": 14,
+      "sr": 0.2222222222222222,
+      "spl": 0.15841271676424917
+    },
+    "heading_original": {
+      "n": 63,
+      "success": 24,
+      "sr": 0.38095238095238093,
+      "spl": 0.2812618784363152
+    },
+    "heading_prefix": {
+      "n": 63,
+      "success": 35,
+      "sr": 0.5555555555555556,
+      "spl": 0.4430798908148274
+    },
+    "heading_repeat": {
+      "n": 63,
+      "success": 29,
+      "sr": 0.4603174603174603,
+      "spl": 0.3715559447765595
+    },
+    "restored_original": {
+      "n": 63,
+      "success": 21,
+      "sr": 0.3333333333333333,
+      "spl": 0.25715507735452614
+    },
+    "restored_prefix": {
+      "n": 63,
+      "success": 41,
+      "sr": 0.6507936507936508,
+      "spl": 0.5143495736338367
+    },
+    "restored_repeat": {
+      "n": 63,
+      "success": 37,
+      "sr": 0.5873015873015873,
+      "spl": 0.4653471968386981
+    },
+    "restored_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.6825396825396826,
+      "delta_spl": 0.5218112391897277,
+      "wins": 33,
+      "losses": 0,
+      "ties": 30,
+      "p_episode": 2.3283064365386963e-10,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.5652173913043478,
+        0.8032786885245902
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.1746031746031746,
+      "delta_spl": 0.12818287502176634,
+      "wins": 17,
+      "losses": 7,
+      "ties": 39,
+      "p_episode": 0.051880836486816406,
+      "p_scene": 0.05859375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.04411764705882353,
+        0.29310344827586204
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5396825396825397,
+      "delta_spl": 0.4264347552889293,
+      "wins": 31,
+      "losses": 3,
+      "ties": 29,
+      "p_episode": 4.490138962864876e-07,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.4626865671641791,
+        0.6333333333333333
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.20634920634920634,
+      "delta_spl": 0.1507044442648956,
+      "wins": 14,
+      "losses": 3,
+      "ties": 46,
+      "p_episode": 0.00927734375,
+      "p_scene": 0.03125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.09375,
+        0.3157894736842105
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 63,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.14285714285714285,
+      "delta_spl": 0.09537648390079838,
+      "wins": 16,
+      "losses": 7,
+      "ties": 40,
+      "p_episode": 0.13680386543273926,
+      "p_scene": 0.1796875,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.017241379310344827,
+        0.2923076923076923
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 63,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": -0.031746031746031744,
+      "delta_spl": -0.022521569243129237,
+      "wins": 10,
+      "losses": 11,
+      "ties": 42,
+      "p_episode": 0.8398208618164062,
+      "p_scene": 0.8359375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.18333333333333332,
+        0.1
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.00390625,
+        "heading": 0.00390625
+      },
+      "p_episode": {
+        "restored": 4.656612873077393e-10,
+        "heading": 4.490138962864876e-07
+      }
+    }
+  },
+  "strict": {
+    "n": 63,
+    "native": {
+      "n": 63,
+      "success": 13,
+      "sr": 0.20634920634920634,
+      "spl": 0.16059806044368413
+    },
+    "scenes": 11,
+    "capped": 14,
+    "aliases": 6,
+    "drift": 1.1920928955078125e-07,
+    "spin": 6.873015873015873,
+    "moves": 21.80952380952381,
+    "forward": {
+      "off_original": 6,
+      "off_prefix": 54,
+      "off_repeat": 57,
+      "heading_original": 7,
+      "heading_prefix": 32,
+      "heading_repeat": 37,
+      "restored_original": 20,
+      "restored_prefix": 52,
+      "restored_repeat": 56
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 63,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 63,
+          "success": 30,
+          "sr": 0.47619047619047616,
+          "spl": 0.3438489614480386
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 24,
+        "delta_sr": -0.36507936507936506,
+        "delta_spl": -0.26461674291041715,
+        "p_episode": 1.5497207641601562e-06,
+        "p_scene": 0.001953125,
+        "scenes": 11,
+        "mean_scene_delta": -0.3912337662337662
+      },
+      "off_repeat": {
+        "n": 63,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 63,
+          "success": 14,
+          "sr": 0.2222222222222222,
+          "spl": 0.15841271676424917
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 8,
+        "delta_sr": -0.1111111111111111,
+        "delta_spl": -0.07918049822662769,
+        "p_episode": 0.0390625,
+        "p_scene": 0.03125,
+        "scenes": 11,
+        "mean_scene_delta": -0.09956709956709957
+      },
+      "heading_original": {
+        "n": 63,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 24,
+          "sr": 0.38095238095238093,
+          "spl": 0.2812618784363152
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 17,
+        "loss": 6,
+        "delta_sr": 0.1746031746031746,
+        "delta_spl": 0.16181801237851218,
+        "p_episode": 0.03468966484069824,
+        "p_scene": 0.0078125,
+        "scenes": 11,
+        "mean_scene_delta": 0.15367965367965367
+      },
+      "heading_repeat": {
+        "n": 63,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 29,
+          "sr": 0.4603174603174603,
+          "spl": 0.3715559447765595
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 9,
+        "loss": 3,
+        "delta_sr": 0.09523809523809523,
+        "delta_spl": 0.0715239460382679,
+        "p_episode": 0.14599609375,
+        "p_scene": 0.109375,
+        "scenes": 11,
+        "mean_scene_delta": 0.08495670995670995
+      },
+      "restored_original": {
+        "n": 63,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 21,
+          "sr": 0.3333333333333333,
+          "spl": 0.25715507735452614
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 23,
+        "loss": 3,
+        "delta_sr": 0.31746031746031744,
+        "delta_spl": 0.25719449627931057,
+        "p_episode": 8.797645568847656e-05,
+        "p_scene": 0.015625,
+        "scenes": 11,
+        "mean_scene_delta": 0.2727272727272727
+      },
+      "restored_repeat": {
+        "n": 63,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 37,
+          "sr": 0.5873015873015873,
+          "spl": 0.4653471968386981
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 11,
+        "loss": 7,
+        "delta_sr": 0.06349206349206349,
+        "delta_spl": 0.04900237679513866,
+        "p_episode": 0.480682373046875,
+        "p_scene": 0.46875,
+        "scenes": 11,
+        "mean_scene_delta": -0.01406926406926407
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 7,
+          "loss": 16,
+          "delta_sr": -0.14285714285714285,
+          "delta_spl": -0.08669388409351243,
+          "p_episode": 0.0931396484375,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": -0.1158008658008658
+        },
+        "prefix": {
+          "n": 63,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 35,
+          "loss": 1,
+          "delta_sr": 0.5396825396825397,
+          "delta_spl": 0.43511735509621524,
+          "p_episode": 1.076841726899147e-09,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.5481601731601732
+        },
+        "repeat": {
+          "n": 63,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 26,
+          "loss": 3,
+          "delta_sr": 0.36507936507936506,
+          "delta_spl": 0.3069344800744489,
+          "p_episode": 1.5236437320709229e-05,
+          "p_scene": 0.0009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.46266233766233766
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "win": 8,
+          "loss": 14,
+          "delta_sr": -0.09523809523809523,
+          "delta_spl": -0.06258708301172337,
+          "p_episode": 0.28627872467041016,
+          "p_scene": 0.25,
+          "scenes": 11,
+          "mean_scene_delta": -0.07683982683982683
+        },
+        "prefix": {
+          "n": 63,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "win": 29,
+          "loss": 1,
+          "delta_sr": 0.4444444444444444,
+          "delta_spl": 0.36384767227720594,
+          "p_episode": 5.774199962615967e-08,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.4680735930735931
+        },
+        "repeat": {
+          "n": 63,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "win": 20,
+          "loss": 5,
+          "delta_sr": 0.23809523809523808,
+          "delta_spl": 0.21314322801231037,
+          "p_episode": 0.004077315330505371,
+          "p_scene": 0.02734375,
+          "scenes": 11,
+          "mean_scene_delta": 0.28354978354978355
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 63,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 8,
+          "loss": 11,
+          "delta_sr": -0.047619047619047616,
+          "delta_spl": -0.02410680108178907,
+          "p_episode": 0.6476058959960938,
+          "p_scene": 0.625,
+          "scenes": 11,
+          "mean_scene_delta": -0.03896103896103896
+        },
+        "prefix": {
+          "n": 63,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 8,
+          "loss": 2,
+          "delta_sr": 0.09523809523809523,
+          "delta_spl": 0.07126968281900932,
+          "p_episode": 0.109375,
+          "p_scene": 0.1484375,
+          "scenes": 11,
+          "mean_scene_delta": 0.08008658008658008
+        },
+        "repeat": {
+          "n": 63,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 15,
+          "loss": 7,
+          "delta_sr": 0.12698412698412698,
+          "delta_spl": 0.09379125206213855,
+          "p_episode": 0.13380050659179688,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": 0.1791125541125541
+        }
+      }
+    },
+    "off_original": {
+      "n": 63,
+      "success": 30,
+      "sr": 0.47619047619047616,
+      "spl": 0.3438489614480386
+    },
+    "off_prefix": {
+      "n": 63,
+      "success": 7,
+      "sr": 0.1111111111111111,
+      "spl": 0.07923221853762147
+    },
+    "off_repeat": {
+      "n": 63,
+      "success": 14,
+      "sr": 0.2222222222222222,
+      "spl": 0.15841271676424917
+    },
+    "heading_original": {
+      "n": 63,
+      "success": 24,
+      "sr": 0.38095238095238093,
+      "spl": 0.2812618784363152
+    },
+    "heading_prefix": {
+      "n": 63,
+      "success": 35,
+      "sr": 0.5555555555555556,
+      "spl": 0.4430798908148274
+    },
+    "heading_repeat": {
+      "n": 63,
+      "success": 29,
+      "sr": 0.4603174603174603,
+      "spl": 0.3715559447765595
+    },
+    "restored_original": {
+      "n": 63,
+      "success": 21,
+      "sr": 0.3333333333333333,
+      "spl": 0.25715507735452614
+    },
+    "restored_prefix": {
+      "n": 63,
+      "success": 41,
+      "sr": 0.6507936507936508,
+      "spl": 0.5143495736338367
+    },
+    "restored_repeat": {
+      "n": 63,
+      "success": 37,
+      "sr": 0.5873015873015873,
+      "spl": 0.4653471968386981
+    },
+    "restored_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.6825396825396826,
+      "delta_spl": 0.5218112391897277,
+      "wins": 33,
+      "losses": 0,
+      "ties": 30,
+      "p_episode": 2.3283064365386963e-10,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.5652173913043478,
+        0.8032786885245902
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.1746031746031746,
+      "delta_spl": 0.12818287502176634,
+      "wins": 17,
+      "losses": 7,
+      "ties": 39,
+      "p_episode": 0.051880836486816406,
+      "p_scene": 0.05859375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.04411764705882353,
+        0.29310344827586204
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5396825396825397,
+      "delta_spl": 0.4264347552889293,
+      "wins": 31,
+      "losses": 3,
+      "ties": 29,
+      "p_episode": 4.490138962864876e-07,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.4626865671641791,
+        0.6333333333333333
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.20634920634920634,
+      "delta_spl": 0.1507044442648956,
+      "wins": 14,
+      "losses": 3,
+      "ties": 46,
+      "p_episode": 0.00927734375,
+      "p_scene": 0.03125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.09375,
+        0.3157894736842105
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 63,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.14285714285714285,
+      "delta_spl": 0.09537648390079838,
+      "wins": 16,
+      "losses": 7,
+      "ties": 40,
+      "p_episode": 0.13680386543273926,
+      "p_scene": 0.1796875,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.017241379310344827,
+        0.2923076923076923
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 63,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": -0.031746031746031744,
+      "delta_spl": -0.022521569243129237,
+      "wins": 10,
+      "losses": 11,
+      "ties": 42,
+      "p_episode": 0.8398208618164062,
+      "p_scene": 0.8359375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.18333333333333332,
+        0.1
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.00390625,
+        "heading": 0.00390625
+      },
+      "p_episode": {
+        "restored": 4.656612873077393e-10,
+        "heading": 4.490138962864876e-07
+      }
+    }
+  },
+  "turned": {
+    "n": 61,
+    "native": {
+      "n": 61,
+      "success": 13,
+      "sr": 0.21311475409836064,
+      "spl": 0.16586357062216558
+    },
+    "scenes": 11,
+    "capped": 14,
+    "aliases": 0,
+    "drift": 1.1920928955078125e-07,
+    "spin": 7.098360655737705,
+    "moves": 21.40983606557377,
+    "forward": {
+      "off_original": 6,
+      "off_prefix": 52,
+      "off_repeat": 55,
+      "heading_original": 7,
+      "heading_prefix": 30,
+      "heading_repeat": 35,
+      "restored_original": 20,
+      "restored_prefix": 50,
+      "restored_repeat": 54
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 61,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 61,
+          "success": 30,
+          "sr": 0.4918032786885246,
+          "spl": 0.3551226978889579
+        },
+        "method": {
+          "n": 61,
+          "success": 7,
+          "sr": 0.11475409836065574,
+          "spl": 0.08182999619459266
+        },
+        "win": 1,
+        "loss": 24,
+        "delta_sr": -0.3770491803278688,
+        "delta_spl": -0.27329270169436526,
+        "p_episode": 1.5497207641601562e-06,
+        "p_scene": 0.001953125,
+        "scenes": 11,
+        "mean_scene_delta": -0.4068181818181818
+      },
+      "off_repeat": {
+        "n": 61,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 61,
+          "success": 14,
+          "sr": 0.22950819672131148,
+          "spl": 0.16360657633029013
+        },
+        "method": {
+          "n": 61,
+          "success": 7,
+          "sr": 0.11475409836065574,
+          "spl": 0.08182999619459266
+        },
+        "win": 1,
+        "loss": 8,
+        "delta_sr": -0.11475409836065574,
+        "delta_spl": -0.08177658013569745,
+        "p_episode": 0.0390625,
+        "p_scene": 0.03125,
+        "scenes": 11,
+        "mean_scene_delta": -0.10476190476190476
+      },
+      "heading_original": {
+        "n": 61,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 61,
+          "success": 24,
+          "sr": 0.39344262295081966,
+          "spl": 0.29048357936865343
+        },
+        "method": {
+          "n": 61,
+          "success": 35,
+          "sr": 0.5737704918032787,
+          "spl": 0.4576071003497398
+        },
+        "win": 17,
+        "loss": 6,
+        "delta_sr": 0.18032786885245902,
+        "delta_spl": 0.16712352098108635,
+        "p_episode": 0.03468966484069824,
+        "p_scene": 0.0078125,
+        "scenes": 11,
+        "mean_scene_delta": 0.15367965367965367
+      },
+      "heading_repeat": {
+        "n": 61,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 61,
+          "success": 29,
+          "sr": 0.47540983606557374,
+          "spl": 0.3837381069003811
+        },
+        "method": {
+          "n": 61,
+          "success": 35,
+          "sr": 0.5737704918032787,
+          "spl": 0.4576071003497398
+        },
+        "win": 9,
+        "loss": 3,
+        "delta_sr": 0.09836065573770492,
+        "delta_spl": 0.07386899344935864,
+        "p_episode": 0.14599609375,
+        "p_scene": 0.109375,
+        "scenes": 11,
+        "mean_scene_delta": 0.07976190476190476
+      },
+      "restored_original": {
+        "n": 61,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 61,
+          "success": 21,
+          "sr": 0.3442622950819672,
+          "spl": 0.26558639136615
+        },
+        "method": {
+          "n": 61,
+          "success": 41,
+          "sr": 0.6721311475409836,
+          "spl": 0.5312134940808477
+        },
+        "win": 23,
+        "loss": 3,
+        "delta_sr": 0.32786885245901637,
+        "delta_spl": 0.2656271027146978,
+        "p_episode": 8.797645568847656e-05,
+        "p_scene": 0.015625,
+        "scenes": 11,
+        "mean_scene_delta": 0.2883116883116883
+      },
+      "restored_repeat": {
+        "n": 61,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 61,
+          "success": 37,
+          "sr": 0.6065573770491803,
+          "spl": 0.48060448198095046
+        },
+        "method": {
+          "n": 61,
+          "success": 41,
+          "sr": 0.6721311475409836,
+          "spl": 0.5312134940808477
+        },
+        "win": 11,
+        "loss": 7,
+        "delta_sr": 0.06557377049180328,
+        "delta_spl": 0.0506090120998973,
+        "p_episode": 0.480682373046875,
+        "p_scene": 0.46875,
+        "scenes": 11,
+        "mean_scene_delta": -0.01406926406926407
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 61,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 61,
+            "success": 30,
+            "sr": 0.4918032786885246,
+            "spl": 0.3551226978889579
+          },
+          "method": {
+            "n": 61,
+            "success": 21,
+            "sr": 0.3442622950819672,
+            "spl": 0.26558639136615
+          },
+          "win": 7,
+          "loss": 16,
+          "delta_sr": -0.14754098360655737,
+          "delta_spl": -0.08953630652280793,
+          "p_episode": 0.0931396484375,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": -0.13138528138528138
+        },
+        "prefix": {
+          "n": 61,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 61,
+            "success": 7,
+            "sr": 0.11475409836065574,
+            "spl": 0.08182999619459266
+          },
+          "method": {
+            "n": 61,
+            "success": 41,
+            "sr": 0.6721311475409836,
+            "spl": 0.5312134940808477
+          },
+          "win": 35,
+          "loss": 1,
+          "delta_sr": 0.5573770491803278,
+          "delta_spl": 0.4493834978862551,
+          "p_episode": 1.076841726899147e-09,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.5637445887445888
+        },
+        "repeat": {
+          "n": 61,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 61,
+            "success": 14,
+            "sr": 0.22950819672131148,
+            "spl": 0.16360657633029013
+          },
+          "method": {
+            "n": 61,
+            "success": 37,
+            "sr": 0.6065573770491803,
+            "spl": 0.48060448198095046
+          },
+          "win": 26,
+          "loss": 3,
+          "delta_sr": 0.3770491803278688,
+          "delta_spl": 0.3169979056506603,
+          "p_episode": 1.5236437320709229e-05,
+          "p_scene": 0.0009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.47305194805194806
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 61,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 61,
+            "success": 30,
+            "sr": 0.4918032786885246,
+            "spl": 0.3551226978889579
+          },
+          "method": {
+            "n": 61,
+            "success": 24,
+            "sr": 0.39344262295081966,
+            "spl": 0.29048357936865343
+          },
+          "win": 8,
+          "loss": 14,
+          "delta_sr": -0.09836065573770492,
+          "delta_spl": -0.06463911852030446,
+          "p_episode": 0.28627872467041016,
+          "p_scene": 0.25,
+          "scenes": 11,
+          "mean_scene_delta": -0.08203463203463203
+        },
+        "prefix": {
+          "n": 61,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 61,
+            "success": 7,
+            "sr": 0.11475409836065574,
+            "spl": 0.08182999619459266
+          },
+          "method": {
+            "n": 61,
+            "success": 35,
+            "sr": 0.5737704918032787,
+            "spl": 0.4576071003497398
+          },
+          "win": 29,
+          "loss": 1,
+          "delta_sr": 0.45901639344262296,
+          "delta_spl": 0.37577710415514715,
+          "p_episode": 5.774199962615967e-08,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.4784632034632035
+        },
+        "repeat": {
+          "n": 61,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 61,
+            "success": 14,
+            "sr": 0.22950819672131148,
+            "spl": 0.16360657633029013
+          },
+          "method": {
+            "n": 61,
+            "success": 29,
+            "sr": 0.47540983606557374,
+            "spl": 0.3837381069003811
+          },
+          "win": 20,
+          "loss": 5,
+          "delta_sr": 0.2459016393442623,
+          "delta_spl": 0.22013153057009102,
+          "p_episode": 0.004077315330505371,
+          "p_scene": 0.02734375,
+          "scenes": 11,
+          "mean_scene_delta": 0.29393939393939394
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 61,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 61,
+            "success": 24,
+            "sr": 0.39344262295081966,
+            "spl": 0.29048357936865343
+          },
+          "method": {
+            "n": 61,
+            "success": 21,
+            "sr": 0.3442622950819672,
+            "spl": 0.26558639136615
+          },
+          "win": 8,
+          "loss": 11,
+          "delta_sr": -0.04918032786885246,
+          "delta_spl": -0.024897188002503467,
+          "p_episode": 0.6476058959960938,
+          "p_scene": 0.625,
+          "scenes": 11,
+          "mean_scene_delta": -0.04935064935064935
+        },
+        "prefix": {
+          "n": 61,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 61,
+            "success": 35,
+            "sr": 0.5737704918032787,
+            "spl": 0.4576071003497398
+          },
+          "method": {
+            "n": 61,
+            "success": 41,
+            "sr": 0.6721311475409836,
+            "spl": 0.5312134940808477
+          },
+          "win": 8,
+          "loss": 2,
+          "delta_sr": 0.09836065573770492,
+          "delta_spl": 0.07360639373110797,
+          "p_episode": 0.109375,
+          "p_scene": 0.1484375,
+          "scenes": 11,
+          "mean_scene_delta": 0.08528138528138528
+        },
+        "repeat": {
+          "n": 61,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 61,
+            "success": 29,
+            "sr": 0.47540983606557374,
+            "spl": 0.3837381069003811
+          },
+          "method": {
+            "n": 61,
+            "success": 37,
+            "sr": 0.6065573770491803,
+            "spl": 0.48060448198095046
+          },
+          "win": 15,
+          "loss": 7,
+          "delta_sr": 0.13114754098360656,
+          "delta_spl": 0.09686637508056932,
+          "p_episode": 0.13380050659179688,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": 0.1791125541125541
+        }
+      }
+    },
+    "off_original": {
+      "n": 61,
+      "success": 30,
+      "sr": 0.4918032786885246,
+      "spl": 0.3551226978889579
+    },
+    "off_prefix": {
+      "n": 61,
+      "success": 7,
+      "sr": 0.11475409836065574,
+      "spl": 0.08182999619459266
+    },
+    "off_repeat": {
+      "n": 61,
+      "success": 14,
+      "sr": 0.22950819672131148,
+      "spl": 0.16360657633029013
+    },
+    "heading_original": {
+      "n": 61,
+      "success": 24,
+      "sr": 0.39344262295081966,
+      "spl": 0.29048357936865343
+    },
+    "heading_prefix": {
+      "n": 61,
+      "success": 35,
+      "sr": 0.5737704918032787,
+      "spl": 0.4576071003497398
+    },
+    "heading_repeat": {
+      "n": 61,
+      "success": 29,
+      "sr": 0.47540983606557374,
+      "spl": 0.3837381069003811
+    },
+    "restored_original": {
+      "n": 61,
+      "success": 21,
+      "sr": 0.3442622950819672,
+      "spl": 0.26558639136615
+    },
+    "restored_prefix": {
+      "n": 61,
+      "success": 41,
+      "sr": 0.6721311475409836,
+      "spl": 0.5312134940808477
+    },
+    "restored_repeat": {
+      "n": 61,
+      "success": 37,
+      "sr": 0.6065573770491803,
+      "spl": 0.48060448198095046
+    },
+    "restored_minus_off_vs_original": {
+      "n": 61,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.7049180327868853,
+      "delta_spl": 0.5389198044090631,
+      "wins": 33,
+      "losses": 0,
+      "ties": 28,
+      "p_episode": 2.3283064365386963e-10,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.5714285714285714,
+        0.8571428571428571
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 61,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.18032786885245902,
+      "delta_spl": 0.13238559223559476,
+      "wins": 17,
+      "losses": 7,
+      "ties": 37,
+      "p_episode": 0.051880836486816406,
+      "p_scene": 0.05859375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.046511627906976744,
+        0.3018867924528302
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 61,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5573770491803278,
+      "delta_spl": 0.4404162226754516,
+      "wins": 31,
+      "losses": 3,
+      "ties": 27,
+      "p_episode": 4.490138962864876e-07,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.4807692307692308,
+        0.6491228070175439
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 61,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.21311475409836064,
+      "delta_spl": 0.1556455735850561,
+      "wins": 14,
+      "losses": 3,
+      "ties": 44,
+      "p_episode": 0.00927734375,
+      "p_scene": 0.03125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.09836065573770492,
+        0.3194444444444444
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 61,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.14754098360655737,
+      "delta_spl": 0.09850358173361144,
+      "wins": 16,
+      "losses": 7,
+      "ties": 38,
+      "p_episode": 0.13680386543273926,
+      "p_scene": 0.1796875,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.017543859649122806,
+        0.3125
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 61,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": -0.03278688524590164,
+      "delta_spl": -0.023259981349461344,
+      "wins": 10,
+      "losses": 11,
+      "ties": 40,
+      "p_episode": 0.8398208618164062,
+      "p_scene": 0.8359375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.18604651162790697,
+        0.1044776119402985
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.00390625,
+        "heading": 0.00390625
+      },
+      "p_episode": {
+        "restored": 4.656612873077393e-10,
+        "heading": 4.490138962864876e-07
+      }
+    }
+  },
+  "uncapped": {
+    "n": 49,
+    "native": {
+      "n": 49,
+      "success": 8,
+      "sr": 0.16326530612244897,
+      "spl": 0.1196862575493326
+    },
+    "scenes": 10,
+    "capped": 0,
+    "aliases": 6,
+    "drift": 0.0,
+    "spin": 7,
+    "moves": 21.755102040816325,
+    "forward": {
+      "off_original": 5,
+      "off_prefix": 44,
+      "off_repeat": 47,
+      "heading_original": 7,
+      "heading_prefix": 24,
+      "heading_repeat": 28,
+      "restored_original": 16,
+      "restored_prefix": 40,
+      "restored_repeat": 45
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 49,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 49,
+          "success": 25,
+          "sr": 0.5102040816326531,
+          "spl": 0.36410958963810164
+        },
+        "method": {
+          "n": 49,
+          "success": 7,
+          "sr": 0.14285714285714285,
+          "spl": 0.10186999526265618
+        },
+        "win": 1,
+        "loss": 19,
+        "delta_sr": -0.3673469387755102,
+        "delta_spl": -0.2622395943754454,
+        "p_episode": 4.00543212890625e-05,
+        "p_scene": 0.00390625,
+        "scenes": 10,
+        "mean_scene_delta": -0.3894047619047619
+      },
+      "off_repeat": {
+        "n": 49,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 49,
+          "success": 11,
+          "sr": 0.22448979591836735,
+          "spl": 0.16725633432167394
+        },
+        "method": {
+          "n": 49,
+          "success": 7,
+          "sr": 0.14285714285714285,
+          "spl": 0.10186999526265618
+        },
+        "win": 1,
+        "loss": 5,
+        "delta_sr": -0.08163265306122448,
+        "delta_spl": -0.06538633905901778,
+        "p_episode": 0.21875,
+        "p_scene": 0.25,
+        "scenes": 10,
+        "mean_scene_delta": -0.057738095238095234
+      },
+      "heading_original": {
+        "n": 49,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 49,
+          "success": 20,
+          "sr": 0.40816326530612246,
+          "spl": 0.2916748488280898
+        },
+        "method": {
+          "n": 49,
+          "success": 28,
+          "sr": 0.5714285714285714,
+          "spl": 0.46787318297970004
+        },
+        "win": 13,
+        "loss": 5,
+        "delta_sr": 0.16326530612244897,
+        "delta_spl": 0.17619833415161026,
+        "p_episode": 0.09625244140625,
+        "p_scene": 0.03125,
+        "scenes": 10,
+        "mean_scene_delta": 0.13107142857142856
+      },
+      "heading_repeat": {
+        "n": 49,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 49,
+          "success": 25,
+          "sr": 0.5102040816326531,
+          "spl": 0.4184527421728065
+        },
+        "method": {
+          "n": 49,
+          "success": 28,
+          "sr": 0.5714285714285714,
+          "spl": 0.46787318297970004
+        },
+        "win": 6,
+        "loss": 3,
+        "delta_sr": 0.061224489795918366,
+        "delta_spl": 0.0494204408068936,
+        "p_episode": 0.5078125,
+        "p_scene": 0.375,
+        "scenes": 10,
+        "mean_scene_delta": 0.04345238095238095
+      },
+      "restored_original": {
+        "n": 49,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 49,
+          "success": 17,
+          "sr": 0.3469387755102041,
+          "spl": 0.26500526083058695
+        },
+        "method": {
+          "n": 49,
+          "success": 32,
+          "sr": 0.6530612244897959,
+          "spl": 0.518359905150887
+        },
+        "win": 18,
+        "loss": 3,
+        "delta_sr": 0.30612244897959184,
+        "delta_spl": 0.2533546443203001,
+        "p_episode": 0.0014896392822265625,
+        "p_scene": 0.0625,
+        "scenes": 10,
+        "mean_scene_delta": 0.23952380952380953
+      },
+      "restored_repeat": {
+        "n": 49,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 49,
+          "success": 30,
+          "sr": 0.6122448979591837,
+          "spl": 0.4899497975677773
+        },
+        "method": {
+          "n": 49,
+          "success": 32,
+          "sr": 0.6530612244897959,
+          "spl": 0.518359905150887
+        },
+        "win": 9,
+        "loss": 7,
+        "delta_sr": 0.04081632653061224,
+        "delta_spl": 0.02841010758310976,
+        "p_episode": 0.803619384765625,
+        "p_scene": 0.78125,
+        "scenes": 10,
+        "mean_scene_delta": -0.0475
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 49,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 49,
+            "success": 25,
+            "sr": 0.5102040816326531,
+            "spl": 0.36410958963810164
+          },
+          "method": {
+            "n": 49,
+            "success": 17,
+            "sr": 0.3469387755102041,
+            "spl": 0.26500526083058695
+          },
+          "win": 6,
+          "loss": 14,
+          "delta_sr": -0.16326530612244897,
+          "delta_spl": -0.09910432880751469,
+          "p_episode": 0.11531829833984375,
+          "p_scene": 0.078125,
+          "scenes": 10,
+          "mean_scene_delta": -0.13107142857142856
+        },
+        "prefix": {
+          "n": 49,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 49,
+            "success": 7,
+            "sr": 0.14285714285714285,
+            "spl": 0.10186999526265618
+          },
+          "method": {
+            "n": 49,
+            "success": 32,
+            "sr": 0.6530612244897959,
+            "spl": 0.518359905150887
+          },
+          "win": 26,
+          "loss": 1,
+          "delta_sr": 0.5102040816326531,
+          "delta_spl": 0.41648990988823087,
+          "p_episode": 4.172325134277344e-07,
+          "p_scene": 0.00390625,
+          "scenes": 10,
+          "mean_scene_delta": 0.49785714285714283
+        },
+        "repeat": {
+          "n": 49,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 49,
+            "success": 11,
+            "sr": 0.22448979591836735,
+            "spl": 0.16725633432167394
+          },
+          "method": {
+            "n": 49,
+            "success": 30,
+            "sr": 0.6122448979591837,
+            "spl": 0.4899497975677773
+          },
+          "win": 22,
+          "loss": 3,
+          "delta_sr": 0.3877551020408163,
+          "delta_spl": 0.3226934632461033,
+          "p_episode": 0.00015652179718017578,
+          "p_scene": 0.001953125,
+          "scenes": 10,
+          "mean_scene_delta": 0.4876190476190476
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 49,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 49,
+            "success": 25,
+            "sr": 0.5102040816326531,
+            "spl": 0.36410958963810164
+          },
+          "method": {
+            "n": 49,
+            "success": 20,
+            "sr": 0.40816326530612246,
+            "spl": 0.2916748488280898
+          },
+          "win": 7,
+          "loss": 12,
+          "delta_sr": -0.10204081632653061,
+          "delta_spl": -0.0724347408100118,
+          "p_episode": 0.359283447265625,
+          "p_scene": 0.375,
+          "scenes": 10,
+          "mean_scene_delta": -0.09273809523809523
+        },
+        "prefix": {
+          "n": 49,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 49,
+            "success": 7,
+            "sr": 0.14285714285714285,
+            "spl": 0.10186999526265618
+          },
+          "method": {
+            "n": 49,
+            "success": 28,
+            "sr": 0.5714285714285714,
+            "spl": 0.46787318297970004
+          },
+          "win": 22,
+          "loss": 1,
+          "delta_sr": 0.42857142857142855,
+          "delta_spl": 0.3660031877170439,
+          "p_episode": 5.7220458984375e-06,
+          "p_scene": 0.00390625,
+          "scenes": 10,
+          "mean_scene_delta": 0.42773809523809525
+        },
+        "repeat": {
+          "n": 49,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 49,
+            "success": 11,
+            "sr": 0.22448979591836735,
+            "spl": 0.16725633432167394
+          },
+          "method": {
+            "n": 49,
+            "success": 25,
+            "sr": 0.5102040816326531,
+            "spl": 0.4184527421728065
+          },
+          "win": 17,
+          "loss": 3,
+          "delta_sr": 0.2857142857142857,
+          "delta_spl": 0.2511964078511325,
+          "p_episode": 0.0025768280029296875,
+          "p_scene": 0.0234375,
+          "scenes": 10,
+          "mean_scene_delta": 0.32654761904761903
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 49,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 49,
+            "success": 20,
+            "sr": 0.40816326530612246,
+            "spl": 0.2916748488280898
+          },
+          "method": {
+            "n": 49,
+            "success": 17,
+            "sr": 0.3469387755102041,
+            "spl": 0.26500526083058695
+          },
+          "win": 7,
+          "loss": 10,
+          "delta_sr": -0.061224489795918366,
+          "delta_spl": -0.026669587997502874,
+          "p_episode": 0.629058837890625,
+          "p_scene": 0.625,
+          "scenes": 10,
+          "mean_scene_delta": -0.03833333333333333
+        },
+        "prefix": {
+          "n": 49,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 49,
+            "success": 28,
+            "sr": 0.5714285714285714,
+            "spl": 0.46787318297970004
+          },
+          "method": {
+            "n": 49,
+            "success": 32,
+            "sr": 0.6530612244897959,
+            "spl": 0.518359905150887
+          },
+          "win": 6,
+          "loss": 2,
+          "delta_sr": 0.08163265306122448,
+          "delta_spl": 0.05048672217118696,
+          "p_episode": 0.2890625,
+          "p_scene": 0.359375,
+          "scenes": 10,
+          "mean_scene_delta": 0.07011904761904762
+        },
+        "repeat": {
+          "n": 49,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 49,
+            "success": 25,
+            "sr": 0.5102040816326531,
+            "spl": 0.4184527421728065
+          },
+          "method": {
+            "n": 49,
+            "success": 30,
+            "sr": 0.6122448979591837,
+            "spl": 0.4899497975677773
+          },
+          "win": 11,
+          "loss": 6,
+          "delta_sr": 0.10204081632653061,
+          "delta_spl": 0.0714970553949708,
+          "p_episode": 0.332305908203125,
+          "p_scene": 0.1875,
+          "scenes": 10,
+          "mean_scene_delta": 0.16107142857142856
+        }
+      }
+    },
+    "off_original": {
+      "n": 49,
+      "success": 25,
+      "sr": 0.5102040816326531,
+      "spl": 0.36410958963810164
+    },
+    "off_prefix": {
+      "n": 49,
+      "success": 7,
+      "sr": 0.14285714285714285,
+      "spl": 0.10186999526265618
+    },
+    "off_repeat": {
+      "n": 49,
+      "success": 11,
+      "sr": 0.22448979591836735,
+      "spl": 0.16725633432167394
+    },
+    "heading_original": {
+      "n": 49,
+      "success": 20,
+      "sr": 0.40816326530612246,
+      "spl": 0.2916748488280898
+    },
+    "heading_prefix": {
+      "n": 49,
+      "success": 28,
+      "sr": 0.5714285714285714,
+      "spl": 0.46787318297970004
+    },
+    "heading_repeat": {
+      "n": 49,
+      "success": 25,
+      "sr": 0.5102040816326531,
+      "spl": 0.4184527421728065
+    },
+    "restored_original": {
+      "n": 49,
+      "success": 17,
+      "sr": 0.3469387755102041,
+      "spl": 0.26500526083058695
+    },
+    "restored_prefix": {
+      "n": 49,
+      "success": 32,
+      "sr": 0.6530612244897959,
+      "spl": 0.518359905150887
+    },
+    "restored_repeat": {
+      "n": 49,
+      "success": 30,
+      "sr": 0.6122448979591837,
+      "spl": 0.4899497975677773
+    },
+    "restored_minus_off_vs_original": {
+      "n": 49,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.673469387755102,
+      "delta_spl": 0.5155942386957455,
+      "wins": 24,
+      "losses": 0,
+      "ties": 25,
+      "p_episode": 1.1920928955078125e-07,
+      "p_scene": 0.00390625,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.5102040816326531,
+        0.8135593220338984
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 49,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.12244897959183673,
+      "delta_spl": 0.09379644664212752,
+      "wins": 12,
+      "losses": 7,
+      "ties": 30,
+      "p_episode": 0.2884674072265625,
+      "p_scene": 0.21875,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        -0.023255813953488372,
+        0.22641509433962265
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 49,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5306122448979592,
+      "delta_spl": 0.4384379285270557,
+      "wins": 24,
+      "losses": 3,
+      "ties": 22,
+      "p_episode": 2.8446316719055176e-05,
+      "p_scene": 0.00390625,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.40816326530612246,
+        0.6585365853658537
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 49,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.14285714285714285,
+      "delta_spl": 0.11480677986591137,
+      "wins": 10,
+      "losses": 3,
+      "ties": 36,
+      "p_episode": 0.09228515625,
+      "p_scene": 0.1875,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.0,
+        0.2641509433962264
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 49,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.14285714285714285,
+      "delta_spl": 0.07715631016868983,
+      "wins": 14,
+      "losses": 7,
+      "ties": 28,
+      "p_episode": 0.25023841857910156,
+      "p_scene": 0.28125,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        -0.05660377358490566,
+        0.3157894736842105
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 49,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": -0.02040816326530612,
+      "delta_spl": -0.021010333223783838,
+      "wins": 8,
+      "losses": 8,
+      "ties": 33,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        -0.2,
+        0.13725490196078433
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.0078125,
+        "heading": 0.0078125
+      },
+      "p_episode": {
+        "restored": 2.384185791015625e-07,
+        "heading": 2.8446316719055176e-05
+      }
+    }
+  },
+  "transfer": {
+    "n": 35,
+    "native": {
+      "n": 35,
+      "success": 7,
+      "sr": 0.2,
+      "spl": 0.1530336682686819
+    },
+    "scenes": 10,
+    "capped": 10,
+    "aliases": 3,
+    "drift": 0.0,
+    "spin": 7.085714285714285,
+    "moves": 21.457142857142856,
+    "forward": {
+      "off_original": 5,
+      "off_prefix": 31,
+      "off_repeat": 32,
+      "heading_original": 6,
+      "heading_prefix": 21,
+      "heading_repeat": 23,
+      "restored_original": 12,
+      "restored_prefix": 30,
+      "restored_repeat": 29
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 35,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 35,
+          "success": 16,
+          "sr": 0.45714285714285713,
+          "spl": 0.3434695240309357
+        },
+        "method": {
+          "n": 35,
+          "success": 5,
+          "sr": 0.14285714285714285,
+          "spl": 0.09677293856651362
+        },
+        "win": 0,
+        "loss": 11,
+        "delta_sr": -0.3142857142857143,
+        "delta_spl": -0.2466965854644221,
+        "p_episode": 0.0009765625,
+        "p_scene": 0.015625,
+        "scenes": 10,
+        "mean_scene_delta": -0.27499999999999997
+      },
+      "off_repeat": {
+        "n": 35,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 35,
+          "success": 9,
+          "sr": 0.2571428571428571,
+          "spl": 0.16743573930631342
+        },
+        "method": {
+          "n": 35,
+          "success": 5,
+          "sr": 0.14285714285714285,
+          "spl": 0.09677293856651362
+        },
+        "win": 1,
+        "loss": 5,
+        "delta_sr": -0.11428571428571428,
+        "delta_spl": -0.07066280073979982,
+        "p_episode": 0.21875,
+        "p_scene": 0.125,
+        "scenes": 10,
+        "mean_scene_delta": -0.11249999999999999
+      },
+      "heading_original": {
+        "n": 35,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 35,
+          "success": 13,
+          "sr": 0.37142857142857144,
+          "spl": 0.2676041374166962
+        },
+        "method": {
+          "n": 35,
+          "success": 20,
+          "sr": 0.5714285714285714,
+          "spl": 0.44737336339468975
+        },
+        "win": 9,
+        "loss": 2,
+        "delta_sr": 0.2,
+        "delta_spl": 0.1797692259779936,
+        "p_episode": 0.0654296875,
+        "p_scene": 0.0625,
+        "scenes": 10,
+        "mean_scene_delta": 0.19583333333333333
+      },
+      "heading_repeat": {
+        "n": 35,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 35,
+          "success": 17,
+          "sr": 0.4857142857142857,
+          "spl": 0.37605901066231673
+        },
+        "method": {
+          "n": 35,
+          "success": 20,
+          "sr": 0.5714285714285714,
+          "spl": 0.44737336339468975
+        },
+        "win": 3,
+        "loss": 0,
+        "delta_sr": 0.08571428571428572,
+        "delta_spl": 0.07131435273237305,
+        "p_episode": 0.25,
+        "p_scene": 0.5,
+        "scenes": 10,
+        "mean_scene_delta": 0.058333333333333334
+      },
+      "restored_original": {
+        "n": 35,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 35,
+          "success": 15,
+          "sr": 0.42857142857142855,
+          "spl": 0.3209326845354998
+        },
+        "method": {
+          "n": 35,
+          "success": 24,
+          "sr": 0.6857142857142857,
+          "spl": 0.5274314575993928
+        },
+        "win": 10,
+        "loss": 1,
+        "delta_sr": 0.2571428571428571,
+        "delta_spl": 0.20649877306389294,
+        "p_episode": 0.01171875,
+        "p_scene": 0.03125,
+        "scenes": 10,
+        "mean_scene_delta": 0.27499999999999997
+      },
+      "restored_repeat": {
+        "n": 35,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 35,
+          "success": 20,
+          "sr": 0.5714285714285714,
+          "spl": 0.4447696058480012
+        },
+        "method": {
+          "n": 35,
+          "success": 24,
+          "sr": 0.6857142857142857,
+          "spl": 0.5274314575993928
+        },
+        "win": 6,
+        "loss": 2,
+        "delta_sr": 0.11428571428571428,
+        "delta_spl": 0.08266185175139157,
+        "p_episode": 0.2890625,
+        "p_scene": 0.3125,
+        "scenes": 10,
+        "mean_scene_delta": 0.03749999999999999
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 35,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 35,
+            "success": 16,
+            "sr": 0.45714285714285713,
+            "spl": 0.3434695240309357
+          },
+          "method": {
+            "n": 35,
+            "success": 15,
+            "sr": 0.42857142857142855,
+            "spl": 0.3209326845354998
+          },
+          "win": 5,
+          "loss": 6,
+          "delta_sr": -0.02857142857142857,
+          "delta_spl": -0.022536839495435928,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 10,
+          "mean_scene_delta": -0.0125
+        },
+        "prefix": {
+          "n": 35,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 35,
+            "success": 5,
+            "sr": 0.14285714285714285,
+            "spl": 0.09677293856651362
+          },
+          "method": {
+            "n": 35,
+            "success": 24,
+            "sr": 0.6857142857142857,
+            "spl": 0.5274314575993928
+          },
+          "win": 19,
+          "loss": 0,
+          "delta_sr": 0.5428571428571428,
+          "delta_spl": 0.43065851903287916,
+          "p_episode": 3.814697265625e-06,
+          "p_scene": 0.00390625,
+          "scenes": 10,
+          "mean_scene_delta": 0.5375
+        },
+        "repeat": {
+          "n": 35,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 35,
+            "success": 9,
+            "sr": 0.2571428571428571,
+            "spl": 0.16743573930631342
+          },
+          "method": {
+            "n": 35,
+            "success": 20,
+            "sr": 0.5714285714285714,
+            "spl": 0.4447696058480012
+          },
+          "win": 13,
+          "loss": 2,
+          "delta_sr": 0.3142857142857143,
+          "delta_spl": 0.27733386654168773,
+          "p_episode": 0.00738525390625,
+          "p_scene": 0.00390625,
+          "scenes": 10,
+          "mean_scene_delta": 0.3875
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 35,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 35,
+            "success": 16,
+            "sr": 0.45714285714285713,
+            "spl": 0.3434695240309357
+          },
+          "method": {
+            "n": 35,
+            "success": 13,
+            "sr": 0.37142857142857144,
+            "spl": 0.2676041374166962
+          },
+          "win": 3,
+          "loss": 6,
+          "delta_sr": -0.08571428571428572,
+          "delta_spl": -0.07586538661423955,
+          "p_episode": 0.5078125,
+          "p_scene": 0.671875,
+          "scenes": 10,
+          "mean_scene_delta": -0.0375
+        },
+        "prefix": {
+          "n": 35,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 35,
+            "success": 5,
+            "sr": 0.14285714285714285,
+            "spl": 0.09677293856651362
+          },
+          "method": {
+            "n": 35,
+            "success": 20,
+            "sr": 0.5714285714285714,
+            "spl": 0.44737336339468975
+          },
+          "win": 15,
+          "loss": 0,
+          "delta_sr": 0.42857142857142855,
+          "delta_spl": 0.35060042482817616,
+          "p_episode": 6.103515625e-05,
+          "p_scene": 0.0078125,
+          "scenes": 10,
+          "mean_scene_delta": 0.4333333333333333
+        },
+        "repeat": {
+          "n": 35,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 35,
+            "success": 9,
+            "sr": 0.2571428571428571,
+            "spl": 0.16743573930631342
+          },
+          "method": {
+            "n": 35,
+            "success": 17,
+            "sr": 0.4857142857142857,
+            "spl": 0.37605901066231673
+          },
+          "win": 11,
+          "loss": 3,
+          "delta_sr": 0.22857142857142856,
+          "delta_spl": 0.20862327135600328,
+          "p_episode": 0.057373046875,
+          "p_scene": 0.09765625,
+          "scenes": 10,
+          "mean_scene_delta": 0.2625
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 35,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 35,
+            "success": 13,
+            "sr": 0.37142857142857144,
+            "spl": 0.2676041374166962
+          },
+          "method": {
+            "n": 35,
+            "success": 15,
+            "sr": 0.42857142857142855,
+            "spl": 0.3209326845354998
+          },
+          "win": 5,
+          "loss": 3,
+          "delta_sr": 0.05714285714285714,
+          "delta_spl": 0.05332854711880363,
+          "p_episode": 0.7265625,
+          "p_scene": 0.75,
+          "scenes": 10,
+          "mean_scene_delta": 0.025
+        },
+        "prefix": {
+          "n": 35,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 35,
+            "success": 20,
+            "sr": 0.5714285714285714,
+            "spl": 0.44737336339468975
+          },
+          "method": {
+            "n": 35,
+            "success": 24,
+            "sr": 0.6857142857142857,
+            "spl": 0.5274314575993928
+          },
+          "win": 4,
+          "loss": 0,
+          "delta_sr": 0.11428571428571428,
+          "delta_spl": 0.08005809420470299,
+          "p_episode": 0.125,
+          "p_scene": 0.125,
+          "scenes": 10,
+          "mean_scene_delta": 0.10416666666666666
+        },
+        "repeat": {
+          "n": 35,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 35,
+            "success": 17,
+            "sr": 0.4857142857142857,
+            "spl": 0.37605901066231673
+          },
+          "method": {
+            "n": 35,
+            "success": 20,
+            "sr": 0.5714285714285714,
+            "spl": 0.4447696058480012
+          },
+          "win": 6,
+          "loss": 3,
+          "delta_sr": 0.08571428571428572,
+          "delta_spl": 0.06871059518568447,
+          "p_episode": 0.5078125,
+          "p_scene": 0.53125,
+          "scenes": 10,
+          "mean_scene_delta": 0.125
+        }
+      }
+    },
+    "off_original": {
+      "n": 35,
+      "success": 16,
+      "sr": 0.45714285714285713,
+      "spl": 0.3434695240309357
+    },
+    "off_prefix": {
+      "n": 35,
+      "success": 5,
+      "sr": 0.14285714285714285,
+      "spl": 0.09677293856651362
+    },
+    "off_repeat": {
+      "n": 35,
+      "success": 9,
+      "sr": 0.2571428571428571,
+      "spl": 0.16743573930631342
+    },
+    "heading_original": {
+      "n": 35,
+      "success": 13,
+      "sr": 0.37142857142857144,
+      "spl": 0.2676041374166962
+    },
+    "heading_prefix": {
+      "n": 35,
+      "success": 20,
+      "sr": 0.5714285714285714,
+      "spl": 0.44737336339468975
+    },
+    "heading_repeat": {
+      "n": 35,
+      "success": 17,
+      "sr": 0.4857142857142857,
+      "spl": 0.37605901066231673
+    },
+    "restored_original": {
+      "n": 35,
+      "success": 15,
+      "sr": 0.42857142857142855,
+      "spl": 0.3209326845354998
+    },
+    "restored_prefix": {
+      "n": 35,
+      "success": 24,
+      "sr": 0.6857142857142857,
+      "spl": 0.5274314575993928
+    },
+    "restored_repeat": {
+      "n": 35,
+      "success": 20,
+      "sr": 0.5714285714285714,
+      "spl": 0.4447696058480012
+    },
+    "restored_minus_off_vs_original": {
+      "n": 35,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.5714285714285714,
+      "delta_spl": 0.45319535852831505,
+      "wins": 15,
+      "losses": 0,
+      "ties": 20,
+      "p_episode": 6.103515625e-05,
+      "p_scene": 0.0078125,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.3870967741935484,
+        0.7931034482758621
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 35,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.22857142857142856,
+      "delta_spl": 0.15332465249119137,
+      "wins": 10,
+      "losses": 2,
+      "ties": 23,
+      "p_episode": 0.03857421875,
+      "p_scene": 0.0546875,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.07692307692307693,
+        0.3548387096774194
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 35,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5142857142857142,
+      "delta_spl": 0.4264658114424157,
+      "wins": 16,
+      "losses": 1,
+      "ties": 18,
+      "p_episode": 0.0002288818359375,
+      "p_scene": 0.00390625,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.35135135135135137,
+        0.6764705882352942
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 35,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.2,
+      "delta_spl": 0.14197715347217285,
+      "wins": 6,
+      "losses": 0,
+      "ties": 29,
+      "p_episode": 0.03125,
+      "p_scene": 0.0625,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        0.06666666666666667,
+        0.3055555555555556
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 35,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.05714285714285714,
+      "delta_spl": 0.02672954708589936,
+      "wins": 6,
+      "losses": 4,
+      "ties": 25,
+      "p_episode": 0.75390625,
+      "p_scene": 0.6875,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        -0.06976744186046512,
+        0.21212121212121213
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 35,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": 0.02857142857142857,
+      "delta_spl": 0.01134749901901852,
+      "wins": 5,
+      "losses": 4,
+      "ties": 26,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "scene_bootstrap95": [
+        -0.12903225806451613,
+        0.21875
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "heading": 0.0078125,
+        "restored": 0.0078125
+      },
+      "p_episode": {
+        "restored": 0.0001220703125,
+        "heading": 0.0002288818359375
+      }
+    }
+  },
+  "holdout": {
+    "n": 28,
+    "native": {
+      "n": 28,
+      "success": 6,
+      "sr": 0.21428571428571427,
+      "spl": 0.17005355066243694
+    },
+    "scenes": 9,
+    "capped": 4,
+    "aliases": 3,
+    "drift": 1.1920928955078125e-07,
+    "spin": 6.607142857142857,
+    "moves": 22.25,
+    "forward": {
+      "off_original": 1,
+      "off_prefix": 23,
+      "off_repeat": 25,
+      "heading_original": 1,
+      "heading_prefix": 11,
+      "heading_repeat": 14,
+      "restored_original": 8,
+      "restored_prefix": 22,
+      "restored_repeat": 27
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 28,
+        "control": "off_original",
+        "arm": "off_prefix",
+        "base": {
+          "n": 28,
+          "success": 14,
+          "sr": 0.5,
+          "spl": 0.34432325821941717
+        },
+        "method": {
+          "n": 28,
+          "success": 2,
+          "sr": 0.07142857142857142,
+          "spl": 0.05730631850150628
+        },
+        "win": 1,
+        "loss": 13,
+        "delta_sr": -0.42857142857142855,
+        "delta_spl": -0.2870169397179109,
+        "p_episode": 0.0018310546875,
+        "p_scene": 0.0078125,
+        "scenes": 9,
+        "mean_scene_delta": -0.4425925925925926
+      },
+      "off_repeat": {
+        "n": 28,
+        "control": "off_repeat",
+        "arm": "off_prefix",
+        "base": {
+          "n": 28,
+          "success": 5,
+          "sr": 0.17857142857142858,
+          "spl": 0.14713393858666884
+        },
+        "method": {
+          "n": 28,
+          "success": 2,
+          "sr": 0.07142857142857142,
+          "spl": 0.05730631850150628
+        },
+        "win": 0,
+        "loss": 3,
+        "delta_sr": -0.10714285714285714,
+        "delta_spl": -0.08982762008516255,
+        "p_episode": 0.25,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "mean_scene_delta": -0.16111111111111112
+      },
+      "heading_original": {
+        "n": 28,
+        "control": "heading_original",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 28,
+          "success": 11,
+          "sr": 0.39285714285714285,
+          "spl": 0.29833405471083907
+        },
+        "method": {
+          "n": 28,
+          "success": 15,
+          "sr": 0.5357142857142857,
+          "spl": 0.4377130500899995
+        },
+        "win": 8,
+        "loss": 4,
+        "delta_sr": 0.14285714285714285,
+        "delta_spl": 0.1393789953791604,
+        "p_episode": 0.3876953125,
+        "p_scene": 0.4375,
+        "scenes": 9,
+        "mean_scene_delta": 0.13333333333333333
+      },
+      "heading_repeat": {
+        "n": 28,
+        "control": "heading_repeat",
+        "arm": "heading_prefix",
+        "base": {
+          "n": 28,
+          "success": 12,
+          "sr": 0.42857142857142855,
+          "spl": 0.36592711241936304
+        },
+        "method": {
+          "n": 28,
+          "success": 15,
+          "sr": 0.5357142857142857,
+          "spl": 0.4377130500899995
+        },
+        "win": 6,
+        "loss": 3,
+        "delta_sr": 0.10714285714285714,
+        "delta_spl": 0.07178593767063644,
+        "p_episode": 0.5078125,
+        "p_scene": 0.375,
+        "scenes": 9,
+        "mean_scene_delta": 0.17592592592592593
+      },
+      "restored_original": {
+        "n": 28,
+        "control": "restored_original",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 28,
+          "success": 6,
+          "sr": 0.21428571428571427,
+          "spl": 0.1774330683783091
+        },
+        "method": {
+          "n": 28,
+          "success": 17,
+          "sr": 0.6071428571428571,
+          "spl": 0.4979972186768917
+        },
+        "win": 13,
+        "loss": 2,
+        "delta_sr": 0.39285714285714285,
+        "delta_spl": 0.3205641502985826,
+        "p_episode": 0.00738525390625,
+        "p_scene": 0.078125,
+        "scenes": 9,
+        "mean_scene_delta": 0.3111111111111111
+      },
+      "restored_repeat": {
+        "n": 28,
+        "control": "restored_repeat",
+        "arm": "restored_prefix",
+        "base": {
+          "n": 28,
+          "success": 17,
+          "sr": 0.6071428571428571,
+          "spl": 0.4910691855770692
+        },
+        "method": {
+          "n": 28,
+          "success": 17,
+          "sr": 0.6071428571428571,
+          "spl": 0.4979972186768917
+        },
+        "win": 5,
+        "loss": 5,
+        "delta_sr": 0,
+        "delta_spl": 0.006928033099822507,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": -0.005555555555555554
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 28,
+          "control": "off_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 28,
+            "success": 14,
+            "sr": 0.5,
+            "spl": 0.34432325821941717
+          },
+          "method": {
+            "n": 28,
+            "success": 6,
+            "sr": 0.21428571428571427,
+            "spl": 0.1774330683783091
+          },
+          "win": 2,
+          "loss": 10,
+          "delta_sr": -0.2857142857142857,
+          "delta_spl": -0.16689018984110807,
+          "p_episode": 0.03857421875,
+          "p_scene": 0.0546875,
+          "scenes": 9,
+          "mean_scene_delta": -0.15555555555555556
+        },
+        "prefix": {
+          "n": 28,
+          "control": "off_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 28,
+            "success": 2,
+            "sr": 0.07142857142857142,
+            "spl": 0.05730631850150628
+          },
+          "method": {
+            "n": 28,
+            "success": 17,
+            "sr": 0.6071428571428571,
+            "spl": 0.4979972186768917
+          },
+          "win": 16,
+          "loss": 1,
+          "delta_sr": 0.5357142857142857,
+          "delta_spl": 0.4406909001753854,
+          "p_episode": 0.000274658203125,
+          "p_scene": 0.0078125,
+          "scenes": 9,
+          "mean_scene_delta": 0.5981481481481481
+        },
+        "repeat": {
+          "n": 28,
+          "control": "off_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 28,
+            "success": 5,
+            "sr": 0.17857142857142858,
+            "spl": 0.14713393858666884
+          },
+          "method": {
+            "n": 28,
+            "success": 17,
+            "sr": 0.6071428571428571,
+            "spl": 0.4910691855770692
+          },
+          "win": 13,
+          "loss": 1,
+          "delta_sr": 0.42857142857142855,
+          "delta_spl": 0.34393524699040035,
+          "p_episode": 0.0018310546875,
+          "p_scene": 0.0078125,
+          "scenes": 9,
+          "mean_scene_delta": 0.4425925925925926
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 28,
+          "control": "off_original",
+          "arm": "heading_original",
+          "base": {
+            "n": 28,
+            "success": 14,
+            "sr": 0.5,
+            "spl": 0.34432325821941717
+          },
+          "method": {
+            "n": 28,
+            "success": 11,
+            "sr": 0.39285714285714285,
+            "spl": 0.29833405471083907
+          },
+          "win": 5,
+          "loss": 8,
+          "delta_sr": -0.10714285714285714,
+          "delta_spl": -0.04598920350857813,
+          "p_episode": 0.5810546875,
+          "p_scene": 0.5,
+          "scenes": 9,
+          "mean_scene_delta": -0.018518518518518514
+        },
+        "prefix": {
+          "n": 28,
+          "control": "off_prefix",
+          "arm": "heading_prefix",
+          "base": {
+            "n": 28,
+            "success": 2,
+            "sr": 0.07142857142857142,
+            "spl": 0.05730631850150628
+          },
+          "method": {
+            "n": 28,
+            "success": 15,
+            "sr": 0.5357142857142857,
+            "spl": 0.4377130500899995
+          },
+          "win": 14,
+          "loss": 1,
+          "delta_sr": 0.4642857142857143,
+          "delta_spl": 0.3804067315884932,
+          "p_episode": 0.0009765625,
+          "p_scene": 0.0078125,
+          "scenes": 9,
+          "mean_scene_delta": 0.5574074074074074
+        },
+        "repeat": {
+          "n": 28,
+          "control": "off_repeat",
+          "arm": "heading_repeat",
+          "base": {
+            "n": 28,
+            "success": 5,
+            "sr": 0.17857142857142858,
+            "spl": 0.14713393858666884
+          },
+          "method": {
+            "n": 28,
+            "success": 12,
+            "sr": 0.42857142857142855,
+            "spl": 0.36592711241936304
+          },
+          "win": 9,
+          "loss": 2,
+          "delta_sr": 0.25,
+          "delta_spl": 0.2187931738326942,
+          "p_episode": 0.0654296875,
+          "p_scene": 0.09375,
+          "scenes": 9,
+          "mean_scene_delta": 0.22037037037037036
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 28,
+          "control": "heading_original",
+          "arm": "restored_original",
+          "base": {
+            "n": 28,
+            "success": 11,
+            "sr": 0.39285714285714285,
+            "spl": 0.29833405471083907
+          },
+          "method": {
+            "n": 28,
+            "success": 6,
+            "sr": 0.21428571428571427,
+            "spl": 0.1774330683783091
+          },
+          "win": 3,
+          "loss": 8,
+          "delta_sr": -0.17857142857142858,
+          "delta_spl": -0.12090098633252995,
+          "p_episode": 0.2265625,
+          "p_scene": 0.25,
+          "scenes": 9,
+          "mean_scene_delta": -0.13703703703703704
+        },
+        "prefix": {
+          "n": 28,
+          "control": "heading_prefix",
+          "arm": "restored_prefix",
+          "base": {
+            "n": 28,
+            "success": 15,
+            "sr": 0.5357142857142857,
+            "spl": 0.4377130500899995
+          },
+          "method": {
+            "n": 28,
+            "success": 17,
+            "sr": 0.6071428571428571,
+            "spl": 0.4979972186768917
+          },
+          "win": 4,
+          "loss": 2,
+          "delta_sr": 0.07142857142857142,
+          "delta_spl": 0.06028416858689222,
+          "p_episode": 0.6875,
+          "p_scene": 0.75,
+          "scenes": 9,
+          "mean_scene_delta": 0.040740740740740744
+        },
+        "repeat": {
+          "n": 28,
+          "control": "heading_repeat",
+          "arm": "restored_repeat",
+          "base": {
+            "n": 28,
+            "success": 12,
+            "sr": 0.42857142857142855,
+            "spl": 0.36592711241936304
+          },
+          "method": {
+            "n": 28,
+            "success": 17,
+            "sr": 0.6071428571428571,
+            "spl": 0.4910691855770692
+          },
+          "win": 9,
+          "loss": 4,
+          "delta_sr": 0.17857142857142858,
+          "delta_spl": 0.12514207315770615,
+          "p_episode": 0.266845703125,
+          "p_scene": 0.3125,
+          "scenes": 9,
+          "mean_scene_delta": 0.2222222222222222
+        }
+      }
+    },
+    "off_original": {
+      "n": 28,
+      "success": 14,
+      "sr": 0.5,
+      "spl": 0.34432325821941717
+    },
+    "off_prefix": {
+      "n": 28,
+      "success": 2,
+      "sr": 0.07142857142857142,
+      "spl": 0.05730631850150628
+    },
+    "off_repeat": {
+      "n": 28,
+      "success": 5,
+      "sr": 0.17857142857142858,
+      "spl": 0.14713393858666884
+    },
+    "heading_original": {
+      "n": 28,
+      "success": 11,
+      "sr": 0.39285714285714285,
+      "spl": 0.29833405471083907
+    },
+    "heading_prefix": {
+      "n": 28,
+      "success": 15,
+      "sr": 0.5357142857142857,
+      "spl": 0.4377130500899995
+    },
+    "heading_repeat": {
+      "n": 28,
+      "success": 12,
+      "sr": 0.42857142857142855,
+      "spl": 0.36592711241936304
+    },
+    "restored_original": {
+      "n": 28,
+      "success": 6,
+      "sr": 0.21428571428571427,
+      "spl": 0.1774330683783091
+    },
+    "restored_prefix": {
+      "n": 28,
+      "success": 17,
+      "sr": 0.6071428571428571,
+      "spl": 0.4979972186768917
+    },
+    "restored_repeat": {
+      "n": 28,
+      "success": 17,
+      "sr": 0.6071428571428571,
+      "spl": 0.4910691855770692
+    },
+    "restored_minus_off_vs_original": {
+      "n": 28,
+      "contrast": "restored_gain_original - off_gain_original",
+      "delta_sr": 0.8214285714285714,
+      "delta_spl": 0.6075810900164935,
+      "wins": 18,
+      "losses": 0,
+      "ties": 10,
+      "p_episode": 7.62939453125e-06,
+      "p_scene": 0.0078125,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.6,
+        1.0333333333333334
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 28,
+      "contrast": "restored_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.10714285714285714,
+      "delta_spl": 0.09675565318498505,
+      "wins": 7,
+      "losses": 5,
+      "ties": 16,
+      "p_episode": 0.61328125,
+      "p_scene": 0.625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.16666666666666666,
+        0.37037037037037035
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 28,
+      "contrast": "heading_gain_original - off_gain_original",
+      "delta_sr": 0.5714285714285714,
+      "delta_spl": 0.4263959350970713,
+      "wins": 15,
+      "losses": 2,
+      "ties": 11,
+      "p_episode": 0.0016632080078125,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.32142857142857145,
+        0.8181818181818182
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 28,
+      "contrast": "heading_gain_repeat - off_gain_repeat",
+      "delta_sr": 0.21428571428571427,
+      "delta_spl": 0.161613557755799,
+      "wins": 8,
+      "losses": 3,
+      "ties": 17,
+      "p_episode": 0.1826171875,
+      "p_scene": 0.15625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.0,
+        0.4583333333333333
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 28,
+      "contrast": "restored_gain_original - heading_gain_original",
+      "delta_sr": 0.25,
+      "delta_spl": 0.18118515491942216,
+      "wins": 10,
+      "losses": 3,
+      "ties": 15,
+      "p_episode": 0.170166015625,
+      "p_scene": 0.3125,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.14814814814814814,
+        0.5405405405405406
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 28,
+      "contrast": "restored_gain_repeat - heading_gain_repeat",
+      "delta_sr": -0.10714285714285714,
+      "delta_spl": -0.06485790457081393,
+      "wins": 5,
+      "losses": 7,
+      "ties": 16,
+      "p_episode": 0.61328125,
+      "p_scene": 0.6875,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.45454545454545453,
+        0.1935483870967742
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.015625,
+        "heading": 0.015625
+      },
+      "p_episode": {
+        "restored": 1.52587890625e-05,
+        "heading": 0.0016632080078125
+      }
+    }
+  },
+  "eligibility": {
+    "transfer_ready": 61,
+    "transfer_never_left": 38,
+    "transfer_not_returned": 1,
+    "holdout_ready": 45,
+    "holdout_never_left": 55
+  },
+  "common": {
+    "n": 63,
+    "native": {
+      "n": 63,
+      "success": 13,
+      "sr": 0.20634920634920634,
+      "spl": 0.16059806044368413
+    },
+    "scenes": 11,
+    "capped": 14,
+    "aliases": 6,
+    "drift": 1.1920928955078125e-07,
+    "spin": 6.873015873015873,
+    "moves": 21.80952380952381,
+    "forward": {
+      "off_original": 6,
+      "off_prefix": 54,
+      "off_repeat": 57,
+      "heading_original": 7,
+      "heading_prefix": 32,
+      "heading_repeat": 37,
+      "restored_original": 20,
+      "restored_prefix": 52,
+      "restored_repeat": 56
+    },
+    "comparisons": {
+      "off_original": {
+        "n": 63,
+        "control": "c_off_original",
+        "arm": "c_off_prefix",
+        "base": {
+          "n": 63,
+          "success": 30,
+          "sr": 0.47619047619047616,
+          "spl": 0.3438489614480386
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 24,
+        "delta_sr": -0.36507936507936506,
+        "delta_spl": -0.26461674291041715,
+        "p_episode": 1.5497207641601562e-06,
+        "p_scene": 0.001953125,
+        "scenes": 11,
+        "mean_scene_delta": -0.3912337662337662
+      },
+      "off_repeat": {
+        "n": 63,
+        "control": "c_off_repeat",
+        "arm": "c_off_prefix",
+        "base": {
+          "n": 63,
+          "success": 14,
+          "sr": 0.2222222222222222,
+          "spl": 0.15841271676424917
+        },
+        "method": {
+          "n": 63,
+          "success": 7,
+          "sr": 0.1111111111111111,
+          "spl": 0.07923221853762147
+        },
+        "win": 1,
+        "loss": 8,
+        "delta_sr": -0.1111111111111111,
+        "delta_spl": -0.07918049822662769,
+        "p_episode": 0.0390625,
+        "p_scene": 0.03125,
+        "scenes": 11,
+        "mean_scene_delta": -0.09956709956709957
+      },
+      "heading_original": {
+        "n": 63,
+        "control": "c_heading_original",
+        "arm": "c_heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 24,
+          "sr": 0.38095238095238093,
+          "spl": 0.2812618784363152
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 17,
+        "loss": 6,
+        "delta_sr": 0.1746031746031746,
+        "delta_spl": 0.16181801237851218,
+        "p_episode": 0.03468966484069824,
+        "p_scene": 0.0078125,
+        "scenes": 11,
+        "mean_scene_delta": 0.15367965367965367
+      },
+      "heading_repeat": {
+        "n": 63,
+        "control": "c_heading_repeat",
+        "arm": "c_heading_prefix",
+        "base": {
+          "n": 63,
+          "success": 29,
+          "sr": 0.4603174603174603,
+          "spl": 0.3715559447765595
+        },
+        "method": {
+          "n": 63,
+          "success": 35,
+          "sr": 0.5555555555555556,
+          "spl": 0.4430798908148274
+        },
+        "win": 9,
+        "loss": 3,
+        "delta_sr": 0.09523809523809523,
+        "delta_spl": 0.0715239460382679,
+        "p_episode": 0.14599609375,
+        "p_scene": 0.109375,
+        "scenes": 11,
+        "mean_scene_delta": 0.08495670995670995
+      },
+      "restored_original": {
+        "n": 63,
+        "control": "c_restored_original",
+        "arm": "c_restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 21,
+          "sr": 0.3333333333333333,
+          "spl": 0.25715507735452614
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 23,
+        "loss": 3,
+        "delta_sr": 0.31746031746031744,
+        "delta_spl": 0.25719449627931057,
+        "p_episode": 8.797645568847656e-05,
+        "p_scene": 0.015625,
+        "scenes": 11,
+        "mean_scene_delta": 0.2727272727272727
+      },
+      "restored_repeat": {
+        "n": 63,
+        "control": "c_restored_repeat",
+        "arm": "c_restored_prefix",
+        "base": {
+          "n": 63,
+          "success": 37,
+          "sr": 0.5873015873015873,
+          "spl": 0.4653471968386981
+        },
+        "method": {
+          "n": 63,
+          "success": 41,
+          "sr": 0.6507936507936508,
+          "spl": 0.5143495736338367
+        },
+        "win": 11,
+        "loss": 7,
+        "delta_sr": 0.06349206349206349,
+        "delta_spl": 0.04900237679513866,
+        "p_episode": 0.480682373046875,
+        "p_scene": 0.46875,
+        "scenes": 11,
+        "mean_scene_delta": -0.01406926406926407
+      },
+      "restored_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "c_off_original",
+          "arm": "c_restored_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 7,
+          "loss": 16,
+          "delta_sr": -0.14285714285714285,
+          "delta_spl": -0.08669388409351243,
+          "p_episode": 0.0931396484375,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": -0.1158008658008658
+        },
+        "prefix": {
+          "n": 63,
+          "control": "c_off_prefix",
+          "arm": "c_restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 35,
+          "loss": 1,
+          "delta_sr": 0.5396825396825397,
+          "delta_spl": 0.43511735509621524,
+          "p_episode": 1.076841726899147e-09,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.5481601731601732
+        },
+        "repeat": {
+          "n": 63,
+          "control": "c_off_repeat",
+          "arm": "c_restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 26,
+          "loss": 3,
+          "delta_sr": 0.36507936507936506,
+          "delta_spl": 0.3069344800744489,
+          "p_episode": 1.5236437320709229e-05,
+          "p_scene": 0.0009765625,
+          "scenes": 11,
+          "mean_scene_delta": 0.46266233766233766
+        }
+      },
+      "heading_minus_off": {
+        "original": {
+          "n": 63,
+          "control": "c_off_original",
+          "arm": "c_heading_original",
+          "base": {
+            "n": 63,
+            "success": 30,
+            "sr": 0.47619047619047616,
+            "spl": 0.3438489614480386
+          },
+          "method": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "win": 8,
+          "loss": 14,
+          "delta_sr": -0.09523809523809523,
+          "delta_spl": -0.06258708301172337,
+          "p_episode": 0.28627872467041016,
+          "p_scene": 0.25,
+          "scenes": 11,
+          "mean_scene_delta": -0.07683982683982683
+        },
+        "prefix": {
+          "n": 63,
+          "control": "c_off_prefix",
+          "arm": "c_heading_prefix",
+          "base": {
+            "n": 63,
+            "success": 7,
+            "sr": 0.1111111111111111,
+            "spl": 0.07923221853762147
+          },
+          "method": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "win": 29,
+          "loss": 1,
+          "delta_sr": 0.4444444444444444,
+          "delta_spl": 0.36384767227720594,
+          "p_episode": 5.774199962615967e-08,
+          "p_scene": 0.001953125,
+          "scenes": 11,
+          "mean_scene_delta": 0.4680735930735931
+        },
+        "repeat": {
+          "n": 63,
+          "control": "c_off_repeat",
+          "arm": "c_heading_repeat",
+          "base": {
+            "n": 63,
+            "success": 14,
+            "sr": 0.2222222222222222,
+            "spl": 0.15841271676424917
+          },
+          "method": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "win": 20,
+          "loss": 5,
+          "delta_sr": 0.23809523809523808,
+          "delta_spl": 0.21314322801231037,
+          "p_episode": 0.004077315330505371,
+          "p_scene": 0.02734375,
+          "scenes": 11,
+          "mean_scene_delta": 0.28354978354978355
+        }
+      },
+      "restored_minus_heading": {
+        "original": {
+          "n": 63,
+          "control": "c_heading_original",
+          "arm": "c_restored_original",
+          "base": {
+            "n": 63,
+            "success": 24,
+            "sr": 0.38095238095238093,
+            "spl": 0.2812618784363152
+          },
+          "method": {
+            "n": 63,
+            "success": 21,
+            "sr": 0.3333333333333333,
+            "spl": 0.25715507735452614
+          },
+          "win": 8,
+          "loss": 11,
+          "delta_sr": -0.047619047619047616,
+          "delta_spl": -0.02410680108178907,
+          "p_episode": 0.6476058959960938,
+          "p_scene": 0.625,
+          "scenes": 11,
+          "mean_scene_delta": -0.03896103896103896
+        },
+        "prefix": {
+          "n": 63,
+          "control": "c_heading_prefix",
+          "arm": "c_restored_prefix",
+          "base": {
+            "n": 63,
+            "success": 35,
+            "sr": 0.5555555555555556,
+            "spl": 0.4430798908148274
+          },
+          "method": {
+            "n": 63,
+            "success": 41,
+            "sr": 0.6507936507936508,
+            "spl": 0.5143495736338367
+          },
+          "win": 8,
+          "loss": 2,
+          "delta_sr": 0.09523809523809523,
+          "delta_spl": 0.07126968281900932,
+          "p_episode": 0.109375,
+          "p_scene": 0.1484375,
+          "scenes": 11,
+          "mean_scene_delta": 0.08008658008658008
+        },
+        "repeat": {
+          "n": 63,
+          "control": "c_heading_repeat",
+          "arm": "c_restored_repeat",
+          "base": {
+            "n": 63,
+            "success": 29,
+            "sr": 0.4603174603174603,
+            "spl": 0.3715559447765595
+          },
+          "method": {
+            "n": 63,
+            "success": 37,
+            "sr": 0.5873015873015873,
+            "spl": 0.4653471968386981
+          },
+          "win": 15,
+          "loss": 7,
+          "delta_sr": 0.12698412698412698,
+          "delta_spl": 0.09379125206213855,
+          "p_episode": 0.13380050659179688,
+          "p_scene": 0.078125,
+          "scenes": 11,
+          "mean_scene_delta": 0.1791125541125541
+        }
+      }
+    },
+    "off_original": {
+      "n": 63,
+      "success": 30,
+      "sr": 0.47619047619047616,
+      "spl": 0.3438489614480386
+    },
+    "off_prefix": {
+      "n": 63,
+      "success": 7,
+      "sr": 0.1111111111111111,
+      "spl": 0.07923221853762147
+    },
+    "off_repeat": {
+      "n": 63,
+      "success": 14,
+      "sr": 0.2222222222222222,
+      "spl": 0.15841271676424917
+    },
+    "heading_original": {
+      "n": 63,
+      "success": 24,
+      "sr": 0.38095238095238093,
+      "spl": 0.2812618784363152
+    },
+    "heading_prefix": {
+      "n": 63,
+      "success": 35,
+      "sr": 0.5555555555555556,
+      "spl": 0.4430798908148274
+    },
+    "heading_repeat": {
+      "n": 63,
+      "success": 29,
+      "sr": 0.4603174603174603,
+      "spl": 0.3715559447765595
+    },
+    "restored_original": {
+      "n": 63,
+      "success": 21,
+      "sr": 0.3333333333333333,
+      "spl": 0.25715507735452614
+    },
+    "restored_prefix": {
+      "n": 63,
+      "success": 41,
+      "sr": 0.6507936507936508,
+      "spl": 0.5143495736338367
+    },
+    "restored_repeat": {
+      "n": 63,
+      "success": 37,
+      "sr": 0.5873015873015873,
+      "spl": 0.4653471968386981
+    },
+    "restored_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "c_restored_gain_original - c_off_gain_original",
+      "delta_sr": 0.6825396825396826,
+      "delta_spl": 0.5218112391897277,
+      "wins": 33,
+      "losses": 0,
+      "ties": 30,
+      "p_episode": 2.3283064365386963e-10,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.5652173913043478,
+        0.8032786885245902
+      ]
+    },
+    "restored_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "c_restored_gain_repeat - c_off_gain_repeat",
+      "delta_sr": 0.1746031746031746,
+      "delta_spl": 0.12818287502176634,
+      "wins": 17,
+      "losses": 7,
+      "ties": 39,
+      "p_episode": 0.051880836486816406,
+      "p_scene": 0.05859375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.04411764705882353,
+        0.29310344827586204
+      ]
+    },
+    "heading_minus_off_vs_original": {
+      "n": 63,
+      "contrast": "c_heading_gain_original - c_off_gain_original",
+      "delta_sr": 0.5396825396825397,
+      "delta_spl": 0.4264347552889293,
+      "wins": 31,
+      "losses": 3,
+      "ties": 29,
+      "p_episode": 4.490138962864876e-07,
+      "p_scene": 0.001953125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.4626865671641791,
+        0.6333333333333333
+      ]
+    },
+    "heading_minus_off_vs_repeat": {
+      "n": 63,
+      "contrast": "c_heading_gain_repeat - c_off_gain_repeat",
+      "delta_sr": 0.20634920634920634,
+      "delta_spl": 0.1507044442648956,
+      "wins": 14,
+      "losses": 3,
+      "ties": 46,
+      "p_episode": 0.00927734375,
+      "p_scene": 0.03125,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        0.09375,
+        0.3157894736842105
+      ]
+    },
+    "restored_minus_heading_vs_original": {
+      "n": 63,
+      "contrast": "c_restored_gain_original - c_heading_gain_original",
+      "delta_sr": 0.14285714285714285,
+      "delta_spl": 0.09537648390079838,
+      "wins": 16,
+      "losses": 7,
+      "ties": 40,
+      "p_episode": 0.13680386543273926,
+      "p_scene": 0.1796875,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.017241379310344827,
+        0.2923076923076923
+      ]
+    },
+    "restored_minus_heading_vs_repeat": {
+      "n": 63,
+      "contrast": "c_restored_gain_repeat - c_heading_gain_repeat",
+      "delta_sr": -0.031746031746031744,
+      "delta_spl": -0.022521569243129237,
+      "wins": 10,
+      "losses": 11,
+      "ties": 42,
+      "p_episode": 0.8398208618164062,
+      "p_scene": 0.8359375,
+      "scenes": 11,
+      "scene_bootstrap95": [
+        -0.18333333333333332,
+        0.1
+      ]
+    },
+    "holm": {
+      "p_scene": {
+        "restored": 0.00390625,
+        "heading": 0.00390625
+      },
+      "p_episode": {
+        "restored": 4.656612873077393e-10,
+        "heading": 4.490138962864876e-07
+      }
+    }
+  }
+}

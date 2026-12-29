@@ -1,0 +1,917 @@
+{
+  "expert": "asena",
+  "current_frame": 40,
+  "details": {
+    "t": 40,
+    "place": 8,
+    "visit": 8,
+    "active": 1,
+    "state": "pending",
+    "frames": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      30,
+      35,
+      40
+    ],
+    "revisit": false,
+    "revisits": 0,
+    "revisit_frames": [],
+    "allow_return": false,
+    "blocked": false,
+    "static": 0,
+    "advanced": 5,
+    "traversals": 8,
+    "goal_seen": false,
+    "goal_here": false,
+    "goal_left": false,
+    "past_goal": null,
+    "turn": [],
+    "anchor": 35,
+    "turns": 0,
+    "alarm": false,
+    "wide": false,
+    "score": 0.1517653224399973,
+    "stop": true,
+    "b": 0,
+    "raw": 0,
+    "seg": 0,
+    "stalled": false,
+    "route": -2.3125,
+    "g": 0.5,
+    "stage": 1.4517653224399973,
+    "near": "ahead",
+    "position": "outside",
+    "final": null,
+    "proposal": "short",
+    "gap": null,
+    "order": null,
+    "proximity": "near",
+    "verified": false,
+    "consecutive": false,
+    "dual": false,
+    "segment": false,
+    "past_t": 30,
+    "votes": null,
+    "track": -1.5,
+    "advances": 0,
+    "initial": null,
+    "continuous": null,
+    "persistence": "",
+    "info": {
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ],
+      "focus": "Keep going through the room with the ropes",
+      "goal": "Walk straight out the door in front of you and follow the red carpet.",
+      "goal_terms": [
+        "carpet",
+        "door"
+      ],
+      "focus_relations": [
+        "enter"
+      ],
+      "goal_candidate": 35,
+      "left": false,
+      "advanced_since_goal": 5,
+      "same_goal_label": true,
+      "anchor": 35,
+      "first_conflict": null,
+      "conflict_windows": 0,
+      "distinct_places": 0,
+      "conflict_travel": 0,
+      "repeated_visits": 0,
+      "confirmed_revisit": false,
+      "revisit_pair": [],
+      "candidate_transition": [
+        35,
+        40
+      ],
+      "held_windows": 2,
+      "turns": 0,
+      "stop": true
+    },
+    "eligible": true,
+    "extra": null,
+    "probe_s": 0
+  },
+  "recovery_read": {
+    "at": 40,
+    "proposal": "stop",
+    "budget_left": 460,
+    "instruction": "Walk straight out the door in front of you and follow the red carpet. Keep going through the room with the ropes and stop when you enter the next room with ropes.",
+    "target": {
+      "id": 1,
+      "span": "Keep going through the room with the ropes",
+      "end_word": 22,
+      "relation": [
+        "enter"
+      ],
+      "prerequisites": [
+        0
+      ],
+      "status": "pending",
+      "reference_visit": null,
+      "support": [],
+      "contradict": []
+    },
+    "prerequisites": [
+      {
+        "id": 0,
+        "span": "Walk straight out the door in front of you and follow the red carpet.",
+        "end_word": 14,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [],
+        "status": "confirmed",
+        "reference_visit": 7,
+        "support": [
+          5,
+          25,
+          26,
+          28,
+          29,
+          31,
+          32,
+          34,
+          35
+        ],
+        "contradict": []
+      }
+    ],
+    "remaining": [
+      {
+        "id": 1,
+        "span": "Keep going through the room with the ropes",
+        "end_word": 22,
+        "relation": [
+          "enter"
+        ],
+        "prerequisites": [
+          0
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 2,
+        "span": "and stop when you enter the next room with ropes.",
+        "end_word": 32,
+        "relation": [
+          "stop",
+          "enter",
+          "ordinal"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      }
+    ],
+    "unresolved_after": 35,
+    "anchor": {
+      "frame": 35,
+      "place": 7,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 12,
+          "label": "carpet",
+          "place": 7,
+          "visit": 7,
+          "t": 35,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 13,
+          "label": "door",
+          "place": 7,
+          "visit": 7,
+          "t": 35,
+          "side": "unknown",
+          "relation": "crossing_claim",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 14,
+          "label": "hallway",
+          "place": 7,
+          "visit": 7,
+          "t": 35,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 15,
+          "label": "carpet",
+          "place": 7,
+          "visit": 7,
+          "t": 35,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [],
+      "departures": [
+        {
+          "id": 12,
+          "source": 7,
+          "target": 8,
+          "from_visit": 7,
+          "to_visit": 8,
+          "side": "unknown",
+          "state": "traversed",
+          "evidence": [
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "view": 7,
+      "physical_visit": 7
+    },
+    "current": {
+      "frame": 40,
+      "place": 8,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 16,
+          "label": "carpet",
+          "place": 8,
+          "visit": 8,
+          "t": 40,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 17,
+          "label": "hallway",
+          "place": 8,
+          "visit": 8,
+          "t": 40,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 18,
+          "label": "door",
+          "place": 8,
+          "visit": 8,
+          "t": 40,
+          "side": "unknown",
+          "relation": "crossing_claim",
+          "observation_frames": [
+            0,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [],
+      "departures": [],
+      "view": 8,
+      "physical_visit": 8
+    },
+    "path_observations": [
+      {
+        "id": 12,
+        "source": 7,
+        "target": 8,
+        "from_visit": 7,
+        "to_visit": 8,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "mention": 13,
+        "window": [
+          30,
+          35
+        ],
+        "edges": [
+          11
+        ],
+        "observed_advance": [
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "kind": "crossing_claim",
+        "status": "possible"
+      },
+      {
+        "mention": 18,
+        "window": [
+          35,
+          40
+        ],
+        "edges": [
+          12
+        ],
+        "observed_advance": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "kind": "crossing_claim",
+        "status": "possible"
+      }
+    ],
+    "unresolved_connections": [],
+    "return_verified": false,
+    "retrieved": {
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ],
+      "focus": "Keep going through the room with the ropes",
+      "goal": "Walk straight out the door in front of you and follow the red carpet.",
+      "goal_terms": [
+        "carpet",
+        "door"
+      ],
+      "focus_relations": [
+        "enter"
+      ],
+      "goal_candidate": 35,
+      "left": false,
+      "advanced_since_goal": 5,
+      "same_goal_label": true,
+      "anchor": 35,
+      "first_conflict": null,
+      "conflict_windows": 0,
+      "distinct_places": 0,
+      "conflict_travel": 0,
+      "repeated_visits": 0,
+      "confirmed_revisit": false,
+      "revisit_pair": [],
+      "candidate_transition": [
+        35,
+        40
+      ],
+      "held_windows": 2,
+      "turns": 0,
+      "stop": true
+    },
+    "decision": {
+      "observed_at": 40,
+      "decided_at": 40,
+      "effective_at": null,
+      "active": 1,
+      "position": 8,
+      "physical_visit": 8,
+      "view": 8,
+      "proposed_stop": true,
+      "evidence_end": 40,
+      "views": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        30,
+        35,
+        40
+      ],
+      "decision": {
+        "alarm": true,
+        "wide": true,
+        "reason": "continued_approach",
+        "queried": false
+      }
+    },
+    "conflicting_requirements": [],
+    "last_relative_turn": null,
+    "candidate_returns": []
+  },
+  "last_windows": [
+    {
+      "t": 30,
+      "visit": 6,
+      "place": 6,
+      "read": {
+        "observed": "The robot moves forward along the red carpet through a large, ornate room with statues and furniture. It is approaching a doorway at the far end of the room.",
+        "next_requirement": "Continue following the red carpet through the current room to enter the next room with ropes.",
+        "route": "ok",
+        "stop": "unknown"
+      },
+      "base": 0,
+      "labels": [
+        "carpet",
+        "door"
+      ],
+      "anchor": 0,
+      "stop": false,
+      "advanced": 29,
+      "active": 0,
+      "status": "tentative",
+      "displayed": [
+        0,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "source": 25,
+      "proposal": null
+    },
+    {
+      "t": 35,
+      "visit": 7,
+      "place": 7,
+      "read": {
+        "observed": "The robot moves forward along the red carpet, passing through a doorway into a narrower, ornate corridor. The red carpet continues straight ahead towards another room.",
+        "next_requirement": "Continue following the red carpet through the current corridor to enter the next room with ropes.",
+        "route": "ok",
+        "stop": "unknown"
+      },
+      "base": 0,
+      "labels": [
+        "carpet",
+        "door",
+        "hallway"
+      ],
+      "anchor": 35,
+      "stop": false,
+      "advanced": 34,
+      "active": 1,
+      "status": "pending",
+      "displayed": [
+        0,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "source": 30,
+      "proposal": null
+    },
+    {
+      "t": 40,
+      "visit": 8,
+      "place": 8,
+      "read": {
+        "observed": "The robot moves forward along the red carpet through a series of ornate doorways and corridors. It is now entering a larger room with patterned walls and a decorative ceiling. Ropes are visible in the room ahead, but the robot is still in the process of entering it.",
+        "next_requirement": "Continue moving forward to fully enter the next room with ropes.",
+        "route": "ok",
+        "stop": "short"
+      },
+      "base": 0,
+      "labels": [
+        "carpet",
+        "door",
+        "hallway"
+      ],
+      "anchor": 35,
+      "stop": true,
+      "advanced": 39,
+      "active": 1,
+      "status": "pending",
+      "displayed": [
+        0,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "source": 35,
+      "proposal": "stop"
+    }
+  ],
+  "progress_updates": [
+    {
+      "id": 0,
+      "t": 5,
+      "before": "pending",
+      "after": "tentative",
+      "evidence": [
+        5
+      ],
+      "visit": 1,
+      "reason": "landmark_visible"
+    },
+    {
+      "id": 0,
+      "t": 35,
+      "before": "tentative",
+      "after": "confirmed",
+      "evidence": [
+        25,
+        26,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35
+      ],
+      "visit": 7,
+      "reason": "validated_prefix"
+    }
+  ],
+  "visits": [
+    {
+      "visit_id": 0,
+      "place_id": 0,
+      "parent_visit": null,
+      "enter_heading": "unknown",
+      "entry_view": 0,
+      "start": 0,
+      "location_evidence": "start",
+      "views": [
+        0
+      ],
+      "end": 0
+    },
+    {
+      "visit_id": 1,
+      "place_id": 1,
+      "parent_visit": 0,
+      "enter_heading": "unknown",
+      "entry_view": 1,
+      "start": 5,
+      "location_evidence": "moved",
+      "views": [
+        1
+      ],
+      "end": 5
+    },
+    {
+      "visit_id": 2,
+      "place_id": 2,
+      "parent_visit": 1,
+      "enter_heading": "unknown",
+      "entry_view": 2,
+      "start": 10,
+      "location_evidence": "moved",
+      "views": [
+        2
+      ],
+      "end": 10
+    },
+    {
+      "visit_id": 3,
+      "place_id": 3,
+      "parent_visit": 2,
+      "enter_heading": "unknown",
+      "entry_view": 3,
+      "start": 15,
+      "location_evidence": "moved",
+      "views": [
+        3
+      ],
+      "end": 15
+    },
+    {
+      "visit_id": 4,
+      "place_id": 4,
+      "parent_visit": 3,
+      "enter_heading": "unknown",
+      "entry_view": 4,
+      "start": 20,
+      "location_evidence": "moved",
+      "views": [
+        4
+      ],
+      "end": 20
+    },
+    {
+      "visit_id": 5,
+      "place_id": 5,
+      "parent_visit": 4,
+      "enter_heading": "unknown",
+      "entry_view": 5,
+      "start": 25,
+      "location_evidence": "moved",
+      "views": [
+        5
+      ],
+      "end": 25
+    },
+    {
+      "visit_id": 6,
+      "place_id": 6,
+      "parent_visit": 5,
+      "enter_heading": "unknown",
+      "entry_view": 6,
+      "start": 30,
+      "location_evidence": "moved",
+      "views": [
+        6
+      ],
+      "end": 30
+    },
+    {
+      "visit_id": 7,
+      "place_id": 7,
+      "parent_visit": 6,
+      "enter_heading": "unknown",
+      "entry_view": 7,
+      "start": 35,
+      "location_evidence": "moved",
+      "views": [
+        7
+      ],
+      "end": 35
+    },
+    {
+      "visit_id": 8,
+      "place_id": 8,
+      "parent_visit": 7,
+      "enter_heading": "unknown",
+      "entry_view": 8,
+      "start": 40,
+      "location_evidence": "moved",
+      "views": [
+        8
+      ],
+      "end": 40
+    }
+  ],
+  "current_actions": [
+    {
+      "frame": 33,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 33,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 467,
+      "proposal_id": null,
+      "motion_evidence": [
+        32,
+        33
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 34,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 34,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 466,
+      "proposal_id": null,
+      "motion_evidence": [
+        33,
+        34
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 35,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 35,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 465,
+      "proposal_id": null,
+      "motion_evidence": [
+        34,
+        35
+      ],
+      "stay_id": 7,
+      "view_id": 7
+    },
+    {
+      "frame": 36,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 36,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 464,
+      "proposal_id": null,
+      "motion_evidence": [
+        35,
+        36
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 37,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 37,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 463,
+      "proposal_id": null,
+      "motion_evidence": [
+        36,
+        37
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 38,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 38,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 462,
+      "proposal_id": null,
+      "motion_evidence": [
+        37,
+        38
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 39,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 39,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 461,
+      "proposal_id": null,
+      "motion_evidence": [
+        38,
+        39
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 40,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 40,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 460,
+      "proposal_id": null,
+      "motion_evidence": [
+        39,
+        40
+      ],
+      "stay_id": 8,
+      "view_id": 8
+    }
+  ],
+  "proposals": [
+    {
+      "id": 0,
+      "t": 40,
+      "actor": "expert",
+      "actions": [
+        0
+      ]
+    }
+  ]
+}

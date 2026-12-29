@@ -1,0 +1,707 @@
+{
+  "expert": "streamvln",
+  "version": "M19",
+  "alarm": {
+    "frame": 47,
+    "stop": true,
+    "alarm": true,
+    "wide": true,
+    "reason": "passed_landmark",
+    "queried": true
+  },
+  "evidence_end": 47,
+  "context": {
+    "at": 47,
+    "proposal": "stop",
+    "budget_left": 453,
+    "instruction": "follow the bay windows then take a left. go slightly right and stop by the staircase.",
+    "target": {
+      "id": 3,
+      "span": "and stop by the staircase.",
+      "end_word": 16,
+      "relation": [
+        "stop",
+        "pass"
+      ],
+      "prerequisites": [
+        0,
+        1,
+        2
+      ],
+      "status": "tentative",
+      "reference_visit": 15,
+      "support": [
+        38
+      ],
+      "contradict": []
+    },
+    "prerequisites": [
+      {
+        "id": 0,
+        "span": "follow the bay windows",
+        "end_word": 4,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [],
+        "status": "confirmed",
+        "reference_visit": 2,
+        "support": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          12
+        ],
+        "contradict": []
+      },
+      {
+        "id": 1,
+        "span": "then take a left.",
+        "end_word": 8,
+        "relation": [
+          "turn"
+        ],
+        "prerequisites": [
+          0
+        ],
+        "status": "confirmed",
+        "reference_visit": 15,
+        "support": [
+          23,
+          25,
+          27,
+          29,
+          32,
+          34,
+          36,
+          38
+        ],
+        "contradict": []
+      },
+      {
+        "id": 2,
+        "span": "go slightly right",
+        "end_word": 11,
+        "relation": [
+          "turn"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "confirmed",
+        "reference_visit": 15,
+        "support": [
+          23,
+          25,
+          27,
+          29,
+          32,
+          34,
+          36,
+          38
+        ],
+        "contradict": []
+      }
+    ],
+    "remaining": [
+      {
+        "id": 3,
+        "span": "and stop by the staircase.",
+        "end_word": 16,
+        "relation": [
+          "stop",
+          "pass"
+        ],
+        "prerequisites": [
+          0,
+          1,
+          2
+        ],
+        "status": "tentative",
+        "reference_visit": 15,
+        "support": [
+          38
+        ],
+        "contradict": []
+      }
+    ],
+    "unresolved_after": 38,
+    "anchor": {
+      "frame": 38,
+      "place": 9,
+      "heading": "right",
+      "heading_reference": 37,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 15,
+          "label": "kitchen",
+          "place": 9,
+          "visit": 15,
+          "t": 38,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 16,
+          "label": "staircase",
+          "place": 9,
+          "visit": 15,
+          "t": 38,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 17,
+          "label": "table",
+          "place": 9,
+          "visit": 15,
+          "t": 38,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 18,
+          "label": "staircase",
+          "place": 9,
+          "visit": 15,
+          "t": 38,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 14,
+          "source": 9,
+          "target": null,
+          "from_visit": 15,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "staircase",
+          "evidence": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "mention": 16
+        },
+        {
+          "id": 15,
+          "source": 9,
+          "target": null,
+          "from_visit": 15,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "staircase",
+          "evidence": [
+            0,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            38
+          ],
+          "mention": 18
+        }
+      ],
+      "departures": [
+        {
+          "id": 16,
+          "source": 9,
+          "target": 10,
+          "from_visit": 15,
+          "to_visit": 16,
+          "side": "unknown",
+          "state": "traversed",
+          "evidence": [
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "view": 15,
+      "physical_visit": 9
+    },
+    "current": {
+      "frame": 47,
+      "place": 13,
+      "heading": "right",
+      "heading_reference": 46,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 22,
+          "label": "kitchen",
+          "place": 13,
+          "visit": 21,
+          "t": 47,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            37,
+            40,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 23,
+          "label": "table",
+          "place": 13,
+          "visit": 21,
+          "t": 47,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            37,
+            40,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 24,
+          "label": "staircase",
+          "place": 13,
+          "visit": 21,
+          "t": 47,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            37,
+            40,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 25,
+          "label": "table",
+          "place": 13,
+          "visit": 21,
+          "t": 47,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            37,
+            40,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 21,
+          "source": 13,
+          "target": null,
+          "from_visit": 21,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "staircase",
+          "evidence": [
+            0,
+            37,
+            40,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "mention": 24
+        }
+      ],
+      "departures": [],
+      "view": 21,
+      "physical_visit": 13
+    },
+    "path_observations": [
+      {
+        "id": 16,
+        "source": 9,
+        "target": 10,
+        "from_visit": 15,
+        "to_visit": 16,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      {
+        "id": 17,
+        "source": 10,
+        "target": 11,
+        "from_visit": 17,
+        "to_visit": 18,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          44
+        ]
+      },
+      {
+        "id": 19,
+        "source": 11,
+        "target": 12,
+        "from_visit": 18,
+        "to_visit": 19,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          45
+        ]
+      },
+      {
+        "id": 20,
+        "source": 12,
+        "target": 13,
+        "from_visit": 20,
+        "to_visit": 21,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          47
+        ]
+      }
+    ],
+    "transitions": [],
+    "unresolved_connections": [],
+    "return_verified": false,
+    "retrieved": {
+      "frames": [
+        0,
+        35,
+        37,
+        38,
+        40,
+        44,
+        46,
+        47
+      ],
+      "focus": "and stop by the staircase.",
+      "goal": "and stop by the staircase.",
+      "goal_terms": [
+        "staircase"
+      ],
+      "focus_relations": [
+        "stop",
+        "pass"
+      ],
+      "goal_candidate": 44,
+      "left": false,
+      "advanced_since_goal": 2,
+      "same_goal_label": true,
+      "anchor": 38,
+      "first_conflict": null,
+      "conflict_windows": 0,
+      "distinct_places": 0,
+      "conflict_travel": 0,
+      "repeated_visits": 0,
+      "confirmed_revisit": false,
+      "revisit_pair": [],
+      "candidate_transition": [],
+      "held_windows": 3,
+      "turns": 2,
+      "stop": true
+    },
+    "decision": {
+      "observed_at": 47,
+      "decided_at": 47,
+      "effective_at": null,
+      "active": 3,
+      "position": 13,
+      "physical_visit": 13,
+      "view": 21,
+      "proposed_stop": true,
+      "evidence_end": 47,
+      "views": [
+        27,
+        33,
+        35,
+        37,
+        38,
+        39,
+        41,
+        47
+      ],
+      "decision": {
+        "alarm": true,
+        "wide": true,
+        "reason": "passed_landmark",
+        "queried": true
+      }
+    },
+    "conflicting_requirements": [],
+    "last_relative_turn": {
+      "start": 45,
+      "end": 46,
+      "side": "right",
+      "observed": true
+    },
+    "candidate_returns": [],
+    "landmark_candidates": {
+      "t": 47,
+      "target": {
+        "label": "staircase",
+        "peak": 33,
+        "peak_view": 12,
+        "peak_place": 7,
+        "best": -1.778,
+        "current": -10.931,
+        "recent": -10.475,
+        "recent_frame": 46,
+        "advanced_after": 10,
+        "approach_gain": 8.034,
+        "drop": 8.697,
+        "weak": false,
+        "nearby": false,
+        "gone": true,
+        "multi_place": true,
+        "support": [
+          30,
+          32,
+          33,
+          35
+        ],
+        "mention": 1,
+        "clause": 3,
+        "ambiguous": false
+      },
+      "active": {
+        "label": "staircase",
+        "peak": 33,
+        "peak_view": 12,
+        "peak_place": 7,
+        "best": -1.778,
+        "current": -10.931,
+        "recent": -10.475,
+        "recent_frame": 46,
+        "advanced_after": 10,
+        "approach_gain": 8.034,
+        "drop": 8.697,
+        "weak": false,
+        "nearby": false,
+        "gone": true,
+        "multi_place": true,
+        "support": [
+          30,
+          32,
+          33,
+          35
+        ],
+        "mention": 1,
+        "clause": 3,
+        "ambiguous": false
+      },
+      "approach": false,
+      "departed": true,
+      "turns": [
+        {
+          "start": 0,
+          "end": 7,
+          "net": -7,
+          "observed": 6,
+          "forward": 2,
+          "confirmed_at": 9,
+          "side": "right"
+        },
+        {
+          "start": 35,
+          "end": 37,
+          "net": -2,
+          "observed": 1,
+          "forward": 2,
+          "confirmed_at": 39,
+          "side": "right"
+        }
+      ],
+      "candidates": [
+        {
+          "label": "bay windows",
+          "peak": 14,
+          "peak_view": 3,
+          "peak_place": 2,
+          "best": -6.695,
+          "current": -11.832,
+          "recent": -11.342,
+          "recent_frame": 46,
+          "advanced_after": 25,
+          "approach_gain": 3.691,
+          "drop": 4.647,
+          "weak": true,
+          "nearby": false,
+          "gone": false,
+          "multi_place": false,
+          "support": []
+        },
+        {
+          "label": "staircase",
+          "peak": 33,
+          "peak_view": 12,
+          "peak_place": 7,
+          "best": -1.778,
+          "current": -10.931,
+          "recent": -10.475,
+          "recent_frame": 46,
+          "advanced_after": 10,
+          "approach_gain": 8.034,
+          "drop": 8.697,
+          "weak": false,
+          "nearby": false,
+          "gone": true,
+          "multi_place": true,
+          "support": [
+            30,
+            32,
+            33,
+            35
+          ]
+        }
+      ]
+    },
+    "text_references": [
+      {
+        "label": "bay windows",
+        "clause": 0,
+        "span": "bay windows",
+        "offset": [
+          11,
+          22
+        ],
+        "ordinal": false,
+        "vague": false,
+        "at_stop": false,
+        "mention": 0,
+        "goal": false,
+        "repeated": false
+      },
+      {
+        "label": "staircase",
+        "clause": 3,
+        "span": "staircase",
+        "offset": [
+          16,
+          25
+        ],
+        "ordinal": false,
+        "vague": false,
+        "at_stop": true,
+        "mention": 1,
+        "goal": true,
+        "repeated": false
+      }
+    ],
+    "goal_role": "direct"
+  }
+}

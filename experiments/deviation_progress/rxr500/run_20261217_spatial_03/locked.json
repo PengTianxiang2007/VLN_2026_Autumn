@@ -1,0 +1,48 @@
+{
+  "created": "2026-12-17T09:04:48+00:00",
+  "files": {
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/bridge.py": "a1d41d46ddab8c017896b35765da7237d024f34a536e1f57375ce8ade64ca23c",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/encode.py": "cbf8549c6fdce869ad337c0206c83ea40a7e08dac0472e2e4e5940b9b4c6c346",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/index_views.py": "8d7439e0bda3d0c55f2a7d61c36f13767a60b408b1b83e8dd5fe44600c50d2b3",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/compare_views.py": "9bb72c3da80b13f5f317e3608fe1704cfb05ef24ff668faa256e68d45d42bd8c",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/interrogate.py": "2bfc634891d57857cf5cd2ce2cad0f83a3ffebdfafd391fd6c65acebeeae00fd",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/select_policy.py": "2dd064a142b4448c88298c65b46bb8ef5d35758b7f8a6d7ff4cf6da811b4835e",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/compare.py": "57dbb73ffbf5715ace5e2d2319a0c86eba9aaf80908deb80438c088c4ae1d934",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/choose.py": "ab13d33969edc7d49f68793af157924cc5b7254f368988fe007ddec9d0d4064c",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/metrics_open.csv": "cba30727c3b3851c6da662a3d9a128832197ff13e8459bf5326eb9895e27f1c3",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_03/live.py": "21b48fb3fea570c99e799cea9fc01365d30efde9005c2e82f8e5ae63e3868dc0",
+    "core/evo_recovery/landmarks.py": "d9e53d52a9ee9be86283db03f2f30dc75c5db33d7954dd6ca8150b1571b88266",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/extra_lock.json": "f271fbcdbf741c83ed722d881b6b2b41d0b697b1c644e486d160d09636f15f5a",
+    "experiments/deviation_progress/rxr500/run_20261217_spatial_02/frozen.json": "09e586caf05df4e5ccc50aef78be773b794cab46f677ff74a76215ff6b052a87"
+  },
+  "screening": "OpenNav 200 only. Use M13 as reference. None of failure hits, successful alerts, early failure hits or early successful alerts may get worse and at least one must improve. Strict success alerts below 20% per expert with no fewer failure hits than v106 per expert. Advance at most one, ranked by hits, fewer alerts, early hits, fewer early alerts and calls. Uniform selection is an equal-size diagnostic control, never a candidate. No F outcomes or F example analysis to choose. M9 remains the primary. D/E are retrospective.",
+  "candidates": {
+    "M16": {
+      "redirect": true,
+      "veto": false,
+      "wider": false,
+      "role_check": false
+    },
+    "M17": {
+      "redirect": true,
+      "veto": true,
+      "wider": false,
+      "role_check": false
+    },
+    "M18": {
+      "redirect": true,
+      "veto": true,
+      "wider": true,
+      "role_check": false
+    },
+    "M19": {
+      "redirect": true,
+      "veto": true,
+      "wider": false,
+      "role_check": true
+    }
+  },
+  "finalists": [
+    "M19"
+  ]
+}

@@ -1,5 +1,181 @@
 # 实验总目录
 
+2026-12-29 · **[Q4 偏航检测并列保留两个暂定版本](deviation_progress/current_best.json)**。[AJ 完整版 · 暂定空间记忆简化版](deviation_progress/rxr500/run_20261228_qwen4_junctions_01/final/README.md)只存岔路口帧号。[MDW 完整版 · 暂定空间记忆复杂版](deviation_progress/rxr500/run_20261228_qwen4_detailed_01/final/README.md)记录帧号、支路、实际选择和通过证据。两版均每 10 步监督，拟停优先。普通轮回读上一轮事实、拆分目标和进度证据，均不回读 forks。[T 读写版](deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/README.md)保留作历史对照。
+
+2026-12-29 · [MDW 三组记忆回读消融](deviation_progress/rxr500/run_20261229_qwen4_mdw_memory_read_01/README.md) 已完成 1,500/1,500。按 MDW 完整版、去时空、去进度、两者都去的顺序，全程检出为 152、147、144、138 条（共 185 条失败），拟停前检出为 96、76、75、65 条，全程误报为 117、98、101、99 条（共 315 条成功）。原版与各组 SR 均为 315/500（63.0%），平均 SPL 均为 0.559249。
+
+2026-12-28 · [详细岔路记忆的短提示迭代](deviation_progress/rxr500/run_20261228_qwen4_detailed_01/final/README.md) 已完成。19 版各跑 500 条，18 版达到检出约束。推荐候选 MDW 全程检出 152/185（82.2%），误报 117/315（37.1%），468/500 条存下分叉，平均 3.85 条。保留四个字段，不回读分叉。原版与各组 SR 均为 315/500（63.0%），平均 SPL 为 0.559249。
+
+2026-12-28 · [AJ 三组记忆回读消融](deviation_progress/rxr500/run_20261228_qwen4_aj_memory_read_01/README.md) 已完成 1,500/1,500。AJ、禁读时空、禁读进度、均不回读的全程检出分别为 153、142、141、134 条（共 185 条失败），误报分别为 117、103、100、93 条（共 315 条成功）。原版与各组 SR 均为 315/500（63.0%），平均 SPL 均为 0.559249。
+
+2026-12-28 · [AJ 的 40 条报警轨迹回放](http://134.175.18.101/vln/evorecoverynav_q4_aj_alarm40_20261228_01/index.html) 已发布。01–30 有记录，[31–40 全程无记录](http://134.175.18.101/vln/evorecoverynav_q4_aj_alarm40_20261228_01/index.html#31)。12 和 20 仅在首次报警之后写入。[抽样与校验](deviation_progress/rxr500/run_20261228_qwen4_junctions_01/exports/aj_alarm_40_01/README.md)
+
+2026-12-28 · [fork精简版（AJ）与岔路口帧号迭代结果](deviation_progress/rxr500/run_20261228_qwen4_junctions_01/final/README.md) 已完成，6 个候选各 500 条。AJ 平均 3.09 条记录，全程检出 153/185，拟停前检出 89/185。153 条检出的失败轨迹中 130 条有记录，117 条在首次报警前已有。原版和各候选 SR 均为 315/500（63.0%），平均 SPL 均为 0.559249。
+
+2026-12-28 · [Q4 第五版只存分叉帧号](deviation_progress/rxr500/run_20261228_qwen4_forkframes500_01/README.md) 已按用户要求停止，保留 161/500 条完整结果。共 2 条分叉记录。原版和第五版在同批轨迹上 SR 均为 99/161（61.5%），平均 SPL 0.573757。未安排续跑。
+
+2026-12-28 · [Q4 T 版 500 条岔路与偏航回放](deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/README.md) 完成。434/500 条有存档，平均 4.488 个。T 版全程检出 136/185，成功误报 89/315。原版分别为 150/185 和 107/315。两版 SR 315/500（63.0%），平均 SPL 0.559249。[关闭回读消融](deviation_progress/rxr500/run_20261228_qwen4_forksnoread500_01/README.md) 完成，平均 3.394 个，检出 137/185，误报 94/315，SR 和 SPL 相同。[完全移除分叉提取](deviation_progress/rxr500/run_20261228_qwen4_noforks500_01/README.md) 完成，检出 150/185，误报 115/315，拟停前检出 96/185，误报 52/315，SR 和 SPL 相同。[四版配对结果](deviation_progress/rxr500/run_20261228_qwen4_noforks500_01/comparison.md)。
+
+2026-12-28 · [Q4 每 10 步岔路记忆迭代](deviation_progress/rxr500/run_20261228_qwen4_forks_01/README.md) 已完成 8 轮同批 24 条开发回放。原版无岔路，T 有 16/24 条轨迹至少一条有效，59 条存档中 20 条通过复核、14 条随后原样读到。未达 20/24，未替换默认配置。原版与各版 SR 18/24（75%），平均 SPL 0.6944。 [22 条轨迹与岔路地图回放](http://134.175.18.101/vln/evorecoverynav_q4_forks_t22_20261228_01/index.html)
+
+2026-12-27 · [Q4 检测暂定方案](deviation_progress/rxr500/run_20261227_qwen4_gguf_01/provisional_fixed10.json) 已按用户确认锁定 UD-Q4_K_M 和完整 M192，每 10 步监督。[三轮输入迭代及结论](deviation_progress/rxr500/run_20261227_qwen4_q4input_01/findings.md) 已完成。D 在 160 条扩大验证中误报从 32/100 降为 28/100，检出从 49/60 降为 47/60，未通过。保留暂定方案，未启动候选版 500 条全量评测。
+
+2026-12-27 · [Q4 记忆消融与 15、5 步监督](deviation_progress/rxr500/run_20261227_qwen4_q4follow_01/README.md) [三组消融](deviation_progress/rxr500/run_20261227_qwen4_q4follow_01/no_memory/results.md) 各完成 500 条。21:53 UTC [5、10、15 步对照](deviation_progress/rxr500/run_20261227_qwen4_q4follow_01/periods.md) 全部完成。在线 40 局动作序列一致，平均专家等待分别为 8.71、0.91、0.52 秒。
+
+2026-12-27 · [Q4 每 10 步异步监督 40 局](deviation_progress/rxr500/run_20261227_qwen4_q4live40_01/README.md) 19:19 UTC 完成。[40 局统计](deviation_progress/rxr500/run_20261227_qwen4_q4live40_01/results.md) 中，ASENA 和 StreamVLN 平均等待 0.91 和 0.90 秒。历史 SR 为 20/40（50.0%），SPL 0.4608，实测 22/40（55.0%），SPL 0.4973。无接管。
+
+2026-12-27 · [FP8 固定 10 步记忆模块消融](deviation_progress/rxr500/run_20261227_qwen4_ablation_01/README.md) 19:02 UTC 停止排队，未执行。原计划去进度、去时空各 500 条，分别从提示、生成约束和记忆构建中移除对应模块，与原 FP8 的 10 步组配对。
+
+2026-12-27 · [FP8 每 14、18 步监督](deviation_progress/rxr500/run_20261227_qwen4_intervals_01/README.md) 19:02 UTC 停止排队，未执行。原计划每种间隔离线 500 条、在线 60 局，共 1,000 条加 120 局。
+
+2026-12-27 · [Qwen4 并行纯监督计时](deviation_progress/rxr500/run_20261227_qwen4_live_01/README.md) 18:48 UTC 启动，19:02 UTC 按用户要求停止。保留 FP8 的 14 局和 Q4 的 22 局，不并入新一轮 40 局。
+
+2026-12-27 · [UD-Q4_K_M 单卡偏航检测](deviation_progress/rxr500/run_20261227_qwen4_gguf_01/README.md) 18:48 UTC 已完成单卡回放 1,000 条。[三版配对结果](deviation_progress/rxr500/run_20261227_qwen4_gguf_01/comparison.md) 中，Q4 两阶段检出 142/185、误报 97/315，每 10 步检出 150/185、误报 107/315。
+
+2026-12-27 · [Qwen4 官方 FP8 双调度](deviation_progress/rxr500/run_20261227_qwen4_fp8_01/README.md) 18:03 UTC 完成 1,000 条并与 BF16 配对。两阶段失败检出 134/185、成功报警 87/315，固定 10 步为 146/185 和 102/315。原始导航和两种纯监督的 SR 都是 315/500（63.0%），含失败 SPL 0.559249。
+
+2026-12-27 · [Qwen4 原版 BF16 双调度](deviation_progress/rxr500/run_20261227_qwen4_m192_01/README.md) 17:18 UTC 完成 1,000 条离线回放。19:22 UTC 按要求删除 BF16 权重，保留结果。两阶段检出 146/185、成功误报 94/315，每 10 步检出 154/185、成功误报 123/315。原始导航与两种纯监督的 SR 均为 315/500（63.0%），含失败 SPL 0.559249。
+
+2026-12-26 · [EvoRecoveryNav v002](agent_recovery/evo_recovery_v002/README.md) 截至 2026-12-27 12:17 UTC，实验 64 的 OpenNav-100 同 M192 对照完成。原版 52/100（SPL 0.4558），机械回退冷启 55/100（0.4285），补本题历史 54/100（0.4299），原 V2 主动恢复 69/100（0.5492）。两项楼宇检验校正后 p 均为 0.25。400 条轨迹已复核，5 张卡全部释放。其余研究保持暂停。
+
+2026-12-22 · [StreamVLN 第一层 RSI，OpenNav 开发集 50 条](agent_recovery/evo_recovery_v001/run_20261222_rsi50_01/README.md) 已启动。固定 50 条，G0 至 G4 各跑一轮。Codebot Sol high 在线恢复，个人 Codex Astra xhigh 整轮复盘并更新 R1–R5。进展按输出 status.json 与各代 scored.json 汇总。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](agent_recovery/evo_recovery_v001/run_20261221_async20_success_01/README.md) 预选原版成功 20 条，全部再次成功。扣除 STOP 相关等待，平均途中等待 9.92 秒，增幅 46.05%。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](agent_recovery/evo_recovery_v001/run_20261221_async40_01/README.md) 40 条计划已取消，未进入评测。
+
+2026-12-21 · [StreamVLN + M192 异步监督，关闭 Recovery](agent_recovery/evo_recovery_v001/run_20261221_async10_01/README.md) OpenNav-100 前 10 条已完成。原版与异步版均为 3/10（30%），平均 SPL 0.260090。49 个普通窗口均与移动重叠，43 次等到下一检查点。
+
+2026-12-20 18:15 UTC · [Spatial-AT + MemoryBank 说明版](agent_recovery/evo_recovery_v001/run_20261220_at_manual/README.md) 两组并行，OpenNav-100 与扩展 200。上一轮完整说明版按要求停止于 165 条。
+
+2026-12-20 15:56 UTC · [memorybank说明版](agent_recovery/evo_recovery_v001/run_20261220_memory_manual/README.md) 已排队，OpenNav-100 加上一轮扩展集前 200 条。只修改 memory 和 observe 工具说明。
+
+2026-12-20 12:10 UTC · [空间记忆仅保留 at](agent_recovery/evo_recovery_v001/run_20261220_memory300/README.md) 已与进度消融并行启动，进度组完成后自动扩容。普通分组2，OpenNav-100 全量。
+
+2026-12-20 · [T2 三层记忆消融与新增 300 条评测](agent_recovery/evo_recovery_v001/run_20261220_memory300/README.md) 已更新，福利分组2 严格时间消融运行中，已排队空间、进度消融及两条完整对照。普通分组2 继续跑扩展集。
+
+2026-12-19 · [福利分组2](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_sol_benefit2/README.md)、[普通分组2](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_sol_normal2/README.md) 已排队，普通分组1 释放后并行各跑 100 条。
+
+2026-12-19 15:14 UTC · [普通分组1 · 第二轮换密钥续跑 02b](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_codebot_sol_high_02b/README.md) 保留 4 条原评分，使用新密钥运行剩余 96 条。统计从 02b 主目录读取，分开说明换密钥前后来源。
+
+2026-12-19 14:53 UTC · [普通分组1 · 自建 Harness + Codebot Sol high 第二轮前段](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_codebot_sol_high_02/README.md) 已启动独立 OpenNav-100 测试。GPU 1、5 监督，0、2、3、4、6、7 导航。上一轮 98 条已评分，190、1071 因中转 503 中断，不合并成绩。
+
+2026-12-19 13:52 UTC · [福利分组1 · 自建 Harness + Codebot Sol high](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_codebot_sol_high_01/README.md) 图像工具与交还调用已通过，已启动 OpenNav-100 全新一轮。GPU 1、3 监督，0、2、4、5、6、7 导航。DeepSeek 已终止，保留 76 条正式评分。
+
+2026-12-19 13:45 UTC · [福利分组1 · 自建 Harness + Codebot Sol high](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_codebot_sol_high_01/README.md) 准备从零重跑 OpenNav-100。中转账户返回余额不足，未启动。DeepSeek 已暂停，76 条已评分，6 条在途，8 张卡保留显存。
+
+2026-12-19 · [T2 自建 Harness 直连 DeepSeek Flash max](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_deepseek_max_01/README.md) OpenNav-100 单轮评测。12:47 UTC 终止原 Terra 轮，保留 46 条有效结果。12:48 UTC 启动第二组，监督 GPU 1、3，导航 GPU 0、2、4、5、6、7。共用任务队列，结束后释放全部模型。两组汇总见本轮输出的 combined.json。
+
+2026-12-19 12:28 UTC · T2 Terra xhigh 按用户要求暂停，46/100 已评分。导航、Codex 和 Qwen 子进程已挂起，父进程等待。GPU 1、2、5、7 显存保留。暂停清单在本轮输出的 pause-*.json。
+
+2026-12-19 · [T2 双后端 Harness](agent_recovery/evo_recovery_v001/t2_harness/README.md) 已接入自建 Responses 执行器，保留 Codex 后端与相同工具。5 项接口测试和 2 项旧 RSI 测试通过。尚未发起新线上评测。
+
+2026-12-19 · [T2 Terra xhigh 全量轮](agent_recovery/evo_recovery_v001/run_20261219_stream_t2_terra_xhigh_01/README.md) 已启动。冻结 StreamVLN T2 配置，更换 Recovery 为 gpt-6.1-terra xhigh，100 条从头执行。
+
+2026-12-19 11:40 UTC · 按用户要求停止 T3-auto（39/100）及取消单次上限重跑（5/11）。两轮已释放，保留部分结果，不自动恢复。
+
+2026-12-19 · [T3-auto 已接管 11 条重跑](agent_recovery/evo_recovery_v001/run_20261219_stream_shared_retake_01/README.md) 已启动。从头执行，取消单次物理接管上限，保留 500 步总预算。独立于原全量轮。
+
+2026-12-19 · [后续 Codex 接管配置](agent_recovery/evo_recovery_v001/run_20261219_stream_shared_budget_01/README.md) 已取消单次 24 步限制，沿用任务总预算。未启动新轮，当前 T3-auto 配置不变。
+
+2026-12-19 · [StreamVLN T3-auto](agent_recovery/evo_recovery_v001/run_20261219_stream_t3_auto_01/README.md) 已启动 OpenNav-100 独立全量轮。A/C/EC 自主选择，物理纠偏时优先回到误选分叉并进入正确支路。个人账号，本轮不预留额度。按用户要求仅核实启动，未安排后续跟踪。
+
+2026-12-19 · [T2 接管回放 36 条](agent_recovery/evo_recovery_v001/run_20261219_stream_three_full_01/exports/recovery_replay_01/README.md) 已发布[同步回放](http://134.175.18.101/vln/evorecoverynav_streamvln_t2_replay36_20261219_01/index.html)和[离线包](http://134.175.18.101/vln/evorecoverynav_streamvln_t2_replay36_20261219_01/StreamVLN_T2_Recovery_36.zip)。27 条仅改写，9 条含物理纠偏，排除全程放行。两版 72 条轨迹的成败与 SPL 已校验。
+
+2026-12-19 · [StreamVLN 三选项 T2](agent_recovery/evo_recovery_v001/run_20261219_stream_three_full_01/README.md) 完成独立 OpenNav-100 全程评测。原版 52/100（52%，SPL 0.4558），V2 为 69/100（69%，0.5492），直接接管 62/100（62%，0.4872），T2 为 67/100（67%，0.5297）。T2 报警 51 条，救回 16 条、误伤 1 条。与 V2 比少成功 2 条，外部动作从 622 步降至 163 步。[开发迭代](agent_recovery/evo_recovery_v001/run_20261219_stream_three_tune_01/README.md)共 42 次，覆盖 17 个难例。三个专家与共享 Qwen 均已释放。[结果与下载](http://134.175.18.101/vln/evorecoverynav_streamvln_three_modes_opennav100_20261219_01/index.html)
+
+2026-12-19 · [StreamVLN 直接接管对照](agent_recovery/evo_recovery_v001/run_20261219_stream_direct_opennav100_01/README.md) 已完成。原版 52/100（52%，SPL 0.4558），V2 69/100（69%，0.5492），直接接管 62/100（62%，0.4872），相对原版救回 14 条、误伤 4 条。 [逐条结果](http://134.175.18.101/vln/evorecoverynav_streamvln_direct_opennav100_20261219_01/index.html)
+
+2026-12-19 · [ASENA-VLN-4B + M192 + Codex V2 全量配对评测](agent_recovery/evo_recovery_v001/run_20261219_asena_sol_opennav100_01/README.md) 已完成。原版 76/100（76%，SPL 0.7063），V2 82/100（82%，SPL 0.7207）。救回 8 条，误伤 2 条。原留出 50 条从 37/50（74%，0.6716）升至 40/50（80%，0.6989）。 ASENA 模型全部退出。[逐例结果](http://134.175.18.101/vln/evorecoverynav_asena_opennav100_v2_20261219_01/index.html)
+
+2026-12-18 · [StreamVLN + M192 + Codex V2 全量在线单轮](agent_recovery/evo_recovery_v001/run_20261218_sol_opennav100_01/README.md) 已完成并释放模型。原版 R2 为 52/100（52%，SPL 0.4558），V2 为 69/100（69%，0.5492），救回 18、误伤 1。原留出 50 条从 28/50（56%，0.5080）增至 35/50（70%，0.5820）。冻结、无 RSI。[逐例结果](http://134.175.18.101/vln/evorecoverynav_streamvln_opennav100_v2_20261218_01/index.html)
+
+2026-12-18 · [原版 StreamVLN 补跑两轮已完成](agent_recovery/evo_recovery_v001/run_20261218_native_repeat_01/README.md)。两轮均为 52/100、SPL 0.4558。50 条开发任务中 26 条三轮至少失败两次，分为 8 条初筛、9 条扩展、9 条同场景不同路径专项测验，[Codex V2 开发难例初筛 5/8、扩展 3/9，合计 8/17（47.1%，SPL 0.2492）](agent_recovery/evo_recovery_v001/run_20261218_sol_filtered_01/README.md)。另外 50 条不参与迭代。[旧初筛](agent_recovery/evo_recovery_v001/run_20261218_m192_sol_high_01/README.md) 已中止，已评分 3 条不纳入新一轮。
+
+2026-12-18 · [H15 开发分支组合](agent_recovery/evo_recovery_v001/run_20261218_m192_01/one_edit/README.md) 原版 63/100（63%），SPL 0.5723；H9 在线 69/100（69%），SPL 0.5976；H15 离线组合 74/100（74%），SPL 0.6230。未做独立在线验证。
+
+2026-12-18 · [M192 串行纯监督](deviation_progress/rxr500/run_20261218_m192_serial_01/README.md) RxR 10 条平均 67.04 秒，中位数 53.91 秒，平均 11.5 次请求。
+
+2026-12-18 · [冻结 M192 补测 RxR D、E](deviation_progress/rxr500/run_20261218_m192_de_01/README.md) 已完成。600 条全程失败检出 164/234、成功报警 88/366，途中分别为 130/234、69/366。原版与纯监督 SR 同为 366/600（61%），平均 SPL 0.519862。
+
+2026-12-18 · [M192 在线恢复与冻结专家交还](agent_recovery/evo_recovery_v001/run_20261218_m192_01/README.md) 07:42 暂停，随后恢复开发。H9 在开发区 50 个任务 × 双专家中，原版 63/100（63%，平均 SPL 0.572275），恢复后 69/100（69%，平均 SPL 0.597599），救回 7、误伤 1。未启动恢复留出评测。
+
+2026-12-18 · 用户指定 **[M192](deviation_progress/rxr500/run_20261217_memory_04/README.md) 为偏航识别暂定最优版**。[版本记录](deviation_progress/current_best.json) 指向已冻结的三类记忆监督器。复用时显式指定 `--version M192`，命令行默认对照仍为 M13-simple。
+
+2026-12-17 · [OpenNav-100 开发与 RxR F 验证](deviation_progress/rxr500/run_20261217_memory_04/README.md) 已完成。M192 开发 55/75、23/125，原版和监督 SR 125/200（62.5%）、平均 SPL 0.572416。RxR F 失败检出 73/110（66.4%），成功报警 39/190（20.5%），原版和监督 SR 190/300（63.3%）、平均 SPL 0.550471。GPU 已释放。[下载方法 Markdown](http://134.175.18.101/vln/evorecoverynav_m192_validated_20261218_01/index.html#download)
+
+2026-12-17 · [三类记忆与途中偏航迭代](deviation_progress/rxr500/run_20261217_memory_03/README.md) 按用户要求暂停，等待核对需求。M20 只启动首批 60 条中的 14 条，记录 52 个检查点，整条完成 0 条。没有进入本轮留出组评测。GPU1 本次进程已退出，M16 保留。
+
+2026-12-17 · [M16 三类记忆与终点判断](deviation_progress/rxr500/run_20261217_memory_02/README.md)。120 条验证轨迹上，M13-simple、M15、M16 依次检出 26、20、27 条失败（共 47 条），成功报警依次为 6、6、5 条（共 73 条）。[下载完整说明](http://134.175.18.101/vln/evorecoverynav_m16_20261217_01/index.html#download)
+
+2026-12-17 · [M15 单次问答与三类记忆](deviation_progress/rxr500/run_20261217_memory_01/README.md)（实验候选）。50 条配对录制，拟停前检出从 6/20 提至 9/20，总检出从 11/20 降至 10/20，成功报警从 2/30 降至 1/30。保留 M13-simple 作为默认对照。[下载方法和实验](http://134.175.18.101/vln/evorecoverynav_m15_memory_20261217_01/index.html#download)
+
+2026-12-17 · **偏航监督默认使用 [M13-simple](deviation_progress/rxr500/run_20261217_simple_01/README.md)**。一个检查点一次问答，删除本地视觉算法与空间图。800 条历史回放平均 7.04 次请求，检出 177/309，成功报警 63/491。OpenNav ASENA 检出下降较多。[下载完整方法](http://134.175.18.101/vln/evorecoverynav_m13_simple_markdown_20261217_01/index.html#download)
+
+2026-12-17 · **历史对照  [M13-diff](deviation_progress/rxr500/run_20261217_diff_01/README.md)**。用灰度帧差替换稀疏光流。M13-lite 保留作历史对照。[下载新版方法文档](http://134.175.18.101/vln/evorecoverynav_m13_diff_markdown_20261217_01/index.html#download)
+
+2026-12-17 · [M13-lite 记忆架构与偏航识别交互图解](http://134.175.18.101/vln/evorecoverynav_m13_lite_memory_web_20261217_01/index.html) · [源码与验证记录](deviation_progress/rxr500/m13_lite_explainer/README.md)
+
+2026-12-17 · [单路线记忆与偏航识别](deviation_progress/rxr500/run_20261217_spatial_02/README.md) 已完成双专家离线监督。RxR F 的 150 对留出轨迹上，M13-lite 检出 64/110、成功报警 18/190，v106 为 63/110、15/190。原版和监督版 SR 均为 190/300（63.3%），平均 SPL 0.55047。精简版不加载 SigLIP。模型已释放。
+
+2026-12-16 · [EvoRecoveryNav 双专家复测 E](deviation_progress/rxr500/run_20261216_evo_confirm_01/README.md) 已完成。[20 个版本对照](deviation_progress/rxr500/run_20261216_evo_confirm_01/results.html)中 7 个新版本在全部七个 RxR 分组成功报警均低于 20%。事前首选 v105 通过。按 E 检出优先选择 v106，识别 81/121 条失败，ASENA 和 StreamVLN 分别报 14/94、14/85 条成功。E 原版与仅监督版均为 SR 179/300（59.7%）、平均 SPL 0.5108。OpenNav-100 同轨重跑 v106 检出 54/75，其中 ASENA 19/24。OpenNav 原版与监督版均为 SR 125/200（62.5%）、平均 SPL 0.5724。
+
+2026-12-16 · [EvoRecoveryNav 双专家候选比较 D](deviation_progress/rxr500/run_20261216_evo_options_01/README.md) 完成。v84 与 v82 过线。v84 识别 66/113 条失败（58.4%），ASENA 和 StreamVLN 分别报 11/104、12/83 条成功轨迹。原版与监督版 SR 均为 187/300（62.3%），平均 SPL 0.5289。
+
+2026-12-16 · [EvoRecoveryNav 低报警率实验](deviation_progress/rxr500/run_20261216_evo_guard_01/README.md) 完成。独立复测 C 中，v82 识别 44/65 条失败（67.7%），成功组报警 14/85（16.5%）。v72 成功组报警 24/85（28.2%），超限。原版和监督版 SR 均为 85/150（56.7%），平均 SPL 0.4573。
+
+2026-12-16 · [EvoRecoveryNav 跨数据集监督](deviation_progress/opennav100/run_20261216_evo_transfer_01/README.md) 完成第一批 RxR 150 条。[第二批泛化验证](deviation_progress/opennav100/run_20261216_evo_transfer_02/README.md) 已完成另外 150 条。v58 严格报警与 v50 持平，宽松少报 14 条成功轨迹和 4 条失败轨迹。
+
+2026-12-16 · [EvoRecoveryNav v38 锁版测试](deviation_progress/opennav100/run_20261216_evo_locked_01/README.md) 已完成 50 条复测，旧 RxR 任务中止。
+
+2026-12-16 · [EvoRecoveryNav 分批监督验证](deviation_progress/opennav100/run_20261216_evo_waves_01/README.md) v31、v30 和 v11 已完成 200 条回放。新一轮仅以 150 条开发轨迹选出 v38，50 条复测轨迹按指令配对隔离。
+
+2026-12-16 · [EvoRecoveryNav 小样本迭代](deviation_progress/opennav100/run_20261216_evo_micro_01/README.md) 已完成 18 条监督回放，保留 v11。原版失败 8 条中，严格报警 8 条，其中拟 STOP 前 4 条。原版成功 10 条中严格报警 2 条。仅作开发诊断，GPU 4、6 继续驻留。
+
+2026-12-16 · [EvoRecoveryNav v002 仅监督回放](deviation_progress/opennav100/run_20261216_evo_v002_01/README.md) 已停派。保留 8 条有效结果与 6 条未完成轨迹，GPU 4、6 上的本地模型转为小样本实验复用。
+
+2026-12-16 · [EvoRecoveryNav v001 仅监督离线回放](deviation_progress/opennav100/run_20261216_evo_v001_01/README.md) 按用户要求停止，完成 49/200 条，严格报警 44 条、宽松 48 条。保留全部记录，后续使用 v002。
+
+2026-12-16 · [EvoRecoveryNav v001](agent_recovery/evo_recovery_v001/README.md) 已实现不含 RSI 的冻结专家交还流程。两位专家均通过 GPU 短前缀隔离检查，无正式导航成绩。
+
+[RxR Online500 上的 MOON 与 MIA](deviation_progress/rxr500/run_20261215_moon_mia_01/README.md) 于 2026-12-15 UTC 完成。41 个分卷全部校验通过。500 条 StreamVLN 轨迹中，MOON、MIA、原 Qwen 在失败组分别报警 79、121、79 条（共 207 条），成功组分别报警 21、71、47 条（共 279 条）。MOON 用已执行动作近似候选计划。本轮只做离线评估。
+
+[MOON Judge 和 Route2Step MIA 离线回放](deviation_progress/opennav100/run_20261215_moon_mia_01/README.md) 于 2026-12-15 UTC 完成。两套模型各评估 200 条原版轨迹。StreamVLN 与 ASENA 中，首报时距参考路线超过 2 米的轨迹分别为 MOON 27/53、13/21，MIA 7/53、8/21，既有 Qwen 26/53、7/21。分母为曾超过 2 米的轨迹数，未运行接管。
+
+[ASENA + 自建 Harness，单队列三进程评测](agent_recovery/opennav100/run_20261213_terra_w7_shared_01/README.md) 于 2026-12-13 10:56 UTC 因 Terra 账号额度不足中断，GPU 已释放。冻结 W7，已评分 93/100。原版 ASENA 为 73/93（78.49%）、SPL 0.7332，自建版 80/93（86.02%）、0.7737，Codex 第八轮 81/93（87.10%）、0.7732。剩余 7 个任务待续跑。
+
+[ASENA 原版 OpenNav100 100 例离线偏航回放](deviation_progress/opennav100/run_20261213_asena_replay_01/README.md) 2026-12-13 UTC 完成，失败报警 11/24，成功报警 15/76。[StreamVLN 同协议离线偏航回放](deviation_progress/opennav100/run_20261213_streamvln_replay_01/README.md) 已完成，失败报警 32/51，成功报警 12/49。两组均已释放 GPU。
+
+[ASENA-VLN-4B · Open-Nav100](reproduction/asenavln_opennav100/run_20261212_01/README.md) 于 2026-12-12 12:05 UTC 完成。ASENA 成功 76/100（76%），平均 SPL 0.7063。原版 StreamVLN 在相同任务和 seed 下成功 49/100（49%），平均 SPL 0.4385。
+
+[ASENA-VLN-4B 接入验证](reproduction/initial_validation/asenavln_20261212/README.md) 记录统一入口的 R2R 与 RxR 单例检查。
+
+[ASENA · Sol 六轮 RSI](agent_recovery/opennav100/run_20261212_asena_sol_xhigh_rsi6/README.md) 2026-12-12 21:17 UTC 完成六轮，本组 ASENA 和 Qwen 均已释放。第 6 轮成功 86/100（86%），平均 SPL 0.7627。同批 ASENA 原版成功 76/100（76%），平均 SPL 0.7063。
+
+[ASENA-VLN-4B · OpenNav100 Terra RSI](agent_recovery/opennav100/run_20261212_asena_rsi6/README.md) 2026-12-12 18:40 UTC 完成全部十轮。第 10 轮成功 86/100（86%），平均 SPL 0.7482。第 8 轮两项最高，成功 88/100（88%），平均 SPL 0.7579。同批 ASENA 原版成功 76/100（76%），平均 SPL 0.7063。
+
+[OpenNav100 十轮 RSI v2，仅用成功标签复盘](agent_recovery/opennav100/run_20261212_success_only_rsi6/README.md) 已于 2026-12-12 UTC 暂停在第 7 轮，45 例已评分，剩余 55 例保留在队列。
+
+[OpenNav100 六轮 RSI](agent_recovery/opennav100/run_20261212_terra_fast_rsi6/README.md) 已于 2026-12-12 08:21 UTC 按用户要求停止，保留原始输出。
+
+[OpenNav100 从原始起点重跑全部 100 例的 8 轮 RSI](agent_recovery/opennav100/run_20261211_from_start_rsi8/README.md) 已完成，常驻进程于 2026-12-12 08:21 UTC 按用户要求退出。
+
+[OpenNav100 的 44 个报警案例，十轮 Sol low 接管与交还 RSI](agent_recovery/opennav100/run_20261211_sol_low_rsi10_01/README.md)，两路并行。
+
+[OpenNav100 单轮 StreamVLN 导航与 Qwen 在线监督](deviation_progress/opennav100/run_20261211_online_01/README.md)使用两路并行、全程逐步 RGB-D 和位姿采集。
+
+[同批 20 例 RSI 续跑第七至第十轮](agent_recovery/rxr_harness_v001/run_20261211_codex_sol_low_handoff_w0fail20_rsi10_ext_01/README.md) 已完成 80/80，十轮累计 200/200。第七至第十轮的 SR 为 80%、80%、75%、75%。
+
+[20 个 W0 失败样本的六轮 RSI](agent_recovery/rxr_harness_v001/run_20261211_codex_sol_low_handoff_w0fail20_rsi6_01/README.md) 已完成 120/120。六轮依次成功 6、6、11、12、14、15 条，最后一轮 SR 为 75%，平均 SPL 为 0.301。4 样本五轮队列已按用户要求暂停在 18/20。
+
+[四个首轮失败案例的五轮 RSI](agent_recovery/rxr_harness_v001/run_20261211_codex_sol_low_handoff_rsi4_01/README.md)。
+
+[Codex Sol low 局部接管与轮间经验更新，固定 20 例 × 4 轮](agent_recovery/rxr_harness_v001/run_20261210_codex_sol_low_handoff_rsi20_01/README.md)。
+
+- [StreamVLN 同清单 RxR 配对 300 例](reproduction/streamvln_rxr/run_20261208_paired300_01/README.md)，复用 NavGPT3 的 episode 顺序和 Habitat seed。
+
+- [NavGPT3-8B / StreamVLN RxR 配对 300 例](reproduction/navgpt3_rxr/run_20261207_paired300_01/README.md) 已按用户要求停止 NavGPT3，保留 16 条正式评分及第 17 条的部分轨迹，StreamVLN 在 GPU 6 续跑。
+
 [Sol xhigh 完全接管 · 126 个报警 case，复用 15、补跑 111](agent_recovery/rxr_harness_v001/run_20261203_sol_xhigh_full126_01/README.md)。最终 115/126 条取得正式评分，11 条因端点并发限流（HTTP 429）技术跳过。Sol 完全接管 SR 99/115（86.09%）、平均 SPL 0.5273；配对原版 SR 44/115（38.26%）、平均 SPL 0.2986。
 
 

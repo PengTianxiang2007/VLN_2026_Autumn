@@ -1,0 +1,1151 @@
+{
+  "expert": "streamvln",
+  "current_frame": 48,
+  "details": {
+    "t": 48,
+    "place": 3,
+    "visit": 17,
+    "active": 0,
+    "state": "disputed",
+    "frames": [
+      0,
+      12,
+      14,
+      24,
+      31,
+      32,
+      44,
+      48
+    ],
+    "revisit": true,
+    "revisits": 1,
+    "revisit_frames": [
+      14,
+      48
+    ],
+    "allow_return": false,
+    "blocked": false,
+    "static": 0,
+    "advanced": 4,
+    "traversals": 8,
+    "goal_seen": false,
+    "goal_here": false,
+    "goal_left": false,
+    "past_goal": null,
+    "turn": [
+      32,
+      44
+    ],
+    "anchor": 0,
+    "turns": 4,
+    "alarm": true,
+    "wide": true,
+    "score": 2.296875,
+    "stop": false,
+    "b": 2,
+    "raw": 0,
+    "seg": 2,
+    "stalled": false,
+    "route": 1.296875,
+    "g": null,
+    "stage": null,
+    "near": null,
+    "position": null,
+    "final": null,
+    "proposal": "unknown",
+    "gap": null,
+    "order": null,
+    "proximity": null,
+    "verified": true,
+    "consecutive": false,
+    "dual": true,
+    "segment": true,
+    "past_t": 48,
+    "votes": 1,
+    "track": 0.875,
+    "advances": 4,
+    "initial": 2,
+    "continuous": 1,
+    "persistence": "",
+    "info": {
+      "frames": [
+        0,
+        14,
+        24,
+        31,
+        32,
+        36,
+        44,
+        48
+      ],
+      "focus": "you are in a closet,",
+      "goal": "and wait near the tub and sink.",
+      "goal_terms": [
+        "sink"
+      ],
+      "focus_relations": [
+        "travel"
+      ],
+      "goal_candidate": null,
+      "left": false,
+      "advanced_since_goal": 0,
+      "same_goal_label": false,
+      "anchor": 0,
+      "first_conflict": 24,
+      "conflict_windows": 2,
+      "distinct_places": 1,
+      "conflict_travel": 7,
+      "repeated_visits": 1,
+      "confirmed_revisit": true,
+      "revisit_pair": [
+        14,
+        48
+      ],
+      "candidate_transition": [
+        36,
+        48
+      ],
+      "held_windows": 4,
+      "turns": 4,
+      "stop": false
+    },
+    "eligible": true,
+    "extra": null,
+    "probe_s": 0
+  },
+  "recovery_read": {
+    "at": 48,
+    "proposal": null,
+    "budget_left": 452,
+    "instruction": "you are in a closet, walk forward, turn right to walk out of closet into a bed room. turn right and see bath room, walk into bathroom and wait near the tub and sink.",
+    "target": {
+      "id": 0,
+      "span": "you are in a closet,",
+      "end_word": 5,
+      "relation": [
+        "travel"
+      ],
+      "prerequisites": [],
+      "status": "disputed",
+      "reference_visit": 4,
+      "support": [
+        12
+      ],
+      "contradict": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        21,
+        24,
+        27,
+        34,
+        41,
+        48
+      ]
+    },
+    "prerequisites": [],
+    "remaining": [
+      {
+        "id": 0,
+        "span": "you are in a closet,",
+        "end_word": 5,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [],
+        "status": "disputed",
+        "reference_visit": 4,
+        "support": [
+          12
+        ],
+        "contradict": [
+          0,
+          3,
+          7,
+          10,
+          14,
+          17,
+          21,
+          24,
+          27,
+          34,
+          41,
+          48
+        ]
+      },
+      {
+        "id": 1,
+        "span": "walk forward,",
+        "end_word": 7,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [
+          0
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 2,
+        "span": "turn right to walk out of closet into a bed room.",
+        "end_word": 18,
+        "relation": [
+          "enter",
+          "turn"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 3,
+        "span": "turn right and see bath room,",
+        "end_word": 24,
+        "relation": [
+          "turn"
+        ],
+        "prerequisites": [
+          0,
+          1,
+          2
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 4,
+        "span": "walk into bathroom",
+        "end_word": 27,
+        "relation": [
+          "enter"
+        ],
+        "prerequisites": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 5,
+        "span": "and wait near the tub and sink.",
+        "end_word": 34,
+        "relation": [
+          "stop"
+        ],
+        "prerequisites": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      }
+    ],
+    "unresolved_after": 0,
+    "anchor": {
+      "frame": 0,
+      "place": 0,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [],
+      "observed_only": [],
+      "departures": [
+        {
+          "id": 0,
+          "source": 0,
+          "target": 1,
+          "from_visit": 1,
+          "to_visit": 2,
+          "side": "left",
+          "state": "traversed",
+          "evidence": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "view": 0,
+      "physical_visit": 0
+    },
+    "current": {
+      "frame": 48,
+      "place": 3,
+      "heading": "aligned_to_prior_view",
+      "heading_reference": 44,
+      "candidate_places": [
+        {
+          "visit": 6,
+          "frame": 14,
+          "place_id": 3,
+          "similarity": 0.9907,
+          "geometry": {
+            "inliers": 73,
+            "coverage": 0.214,
+            "scale": 1.0193,
+            "shift": 1.44,
+            "aligned": true
+          },
+          "predecessor_agrees": false,
+          "accepted": true
+        },
+        {
+          "visit": 5,
+          "frame": 13,
+          "place_id": 2,
+          "similarity": 0.9644,
+          "geometry": {
+            "inliers": 38,
+            "coverage": 0.1188,
+            "scale": 1.087,
+            "shift": 1.97,
+            "aligned": true
+          },
+          "predecessor_agrees": false,
+          "accepted": false
+        },
+        {
+          "visit": 4,
+          "frame": 12,
+          "place_id": 2,
+          "similarity": 0.9577,
+          "geometry": {
+            "inliers": 39,
+            "coverage": 0.1271,
+            "scale": 1.0066,
+            "shift": 29.09,
+            "aligned": false
+          },
+          "predecessor_agrees": false,
+          "accepted": false
+        }
+      ],
+      "mentions": [
+        {
+          "id": 10,
+          "label": "closet",
+          "place": 3,
+          "visit": 17,
+          "t": 48,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            36,
+            38,
+            39,
+            40,
+            44,
+            45,
+            48
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 11,
+          "label": "door",
+          "place": 3,
+          "visit": 17,
+          "t": 48,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            36,
+            38,
+            39,
+            40,
+            44,
+            45,
+            48
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 12,
+          "label": "bedroom",
+          "place": 3,
+          "visit": 17,
+          "t": 48,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            36,
+            38,
+            39,
+            40,
+            44,
+            45,
+            48
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 13,
+          "label": "door",
+          "place": 3,
+          "visit": 17,
+          "t": 48,
+          "side": "unknown",
+          "relation": "crossing_claim",
+          "observation_frames": [
+            0,
+            36,
+            38,
+            39,
+            40,
+            44,
+            45,
+            48
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 11,
+          "source": 3,
+          "target": null,
+          "from_visit": 17,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "door",
+          "evidence": [
+            0,
+            36,
+            38,
+            39,
+            40,
+            44,
+            45,
+            48
+          ],
+          "mention": 11
+        }
+      ],
+      "departures": [
+        {
+          "id": 4,
+          "source": 3,
+          "target": 4,
+          "from_visit": 7,
+          "to_visit": 8,
+          "side": "right",
+          "state": "traversed",
+          "evidence": [
+            24
+          ]
+        }
+      ],
+      "view": 17,
+      "physical_visit": 8
+    },
+    "path_observations": [
+      {
+        "id": 0,
+        "source": 0,
+        "target": 1,
+        "from_visit": 1,
+        "to_visit": 2,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 1,
+        "source": 1,
+        "target": 2,
+        "from_visit": 3,
+        "to_visit": 4,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          12
+        ]
+      },
+      {
+        "id": 3,
+        "source": 2,
+        "target": 3,
+        "from_visit": 5,
+        "to_visit": 6,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "source": 3,
+        "target": 4,
+        "from_visit": 7,
+        "to_visit": 8,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          24
+        ]
+      },
+      {
+        "id": 7,
+        "source": 4,
+        "target": 5,
+        "from_visit": 9,
+        "to_visit": 10,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          28
+        ]
+      },
+      {
+        "id": 8,
+        "source": 5,
+        "target": 6,
+        "from_visit": 11,
+        "to_visit": 12,
+        "side": "right",
+        "state": "traversed",
+        "evidence": [
+          30
+        ]
+      },
+      {
+        "id": 9,
+        "source": 6,
+        "target": 7,
+        "from_visit": 13,
+        "to_visit": 14,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          32
+        ]
+      },
+      {
+        "id": 10,
+        "source": 7,
+        "target": 3,
+        "from_visit": 16,
+        "to_visit": 17,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "mention": 3,
+        "window": [
+          0,
+          12
+        ],
+        "edges": [
+          0,
+          1
+        ],
+        "observed_advance": [
+          8,
+          9,
+          10,
+          12
+        ],
+        "kind": "crossing_claim",
+        "status": "possible"
+      },
+      {
+        "mention": 13,
+        "window": [
+          36,
+          48
+        ],
+        "edges": [
+          10
+        ],
+        "observed_advance": [
+          45,
+          46,
+          47,
+          48
+        ],
+        "kind": "crossing_claim",
+        "status": "possible"
+      }
+    ],
+    "unresolved_connections": [],
+    "return_verified": false,
+    "retrieved": {
+      "frames": [
+        0,
+        14,
+        24,
+        31,
+        32,
+        36,
+        44,
+        48
+      ],
+      "focus": "you are in a closet,",
+      "goal": "and wait near the tub and sink.",
+      "goal_terms": [
+        "sink"
+      ],
+      "focus_relations": [
+        "travel"
+      ],
+      "goal_candidate": null,
+      "left": false,
+      "advanced_since_goal": 0,
+      "same_goal_label": false,
+      "anchor": 0,
+      "first_conflict": 24,
+      "conflict_windows": 2,
+      "distinct_places": 1,
+      "conflict_travel": 7,
+      "repeated_visits": 1,
+      "confirmed_revisit": true,
+      "revisit_pair": [
+        14,
+        48
+      ],
+      "candidate_transition": [
+        36,
+        48
+      ],
+      "held_windows": 4,
+      "turns": 4,
+      "stop": false
+    },
+    "decision": {
+      "observed_at": 48,
+      "decided_at": 48,
+      "effective_at": null,
+      "active": 0,
+      "position": 3,
+      "physical_visit": 8,
+      "view": 17,
+      "proposed_stop": false,
+      "evidence_end": 48,
+      "views": [
+        0,
+        14,
+        24,
+        31,
+        32,
+        36,
+        44,
+        48
+      ],
+      "decision": {
+        "alarm": true,
+        "wide": true,
+        "reason": "unrequested_return",
+        "queried": false
+      }
+    },
+    "conflicting_requirements": [
+      {
+        "id": 0,
+        "span": "you are in a closet,",
+        "end_word": 5,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [],
+        "status": "disputed",
+        "reference_visit": 4,
+        "support": [
+          12
+        ],
+        "contradict": [
+          0,
+          3,
+          7,
+          10,
+          14,
+          17,
+          21,
+          24,
+          27,
+          34,
+          41,
+          48
+        ]
+      }
+    ],
+    "last_relative_turn": {
+      "start": 32,
+      "end": 44,
+      "side": "left",
+      "observed": true
+    },
+    "candidate_returns": [
+      {
+        "t": 48,
+        "kind": "revisit",
+        "visit": 17,
+        "prior": 6,
+        "frame": 14,
+        "place": 3,
+        "predecessor_agrees": false
+      }
+    ]
+  },
+  "last_windows": [
+    {
+      "t": 24,
+      "visit": 8,
+      "place": 4,
+      "read": {
+        "observed": "Robot turned right from the bedroom doorway, now facing a wall with thermostats and a wooden door. The bedroom is visible to the left. The robot has not entered a bathroom.",
+        "next_requirement": "Turn right to see the bathroom, walk into the bathroom, and wait near the tub and sink.",
+        "route": "risk",
+        "stop": "unknown"
+      },
+      "base": 0,
+      "labels": [
+        "bedroom",
+        "door"
+      ],
+      "anchor": 0,
+      "stop": false,
+      "advanced": 6,
+      "active": 0,
+      "status": "disputed",
+      "displayed": [
+        0,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        24
+      ],
+      "source": 12,
+      "proposal": null
+    },
+    {
+      "t": 36,
+      "visit": 15,
+      "place": 7,
+      "read": {
+        "observed": "Robot is in a closet, facing a window and dresser, then turns to face a wall with a towel rack.",
+        "next_requirement": "Turn right to see the bathroom, walk into the bathroom, and wait near the tub and sink.",
+        "route": "risk",
+        "stop": "unknown"
+      },
+      "base": 0,
+      "labels": [
+        "closet",
+        "window"
+      ],
+      "anchor": 0,
+      "stop": false,
+      "advanced": 9,
+      "active": 0,
+      "status": "disputed",
+      "displayed": [
+        0,
+        24,
+        26,
+        27,
+        28,
+        30,
+        32,
+        36
+      ],
+      "source": 24,
+      "proposal": null
+    },
+    {
+      "t": 48,
+      "visit": 17,
+      "place": 3,
+      "read": {
+        "observed": "Robot in closet, turned left to face doorway, moved forward through doorway into bedroom",
+        "next_requirement": "turn right to see bathroom, walk into bathroom, wait near tub and sink",
+        "route": "ok",
+        "stop": "unknown"
+      },
+      "base": 2,
+      "labels": [
+        "closet",
+        "door",
+        "bedroom"
+      ],
+      "anchor": 0,
+      "stop": false,
+      "advanced": 13,
+      "active": 0,
+      "status": "disputed",
+      "displayed": [
+        0,
+        36,
+        38,
+        39,
+        40,
+        44,
+        45,
+        48
+      ],
+      "source": 36,
+      "proposal": null
+    }
+  ],
+  "progress_updates": [
+    {
+      "id": 0,
+      "t": 12,
+      "before": "pending",
+      "after": "tentative",
+      "evidence": [
+        12
+      ],
+      "visit": 4,
+      "reason": "landmark_visible"
+    },
+    {
+      "id": 0,
+      "t": 24,
+      "before": "tentative",
+      "after": "disputed",
+      "evidence": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        21,
+        24
+      ],
+      "visit": 8,
+      "reason": "segment_conflict"
+    },
+    {
+      "id": 0,
+      "t": 48,
+      "before": "disputed",
+      "after": "disputed",
+      "evidence": [
+        0,
+        7,
+        14,
+        21,
+        27,
+        34,
+        41,
+        48
+      ],
+      "visit": 17,
+      "reason": "segment_conflict"
+    }
+  ],
+  "visits": [
+    {
+      "visit_id": 0,
+      "place_id": 0,
+      "parent_visit": null,
+      "enter_heading": "unknown",
+      "entry_view": 0,
+      "start": 0,
+      "location_evidence": "start",
+      "views": [
+        0,
+        1
+      ],
+      "end": 7
+    },
+    {
+      "visit_id": 1,
+      "place_id": 1,
+      "parent_visit": 0,
+      "enter_heading": "left",
+      "entry_view": 2,
+      "start": 10,
+      "location_evidence": "moved",
+      "views": [
+        2,
+        3
+      ],
+      "end": 11
+    },
+    {
+      "visit_id": 2,
+      "place_id": 2,
+      "parent_visit": 1,
+      "enter_heading": "right",
+      "entry_view": 4,
+      "start": 12,
+      "location_evidence": "moved",
+      "views": [
+        4,
+        5
+      ],
+      "end": 13
+    },
+    {
+      "visit_id": 3,
+      "place_id": 3,
+      "parent_visit": 2,
+      "enter_heading": "right",
+      "entry_view": 6,
+      "start": 14,
+      "location_evidence": "moved",
+      "views": [
+        6,
+        7
+      ],
+      "end": 23
+    },
+    {
+      "visit_id": 4,
+      "place_id": 4,
+      "parent_visit": 3,
+      "enter_heading": "right",
+      "entry_view": 8,
+      "start": 24,
+      "location_evidence": "moved",
+      "views": [
+        8,
+        9
+      ],
+      "end": 27
+    },
+    {
+      "visit_id": 5,
+      "place_id": 5,
+      "parent_visit": 4,
+      "enter_heading": "right",
+      "entry_view": 10,
+      "start": 28,
+      "location_evidence": "moved",
+      "views": [
+        10,
+        11
+      ],
+      "end": 29
+    },
+    {
+      "visit_id": 6,
+      "place_id": 6,
+      "parent_visit": 5,
+      "enter_heading": "right",
+      "entry_view": 12,
+      "start": 30,
+      "location_evidence": "moved",
+      "views": [
+        12,
+        13
+      ],
+      "end": 31
+    },
+    {
+      "visit_id": 7,
+      "place_id": 7,
+      "parent_visit": 6,
+      "enter_heading": "left",
+      "entry_view": 14,
+      "start": 32,
+      "location_evidence": "moved",
+      "views": [
+        14,
+        15,
+        16
+      ],
+      "end": 44
+    },
+    {
+      "visit_id": 8,
+      "place_id": 3,
+      "parent_visit": 7,
+      "enter_heading": "aligned_to_prior_view",
+      "entry_view": 17,
+      "start": 48,
+      "location_evidence": "moved",
+      "views": [
+        17
+      ],
+      "end": 48
+    }
+  ],
+  "current_actions": [
+    {
+      "frame": 41,
+      "actor": "expert",
+      "executed": "left",
+      "observation_ref": 41,
+      "pose_source": "rgb_only",
+      "motion": "rotation",
+      "budget": 459,
+      "proposal_id": null,
+      "motion_evidence": [
+        40,
+        41
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 42,
+      "actor": "expert",
+      "executed": "left",
+      "observation_ref": 42,
+      "pose_source": "rgb_only",
+      "motion": "rotation",
+      "budget": 458,
+      "proposal_id": null,
+      "motion_evidence": [
+        41,
+        42
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 43,
+      "actor": "expert",
+      "executed": "left",
+      "observation_ref": 43,
+      "pose_source": "rgb_only",
+      "motion": "rotation",
+      "budget": 457,
+      "proposal_id": null,
+      "motion_evidence": [
+        42,
+        43
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 44,
+      "actor": "expert",
+      "executed": "left",
+      "observation_ref": 44,
+      "pose_source": "rgb_only",
+      "motion": "rotation",
+      "budget": 456,
+      "proposal_id": null,
+      "motion_evidence": [
+        43,
+        44
+      ],
+      "stay_id": 7,
+      "view_id": 16
+    },
+    {
+      "frame": 45,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 45,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 455,
+      "proposal_id": null,
+      "motion_evidence": [
+        44,
+        45
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 46,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 46,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 454,
+      "proposal_id": null,
+      "motion_evidence": [
+        45,
+        46
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 47,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 47,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 453,
+      "proposal_id": null,
+      "motion_evidence": [
+        46,
+        47
+      ],
+      "stay_id": null,
+      "view_id": null
+    },
+    {
+      "frame": 48,
+      "actor": "expert",
+      "executed": "forward",
+      "observation_ref": 48,
+      "pose_source": "rgb_only",
+      "motion": "advanced",
+      "budget": 452,
+      "proposal_id": null,
+      "motion_evidence": [
+        47,
+        48
+      ],
+      "stay_id": 8,
+      "view_id": 17
+    }
+  ],
+  "proposals": []
+}

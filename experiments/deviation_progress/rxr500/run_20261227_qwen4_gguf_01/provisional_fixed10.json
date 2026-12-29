@@ -1,0 +1,66 @@
+{
+  "status": "provisional",
+  "recorded_utc": "2026-12-27T19:45:07Z",
+  "model": "Qwen4-35B-A3B-UD-Q4_K_M",
+  "revision": "926874980b8daeb472a04dbf521236a97e0f2327",
+  "engine": "llama.cpp b13733 CUDA",
+  "method": "M192",
+  "arm": "fixed10",
+  "period_actions": 10,
+  "stop_priority": true,
+  "navigation_seed": 100,
+  "supervision_seed": 2,
+  "memory": [
+    "temporal",
+    "spatial",
+    "progress"
+  ],
+  "recovery": false,
+  "original_m192_lock_sha256": "9ca53ede23b1bedccd8e985d4f247f6c8f44cc9d9b4c6a5c496c9b0f1e637589",
+  "frame_and_action_inputs_sha256": "495394d7ad3f4c76fa29754159d9f0a8ed679a57a88befccefd8858e28567ea5",
+  "source_files": {
+    "core/evo_recovery/simple.py": "1644b4da117fe8b66c6ff9e495f56eafb5887f956f38844ca2b67ffe360115d7",
+    "core/evo_recovery/structured.py": "1c5936b88bf55bbf00091ba04ebbc6c6c102d32a92cb5ce2970124d7100c7f2c",
+    "core/evo_recovery/route_review.py": "af2c0d8488d00fe0ed43068255b01354261ff5baa9fd4d087ad595e63a452c72",
+    "core/evo_recovery/route_review_interval.py": "38c7bd1cd5b57faccdb1f2e43ba385021c3bed01fc888c5ae3589322a72ae39e",
+    "core/evo_recovery/route_review_stop.py": "2a2aab61e79f9c2865bd4e5c7aad798a88e1e6992b83609c209d956ec27b4250",
+    "experiments/deviation_progress/rxr500/run_20261217_memory_04/confirm_tasks.json": "4dda188602e0b57b24fe2326a5db152cb263a4b55f6cc21ecc86689c0c9fa54c",
+    "experiments/deviation_progress/rxr500/run_20261217_memory_04/heldF_tasks.json": "bb5d74216faf0ca7e9628b6fcfcf45c8a48227a09d92cac6db3c4577c68994f9"
+  },
+  "failure_detection": {
+    "total": 185,
+    "alarm": 150,
+    "before_stop": 94
+  },
+  "success_alarm": {
+    "total": 315,
+    "alarm": 107,
+    "before_stop": 48
+  },
+  "offline_sr": 0.63,
+  "offline_spl": 0.5592492828261612,
+  "source": "outputs/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/source-1798394928014764738/provenance.json",
+  "offline_run": "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01",
+  "live_run": "experiments/deviation_progress/rxr500/run_20261227_qwen4_q4live40_01",
+  "sha256": {
+    "outputs/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/source-1798394928014764738/provenance.json": "216c56ee8b01f535828456401b1b11ca8ceaf74999a5fdb18f82b1a5ebb37aea",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/paired.csv": "80cdc4ea0e53058a3d69d28392c2a6b444095488d4b81a46ec6aac108bad8d4a",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/inputs.sha.json": "7d215c02517891ee74570ddaba4ab8af3575ff12a3f1394f8a52e058d0788e9f",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/llama_backend.py": "c0b1cb5b06d61941e73f9345c6b71767a743c32513639784c265d4c285da2f45",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_q4live40_01/timings.csv": "a41404dbe2c72576218c961b473f2654998a74fc79209d251b883c5e5dd7a903",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_q4live40_01/panel40.json": "44576dbffe2ab7336676f9ba38d8d90096bba2487a50eff9f8030d68a843c899"
+  },
+  "allowed_changes": [
+    "VLM detection prompt",
+    "selection and presentation of existing causal memory in VLM inputs"
+  ],
+  "frozen": [
+    "model weights",
+    "fixed10 clock",
+    "STOP precedence",
+    "memory format and update code",
+    "output schemas",
+    "alarm rules",
+    "sampling parameters"
+  ]
+}

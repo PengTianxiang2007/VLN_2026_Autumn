@@ -1,0 +1,519 @@
+{
+  "expert": "asena",
+  "version": "M19",
+  "alarm": {
+    "frame": 52,
+    "stop": true,
+    "alarm": true,
+    "wide": true,
+    "reason": "continued_approach",
+    "queried": true
+  },
+  "evidence_end": 52,
+  "context": {
+    "at": 52,
+    "proposal": "stop",
+    "budget_left": 448,
+    "instruction": "Walk straight until you can't anymore then turn left. Wait near the door way straight ahead.",
+    "target": {
+      "id": 1,
+      "span": "then turn left.",
+      "end_word": 10,
+      "relation": [
+        "turn"
+      ],
+      "prerequisites": [
+        0
+      ],
+      "status": "pending",
+      "reference_visit": null,
+      "support": [],
+      "contradict": []
+    },
+    "prerequisites": [
+      {
+        "id": 0,
+        "span": "Walk straight until you can't anymore",
+        "end_word": 7,
+        "relation": [
+          "travel"
+        ],
+        "prerequisites": [],
+        "status": "confirmed",
+        "reference_visit": 7,
+        "support": [
+          28,
+          29,
+          31,
+          32,
+          34,
+          35,
+          37,
+          38
+        ],
+        "contradict": []
+      }
+    ],
+    "remaining": [
+      {
+        "id": 1,
+        "span": "then turn left.",
+        "end_word": 10,
+        "relation": [
+          "turn"
+        ],
+        "prerequisites": [
+          0
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      },
+      {
+        "id": 2,
+        "span": "Wait near the door way straight ahead.",
+        "end_word": 17,
+        "relation": [
+          "stop"
+        ],
+        "prerequisites": [
+          0,
+          1
+        ],
+        "status": "pending",
+        "reference_visit": null,
+        "support": [],
+        "contradict": []
+      }
+    ],
+    "unresolved_after": 38,
+    "anchor": {
+      "frame": 38,
+      "place": 6,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 9,
+          "label": "carpet",
+          "place": 6,
+          "visit": 7,
+          "t": 38,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": true,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 10,
+          "label": "door",
+          "place": 6,
+          "visit": 7,
+          "t": 38,
+          "side": "unknown",
+          "relation": "approach",
+          "observation_frames": [
+            0,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "source": "window_caption",
+          "duplicate_reading": true,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 10,
+          "source": 6,
+          "target": null,
+          "from_visit": 7,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "door",
+          "evidence": [
+            0,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "mention": 10
+        }
+      ],
+      "departures": [
+        {
+          "id": 11,
+          "source": 6,
+          "target": 7,
+          "from_visit": 8,
+          "to_visit": 9,
+          "side": "left",
+          "state": "traversed",
+          "evidence": [
+            40,
+            41
+          ]
+        }
+      ],
+      "view": 7,
+      "physical_visit": 6
+    },
+    "current": {
+      "frame": 52,
+      "place": 11,
+      "heading": "unknown",
+      "heading_reference": null,
+      "candidate_places": [],
+      "mentions": [
+        {
+          "id": 15,
+          "label": "carpet",
+          "place": 11,
+          "visit": 15,
+          "t": 52,
+          "side": "unknown",
+          "relation": "mention",
+          "observation_frames": [
+            0,
+            38,
+            41,
+            44,
+            47,
+            50,
+            51,
+            52
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        },
+        {
+          "id": 16,
+          "label": "door",
+          "place": 11,
+          "visit": 15,
+          "t": 52,
+          "side": "unknown",
+          "relation": "approach",
+          "observation_frames": [
+            0,
+            38,
+            41,
+            44,
+            47,
+            50,
+            51,
+            52
+          ],
+          "source": "window_caption",
+          "duplicate_reading": false,
+          "scope": "local_mention",
+          "instance_verified": false
+        }
+      ],
+      "observed_only": [
+        {
+          "id": 18,
+          "source": 11,
+          "target": null,
+          "from_visit": 15,
+          "to_visit": null,
+          "state": "seen",
+          "side": "unknown",
+          "name": "door",
+          "evidence": [
+            0,
+            38,
+            41,
+            44,
+            47,
+            50,
+            51,
+            52
+          ],
+          "mention": 16
+        }
+      ],
+      "departures": [],
+      "view": 15,
+      "physical_visit": 11
+    },
+    "path_observations": [
+      {
+        "id": 11,
+        "source": 6,
+        "target": 7,
+        "from_visit": 8,
+        "to_visit": 9,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          40,
+          41
+        ]
+      },
+      {
+        "id": 12,
+        "source": 7,
+        "target": 8,
+        "from_visit": 10,
+        "to_visit": 11,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          43,
+          44
+        ]
+      },
+      {
+        "id": 13,
+        "source": 8,
+        "target": 9,
+        "from_visit": 12,
+        "to_visit": 13,
+        "side": "left",
+        "state": "traversed",
+        "evidence": [
+          46
+        ]
+      },
+      {
+        "id": 15,
+        "source": 9,
+        "target": 10,
+        "from_visit": 13,
+        "to_visit": 14,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          47,
+          48,
+          49,
+          50,
+          51
+        ]
+      },
+      {
+        "id": 17,
+        "source": 10,
+        "target": 11,
+        "from_visit": 14,
+        "to_visit": 15,
+        "side": "unknown",
+        "state": "traversed",
+        "evidence": [
+          52
+        ]
+      }
+    ],
+    "transitions": [],
+    "unresolved_connections": [],
+    "return_verified": false,
+    "retrieved": {
+      "frames": [
+        0,
+        12,
+        23,
+        38,
+        46,
+        47,
+        51,
+        52
+      ],
+      "focus": "then turn left.",
+      "goal": "Wait near the door way straight ahead.",
+      "goal_terms": [
+        "door"
+      ],
+      "focus_relations": [
+        "turn"
+      ],
+      "goal_candidate": 51,
+      "left": false,
+      "advanced_since_goal": 1,
+      "same_goal_label": true,
+      "anchor": 38,
+      "first_conflict": null,
+      "conflict_windows": 0,
+      "distinct_places": 0,
+      "conflict_travel": 0,
+      "repeated_visits": 0,
+      "confirmed_revisit": false,
+      "revisit_pair": [],
+      "candidate_transition": [],
+      "held_windows": 4,
+      "turns": 1,
+      "stop": true
+    },
+    "decision": {
+      "observed_at": 52,
+      "decided_at": 52,
+      "effective_at": null,
+      "active": 1,
+      "position": 11,
+      "physical_visit": 11,
+      "view": 15,
+      "proposed_stop": true,
+      "evidence_end": 52,
+      "views": [
+        0,
+        12,
+        14,
+        36,
+        38,
+        41,
+        47,
+        52
+      ],
+      "decision": {
+        "alarm": true,
+        "wide": true,
+        "reason": "continued_approach",
+        "queried": true
+      }
+    },
+    "conflicting_requirements": [],
+    "last_relative_turn": {
+      "start": 44,
+      "end": 45,
+      "side": "left",
+      "observed": true
+    },
+    "candidate_returns": [],
+    "landmark_candidates": {
+      "t": 52,
+      "target": {
+        "label": "door",
+        "peak": 41,
+        "peak_view": 9,
+        "peak_place": 7,
+        "best": -4.949,
+        "current": -6.118,
+        "recent": -6.118,
+        "recent_frame": 52,
+        "advanced_after": 9,
+        "approach_gain": 2.108,
+        "drop": 1.169,
+        "weak": true,
+        "nearby": false,
+        "gone": false,
+        "multi_place": false,
+        "support": [],
+        "mention": 1,
+        "clause": 2,
+        "ambiguous": true
+      },
+      "active": null,
+      "approach": false,
+      "departed": false,
+      "turns": [
+        {
+          "start": 0,
+          "end": 12,
+          "net": 12,
+          "observed": 12,
+          "forward": 2,
+          "confirmed_at": 14,
+          "side": "left"
+        }
+      ],
+      "candidates": [
+        {
+          "label": "can't anymore",
+          "peak": 52,
+          "peak_view": 15,
+          "peak_place": 11,
+          "best": -6.082,
+          "current": -6.082,
+          "recent": -6.082,
+          "recent_frame": 52,
+          "advanced_after": 0,
+          "approach_gain": 2.182,
+          "drop": 0.0,
+          "weak": true,
+          "nearby": false,
+          "gone": false,
+          "multi_place": false,
+          "support": []
+        },
+        {
+          "label": "door",
+          "peak": 41,
+          "peak_view": 9,
+          "peak_place": 7,
+          "best": -4.949,
+          "current": -6.118,
+          "recent": -6.118,
+          "recent_frame": 52,
+          "advanced_after": 9,
+          "approach_gain": 2.108,
+          "drop": 1.169,
+          "weak": true,
+          "nearby": false,
+          "gone": false,
+          "multi_place": false,
+          "support": []
+        }
+      ]
+    },
+    "text_references": [
+      {
+        "label": "can't anymore",
+        "clause": 0,
+        "span": "can't anymore",
+        "offset": [
+          24,
+          37
+        ],
+        "ordinal": false,
+        "vague": false,
+        "at_stop": false,
+        "mention": 0,
+        "goal": false,
+        "repeated": false
+      },
+      {
+        "label": "door",
+        "clause": 2,
+        "span": "door",
+        "offset": [
+          14,
+          18
+        ],
+        "ordinal": false,
+        "vague": true,
+        "at_stop": true,
+        "mention": 1,
+        "goal": true,
+        "repeated": false
+      }
+    ],
+    "goal_role": "direct"
+  }
+}

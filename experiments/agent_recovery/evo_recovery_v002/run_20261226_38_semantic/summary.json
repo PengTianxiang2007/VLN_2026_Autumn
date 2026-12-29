@@ -1,0 +1,1010 @@
+{
+  "all": {
+    "n": 86,
+    "native": {
+      "n": 86,
+      "success": 28,
+      "sr": 0.32558139534883723,
+      "spl": 0.26344351022203394
+    },
+    "cap": 22,
+    "prefix": {
+      "paired": {
+        "n": 172,
+        "success": 80,
+        "sr": 0.46511627906976744,
+        "spl": 0.35591080504031986,
+        "hits32": 95,
+        "terms32": 172
+      },
+      "swapped": {
+        "n": 172,
+        "success": 73,
+        "sr": 0.42441860465116277,
+        "spl": 0.3323214667305873,
+        "hits32": 94,
+        "terms32": 172
+      },
+      "full": {
+        "n": 172,
+        "success": 86,
+        "sr": 0.5,
+        "spl": 0.3805060774528797,
+        "hits32": 99,
+        "terms32": 172
+      },
+      "interaction": {
+        "n": 86,
+        "contrast": "prefix_paired - prefix_swapped",
+        "delta_sr": 0.040697674418604654,
+        "delta_spl": 0.023589338309732578,
+        "wins": 15,
+        "losses": 9,
+        "ties": 62,
+        "p_episode": 0.2490062713623047,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.0,
+          0.08860759493670886
+        ]
+      },
+      "vs_full": {
+        "n": 86,
+        "contrast": "prefix_paired - prefix_full",
+        "delta_sr": -0.03488372093023256,
+        "delta_spl": -0.024595272412559804,
+        "wins": 11,
+        "losses": 17,
+        "ties": 58,
+        "p_episode": 0.39360421150922775,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.08695652173913043,
+          0.0
+        ]
+      },
+      "common": {
+        "n": 86,
+        "contrast": "prefix_paired_common - prefix_swapped_common",
+        "delta_sr": 0.040697674418604654,
+        "delta_spl": 0.023589338309732578,
+        "wins": 15,
+        "losses": 9,
+        "ties": 62,
+        "p_episode": 0.2490062713623047,
+        "p_scene": 0.1875,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.0,
+          0.08860759493670886
+        ]
+      },
+      "early_early": {
+        "n": 86,
+        "success": 31,
+        "sr": 0.36046511627906974,
+        "spl": 0.26302805759739634
+      },
+      "early_late": {
+        "n": 86,
+        "success": 24,
+        "sr": 0.27906976744186046,
+        "spl": 0.20863629070371636
+      },
+      "early_full": {
+        "n": 86,
+        "success": 36,
+        "sr": 0.4186046511627907,
+        "spl": 0.3051291130561788
+      },
+      "late_early": {
+        "n": 86,
+        "success": 49,
+        "sr": 0.5697674418604651,
+        "spl": 0.4560066427574583
+      },
+      "late_late": {
+        "n": 86,
+        "success": 49,
+        "sr": 0.5697674418604651,
+        "spl": 0.44879355248324343
+      },
+      "late_full": {
+        "n": 86,
+        "success": 50,
+        "sr": 0.5813953488372093,
+        "spl": 0.4558830418495806
+      }
+    },
+    "original": {
+      "paired": {
+        "n": 172,
+        "success": 74,
+        "sr": 0.43023255813953487,
+        "spl": 0.29078026799704265,
+        "hits32": 92,
+        "terms32": 172
+      },
+      "swapped": {
+        "n": 172,
+        "success": 56,
+        "sr": 0.32558139534883723,
+        "spl": 0.2275497218275643,
+        "hits32": 72,
+        "terms32": 172
+      },
+      "full": {
+        "n": 172,
+        "success": 65,
+        "sr": 0.37790697674418605,
+        "spl": 0.24779328248218188,
+        "hits32": 78,
+        "terms32": 172
+      },
+      "interaction": {
+        "n": 86,
+        "contrast": "original_paired - original_swapped",
+        "delta_sr": 0.10465116279069768,
+        "delta_spl": 0.06323054616947835,
+        "wins": 29,
+        "losses": 14,
+        "ties": 43,
+        "p_episode": 0.03225460336784636,
+        "p_scene": 0.03125,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.049019607843137254,
+          0.17777777777777778
+        ]
+      },
+      "vs_full": {
+        "n": 86,
+        "contrast": "original_paired - original_full",
+        "delta_sr": 0.05232558139534884,
+        "delta_spl": 0.04298698551486077,
+        "wins": 26,
+        "losses": 18,
+        "ties": 42,
+        "p_episode": 0.272656758694211,
+        "p_scene": 0.3125,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.015625,
+          0.13768115942028986
+        ]
+      },
+      "common": {
+        "n": 86,
+        "contrast": "original_paired_common - original_swapped_common",
+        "delta_sr": 0.10465116279069768,
+        "delta_spl": 0.06323054616947835,
+        "wins": 29,
+        "losses": 14,
+        "ties": 43,
+        "p_episode": 0.03225460336784636,
+        "p_scene": 0.03125,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.049019607843137254,
+          0.17777777777777778
+        ]
+      },
+      "early_early": {
+        "n": 86,
+        "success": 40,
+        "sr": 0.46511627906976744,
+        "spl": 0.3105030279420701
+      },
+      "early_late": {
+        "n": 86,
+        "success": 23,
+        "sr": 0.26744186046511625,
+        "spl": 0.18611080044341224
+      },
+      "early_full": {
+        "n": 86,
+        "success": 39,
+        "sr": 0.45348837209302323,
+        "spl": 0.29592282624520017
+      },
+      "late_early": {
+        "n": 86,
+        "success": 33,
+        "sr": 0.38372093023255816,
+        "spl": 0.2689886432117164
+      },
+      "late_late": {
+        "n": 86,
+        "success": 34,
+        "sr": 0.3953488372093023,
+        "spl": 0.27105750805201523
+      },
+      "late_full": {
+        "n": 86,
+        "success": 26,
+        "sr": 0.3023255813953488,
+        "spl": 0.19966373871916362
+      }
+    },
+    "interaction_difference": {
+      "n": 86,
+      "contrast": "prefix_gain - original_gain",
+      "delta_sr": -0.06395348837209303,
+      "delta_spl": -0.039641207859745765,
+      "wins": 20,
+      "losses": 29,
+      "ties": 37,
+      "p_episode": 0.27950905426727246,
+      "p_scene": 0.046875,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.10674157303370786,
+        -0.025
+      ]
+    },
+    "common_difference": {
+      "n": 86,
+      "contrast": "prefix_gain_common - original_gain_common",
+      "delta_sr": -0.06395348837209303,
+      "delta_spl": -0.039641207859745765,
+      "wins": 20,
+      "losses": 29,
+      "ties": 37,
+      "p_episode": 0.27950905426727246,
+      "p_scene": 0.046875,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.10674157303370786,
+        -0.025
+      ]
+    },
+    "subgoals": {
+      "middle_prefix_paired": {
+        "n": 139,
+        "hit": 75
+      },
+      "middle_prefix_swapped": {
+        "n": 139,
+        "hit": 76
+      },
+      "middle_prefix_full": {
+        "n": 139,
+        "hit": 80
+      },
+      "middle_original_paired": {
+        "n": 139,
+        "hit": 81
+      },
+      "middle_original_swapped": {
+        "n": 139,
+        "hit": 63
+      },
+      "middle_original_full": {
+        "n": 139,
+        "hit": 71
+      },
+      "final_prefix_paired": {
+        "n": 33,
+        "hit": 20
+      },
+      "final_prefix_swapped": {
+        "n": 33,
+        "hit": 18
+      },
+      "final_prefix_full": {
+        "n": 33,
+        "hit": 19
+      },
+      "final_original_paired": {
+        "n": 33,
+        "hit": 11
+      },
+      "final_original_swapped": {
+        "n": 33,
+        "hit": 9
+      },
+      "final_original_full": {
+        "n": 33,
+        "hit": 7
+      },
+      "all_prefix_paired": {
+        "n": 172,
+        "hit": 95
+      },
+      "all_prefix_swapped": {
+        "n": 172,
+        "hit": 94
+      },
+      "all_prefix_full": {
+        "n": 172,
+        "hit": 99
+      },
+      "all_original_paired": {
+        "n": 172,
+        "hit": 92
+      },
+      "all_original_swapped": {
+        "n": 172,
+        "hit": 72
+      },
+      "all_original_full": {
+        "n": 172,
+        "hit": 78
+      }
+    }
+  },
+  "previous04": {
+    "n": 57,
+    "native": {
+      "n": 57,
+      "success": 21,
+      "sr": 0.3684210526315789,
+      "spl": 0.29606639221291925
+    },
+    "cap": 13,
+    "prefix": {
+      "paired": {
+        "n": 114,
+        "success": 57,
+        "sr": 0.5,
+        "spl": 0.37823874414117625,
+        "hits32": 71,
+        "terms32": 114
+      },
+      "swapped": {
+        "n": 114,
+        "success": 52,
+        "sr": 0.45614035087719296,
+        "spl": 0.3493851229578036,
+        "hits32": 69,
+        "terms32": 114
+      },
+      "full": {
+        "n": 114,
+        "success": 59,
+        "sr": 0.5175438596491229,
+        "spl": 0.3858806230931073,
+        "hits32": 70,
+        "terms32": 114
+      },
+      "interaction": {
+        "n": 57,
+        "contrast": "prefix_paired - prefix_swapped",
+        "delta_sr": 0.043859649122807015,
+        "delta_spl": 0.028853621183372667,
+        "wins": 10,
+        "losses": 5,
+        "ties": 42,
+        "p_episode": 0.3017578125,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.0,
+          0.08974358974358974
+        ]
+      },
+      "vs_full": {
+        "n": 57,
+        "contrast": "prefix_paired - prefix_full",
+        "delta_sr": -0.017543859649122806,
+        "delta_spl": -0.007641878951930975,
+        "wins": 10,
+        "losses": 12,
+        "ties": 35,
+        "p_episode": 0.8518342971801758,
+        "p_scene": 0.8125,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.08333333333333333,
+          0.05714285714285714
+        ]
+      },
+      "common": {
+        "n": 57,
+        "contrast": "prefix_paired_common - prefix_swapped_common",
+        "delta_sr": 0.043859649122807015,
+        "delta_spl": 0.028853621183372667,
+        "wins": 10,
+        "losses": 5,
+        "ties": 42,
+        "p_episode": 0.3017578125,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          0.0,
+          0.08974358974358974
+        ]
+      },
+      "early_early": {
+        "n": 57,
+        "success": 23,
+        "sr": 0.40350877192982454,
+        "spl": 0.2906479331720818
+      },
+      "early_late": {
+        "n": 57,
+        "success": 18,
+        "sr": 0.3157894736842105,
+        "spl": 0.23369895301075597
+      },
+      "early_full": {
+        "n": 57,
+        "success": 26,
+        "sr": 0.45614035087719296,
+        "spl": 0.3265774394513716
+      },
+      "late_early": {
+        "n": 57,
+        "success": 34,
+        "sr": 0.5964912280701754,
+        "spl": 0.4650712929048513
+      },
+      "late_late": {
+        "n": 57,
+        "success": 34,
+        "sr": 0.5964912280701754,
+        "spl": 0.46582955511027074
+      },
+      "late_full": {
+        "n": 57,
+        "success": 33,
+        "sr": 0.5789473684210527,
+        "spl": 0.4451838067348429
+      }
+    },
+    "original": {
+      "paired": {
+        "n": 114,
+        "success": 50,
+        "sr": 0.43859649122807015,
+        "spl": 0.28646491726340806,
+        "hits32": 66,
+        "terms32": 114
+      },
+      "swapped": {
+        "n": 114,
+        "success": 41,
+        "sr": 0.35964912280701755,
+        "spl": 0.23867470095393042,
+        "hits32": 53,
+        "terms32": 114
+      },
+      "full": {
+        "n": 114,
+        "success": 45,
+        "sr": 0.39473684210526316,
+        "spl": 0.24545663418162314,
+        "hits32": 55,
+        "terms32": 114
+      },
+      "interaction": {
+        "n": 57,
+        "contrast": "original_paired - original_swapped",
+        "delta_sr": 0.07894736842105263,
+        "delta_spl": 0.04779021630947762,
+        "wins": 18,
+        "losses": 10,
+        "ties": 29,
+        "p_episode": 0.2240910679101944,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.011904761904761904,
+          0.1721311475409836
+        ]
+      },
+      "vs_full": {
+        "n": 57,
+        "contrast": "original_paired - original_full",
+        "delta_sr": 0.043859649122807015,
+        "delta_spl": 0.0410082830817849,
+        "wins": 17,
+        "losses": 11,
+        "ties": 29,
+        "p_episode": 0.4744483008980751,
+        "p_scene": 0.53125,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.05555555555555555,
+          0.15555555555555556
+        ]
+      },
+      "common": {
+        "n": 57,
+        "contrast": "original_paired_common - original_swapped_common",
+        "delta_sr": 0.07894736842105263,
+        "delta_spl": 0.04779021630947762,
+        "wins": 18,
+        "losses": 10,
+        "ties": 29,
+        "p_episode": 0.2240910679101944,
+        "p_scene": 0.25,
+        "scenes": 9,
+        "scene_bootstrap95": [
+          -0.011904761904761904,
+          0.1721311475409836
+        ]
+      },
+      "early_early": {
+        "n": 57,
+        "success": 27,
+        "sr": 0.47368421052631576,
+        "spl": 0.31317129564228924
+      },
+      "early_late": {
+        "n": 57,
+        "success": 19,
+        "sr": 0.3333333333333333,
+        "spl": 0.22016274450799883
+      },
+      "early_full": {
+        "n": 57,
+        "success": 26,
+        "sr": 0.45614035087719296,
+        "spl": 0.28627852728484127
+      },
+      "late_early": {
+        "n": 57,
+        "success": 22,
+        "sr": 0.38596491228070173,
+        "spl": 0.25718665739986196
+      },
+      "late_late": {
+        "n": 57,
+        "success": 23,
+        "sr": 0.40350877192982454,
+        "spl": 0.2597585388845268
+      },
+      "late_full": {
+        "n": 57,
+        "success": 19,
+        "sr": 0.3333333333333333,
+        "spl": 0.204634741078405
+      }
+    },
+    "interaction_difference": {
+      "n": 57,
+      "contrast": "prefix_gain - original_gain",
+      "delta_sr": -0.03508771929824561,
+      "delta_spl": -0.01893659512610495,
+      "wins": 14,
+      "losses": 20,
+      "ties": 23,
+      "p_episode": 0.6960528194904327,
+      "p_scene": 0.59375,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.12686567164179105,
+        0.06060606060606061
+      ]
+    },
+    "common_difference": {
+      "n": 57,
+      "contrast": "prefix_gain_common - original_gain_common",
+      "delta_sr": -0.03508771929824561,
+      "delta_spl": -0.01893659512610495,
+      "wins": 14,
+      "losses": 20,
+      "ties": 23,
+      "p_episode": 0.6960528194904327,
+      "p_scene": 0.59375,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        -0.12686567164179105,
+        0.06060606060606061
+      ]
+    },
+    "subgoals": {
+      "middle_prefix_paired": {
+        "n": 93,
+        "hit": 55
+      },
+      "middle_prefix_swapped": {
+        "n": 93,
+        "hit": 57
+      },
+      "middle_prefix_full": {
+        "n": 93,
+        "hit": 57
+      },
+      "middle_original_paired": {
+        "n": 93,
+        "hit": 60
+      },
+      "middle_original_swapped": {
+        "n": 93,
+        "hit": 47
+      },
+      "middle_original_full": {
+        "n": 93,
+        "hit": 51
+      },
+      "final_prefix_paired": {
+        "n": 21,
+        "hit": 16
+      },
+      "final_prefix_swapped": {
+        "n": 21,
+        "hit": 12
+      },
+      "final_prefix_full": {
+        "n": 21,
+        "hit": 13
+      },
+      "final_original_paired": {
+        "n": 21,
+        "hit": 6
+      },
+      "final_original_swapped": {
+        "n": 21,
+        "hit": 6
+      },
+      "final_original_full": {
+        "n": 21,
+        "hit": 4
+      },
+      "all_prefix_paired": {
+        "n": 114,
+        "hit": 71
+      },
+      "all_prefix_swapped": {
+        "n": 114,
+        "hit": 69
+      },
+      "all_prefix_full": {
+        "n": 114,
+        "hit": 70
+      },
+      "all_original_paired": {
+        "n": 114,
+        "hit": 66
+      },
+      "all_original_swapped": {
+        "n": 114,
+        "hit": 53
+      },
+      "all_original_full": {
+        "n": 114,
+        "hit": 55
+      }
+    }
+  },
+  "other": {
+    "n": 29,
+    "native": {
+      "n": 29,
+      "success": 7,
+      "sr": 0.2413793103448276,
+      "spl": 0.19932267320546626
+    },
+    "cap": 9,
+    "prefix": {
+      "paired": {
+        "n": 58,
+        "success": 23,
+        "sr": 0.39655172413793105,
+        "spl": 0.3120248557731194,
+        "hits32": 24,
+        "terms32": 58
+      },
+      "swapped": {
+        "n": 58,
+        "success": 21,
+        "sr": 0.3620689655172414,
+        "spl": 0.2987825562150242,
+        "hits32": 25,
+        "terms32": 58
+      },
+      "full": {
+        "n": 58,
+        "success": 27,
+        "sr": 0.46551724137931033,
+        "spl": 0.3699423153324324,
+        "hits32": 29,
+        "terms32": 58
+      },
+      "interaction": {
+        "n": 29,
+        "contrast": "prefix_paired - prefix_swapped",
+        "delta_sr": 0.034482758620689655,
+        "delta_spl": 0.013242299558095156,
+        "wins": 5,
+        "losses": 4,
+        "ties": 20,
+        "p_episode": 0.78125,
+        "p_scene": 0.75,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.037037037037037035,
+          0.12962962962962962
+        ]
+      },
+      "vs_full": {
+        "n": 29,
+        "contrast": "prefix_paired - prefix_full",
+        "delta_sr": -0.06896551724137931,
+        "delta_spl": -0.05791745955931302,
+        "wins": 1,
+        "losses": 5,
+        "ties": 23,
+        "p_episode": 0.21875,
+        "p_scene": 0.125,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.125,
+          -0.022727272727272728
+        ]
+      },
+      "common": {
+        "n": 29,
+        "contrast": "prefix_paired_common - prefix_swapped_common",
+        "delta_sr": 0.034482758620689655,
+        "delta_spl": 0.013242299558095156,
+        "wins": 5,
+        "losses": 4,
+        "ties": 20,
+        "p_episode": 0.78125,
+        "p_scene": 0.75,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.037037037037037035,
+          0.12962962962962962
+        ]
+      },
+      "early_early": {
+        "n": 29,
+        "success": 8,
+        "sr": 0.27586206896551724,
+        "spl": 0.20874071595060076
+      },
+      "early_late": {
+        "n": 29,
+        "success": 6,
+        "sr": 0.20689655172413793,
+        "spl": 0.15937519582436263
+      },
+      "early_full": {
+        "n": 29,
+        "success": 10,
+        "sr": 0.3448275862068966,
+        "spl": 0.2629720577276964
+      },
+      "late_early": {
+        "n": 29,
+        "success": 15,
+        "sr": 0.5172413793103449,
+        "spl": 0.4381899166056858
+      },
+      "late_late": {
+        "n": 29,
+        "success": 15,
+        "sr": 0.5172413793103449,
+        "spl": 0.415308995595638
+      },
+      "late_full": {
+        "n": 29,
+        "success": 17,
+        "sr": 0.5862068965517241,
+        "spl": 0.4769125729371684
+      }
+    },
+    "original": {
+      "paired": {
+        "n": 58,
+        "success": 24,
+        "sr": 0.41379310344827586,
+        "spl": 0.29926216426660035,
+        "hits32": 26,
+        "terms32": 58
+      },
+      "swapped": {
+        "n": 58,
+        "success": 15,
+        "sr": 0.25862068965517243,
+        "spl": 0.2056833835447068,
+        "hits32": 19,
+        "terms32": 58
+      },
+      "full": {
+        "n": 58,
+        "success": 20,
+        "sr": 0.3448275862068966,
+        "spl": 0.25238600500396974,
+        "hits32": 23,
+        "terms32": 58
+      },
+      "interaction": {
+        "n": 29,
+        "contrast": "original_paired - original_swapped",
+        "delta_sr": 0.15517241379310345,
+        "delta_spl": 0.09357878072189356,
+        "wins": 11,
+        "losses": 4,
+        "ties": 14,
+        "p_episode": 0.0780029296875,
+        "p_scene": 0.203125,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.0125,
+          0.38
+        ]
+      },
+      "vs_full": {
+        "n": 29,
+        "contrast": "original_paired - original_full",
+        "delta_sr": 0.06896551724137931,
+        "delta_spl": 0.046876159262630585,
+        "wins": 9,
+        "losses": 7,
+        "ties": 13,
+        "p_episode": 0.5286865234375,
+        "p_scene": 0.5,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.05434782608695652,
+          0.2857142857142857
+        ]
+      },
+      "common": {
+        "n": 29,
+        "contrast": "original_paired_common - original_swapped_common",
+        "delta_sr": 0.15517241379310345,
+        "delta_spl": 0.09357878072189356,
+        "wins": 11,
+        "losses": 4,
+        "ties": 14,
+        "p_episode": 0.0780029296875,
+        "p_scene": 0.203125,
+        "scenes": 8,
+        "scene_bootstrap95": [
+          -0.0125,
+          0.38
+        ]
+      },
+      "early_early": {
+        "n": 29,
+        "success": 13,
+        "sr": 0.4482758620689655,
+        "spl": 0.3052585017726737
+      },
+      "early_late": {
+        "n": 29,
+        "success": 4,
+        "sr": 0.13793103448275862,
+        "spl": 0.11918111728198344
+      },
+      "early_full": {
+        "n": 29,
+        "success": 13,
+        "sr": 0.4482758620689655,
+        "spl": 0.3148788621328021
+      },
+      "late_early": {
+        "n": 29,
+        "success": 11,
+        "sr": 0.3793103448275862,
+        "spl": 0.29218564980743017
+      },
+      "late_late": {
+        "n": 29,
+        "success": 11,
+        "sr": 0.3793103448275862,
+        "spl": 0.293265826760527
+      },
+      "late_full": {
+        "n": 29,
+        "success": 7,
+        "sr": 0.2413793103448276,
+        "spl": 0.18989314787513742
+      }
+    },
+    "interaction_difference": {
+      "n": 29,
+      "contrast": "prefix_gain - original_gain",
+      "delta_sr": -0.1206896551724138,
+      "delta_spl": -0.0803364811637984,
+      "wins": 6,
+      "losses": 9,
+      "ties": 14,
+      "p_episode": 0.252685546875,
+      "p_scene": 0.21875,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        -0.2857142857142857,
+        0.016129032258064516
+      ]
+    },
+    "common_difference": {
+      "n": 29,
+      "contrast": "prefix_gain_common - original_gain_common",
+      "delta_sr": -0.1206896551724138,
+      "delta_spl": -0.0803364811637984,
+      "wins": 6,
+      "losses": 9,
+      "ties": 14,
+      "p_episode": 0.252685546875,
+      "p_scene": 0.21875,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        -0.2857142857142857,
+        0.016129032258064516
+      ]
+    },
+    "subgoals": {
+      "middle_prefix_paired": {
+        "n": 46,
+        "hit": 20
+      },
+      "middle_prefix_swapped": {
+        "n": 46,
+        "hit": 19
+      },
+      "middle_prefix_full": {
+        "n": 46,
+        "hit": 23
+      },
+      "middle_original_paired": {
+        "n": 46,
+        "hit": 21
+      },
+      "middle_original_swapped": {
+        "n": 46,
+        "hit": 16
+      },
+      "middle_original_full": {
+        "n": 46,
+        "hit": 20
+      },
+      "final_prefix_paired": {
+        "n": 12,
+        "hit": 4
+      },
+      "final_prefix_swapped": {
+        "n": 12,
+        "hit": 6
+      },
+      "final_prefix_full": {
+        "n": 12,
+        "hit": 6
+      },
+      "final_original_paired": {
+        "n": 12,
+        "hit": 5
+      },
+      "final_original_swapped": {
+        "n": 12,
+        "hit": 3
+      },
+      "final_original_full": {
+        "n": 12,
+        "hit": 3
+      },
+      "all_prefix_paired": {
+        "n": 58,
+        "hit": 24
+      },
+      "all_prefix_swapped": {
+        "n": 58,
+        "hit": 25
+      },
+      "all_prefix_full": {
+        "n": 58,
+        "hit": 29
+      },
+      "all_original_paired": {
+        "n": 58,
+        "hit": 26
+      },
+      "all_original_swapped": {
+        "n": 58,
+        "hit": 19
+      },
+      "all_original_full": {
+        "n": 58,
+        "hit": 23
+      }
+    }
+  }
+}

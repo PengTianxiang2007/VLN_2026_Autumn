@@ -1,4 +1,4 @@
-"""Evaluate the original StreamVLN/JanusVLN policies on R2R, RxR or VLNVerse."""
+"""Evaluate a navigation backbone on R2R, RxR, OpenNav100 or VLNVerse."""
 import argparse
 from datetime import datetime, timezone
 import fcntl
@@ -10,7 +10,8 @@ import sys
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
-from core.paths import ensure_data_links, model_environment, model_python, model_root, output_root, resource_root
+from core.paths import (CHECKPOINTS, VLNVERSE_METHODS, ensure_data_links, model_environment,
+                        model_python, model_root, output_root, resource_root)
 
 
 def build_command(args):
@@ -19,7 +20,7 @@ def build_command(args):
         if args.output:
             raise ValueError('VLNVerse uses run IDs; set VLN_OUTPUT_ROOT to choose its base directory.')
         command = [sys.executable, str(PROJECT / 'benchmarks/vlnverse/runner/run_full.py'),
-                   '--method', 'StreamVLN' if args.backbone == 'streamvln' else 'JanusVLN',
+                   '--method', VLNVERSE_METHODS[args.backbone],
                    '--gpu', str(args.gpu), '--mode', args.mode, '--limit-episodes', str(args.episodes)]
         if args.sim_gpu is not None:
             command += ['--sim-gpu', str(args.sim_gpu)]
@@ -45,12 +46,24 @@ def build_command(args):
     stamp = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S_%f')
     output = Path(args.output).resolve() if args.output else output_root() / args.backbone / args.benchmark / stamp
     root = model_root(args.backbone)
-    checkpoint = resource_root() / 'models' / ('StreamVLN_R2R_v1_3' if args.backbone == 'streamvln' else 'JanusVLN_Extra')
-    evaluator = ('streamvln/streamvln_eval_rxr.py' if args.benchmark == 'rxr' else 'streamvln/streamvln_eval.py') if args.backbone == 'streamvln' else 'src/evaluation.py'
-    command = [str(model_python(args.backbone)), '-m', 'torch.distributed.run', '--standalone',
-               '--nproc_per_node=1', evaluator, '--model_path', str(checkpoint),
-               '--habitat_config_path', 'config/vln_' + args.benchmark + '.yaml',
-               '--eval_split', 'val_unseen', '--output_path', str(output)]
+    checkpoint = resource_root() / 'models' / CHECKPOINTS[args.backbone]
+    dataset = args.benchmark
+    if dataset == 'opennav100':
+        if args.backbone != 'asenavln' or args.episodes > 100:
+            raise ValueError('OpenNav100 requires asenavln and at most 100 episodes.')
+        dataset = 'r2r'
+    config = 'config/vln_' + dataset + '.yaml'
+    command = [str(model_python(args.backbone))]
+    if args.backbone == 'asenavln':
+        config = str(model_root('streamvln') / config)
+        command += ['evaluation.py', '--benchmark', args.benchmark]
+    else:
+        evaluator = 'src/evaluation.py'
+        if args.backbone == 'streamvln':
+            evaluator = 'streamvln/streamvln_eval_rxr.py' if args.benchmark == 'rxr' else 'streamvln/streamvln_eval.py'
+        command += ['-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=1', evaluator]
+    command += ['--model_path', str(checkpoint), '--habitat_config_path', config,
+                '--eval_split', 'val_unseen', '--output_path', str(output)]
     if args.episodes:
         flag = '--max_eval_episodes' if args.backbone == 'streamvln' and args.benchmark == 'rxr' else '--episode_limit'
         command += [flag, str(args.episodes)]
@@ -85,8 +98,8 @@ def validate_result(output, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--backbone', choices=['streamvln', 'janusvln'], required=True)
-    parser.add_argument('--benchmark', choices=['r2r', 'rxr', 'vlnverse'], required=True)
+    parser.add_argument('--backbone', choices=CHECKPOINTS, required=True)
+    parser.add_argument('--benchmark', choices=['r2r', 'rxr', 'opennav100', 'vlnverse'], required=True)
     parser.add_argument('--gpu', type=int, required=True, help='Physical GPU index')
     parser.add_argument('--sim-gpu', type=int)
     parser.add_argument('--episodes', type=int, default=0, help='0 = full split; positive = complete-episode validation subset')
@@ -111,9 +124,13 @@ def main():
         return
     if not model_python(args.backbone).is_file():
         raise FileNotFoundError('Missing model environment; see docs/ENVIRONMENT.md')
-    if args.benchmark in ('r2r', 'rxr'):
+    if args.benchmark == 'opennav100':
+        ensure_data_links(args.backbone, 'r2r')
+        for filename in ('episodes.json', 'rand100.json.gz', 'rand100_gt.json.gz'):
+            (resource_root() / 'assets/StreamVLN/opennav100' / filename).resolve(strict=True)
+    elif args.benchmark in ('r2r', 'rxr'):
         ensure_data_links(args.backbone, args.benchmark)
-    minimum = 30000 if args.backbone == 'janusvln' else 22000
+    minimum = {'streamvln': 22000, 'janusvln': 30000, 'asenavln': 16000}[args.backbone]
     if args.benchmark == 'vlnverse':
         separate = args.sim_gpu is not None and args.sim_gpu != args.gpu
         minimum = (39000 if separate else 45000) if args.backbone == 'janusvln' else (25000 if separate else 32000)

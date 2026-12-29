@@ -1,0 +1,786 @@
+{
+  "open": {
+    "n": 100,
+    "readouts": {
+      "same": 85,
+      "large": 7,
+      "small": 8
+    },
+    "chosen": {
+      "native": 65,
+      "full": 27,
+      "cut": 8
+    },
+    "committed": 0,
+    "restarts": 35,
+    "seconds": 0,
+    "motion": 0,
+    "native": {
+      "n": 100,
+      "success": 52,
+      "sr": 0.52,
+      "spl": 0.45576659239783296
+    },
+    "full": {
+      "n": 100,
+      "success": 54,
+      "sr": 0.54,
+      "spl": 0.4688773294133893
+    },
+    "cut": {
+      "n": 100,
+      "success": 55,
+      "sr": 0.55,
+      "spl": 0.47560658889355806
+    },
+    "fixed": {
+      "n": 100,
+      "success": 55,
+      "sr": 0.55,
+      "spl": 0.47560658889355806
+    },
+    "selected": {
+      "n": 100,
+      "success": 55,
+      "sr": 0.55,
+      "spl": 0.4795592471337157
+    },
+    "paired": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 52,
+          "sr": 0.52,
+          "spl": 0.45576659239783296
+        },
+        "method": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.4795592471337157
+        },
+        "win": 6,
+        "loss": 3,
+        "delta_sr": 0.03,
+        "delta_spl": 0.02379265473588276,
+        "p_episode": 0.5078125,
+        "p_scene": 0.5,
+        "scenes": 10,
+        "mean_scene_delta": 0.026785714285714284,
+        "scene_bootstrap95": [
+          -0.015267175572519083,
+          0.07920792079207921
+        ]
+      },
+      "full": {
+        "n": 100,
+        "control": "full",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 54,
+          "sr": 0.54,
+          "spl": 0.4688773294133893
+        },
+        "method": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.4795592471337157
+        },
+        "win": 1,
+        "loss": 0,
+        "delta_sr": 0.01,
+        "delta_spl": 0.010681917720326456,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0.007142857142857143,
+        "scene_bootstrap95": [
+          0.0,
+          0.030927835051546393
+        ]
+      },
+      "cut": {
+        "n": 100,
+        "control": "cut",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.47560658889355806
+        },
+        "method": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.4795592471337157
+        },
+        "win": 1,
+        "loss": 1,
+        "delta_sr": 0,
+        "delta_spl": 0.00395265824015765,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0.007142857142857143
+      },
+      "fixed": {
+        "n": 100,
+        "control": "fixed",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.47560658889355806
+        },
+        "method": {
+          "n": 100,
+          "success": 55,
+          "sr": 0.55,
+          "spl": 0.4795592471337157
+        },
+        "win": 1,
+        "loss": 1,
+        "delta_sr": 0,
+        "delta_spl": 0.00395265824015765,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0.007142857142857143,
+        "scene_bootstrap95": [
+          -0.02702702702702703,
+          0.03333333333333333
+        ]
+      }
+    },
+    "holm": {
+      "p_episode": {
+        "full": 1.0,
+        "fixed": 1.0
+      },
+      "p_scene": {
+        "full": 1.0,
+        "fixed": 1.0
+      }
+    },
+    "always_cut_vs_full": {
+      "n": 100,
+      "control": "full",
+      "arm": "cut",
+      "base": {
+        "n": 100,
+        "success": 54,
+        "sr": 0.54,
+        "spl": 0.4688773294133893
+      },
+      "method": {
+        "n": 100,
+        "success": 55,
+        "sr": 0.55,
+        "spl": 0.47560658889355806
+      },
+      "win": 2,
+      "loss": 1,
+      "delta_sr": 0.01,
+      "delta_spl": 0.006729259480168805,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "mean_scene_delta": 0.0
+    }
+  },
+  "transfer": {
+    "n": 100,
+    "readouts": {
+      "same": 88,
+      "small": 11,
+      "large": 1
+    },
+    "chosen": {
+      "full": 22,
+      "native": 67,
+      "cut": 11
+    },
+    "committed": 0,
+    "restarts": 33,
+    "seconds": 0,
+    "motion": 0,
+    "native": {
+      "n": 100,
+      "success": 59,
+      "sr": 0.59,
+      "spl": 0.5278248485912692
+    },
+    "full": {
+      "n": 100,
+      "success": 56,
+      "sr": 0.56,
+      "spl": 0.48595327747576833
+    },
+    "cut": {
+      "n": 100,
+      "success": 56,
+      "sr": 0.56,
+      "spl": 0.4903949395728719
+    },
+    "fixed": {
+      "n": 100,
+      "success": 56,
+      "sr": 0.56,
+      "spl": 0.4903949395728719
+    },
+    "selected": {
+      "n": 100,
+      "success": 56,
+      "sr": 0.56,
+      "spl": 0.4903949395728719
+    },
+    "paired": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 59,
+          "sr": 0.59,
+          "spl": 0.5278248485912692
+        },
+        "method": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "win": 5,
+        "loss": 8,
+        "delta_sr": -0.03,
+        "delta_spl": -0.03742990901839737,
+        "p_episode": 0.5810546875,
+        "p_scene": 0.53125,
+        "scenes": 11,
+        "mean_scene_delta": -0.022811531902440993,
+        "scene_bootstrap95": [
+          -0.08571428571428572,
+          0.025423728813559324
+        ]
+      },
+      "full": {
+        "n": 100,
+        "control": "full",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.48595327747576833
+        },
+        "method": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "win": 1,
+        "loss": 1,
+        "delta_sr": 0,
+        "delta_spl": 0.004441662097103513,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": -0.0012714558169103622,
+        "scene_bootstrap95": [
+          -0.02857142857142857,
+          0.027522935779816515
+        ]
+      },
+      "cut": {
+        "n": 100,
+        "control": "cut",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "method": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0
+      },
+      "fixed": {
+        "n": 100,
+        "control": "fixed",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "method": {
+          "n": 100,
+          "success": 56,
+          "sr": 0.56,
+          "spl": 0.4903949395728719
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "holm": {
+      "p_episode": {
+        "full": 1.0,
+        "fixed": 1.0
+      },
+      "p_scene": {
+        "full": 1.0,
+        "fixed": 1.0
+      }
+    },
+    "always_cut_vs_full": {
+      "n": 100,
+      "control": "full",
+      "arm": "cut",
+      "base": {
+        "n": 100,
+        "success": 56,
+        "sr": 0.56,
+        "spl": 0.48595327747576833
+      },
+      "method": {
+        "n": 100,
+        "success": 56,
+        "sr": 0.56,
+        "spl": 0.4903949395728719
+      },
+      "win": 1,
+      "loss": 1,
+      "delta_sr": 0,
+      "delta_spl": 0.004441662097103513,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 11,
+      "mean_scene_delta": -0.0012714558169103622
+    }
+  },
+  "holdout": {
+    "n": 100,
+    "readouts": {
+      "same": 90,
+      "small": 9,
+      "large": 1
+    },
+    "chosen": {
+      "native": 65,
+      "full": 26,
+      "cut": 9
+    },
+    "committed": 0,
+    "restarts": 35,
+    "seconds": 0,
+    "motion": 0,
+    "native": {
+      "n": 100,
+      "success": 60,
+      "sr": 0.6,
+      "spl": 0.5560092987193973
+    },
+    "full": {
+      "n": 100,
+      "success": 58,
+      "sr": 0.58,
+      "spl": 0.5399660994672357
+    },
+    "cut": {
+      "n": 100,
+      "success": 57,
+      "sr": 0.57,
+      "spl": 0.5336831787099577
+    },
+    "fixed": {
+      "n": 100,
+      "success": 57,
+      "sr": 0.57,
+      "spl": 0.5336831787099577
+    },
+    "selected": {
+      "n": 100,
+      "success": 57,
+      "sr": 0.57,
+      "spl": 0.5336831787099577
+    },
+    "paired": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 60,
+          "sr": 0.6,
+          "spl": 0.5560092987193973
+        },
+        "method": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "win": 4,
+        "loss": 7,
+        "delta_sr": -0.03,
+        "delta_spl": -0.0223261200094395,
+        "p_episode": 0.548828125,
+        "p_scene": 0.53125,
+        "scenes": 10,
+        "mean_scene_delta": -0.016853408029878617,
+        "scene_bootstrap95": [
+          -0.07874015748031496,
+          0.027522935779816515
+        ]
+      },
+      "full": {
+        "n": 100,
+        "control": "full",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 58,
+          "sr": 0.58,
+          "spl": 0.5399660994672357
+        },
+        "method": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "win": 0,
+        "loss": 1,
+        "delta_sr": -0.01,
+        "delta_spl": -0.006282920757277973,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": -0.014285714285714285,
+        "scene_bootstrap95": [
+          -0.037383177570093455,
+          0.0
+        ]
+      },
+      "cut": {
+        "n": 100,
+        "control": "cut",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "method": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0
+      },
+      "fixed": {
+        "n": 100,
+        "control": "fixed",
+        "arm": "selected",
+        "base": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "method": {
+          "n": 100,
+          "success": 57,
+          "sr": 0.57,
+          "spl": 0.5336831787099577
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "holm": {
+      "p_episode": {
+        "full": 1.0,
+        "fixed": 1.0
+      },
+      "p_scene": {
+        "full": 1.0,
+        "fixed": 1.0
+      }
+    },
+    "always_cut_vs_full": {
+      "n": 100,
+      "control": "full",
+      "arm": "cut",
+      "base": {
+        "n": 100,
+        "success": 58,
+        "sr": 0.58,
+        "spl": 0.5399660994672357
+      },
+      "method": {
+        "n": 100,
+        "success": 57,
+        "sr": 0.57,
+        "spl": 0.5336831787099577
+      },
+      "win": 0,
+      "loss": 1,
+      "delta_sr": -0.01,
+      "delta_spl": -0.006282920757277973,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 10,
+      "mean_scene_delta": -0.014285714285714285
+    }
+  },
+  "combined": {
+    "n": 200,
+    "readouts": {
+      "same": 178,
+      "small": 20,
+      "large": 2
+    },
+    "chosen": {
+      "full": 48,
+      "native": 132,
+      "cut": 20
+    },
+    "committed": 0,
+    "restarts": 68,
+    "seconds": 0,
+    "motion": 0,
+    "native": {
+      "n": 200,
+      "success": 119,
+      "sr": 0.595,
+      "spl": 0.5419170736553333
+    },
+    "full": {
+      "n": 200,
+      "success": 114,
+      "sr": 0.57,
+      "spl": 0.5129596884715021
+    },
+    "cut": {
+      "n": 200,
+      "success": 113,
+      "sr": 0.565,
+      "spl": 0.5120390591414148
+    },
+    "fixed": {
+      "n": 200,
+      "success": 113,
+      "sr": 0.565,
+      "spl": 0.5120390591414148
+    },
+    "selected": {
+      "n": 200,
+      "success": 113,
+      "sr": 0.565,
+      "spl": 0.5120390591414148
+    },
+    "paired": {
+      "native": {
+        "n": 200,
+        "control": "native",
+        "arm": "selected",
+        "base": {
+          "n": 200,
+          "success": 119,
+          "sr": 0.595,
+          "spl": 0.5419170736553333
+        },
+        "method": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "win": 9,
+        "loss": 15,
+        "delta_sr": -0.03,
+        "delta_spl": -0.029878014513918437,
+        "p_episode": 0.30745625495910645,
+        "p_scene": 0.265625,
+        "scenes": 11,
+        "mean_scene_delta": -0.021604229104229104,
+        "scene_bootstrap95": [
+          -0.0639269406392694,
+          0.005813953488372093
+        ]
+      },
+      "full": {
+        "n": 200,
+        "control": "full",
+        "arm": "selected",
+        "base": {
+          "n": 200,
+          "success": 114,
+          "sr": 0.57,
+          "spl": 0.5129596884715021
+        },
+        "method": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "win": 1,
+        "loss": 2,
+        "delta_sr": -0.005,
+        "delta_spl": -0.0009206293300872301,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": -0.006597999701447977,
+        "scene_bootstrap95": [
+          -0.0228310502283105,
+          0.0106951871657754
+        ]
+      },
+      "cut": {
+        "n": 200,
+        "control": "cut",
+        "arm": "selected",
+        "base": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "method": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0
+      },
+      "fixed": {
+        "n": 200,
+        "control": "fixed",
+        "arm": "selected",
+        "base": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "method": {
+          "n": 200,
+          "success": 113,
+          "sr": 0.565,
+          "spl": 0.5120390591414148
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "holm": {
+      "p_episode": {
+        "full": 1.0,
+        "fixed": 1.0
+      },
+      "p_scene": {
+        "full": 1.0,
+        "fixed": 1.0
+      }
+    },
+    "always_cut_vs_full": {
+      "n": 200,
+      "control": "full",
+      "arm": "cut",
+      "base": {
+        "n": 200,
+        "success": 114,
+        "sr": 0.57,
+        "spl": 0.5129596884715021
+      },
+      "method": {
+        "n": 200,
+        "success": 113,
+        "sr": 0.565,
+        "spl": 0.5120390591414148
+      },
+      "win": 1,
+      "loss": 2,
+      "delta_sr": -0.005,
+      "delta_spl": -0.0009206293300872301,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 11,
+      "mean_scene_delta": -0.006597999701447977
+    }
+  }
+}

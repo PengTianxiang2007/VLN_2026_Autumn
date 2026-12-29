@@ -1,0 +1,2175 @@
+{
+  "seal": "6842bd9b1a3ebb9ca3bcc2f02d6a4c7dc74579ad18b9a9756960a5dd6b410562",
+  "decisions": {
+    "cleared": "D",
+    "still": "D"
+  },
+  "pooled": "D",
+  "open": {
+    "n": 100,
+    "all": {
+      "live": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.4436080924563178
+      },
+      "native": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "clear": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.4436080924563178
+      },
+      "arrival": {
+        "n": 100,
+        "success": 53,
+        "sr": 0.53,
+        "spl": 0.4509700044233055
+      }
+    },
+    "comparisons": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 52,
+          "sr": 0.52,
+          "spl": 0.45576659239783296
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.4436080924563178
+        },
+        "win": 2,
+        "loss": 3,
+        "delta_sr": -0.01,
+        "delta_spl": -0.012158499941515149,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": -0.008392857142857143,
+        "scene_bootstrap95": [
+          -0.042105263157894736,
+          0.021739130434782608
+        ],
+        "unique_paths": 96,
+        "equal_path_delta": -0.005208333333333333,
+        "p_by_path_episode_weighted": 1.0,
+        "p_by_path_equal_weight": 1.0,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "clear": {
+        "n": 100,
+        "control": "clear",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.4436080924563178
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.4436080924563178
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 10,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "unique_paths": 96,
+        "equal_path_delta": 0,
+        "p_by_path_episode_weighted": 1.0,
+        "p_by_path_equal_weight": 1.0,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "arrival": {
+        "n": 100,
+        "control": "arrival",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 53,
+          "sr": 0.53,
+          "spl": 0.4509700044233055
+        },
+        "method": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.4436080924563178
+        },
+        "win": 4,
+        "loss": 6,
+        "delta_sr": -0.02,
+        "delta_spl": -0.00736191196698769,
+        "p_episode": 0.75390625,
+        "p_scene": 0.75,
+        "scenes": 10,
+        "mean_scene_delta": -0.019431818181818182,
+        "scene_bootstrap95": [
+          -0.07228915662650602,
+          0.02
+        ],
+        "unique_paths": 96,
+        "equal_path_delta": -0.026041666666666668,
+        "p_by_path_episode_weighted": 0.75390625,
+        "p_by_path_equal_weight": 0.5078125,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      }
+    },
+    "strict": {
+      "live": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.4436080924563178
+      },
+      "native": {
+        "n": 100,
+        "success": 52,
+        "sr": 0.52,
+        "spl": 0.45576659239783296
+      },
+      "clear": {
+        "n": 100,
+        "success": 51,
+        "sr": 0.51,
+        "spl": 0.4436080924563178
+      },
+      "arrival": {
+        "n": 100,
+        "success": 53,
+        "sr": 0.53,
+        "spl": 0.4509700044233055
+      }
+    },
+    "paired": null,
+    "unmatched": [],
+    "mismatches": {
+      "prefix_match": 0,
+      "pending_match": 0,
+      "monitor_match": 0,
+      "probe_match": 0,
+      "handoff_match": 0,
+      "plan_match": 0,
+      "actions_match": 0,
+      "outcome_match": 0
+    },
+    "decisions": {
+      "A": 66,
+      "D": 34
+    },
+    "reasons": {
+      "identical": 7,
+      "scored": 27
+    },
+    "stop_sources": {},
+    "feasible": {
+      "live": {
+        "n": 32,
+        "success": 6,
+        "sr": 0.1875,
+        "spl": 0.09859197028608988
+      },
+      "native": {
+        "n": 32,
+        "success": 7,
+        "sr": 0.21875,
+        "spl": 0.13658728260332473
+      },
+      "clear": {
+        "n": 32,
+        "success": 6,
+        "sr": 0.1875,
+        "spl": 0.09859197028608988
+      },
+      "arrival": {
+        "n": 32,
+        "success": 8,
+        "sr": 0.25,
+        "spl": 0.12159794518292641
+      }
+    },
+    "fixed_V_returned_nonterminal": {
+      "live": {
+        "n": 20,
+        "success": 5,
+        "sr": 0.25,
+        "spl": 0.14542738441643738
+      },
+      "native": {
+        "n": 20,
+        "success": 5,
+        "sr": 0.25,
+        "spl": 0.15563971154836967
+      },
+      "clear": {
+        "n": 20,
+        "success": 5,
+        "sr": 0.25,
+        "spl": 0.14542738441643738
+      },
+      "arrival": {
+        "n": 20,
+        "success": 6,
+        "sr": 0.3,
+        "spl": 0.16657035710689425
+      }
+    },
+    "selected_returned": {
+      "n": 0
+    },
+    "alternatives": {
+      "manual": {
+        "outcome": {
+          "n": 100,
+          "success": 53,
+          "sr": 0.53,
+          "spl": 0.4509700044233055
+        },
+        "compare": {
+          "n": 100,
+          "control": "manual",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 53,
+            "sr": 0.53,
+            "spl": 0.4509700044233055
+          },
+          "method": {
+            "n": 100,
+            "success": 51,
+            "sr": 0.51,
+            "spl": 0.4436080924563178
+          },
+          "win": 4,
+          "loss": 6,
+          "delta_sr": -0.02,
+          "delta_spl": -0.00736191196698769,
+          "p_episode": 0.75390625,
+          "p_scene": 0.75,
+          "scenes": 10,
+          "mean_scene_delta": -0.019431818181818182,
+          "scene_bootstrap95": [
+            -0.07228915662650602,
+            0.02
+          ]
+        },
+        "same_choice": 68,
+        "moves": 1181
+      },
+      "pooled": {
+        "outcome": {
+          "n": 100,
+          "success": 51,
+          "sr": 0.51,
+          "spl": 0.4436080924563178
+        },
+        "compare": {
+          "n": 100,
+          "control": "pooled",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 51,
+            "sr": 0.51,
+            "spl": 0.4436080924563178
+          },
+          "method": {
+            "n": 100,
+            "success": 51,
+            "sr": 0.51,
+            "spl": 0.4436080924563178
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 10,
+          "mean_scene_delta": 0,
+          "scene_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_choice": 100,
+        "moves": 0
+      }
+    },
+    "cells": {
+      "cleared": {
+        "n": 0,
+        "outcomes": {
+          "live": {
+            "n": 0
+          },
+          "native": {
+            "n": 0
+          },
+          "clear": {
+            "n": 0
+          },
+          "arrival": {
+            "n": 0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": null
+      },
+      "still": {
+        "n": 32,
+        "outcomes": {
+          "live": {
+            "n": 32,
+            "success": 6,
+            "sr": 0.1875,
+            "spl": 0.09859197028608988
+          },
+          "native": {
+            "n": 32,
+            "success": 7,
+            "sr": 0.21875,
+            "spl": 0.13658728260332473
+          },
+          "clear": {
+            "n": 32,
+            "success": 6,
+            "sr": 0.1875,
+            "spl": 0.09859197028608988
+          },
+          "arrival": {
+            "n": 32,
+            "success": 8,
+            "sr": 0.25,
+            "spl": 0.12159794518292641
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 32,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 32,
+            "success": 6,
+            "sr": 0.1875,
+            "spl": 0.09859197028608988
+          },
+          "method": {
+            "n": 32,
+            "success": 8,
+            "sr": 0.25,
+            "spl": 0.12159794518292641
+          },
+          "win": 6,
+          "loss": 4,
+          "delta_sr": 0.0625,
+          "delta_spl": 0.02300597489683653,
+          "p_episode": 0.75390625,
+          "p_scene": 0.75,
+          "scenes": 6,
+          "mean_scene_delta": 0.08333333333333333
+        }
+      },
+      "stop": {
+        "n": 0,
+        "outcomes": {
+          "live": {
+            "n": 0
+          },
+          "native": {
+            "n": 0
+          },
+          "clear": {
+            "n": 0
+          },
+          "arrival": {
+            "n": 0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": null
+      },
+      "scored": {
+        "n": 25,
+        "outcomes": {
+          "live": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "native": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.11555104082848665
+          },
+          "clear": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "arrival": {
+            "n": 25,
+            "success": 8,
+            "sr": 0.32,
+            "spl": 0.1556453698341458
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 25,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "method": {
+            "n": 25,
+            "success": 8,
+            "sr": 0.32,
+            "spl": 0.1556453698341458
+          },
+          "win": 6,
+          "loss": 3,
+          "delta_sr": 0.12,
+          "delta_spl": 0.05909829121538015,
+          "p_episode": 0.5078125,
+          "p_scene": 0.5,
+          "scenes": 5,
+          "mean_scene_delta": 0.125
+        }
+      },
+      "identical": {
+        "n": 7,
+        "outcomes": {
+          "live": {
+            "n": 7,
+            "success": 1,
+            "sr": 0.14285714285714285,
+            "spl": 0.1058951548122478
+          },
+          "native": {
+            "n": 7,
+            "success": 2,
+            "sr": 0.2857142857142857,
+            "spl": 0.21171671751346072
+          },
+          "clear": {
+            "n": 7,
+            "success": 1,
+            "sr": 0.14285714285714285,
+            "spl": 0.1058951548122478
+          },
+          "arrival": {
+            "n": 7,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 7,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 7,
+            "success": 1,
+            "sr": 0.14285714285714285,
+            "spl": 0.1058951548122478
+          },
+          "method": {
+            "n": 7,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "win": 0,
+          "loss": 1,
+          "delta_sr": -0.14285714285714285,
+          "delta_spl": -0.1058951548122478,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 4,
+          "mean_scene_delta": -0.125
+        }
+      },
+      "explicit_pass": {
+        "n": 0,
+        "outcomes": {
+          "live": {
+            "n": 0
+          },
+          "native": {
+            "n": 0
+          },
+          "clear": {
+            "n": 0
+          },
+          "arrival": {
+            "n": 0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": null
+      },
+      "explicit_fail": {
+        "n": 25,
+        "outcomes": {
+          "live": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "native": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.11555104082848665
+          },
+          "clear": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "arrival": {
+            "n": 25,
+            "success": 8,
+            "sr": 0.32,
+            "spl": 0.1556453698341458
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 25,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 25,
+            "success": 5,
+            "sr": 0.2,
+            "spl": 0.09654707861876566
+          },
+          "method": {
+            "n": 25,
+            "success": 8,
+            "sr": 0.32,
+            "spl": 0.1556453698341458
+          },
+          "win": 6,
+          "loss": 3,
+          "delta_sr": 0.12,
+          "delta_spl": 0.05909829121538015,
+          "p_episode": 0.5078125,
+          "p_scene": 0.5,
+          "scenes": 5,
+          "mean_scene_delta": 0.125
+        }
+      }
+    },
+    "cost": {
+      "matched": 100,
+      "takeovers": 34,
+      "feasible": 32,
+      "moves": 0,
+      "forward_moves": 0,
+      "rotations": 0,
+      "off": 30,
+      "physical": 0,
+      "steps": 9589,
+      "cap": 4,
+      "expert_calls": 2468,
+      "monitor_calls": 1405,
+      "monitor_seconds": 613.7431571804336,
+      "counter_calls": 27,
+      "counter_seconds": 14.015011274022982,
+      "probe_calls": 34,
+      "probe_seconds": 22.315860680944752,
+      "decision_seconds": 51.39458905917127,
+      "prefix_seconds": 2001.8483228671248,
+      "experiment_seconds": 2931.8667602800997,
+      "retries": 0,
+      "archives": 100,
+      "mean_handback_seconds": 27.276462907800177,
+      "total_handback_seconds": 927.399738865206,
+      "returned": 0,
+      "eligible": 0,
+      "at_anchor": 0,
+      "near_goal": 0,
+      "still_off": 0,
+      "physical_off": 0
+    },
+    "after_return": {
+      "resume": 0,
+      "forward16": 0,
+      "near": 0,
+      "entered": 0,
+      "entered_from_outside": 0,
+      "relapse": 0,
+      "short_success": 0,
+      "n": 0,
+      "starts_far": 0
+    },
+    "rescued": [
+      "447",
+      "546"
+    ],
+    "hurt": [
+      "721",
+      "190",
+      "439"
+    ],
+    "strict_rescued": [
+      "447",
+      "546"
+    ],
+    "strict_hurt": [
+      "721",
+      "190",
+      "439"
+    ],
+    "matched_n": 100,
+    "strict_agreement_conditions": [
+      "proposal",
+      "prefix",
+      "decision",
+      "execution",
+      "score"
+    ],
+    "confirmatory": false
+  },
+  "r2r": {
+    "n": 100,
+    "all": {
+      "live": {
+        "n": 100,
+        "success": 67,
+        "sr": 0.67,
+        "spl": 0.5613243940187683
+      },
+      "native": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5483948120253517
+      },
+      "clear": {
+        "n": 100,
+        "success": 67,
+        "sr": 0.67,
+        "spl": 0.5613243940187683
+      },
+      "arrival": {
+        "n": 100,
+        "success": 69,
+        "sr": 0.69,
+        "spl": 0.5530666579205805
+      }
+    },
+    "comparisons": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 64,
+          "sr": 0.64,
+          "spl": 0.5483948120253517
+        },
+        "method": {
+          "n": 100,
+          "success": 67,
+          "sr": 0.67,
+          "spl": 0.5613243940187683
+        },
+        "win": 7,
+        "loss": 4,
+        "delta_sr": 0.03,
+        "delta_spl": 0.012929581993416692,
+        "p_episode": 0.548828125,
+        "p_scene": 0.375,
+        "scenes": 11,
+        "mean_scene_delta": 0.031343656343656344,
+        "scene_bootstrap95": [
+          -0.010526315789473684,
+          0.0707070707070707
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": 0.03,
+        "p_by_path_episode_weighted": 0.548828125,
+        "p_by_path_equal_weight": 0.548828125,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "clear": {
+        "n": 100,
+        "control": "clear",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 67,
+          "sr": 0.67,
+          "spl": 0.5613243940187683
+        },
+        "method": {
+          "n": 100,
+          "success": 67,
+          "sr": 0.67,
+          "spl": 0.5613243940187683
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 11,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": 0,
+        "p_by_path_episode_weighted": 1.0,
+        "p_by_path_equal_weight": 1.0,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "arrival": {
+        "n": 100,
+        "control": "arrival",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 69,
+          "sr": 0.69,
+          "spl": 0.5530666579205805
+        },
+        "method": {
+          "n": 100,
+          "success": 67,
+          "sr": 0.67,
+          "spl": 0.5613243940187683
+        },
+        "win": 6,
+        "loss": 8,
+        "delta_sr": -0.02,
+        "delta_spl": 0.008257736098187843,
+        "p_episode": 0.79052734375,
+        "p_scene": 0.5,
+        "scenes": 11,
+        "mean_scene_delta": -0.02056277056277056,
+        "scene_bootstrap95": [
+          -0.05,
+          0.0
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": -0.02,
+        "p_by_path_episode_weighted": 0.79052734375,
+        "p_by_path_equal_weight": 0.79052734375,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      }
+    },
+    "strict": {
+      "live": {
+        "n": 100,
+        "success": 67,
+        "sr": 0.67,
+        "spl": 0.5613243940187683
+      },
+      "native": {
+        "n": 100,
+        "success": 64,
+        "sr": 0.64,
+        "spl": 0.5483948120253517
+      },
+      "clear": {
+        "n": 100,
+        "success": 67,
+        "sr": 0.67,
+        "spl": 0.5613243940187683
+      },
+      "arrival": {
+        "n": 100,
+        "success": 69,
+        "sr": 0.69,
+        "spl": 0.5530666579205805
+      }
+    },
+    "paired": null,
+    "unmatched": [],
+    "mismatches": {
+      "prefix_match": 0,
+      "pending_match": 0,
+      "monitor_match": 0,
+      "probe_match": 0,
+      "handoff_match": 0,
+      "plan_match": 0,
+      "actions_match": 0,
+      "outcome_match": 0
+    },
+    "decisions": {
+      "A": 76,
+      "D": 24
+    },
+    "reasons": {
+      "scored": 22,
+      "identical": 2
+    },
+    "stop_sources": {},
+    "feasible": {
+      "live": {
+        "n": 22,
+        "success": 10,
+        "sr": 0.45454545454545453,
+        "spl": 0.240788244937392
+      },
+      "native": {
+        "n": 22,
+        "success": 8,
+        "sr": 0.36363636363636365,
+        "spl": 0.20286723832098968
+      },
+      "clear": {
+        "n": 22,
+        "success": 10,
+        "sr": 0.45454545454545453,
+        "spl": 0.240788244937392
+      },
+      "arrival": {
+        "n": 22,
+        "success": 12,
+        "sr": 0.5454545454545454,
+        "spl": 0.20325308085472
+      }
+    },
+    "fixed_V_returned_nonterminal": {
+      "live": {
+        "n": 16,
+        "success": 8,
+        "sr": 0.5,
+        "spl": 0.248760156602981
+      },
+      "native": {
+        "n": 16,
+        "success": 6,
+        "sr": 0.375,
+        "spl": 0.17932099276213895
+      },
+      "clear": {
+        "n": 16,
+        "success": 8,
+        "sr": 0.5,
+        "spl": 0.248760156602981
+      },
+      "arrival": {
+        "n": 16,
+        "success": 11,
+        "sr": 0.6875,
+        "spl": 0.26247462304608515
+      }
+    },
+    "selected_returned": {
+      "n": 0
+    },
+    "alternatives": {
+      "manual": {
+        "outcome": {
+          "n": 100,
+          "success": 69,
+          "sr": 0.69,
+          "spl": 0.5530666579205805
+        },
+        "compare": {
+          "n": 100,
+          "control": "manual",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 69,
+            "sr": 0.69,
+            "spl": 0.5530666579205805
+          },
+          "method": {
+            "n": 100,
+            "success": 67,
+            "sr": 0.67,
+            "spl": 0.5613243940187683
+          },
+          "win": 6,
+          "loss": 8,
+          "delta_sr": -0.02,
+          "delta_spl": 0.008257736098187843,
+          "p_episode": 0.79052734375,
+          "p_scene": 0.5,
+          "scenes": 11,
+          "mean_scene_delta": -0.02056277056277056,
+          "scene_bootstrap95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "same_choice": 79,
+        "moves": 755
+      },
+      "pooled": {
+        "outcome": {
+          "n": 100,
+          "success": 67,
+          "sr": 0.67,
+          "spl": 0.5613243940187683
+        },
+        "compare": {
+          "n": 100,
+          "control": "pooled",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 67,
+            "sr": 0.67,
+            "spl": 0.5613243940187683
+          },
+          "method": {
+            "n": 100,
+            "success": 67,
+            "sr": 0.67,
+            "spl": 0.5613243940187683
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 11,
+          "mean_scene_delta": 0,
+          "scene_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_choice": 100,
+        "moves": 0
+      }
+    },
+    "cells": {
+      "cleared": {
+        "n": 1,
+        "outcomes": {
+          "live": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "native": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "clear": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "arrival": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 1,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "method": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 1,
+          "mean_scene_delta": 0
+        }
+      },
+      "still": {
+        "n": 21,
+        "outcomes": {
+          "live": {
+            "n": 21,
+            "success": 10,
+            "sr": 0.47619047619047616,
+            "spl": 0.25225435183917255
+          },
+          "native": {
+            "n": 21,
+            "success": 8,
+            "sr": 0.38095238095238093,
+            "spl": 0.21252758300294158
+          },
+          "clear": {
+            "n": 21,
+            "success": 10,
+            "sr": 0.47619047619047616,
+            "spl": 0.25225435183917255
+          },
+          "arrival": {
+            "n": 21,
+            "success": 12,
+            "sr": 0.5714285714285714,
+            "spl": 0.21293179899065903
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 21,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 21,
+            "success": 10,
+            "sr": 0.47619047619047616,
+            "spl": 0.25225435183917255
+          },
+          "method": {
+            "n": 21,
+            "success": 12,
+            "sr": 0.5714285714285714,
+            "spl": 0.21293179899065903
+          },
+          "win": 8,
+          "loss": 6,
+          "delta_sr": 0.09523809523809523,
+          "delta_spl": -0.03932255284851354,
+          "p_episode": 0.79052734375,
+          "p_scene": 0.5,
+          "scenes": 10,
+          "mean_scene_delta": 0.15
+        }
+      },
+      "stop": {
+        "n": 0,
+        "outcomes": {
+          "live": {
+            "n": 0
+          },
+          "native": {
+            "n": 0
+          },
+          "clear": {
+            "n": 0
+          },
+          "arrival": {
+            "n": 0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": null
+      },
+      "scored": {
+        "n": 20,
+        "outcomes": {
+          "live": {
+            "n": 20,
+            "success": 9,
+            "sr": 0.45,
+            "spl": 0.22252861105820365
+          },
+          "native": {
+            "n": 20,
+            "success": 7,
+            "sr": 0.35,
+            "spl": 0.1808155037801611
+          },
+          "clear": {
+            "n": 20,
+            "success": 9,
+            "sr": 0.45,
+            "spl": 0.22252861105820365
+          },
+          "arrival": {
+            "n": 20,
+            "success": 11,
+            "sr": 0.55,
+            "spl": 0.20132632837652906
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 20,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 20,
+            "success": 9,
+            "sr": 0.45,
+            "spl": 0.22252861105820365
+          },
+          "method": {
+            "n": 20,
+            "success": 11,
+            "sr": 0.55,
+            "spl": 0.20132632837652906
+          },
+          "win": 7,
+          "loss": 5,
+          "delta_sr": 0.1,
+          "delta_spl": -0.02120228268167457,
+          "p_episode": 0.7744140625,
+          "p_scene": 0.5,
+          "scenes": 9,
+          "mean_scene_delta": 0.16666666666666666
+        }
+      },
+      "identical": {
+        "n": 2,
+        "outcomes": {
+          "live": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.4233845837292756
+          },
+          "native": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.4233845837292756
+          },
+          "clear": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.4233845837292756
+          },
+          "arrival": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.22252060563662915
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 2,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.4233845837292756
+          },
+          "method": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.22252060563662915
+          },
+          "win": 1,
+          "loss": 1,
+          "delta_sr": 0,
+          "delta_spl": -0.20086397809264647,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 2,
+          "mean_scene_delta": 0
+        }
+      },
+      "explicit_pass": {
+        "n": 1,
+        "outcomes": {
+          "live": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "native": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "clear": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "arrival": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 1,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "method": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 1,
+          "mean_scene_delta": 0
+        }
+      },
+      "explicit_fail": {
+        "n": 19,
+        "outcomes": {
+          "live": {
+            "n": 19,
+            "success": 9,
+            "sr": 0.47368421052631576,
+            "spl": 0.23424064321916171
+          },
+          "native": {
+            "n": 19,
+            "success": 7,
+            "sr": 0.3684210526315789,
+            "spl": 0.19033210924227484
+          },
+          "clear": {
+            "n": 19,
+            "success": 9,
+            "sr": 0.47368421052631576,
+            "spl": 0.23424064321916171
+          },
+          "arrival": {
+            "n": 19,
+            "success": 11,
+            "sr": 0.5789473684210527,
+            "spl": 0.21192245092266218
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 19,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 19,
+            "success": 9,
+            "sr": 0.47368421052631576,
+            "spl": 0.23424064321916171
+          },
+          "method": {
+            "n": 19,
+            "success": 11,
+            "sr": 0.5789473684210527,
+            "spl": 0.21192245092266218
+          },
+          "win": 7,
+          "loss": 5,
+          "delta_sr": 0.10526315789473684,
+          "delta_spl": -0.022318192296499548,
+          "p_episode": 0.7744140625,
+          "p_scene": 0.5,
+          "scenes": 9,
+          "mean_scene_delta": 0.16666666666666666
+        }
+      }
+    },
+    "cost": {
+      "matched": 100,
+      "takeovers": 24,
+      "feasible": 22,
+      "moves": 0,
+      "forward_moves": 0,
+      "rotations": 0,
+      "off": 22,
+      "physical": 0,
+      "steps": 7432,
+      "cap": 1,
+      "expert_calls": 1912,
+      "monitor_calls": 1303,
+      "monitor_seconds": 644.4050477580749,
+      "counter_calls": 22,
+      "counter_seconds": 9.78080019907793,
+      "probe_calls": 24,
+      "probe_seconds": 16.018997509148903,
+      "decision_seconds": 37.09031146200141,
+      "prefix_seconds": 1975.3866908312775,
+      "experiment_seconds": 2487.440486489213,
+      "retries": 0,
+      "archives": 100,
+      "mean_handback_seconds": 21.21656552970914,
+      "total_handback_seconds": 509.1975727130193,
+      "returned": 0,
+      "eligible": 0,
+      "at_anchor": 0,
+      "near_goal": 0,
+      "still_off": 0,
+      "physical_off": 0
+    },
+    "after_return": {
+      "resume": 0,
+      "forward16": 0,
+      "near": 0,
+      "entered": 0,
+      "entered_from_outside": 0,
+      "relapse": 0,
+      "short_success": 0,
+      "n": 0,
+      "starts_far": 0
+    },
+    "rescued": [
+      "366",
+      "1630",
+      "687",
+      "847",
+      "1484",
+      "1349",
+      "367"
+    ],
+    "hurt": [
+      "1245",
+      "491",
+      "1626",
+      "1292"
+    ],
+    "strict_rescued": [
+      "366",
+      "1630",
+      "687",
+      "847",
+      "1484",
+      "1349",
+      "367"
+    ],
+    "strict_hurt": [
+      "1245",
+      "491",
+      "1626",
+      "1292"
+    ],
+    "matched_n": 100,
+    "strict_agreement_conditions": [
+      "proposal",
+      "prefix",
+      "decision",
+      "execution",
+      "score"
+    ],
+    "confirmatory": true
+  },
+  "rxr": {
+    "n": 100,
+    "all": {
+      "live": {
+        "n": 100,
+        "success": 47,
+        "sr": 0.47,
+        "spl": 0.3635147412243341
+      },
+      "native": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.36589817784146467
+      },
+      "clear": {
+        "n": 100,
+        "success": 47,
+        "sr": 0.47,
+        "spl": 0.3635147412243341
+      },
+      "arrival": {
+        "n": 100,
+        "success": 49,
+        "sr": 0.49,
+        "spl": 0.3702513931248668
+      }
+    },
+    "comparisons": {
+      "native": {
+        "n": 100,
+        "control": "native",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 45,
+          "sr": 0.45,
+          "spl": 0.36589817784146467
+        },
+        "method": {
+          "n": 100,
+          "success": 47,
+          "sr": 0.47,
+          "spl": 0.3635147412243341
+        },
+        "win": 6,
+        "loss": 4,
+        "delta_sr": 0.02,
+        "delta_spl": -0.0023834366171306084,
+        "p_episode": 0.75390625,
+        "p_scene": 0.75,
+        "scenes": 9,
+        "mean_scene_delta": 0.01674170056522998,
+        "scene_bootstrap95": [
+          -0.03260869565217391,
+          0.06666666666666667
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": 0.02,
+        "p_by_path_episode_weighted": 0.75390625,
+        "p_by_path_equal_weight": 0.75390625,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "clear": {
+        "n": 100,
+        "control": "clear",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 47,
+          "sr": 0.47,
+          "spl": 0.3635147412243341
+        },
+        "method": {
+          "n": 100,
+          "success": 47,
+          "sr": 0.47,
+          "spl": 0.3635147412243341
+        },
+        "win": 0,
+        "loss": 0,
+        "delta_sr": 0,
+        "delta_spl": 0.0,
+        "p_episode": 1.0,
+        "p_scene": 1.0,
+        "scenes": 9,
+        "mean_scene_delta": 0,
+        "scene_bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": 0,
+        "p_by_path_episode_weighted": 1.0,
+        "p_by_path_equal_weight": 1.0,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      },
+      "arrival": {
+        "n": 100,
+        "control": "arrival",
+        "arm": "live",
+        "base": {
+          "n": 100,
+          "success": 49,
+          "sr": 0.49,
+          "spl": 0.3702513931248668
+        },
+        "method": {
+          "n": 100,
+          "success": 47,
+          "sr": 0.47,
+          "spl": 0.3635147412243341
+        },
+        "win": 2,
+        "loss": 4,
+        "delta_sr": -0.02,
+        "delta_spl": -0.006736651900532717,
+        "p_episode": 0.6875,
+        "p_scene": 0.75,
+        "scenes": 9,
+        "mean_scene_delta": -0.021615729949063283,
+        "scene_bootstrap95": [
+          -0.07,
+          0.033707865168539325
+        ],
+        "unique_paths": 100,
+        "equal_path_delta": -0.02,
+        "p_by_path_episode_weighted": 0.6875,
+        "p_by_path_equal_weight": 0.6875,
+        "p_episode_holm": 1.0,
+        "p_scene_holm": 1.0
+      }
+    },
+    "strict": {
+      "live": {
+        "n": 100,
+        "success": 47,
+        "sr": 0.47,
+        "spl": 0.3635147412243341
+      },
+      "native": {
+        "n": 100,
+        "success": 45,
+        "sr": 0.45,
+        "spl": 0.36589817784146467
+      },
+      "clear": {
+        "n": 100,
+        "success": 47,
+        "sr": 0.47,
+        "spl": 0.3635147412243341
+      },
+      "arrival": {
+        "n": 100,
+        "success": 49,
+        "sr": 0.49,
+        "spl": 0.3702513931248668
+      }
+    },
+    "paired": null,
+    "unmatched": [],
+    "mismatches": {
+      "prefix_match": 0,
+      "pending_match": 0,
+      "monitor_match": 0,
+      "probe_match": 0,
+      "handoff_match": 0,
+      "plan_match": 0,
+      "actions_match": 0,
+      "outcome_match": 0
+    },
+    "decisions": {
+      "A": 69,
+      "D": 31
+    },
+    "reasons": {
+      "scored": 29,
+      "identical": 2
+    },
+    "stop_sources": {},
+    "feasible": {
+      "live": {
+        "n": 21,
+        "success": 7,
+        "sr": 0.3333333333333333,
+        "spl": 0.16945120536402042
+      },
+      "native": {
+        "n": 21,
+        "success": 5,
+        "sr": 0.23809523809523808,
+        "spl": 0.14617277544569665
+      },
+      "clear": {
+        "n": 21,
+        "success": 7,
+        "sr": 0.3333333333333333,
+        "spl": 0.16945120536402042
+      },
+      "arrival": {
+        "n": 21,
+        "success": 9,
+        "sr": 0.42857142857142855,
+        "spl": 0.2015305001284619
+      }
+    },
+    "fixed_V_returned_nonterminal": {
+      "live": {
+        "n": 14,
+        "success": 4,
+        "sr": 0.2857142857142857,
+        "spl": 0.15758816330987113
+      },
+      "native": {
+        "n": 14,
+        "success": 3,
+        "sr": 0.21428571428571427,
+        "spl": 0.10311659982675248
+      },
+      "clear": {
+        "n": 14,
+        "success": 4,
+        "sr": 0.2857142857142857,
+        "spl": 0.15758816330987113
+      },
+      "arrival": {
+        "n": 14,
+        "success": 6,
+        "sr": 0.42857142857142855,
+        "spl": 0.2016934302258565
+      }
+    },
+    "selected_returned": {
+      "n": 0
+    },
+    "alternatives": {
+      "manual": {
+        "outcome": {
+          "n": 100,
+          "success": 49,
+          "sr": 0.49,
+          "spl": 0.3702513931248668
+        },
+        "compare": {
+          "n": 100,
+          "control": "manual",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 49,
+            "sr": 0.49,
+            "spl": 0.3702513931248668
+          },
+          "method": {
+            "n": 100,
+            "success": 47,
+            "sr": 0.47,
+            "spl": 0.3635147412243341
+          },
+          "win": 2,
+          "loss": 4,
+          "delta_sr": -0.02,
+          "delta_spl": -0.006736651900532717,
+          "p_episode": 0.6875,
+          "p_scene": 0.75,
+          "scenes": 9,
+          "mean_scene_delta": -0.021615729949063283,
+          "scene_bootstrap95": [
+            -0.07,
+            0.033707865168539325
+          ]
+        },
+        "same_choice": 80,
+        "moves": 755
+      },
+      "pooled": {
+        "outcome": {
+          "n": 100,
+          "success": 47,
+          "sr": 0.47,
+          "spl": 0.3635147412243341
+        },
+        "compare": {
+          "n": 100,
+          "control": "pooled",
+          "arm": "live",
+          "base": {
+            "n": 100,
+            "success": 47,
+            "sr": 0.47,
+            "spl": 0.3635147412243341
+          },
+          "method": {
+            "n": 100,
+            "success": 47,
+            "sr": 0.47,
+            "spl": 0.3635147412243341
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 9,
+          "mean_scene_delta": 0,
+          "scene_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "same_choice": 100,
+        "moves": 0
+      }
+    },
+    "cells": {
+      "cleared": {
+        "n": 1,
+        "outcomes": {
+          "live": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "native": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "clear": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "arrival": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 1,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "method": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 1,
+          "mean_scene_delta": 0
+        }
+      },
+      "still": {
+        "n": 20,
+        "outcomes": {
+          "live": {
+            "n": 20,
+            "success": 7,
+            "sr": 0.35,
+            "spl": 0.17792376563222143
+          },
+          "native": {
+            "n": 20,
+            "success": 5,
+            "sr": 0.25,
+            "spl": 0.1534814142179815
+          },
+          "clear": {
+            "n": 20,
+            "success": 7,
+            "sr": 0.35,
+            "spl": 0.17792376563222143
+          },
+          "arrival": {
+            "n": 20,
+            "success": 9,
+            "sr": 0.45,
+            "spl": 0.21160702513488502
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 20,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 20,
+            "success": 7,
+            "sr": 0.35,
+            "spl": 0.17792376563222143
+          },
+          "method": {
+            "n": 20,
+            "success": 9,
+            "sr": 0.45,
+            "spl": 0.21160702513488502
+          },
+          "win": 4,
+          "loss": 2,
+          "delta_sr": 0.1,
+          "delta_spl": 0.033683259502663584,
+          "p_episode": 0.6875,
+          "p_scene": 0.75,
+          "scenes": 8,
+          "mean_scene_delta": 0.09166666666666667
+        }
+      },
+      "stop": {
+        "n": 0,
+        "outcomes": {
+          "live": {
+            "n": 0
+          },
+          "native": {
+            "n": 0
+          },
+          "clear": {
+            "n": 0
+          },
+          "arrival": {
+            "n": 0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": null
+      },
+      "scored": {
+        "n": 19,
+        "outcomes": {
+          "live": {
+            "n": 19,
+            "success": 7,
+            "sr": 0.3684210526315789,
+            "spl": 0.18728817434970677
+          },
+          "native": {
+            "n": 19,
+            "success": 4,
+            "sr": 0.21052631578947367,
+            "spl": 0.13240655563542258
+          },
+          "clear": {
+            "n": 19,
+            "success": 7,
+            "sr": 0.3684210526315789,
+            "spl": 0.18728817434970677
+          },
+          "arrival": {
+            "n": 19,
+            "success": 8,
+            "sr": 0.42105263157894735,
+            "spl": 0.19302407412646952
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 19,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 19,
+            "success": 7,
+            "sr": 0.3684210526315789,
+            "spl": 0.18728817434970677
+          },
+          "method": {
+            "n": 19,
+            "success": 8,
+            "sr": 0.42105263157894735,
+            "spl": 0.19302407412646952
+          },
+          "win": 3,
+          "loss": 2,
+          "delta_sr": 0.05263157894736842,
+          "delta_spl": 0.005735899776762745,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 8,
+          "mean_scene_delta": 0.020833333333333336
+        }
+      },
+      "identical": {
+        "n": 2,
+        "outcomes": {
+          "live": {
+            "n": 2,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "native": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.27695186364330043
+          },
+          "clear": {
+            "n": 2,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "arrival": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.28234154714738974
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 2,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 2,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "method": {
+            "n": 2,
+            "success": 1,
+            "sr": 0.5,
+            "spl": 0.28234154714738974
+          },
+          "win": 1,
+          "loss": 0,
+          "delta_sr": 0.5,
+          "delta_spl": 0.28234154714738974,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 2,
+          "mean_scene_delta": 0.5
+        }
+      },
+      "explicit_pass": {
+        "n": 1,
+        "outcomes": {
+          "live": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "native": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "clear": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "arrival": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 1,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "method": {
+            "n": 1,
+            "success": 0,
+            "sr": 0.0,
+            "spl": 0.0
+          },
+          "win": 0,
+          "loss": 0,
+          "delta_sr": 0,
+          "delta_spl": 0.0,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 1,
+          "mean_scene_delta": 0
+        }
+      },
+      "explicit_fail": {
+        "n": 18,
+        "outcomes": {
+          "live": {
+            "n": 18,
+            "success": 7,
+            "sr": 0.3888888888888889,
+            "spl": 0.1976930729246905
+          },
+          "native": {
+            "n": 18,
+            "success": 4,
+            "sr": 0.2222222222222222,
+            "spl": 0.13976247539294606
+          },
+          "clear": {
+            "n": 18,
+            "success": 7,
+            "sr": 0.3888888888888889,
+            "spl": 0.1976930729246905
+          },
+          "arrival": {
+            "n": 18,
+            "success": 8,
+            "sr": 0.4444444444444444,
+            "spl": 0.20374763380016225
+          }
+        },
+        "physical": 0,
+        "value_of_rewind": {
+          "n": 18,
+          "control": "clear",
+          "arm": "arrival",
+          "base": {
+            "n": 18,
+            "success": 7,
+            "sr": 0.3888888888888889,
+            "spl": 0.1976930729246905
+          },
+          "method": {
+            "n": 18,
+            "success": 8,
+            "sr": 0.4444444444444444,
+            "spl": 0.20374763380016225
+          },
+          "win": 3,
+          "loss": 2,
+          "delta_sr": 0.05555555555555555,
+          "delta_spl": 0.006054560875471787,
+          "p_episode": 1.0,
+          "p_scene": 1.0,
+          "scenes": 8,
+          "mean_scene_delta": 0.029166666666666674
+        }
+      }
+    },
+    "cost": {
+      "matched": 100,
+      "takeovers": 31,
+      "feasible": 21,
+      "moves": 0,
+      "forward_moves": 0,
+      "rotations": 0,
+      "off": 26,
+      "physical": 0,
+      "steps": 17129,
+      "cap": 12,
+      "expert_calls": 4345,
+      "monitor_calls": 3212,
+      "monitor_seconds": 1054.6515844005044,
+      "counter_calls": 29,
+      "counter_seconds": 8.500004073022865,
+      "probe_calls": 31,
+      "probe_seconds": 20.729090266802814,
+      "decision_seconds": 48.255674244021066,
+      "prefix_seconds": 4158.953364046349,
+      "experiment_seconds": 5181.7957650158205,
+      "retries": 0,
+      "archives": 100,
+      "mean_handback_seconds": 32.809342977962636,
+      "total_handback_seconds": 1017.0896323168417,
+      "returned": 0,
+      "eligible": 0,
+      "at_anchor": 0,
+      "near_goal": 0,
+      "still_off": 0,
+      "physical_off": 0
+    },
+    "after_return": {
+      "resume": 0,
+      "forward16": 0,
+      "near": 0,
+      "entered": 0,
+      "entered_from_outside": 0,
+      "relapse": 0,
+      "short_success": 0,
+      "n": 0,
+      "starts_far": 0
+    },
+    "rescued": [
+      "4969",
+      "5813",
+      "6044",
+      "9086",
+      "5860",
+      "4400"
+    ],
+    "hurt": [
+      "473",
+      "6118",
+      "9818",
+      "9446"
+    ],
+    "strict_rescued": [
+      "4969",
+      "5813",
+      "6044",
+      "9086",
+      "5860",
+      "4400"
+    ],
+    "strict_hurt": [
+      "473",
+      "6118",
+      "9818",
+      "9446"
+    ],
+    "matched_n": 100,
+    "strict_agreement_conditions": [
+      "proposal",
+      "prefix",
+      "decision",
+      "execution",
+      "score"
+    ],
+    "confirmatory": false
+  }
+}

@@ -197,7 +197,7 @@ class VLNEvaluator:
         # env.episodes = env.episodes[0:1]
         return env
 
-    def policy_segment(self, env, observations, instruction, idx, intrinsic_matrix):
+    def policy_segment(self, env, observations, instruction, idx, intrinsic_matrix, *, on_plan=None):
         """Yield native RxR actions. A new generator starts with empty policy history."""
         step_id = 0
         initial_height = env.sim.get_agent_state().position[1]
@@ -299,6 +299,11 @@ class VLNEvaluator:
                 print(llm_outputs, flush=True)
                 action_seq = self.parse_actions(llm_outputs)
                 print('actions', action_seq, flush=True)
+                if on_plan is not None:
+                    frames = [step_id]
+                    if step_id and step_id % self.num_frames == 0:
+                        frames = list(range(step_id)[history_ids]) + frames
+                    on_plan(step_id, frames, list(action_seq), llm_outputs)
                 if len(action_seq) == 0: ## if generated llm without Specific values
                     action_seq = [0]
             action = action_seq.pop(0)

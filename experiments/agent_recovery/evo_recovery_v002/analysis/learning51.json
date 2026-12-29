@@ -1,0 +1,186 @@
+{
+  "n": 380,
+  "trace": [
+    {
+      "generation": 0,
+      "block_n": 0,
+      "observed": 0,
+      "seen": 0,
+      "buildings": 0,
+      "bank": {
+        "current": {
+          "stop": [
+            0,
+            0
+          ],
+          "continue": [
+            0,
+            0
+          ]
+        },
+        "queued": {
+          "stop": [
+            0,
+            0
+          ],
+          "continue": [
+            0,
+            0
+          ]
+        }
+      },
+      "decision": {
+        "current": "stop",
+        "queued": "stop"
+      }
+    },
+    {
+      "generation": 1,
+      "block_n": 95,
+      "observed": 68,
+      "seen": 68,
+      "buildings": 40,
+      "bank": {
+        "current": {
+          "stop": [
+            6,
+            6
+          ],
+          "continue": [
+            10,
+            11
+          ]
+        },
+        "queued": {
+          "stop": [
+            15,
+            19
+          ],
+          "continue": [
+            29,
+            32
+          ]
+        }
+      },
+      "decision": {
+        "current": "stop",
+        "queued": "continue"
+      }
+    },
+    {
+      "generation": 2,
+      "block_n": 95,
+      "observed": 71,
+      "seen": 139,
+      "buildings": 49,
+      "bank": {
+        "current": {
+          "stop": [
+            14,
+            15
+          ],
+          "continue": [
+            14,
+            16
+          ]
+        },
+        "queued": {
+          "stop": [
+            31,
+            41
+          ],
+          "continue": [
+            56,
+            67
+          ]
+        }
+      },
+      "decision": {
+        "current": "stop",
+        "queued": "continue"
+      }
+    },
+    {
+      "generation": 3,
+      "block_n": 95,
+      "observed": 63,
+      "seen": 202,
+      "buildings": 52,
+      "bank": {
+        "current": {
+          "stop": [
+            20,
+            21
+          ],
+          "continue": [
+            19,
+            21
+          ]
+        },
+        "queued": {
+          "stop": [
+            45,
+            58
+          ],
+          "continue": [
+            81,
+            102
+          ]
+        }
+      },
+      "decision": {
+        "current": "stop",
+        "queued": "continue"
+      }
+    },
+    {
+      "generation": 4,
+      "block_n": 95,
+      "observed": 59,
+      "seen": 261,
+      "buildings": 52,
+      "bank": {
+        "current": {
+          "stop": [
+            28,
+            32
+          ],
+          "continue": [
+            24,
+            26
+          ]
+        },
+        "queued": {
+          "stop": [
+            60,
+            75
+          ],
+          "continue": [
+            102,
+            128
+          ]
+        }
+      },
+      "decision": {
+        "current": "continue",
+        "queued": "continue"
+      }
+    }
+  ],
+  "initial": {
+    "current": "stop",
+    "queued": "stop"
+  },
+  "frozen": {
+    "current": "continue",
+    "queued": "continue"
+  },
+  "deletion": {
+    "total": 52,
+    "changed": 25,
+    "outcomes": {
+      "continue / continue": 27,
+      "continue / stop": 25
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>RSI 导航纠错机制 · VLN Lab</title>
+<style>@@style.css@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#demo"><svg viewBox="0 0 42 40" aria-hidden="true"><path fill="#264cdc" d="M2 28 15 4h8L10 28l5 9H7z"/><path fill="#5e88ff" d="M13 28 26 4l5 9-13 24z"/><path fill="#2448cd" d="m22 37 11-20 7 13-9-2-1 9z"/></svg>VLN Lab</a>
+    <nav><a href="#demo" data-k="nav1" class="chosen"></a><a href="#memory" data-k="nav2"></a><a href="#results" data-k="nav3"></a></nav>
+    <div class="languages"><span data-ico="globe"></span><button id="zh" lang="zh-CN" aria-pressed="true">中文</button><span class="divide">/</span><button id="en" lang="en" aria-pressed="false">English</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="demo">
+    <div class="intro">
+      <div><h1 data-k="headline"></h1><p data-k="lead"></p></div>
+      <button class="primary" id="play"></button>
+    </div>
+    <div class="panel">
+      <div id="steps" role="group"></div>
+      <div class="replay">
+        <div class="board">
+          <div class="case"><span data-ico="layers"></span><span data-k="case"></span></div>
+          <button class="reset" id="reset" data-ico="reset"></button>
+          <div id="map"></div>
+          <div id="labels"></div><div id="reviewBadge" hidden><span data-ico="repeat"></span><span data-k="reviewBadge"></span></div>
+          <div class="legend"><span><i></i><b data-k="normal"></b></span><span><i></i><b data-k="off"></b></span><span><i></i><b data-k="correct"></b></span></div>
+          <span class="mapnote" data-k="schematic"></span>
+        </div>
+        <div class="detail">
+          <button id="camera">
+            <img id="photo" alt="" width="720" height="720">
+            <span class="photo-tag"><span data-ico="camera"></span><span data-k="camera"></span><small id="frame"></small></span>
+            <span class="expand" data-ico="maximize"></span>
+          </button>
+          <div id="explain" aria-live="polite"><div id="who"></div><h2 id="what"></h2><p id="why"></p></div>
+          <div class="pager"><button id="detail"></button><div><button id="prev" data-ico="left"></button><span id="counter"></span><button id="next" data-ico="right"></button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="memory">
+    <div class="sectionHead"><h2 data-k="memTitle"></h2><p data-k="memLead"></p></div>
+    <div id="cycle" class="panel"></div>
+    <div id="memList"></div>
+    <div class="panel ledger" id="files"><div id="fileTabs"></div><div id="example"></div></div>
+    <p class="memEnd" data-k="memEnd"></p>
+    <div class="boundary"><span data-ico="lock"></span><span data-k="boundary"></span></div>
+  </section>
+  <section id="results">
+    <div class="sectionHead"><h2 data-k="resultTitle"></h2><p data-k="resultLead"></p></div>
+    <div class="panel report">
+      <div class="dataText" aria-live="polite"><div id="round"></div><div id="score"></div><p id="spl"></p><div id="baseline"></div></div>
+      <div class="plot"><div class="plotTop"><span data-k="sr"></span><span data-k="ref"></span></div><div id="chart"></div></div>
+    </div>
+    <p class="limitation" data-k="limit"></p>
+  </section>
+</main>
+<footer><div class="wrap"><span>VLN Lab &nbsp; / &nbsp; OpenNav100 &nbsp; · &nbsp; RSI v2</span><a href="#demo" data-k="top"></a></div></footer>
+<dialog id="more">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="reset" id="close" data-ico="close"></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<script>const data=@@data@@;</script>
+<script>@@floor.js@@</script>
+<script>@@memory.js@@</script>
+<script>@@app.js@@</script>
+</body></html>

@@ -1,0 +1,794 @@
+{
+  "all/all/adaptive": {
+    "n": 500,
+    "sr": 0.63,
+    "success": 315,
+    "spl": 0.559249282826161,
+    "bf16_calls": 3317,
+    "fp8_calls": 3261,
+    "failure_detections_alarm": {
+      "n": 185,
+      "bf16": 146,
+      "fp8": 134,
+      "bf16_only": 20,
+      "fp8_only": 8,
+      "both": 126,
+      "neither": 31
+    },
+    "failure_detections_early": {
+      "n": 185,
+      "bf16": 94,
+      "fp8": 81,
+      "bf16_only": 22,
+      "fp8_only": 9,
+      "both": 72,
+      "neither": 82
+    },
+    "success_alarms_alarm": {
+      "n": 315,
+      "bf16": 94,
+      "fp8": 87,
+      "bf16_only": 27,
+      "fp8_only": 20,
+      "both": 67,
+      "neither": 201
+    },
+    "success_alarms_early": {
+      "n": 315,
+      "bf16": 49,
+      "fp8": 37,
+      "bf16_only": 19,
+      "fp8_only": 7,
+      "both": 30,
+      "neither": 259
+    }
+  },
+  "all/all/fixed10": {
+    "n": 500,
+    "sr": 0.63,
+    "success": 315,
+    "spl": 0.559249282826161,
+    "bf16_calls": 4615,
+    "fp8_calls": 4557,
+    "failure_detections_alarm": {
+      "n": 185,
+      "bf16": 154,
+      "fp8": 146,
+      "bf16_only": 15,
+      "fp8_only": 7,
+      "both": 139,
+      "neither": 24
+    },
+    "failure_detections_early": {
+      "n": 185,
+      "bf16": 118,
+      "fp8": 100,
+      "bf16_only": 25,
+      "fp8_only": 7,
+      "both": 93,
+      "neither": 60
+    },
+    "success_alarms_alarm": {
+      "n": 315,
+      "bf16": 123,
+      "fp8": 102,
+      "bf16_only": 38,
+      "fp8_only": 17,
+      "both": 85,
+      "neither": 175
+    },
+    "success_alarms_early": {
+      "n": 315,
+      "bf16": 75,
+      "fp8": 57,
+      "bf16_only": 28,
+      "fp8_only": 10,
+      "both": 47,
+      "neither": 230
+    }
+  },
+  "all/asena/adaptive": {
+    "n": 250,
+    "sr": 0.716,
+    "success": 179,
+    "spl": 0.6426276750982035,
+    "bf16_calls": 1473,
+    "fp8_calls": 1441,
+    "failure_detections_alarm": {
+      "n": 71,
+      "bf16": 54,
+      "fp8": 50,
+      "bf16_only": 8,
+      "fp8_only": 4,
+      "both": 46,
+      "neither": 13
+    },
+    "failure_detections_early": {
+      "n": 71,
+      "bf16": 24,
+      "fp8": 27,
+      "bf16_only": 2,
+      "fp8_only": 5,
+      "both": 22,
+      "neither": 42
+    },
+    "success_alarms_alarm": {
+      "n": 179,
+      "bf16": 36,
+      "fp8": 36,
+      "bf16_only": 11,
+      "fp8_only": 11,
+      "both": 25,
+      "neither": 132
+    },
+    "success_alarms_early": {
+      "n": 179,
+      "bf16": 17,
+      "fp8": 15,
+      "bf16_only": 4,
+      "fp8_only": 2,
+      "both": 13,
+      "neither": 160
+    }
+  },
+  "all/asena/fixed10": {
+    "n": 250,
+    "sr": 0.716,
+    "success": 179,
+    "spl": 0.6426276750982035,
+    "bf16_calls": 2012,
+    "fp8_calls": 1978,
+    "failure_detections_alarm": {
+      "n": 71,
+      "bf16": 54,
+      "fp8": 53,
+      "bf16_only": 4,
+      "fp8_only": 3,
+      "both": 50,
+      "neither": 14
+    },
+    "failure_detections_early": {
+      "n": 71,
+      "bf16": 34,
+      "fp8": 28,
+      "bf16_only": 7,
+      "fp8_only": 1,
+      "both": 27,
+      "neither": 36
+    },
+    "success_alarms_alarm": {
+      "n": 179,
+      "bf16": 56,
+      "fp8": 45,
+      "bf16_only": 23,
+      "fp8_only": 12,
+      "both": 33,
+      "neither": 111
+    },
+    "success_alarms_early": {
+      "n": 179,
+      "bf16": 30,
+      "fp8": 25,
+      "bf16_only": 12,
+      "fp8_only": 7,
+      "both": 18,
+      "neither": 142
+    }
+  },
+  "all/streamvln/adaptive": {
+    "n": 250,
+    "sr": 0.544,
+    "success": 136,
+    "spl": 0.4758708905541186,
+    "bf16_calls": 1844,
+    "fp8_calls": 1820,
+    "failure_detections_alarm": {
+      "n": 114,
+      "bf16": 92,
+      "fp8": 84,
+      "bf16_only": 12,
+      "fp8_only": 4,
+      "both": 80,
+      "neither": 18
+    },
+    "failure_detections_early": {
+      "n": 114,
+      "bf16": 70,
+      "fp8": 54,
+      "bf16_only": 20,
+      "fp8_only": 4,
+      "both": 50,
+      "neither": 40
+    },
+    "success_alarms_alarm": {
+      "n": 136,
+      "bf16": 58,
+      "fp8": 51,
+      "bf16_only": 16,
+      "fp8_only": 9,
+      "both": 42,
+      "neither": 69
+    },
+    "success_alarms_early": {
+      "n": 136,
+      "bf16": 32,
+      "fp8": 22,
+      "bf16_only": 15,
+      "fp8_only": 5,
+      "both": 17,
+      "neither": 99
+    }
+  },
+  "all/streamvln/fixed10": {
+    "n": 250,
+    "sr": 0.544,
+    "success": 136,
+    "spl": 0.4758708905541186,
+    "bf16_calls": 2603,
+    "fp8_calls": 2579,
+    "failure_detections_alarm": {
+      "n": 114,
+      "bf16": 100,
+      "fp8": 93,
+      "bf16_only": 11,
+      "fp8_only": 4,
+      "both": 89,
+      "neither": 10
+    },
+    "failure_detections_early": {
+      "n": 114,
+      "bf16": 84,
+      "fp8": 72,
+      "bf16_only": 18,
+      "fp8_only": 6,
+      "both": 66,
+      "neither": 24
+    },
+    "success_alarms_alarm": {
+      "n": 136,
+      "bf16": 67,
+      "fp8": 57,
+      "bf16_only": 15,
+      "fp8_only": 5,
+      "both": 52,
+      "neither": 64
+    },
+    "success_alarms_early": {
+      "n": 136,
+      "bf16": 45,
+      "fp8": 32,
+      "bf16_only": 16,
+      "fp8_only": 3,
+      "both": 29,
+      "neither": 88
+    }
+  },
+  "open/all/adaptive": {
+    "n": 200,
+    "sr": 0.625,
+    "success": 125,
+    "spl": 0.5724163456755147,
+    "bf16_calls": 1179,
+    "fp8_calls": 1151,
+    "failure_detections_alarm": {
+      "n": 75,
+      "bf16": 60,
+      "fp8": 56,
+      "bf16_only": 7,
+      "fp8_only": 3,
+      "both": 53,
+      "neither": 12
+    },
+    "failure_detections_early": {
+      "n": 75,
+      "bf16": 35,
+      "fp8": 33,
+      "bf16_only": 7,
+      "fp8_only": 5,
+      "both": 28,
+      "neither": 35
+    },
+    "success_alarms_alarm": {
+      "n": 125,
+      "bf16": 38,
+      "fp8": 43,
+      "bf16_only": 9,
+      "fp8_only": 14,
+      "both": 29,
+      "neither": 73
+    },
+    "success_alarms_early": {
+      "n": 125,
+      "bf16": 15,
+      "fp8": 15,
+      "bf16_only": 4,
+      "fp8_only": 4,
+      "both": 11,
+      "neither": 106
+    }
+  },
+  "open/all/fixed10": {
+    "n": 200,
+    "sr": 0.625,
+    "success": 125,
+    "spl": 0.5724163456755147,
+    "bf16_calls": 1591,
+    "fp8_calls": 1565,
+    "failure_detections_alarm": {
+      "n": 75,
+      "bf16": 61,
+      "fp8": 62,
+      "bf16_only": 3,
+      "fp8_only": 4,
+      "both": 58,
+      "neither": 10
+    },
+    "failure_detections_early": {
+      "n": 75,
+      "bf16": 44,
+      "fp8": 41,
+      "bf16_only": 9,
+      "fp8_only": 6,
+      "both": 35,
+      "neither": 25
+    },
+    "success_alarms_alarm": {
+      "n": 125,
+      "bf16": 58,
+      "fp8": 45,
+      "bf16_only": 20,
+      "fp8_only": 7,
+      "both": 38,
+      "neither": 60
+    },
+    "success_alarms_early": {
+      "n": 125,
+      "bf16": 32,
+      "fp8": 19,
+      "bf16_only": 15,
+      "fp8_only": 2,
+      "both": 17,
+      "neither": 91
+    }
+  },
+  "open/asena/adaptive": {
+    "n": 100,
+    "sr": 0.76,
+    "success": 76,
+    "spl": 0.70634715727287,
+    "bf16_calls": 511,
+    "fp8_calls": 500,
+    "failure_detections_alarm": {
+      "n": 24,
+      "bf16": 18,
+      "fp8": 17,
+      "bf16_only": 2,
+      "fp8_only": 1,
+      "both": 16,
+      "neither": 5
+    },
+    "failure_detections_early": {
+      "n": 24,
+      "bf16": 7,
+      "fp8": 9,
+      "bf16_only": 0,
+      "fp8_only": 2,
+      "both": 7,
+      "neither": 15
+    },
+    "success_alarms_alarm": {
+      "n": 76,
+      "bf16": 16,
+      "fp8": 22,
+      "bf16_only": 3,
+      "fp8_only": 9,
+      "both": 13,
+      "neither": 51
+    },
+    "success_alarms_early": {
+      "n": 76,
+      "bf16": 8,
+      "fp8": 10,
+      "bf16_only": 0,
+      "fp8_only": 2,
+      "both": 8,
+      "neither": 66
+    }
+  },
+  "open/asena/fixed10": {
+    "n": 100,
+    "sr": 0.76,
+    "success": 76,
+    "spl": 0.70634715727287,
+    "bf16_calls": 670,
+    "fp8_calls": 654,
+    "failure_detections_alarm": {
+      "n": 24,
+      "bf16": 17,
+      "fp8": 17,
+      "bf16_only": 1,
+      "fp8_only": 1,
+      "both": 16,
+      "neither": 6
+    },
+    "failure_detections_early": {
+      "n": 24,
+      "bf16": 9,
+      "fp8": 9,
+      "bf16_only": 1,
+      "fp8_only": 1,
+      "both": 8,
+      "neither": 14
+    },
+    "success_alarms_alarm": {
+      "n": 76,
+      "bf16": 30,
+      "fp8": 20,
+      "bf16_only": 15,
+      "fp8_only": 5,
+      "both": 15,
+      "neither": 41
+    },
+    "success_alarms_early": {
+      "n": 76,
+      "bf16": 16,
+      "fp8": 9,
+      "bf16_only": 9,
+      "fp8_only": 2,
+      "both": 7,
+      "neither": 58
+    }
+  },
+  "open/streamvln/adaptive": {
+    "n": 100,
+    "sr": 0.49,
+    "success": 49,
+    "spl": 0.43848553407815927,
+    "bf16_calls": 668,
+    "fp8_calls": 651,
+    "failure_detections_alarm": {
+      "n": 51,
+      "bf16": 42,
+      "fp8": 39,
+      "bf16_only": 5,
+      "fp8_only": 2,
+      "both": 37,
+      "neither": 7
+    },
+    "failure_detections_early": {
+      "n": 51,
+      "bf16": 28,
+      "fp8": 24,
+      "bf16_only": 7,
+      "fp8_only": 3,
+      "both": 21,
+      "neither": 20
+    },
+    "success_alarms_alarm": {
+      "n": 49,
+      "bf16": 22,
+      "fp8": 21,
+      "bf16_only": 6,
+      "fp8_only": 5,
+      "both": 16,
+      "neither": 22
+    },
+    "success_alarms_early": {
+      "n": 49,
+      "bf16": 7,
+      "fp8": 5,
+      "bf16_only": 4,
+      "fp8_only": 2,
+      "both": 3,
+      "neither": 40
+    }
+  },
+  "open/streamvln/fixed10": {
+    "n": 100,
+    "sr": 0.49,
+    "success": 49,
+    "spl": 0.43848553407815927,
+    "bf16_calls": 921,
+    "fp8_calls": 911,
+    "failure_detections_alarm": {
+      "n": 51,
+      "bf16": 44,
+      "fp8": 45,
+      "bf16_only": 2,
+      "fp8_only": 3,
+      "both": 42,
+      "neither": 4
+    },
+    "failure_detections_early": {
+      "n": 51,
+      "bf16": 35,
+      "fp8": 32,
+      "bf16_only": 8,
+      "fp8_only": 5,
+      "both": 27,
+      "neither": 11
+    },
+    "success_alarms_alarm": {
+      "n": 49,
+      "bf16": 28,
+      "fp8": 25,
+      "bf16_only": 5,
+      "fp8_only": 2,
+      "both": 23,
+      "neither": 19
+    },
+    "success_alarms_early": {
+      "n": 49,
+      "bf16": 16,
+      "fp8": 10,
+      "bf16_only": 6,
+      "fp8_only": 0,
+      "both": 10,
+      "neither": 33
+    }
+  },
+  "F/all/adaptive": {
+    "n": 300,
+    "sr": 0.6333333333333333,
+    "success": 190,
+    "spl": 0.5504712409265919,
+    "bf16_calls": 2138,
+    "fp8_calls": 2110,
+    "failure_detections_alarm": {
+      "n": 110,
+      "bf16": 86,
+      "fp8": 78,
+      "bf16_only": 13,
+      "fp8_only": 5,
+      "both": 73,
+      "neither": 19
+    },
+    "failure_detections_early": {
+      "n": 110,
+      "bf16": 59,
+      "fp8": 48,
+      "bf16_only": 15,
+      "fp8_only": 4,
+      "both": 44,
+      "neither": 47
+    },
+    "success_alarms_alarm": {
+      "n": 190,
+      "bf16": 56,
+      "fp8": 44,
+      "bf16_only": 18,
+      "fp8_only": 6,
+      "both": 38,
+      "neither": 128
+    },
+    "success_alarms_early": {
+      "n": 190,
+      "bf16": 34,
+      "fp8": 22,
+      "bf16_only": 15,
+      "fp8_only": 3,
+      "both": 19,
+      "neither": 153
+    }
+  },
+  "F/all/fixed10": {
+    "n": 300,
+    "sr": 0.6333333333333333,
+    "success": 190,
+    "spl": 0.5504712409265919,
+    "bf16_calls": 3024,
+    "fp8_calls": 2992,
+    "failure_detections_alarm": {
+      "n": 110,
+      "bf16": 93,
+      "fp8": 84,
+      "bf16_only": 12,
+      "fp8_only": 3,
+      "both": 81,
+      "neither": 14
+    },
+    "failure_detections_early": {
+      "n": 110,
+      "bf16": 74,
+      "fp8": 59,
+      "bf16_only": 16,
+      "fp8_only": 1,
+      "both": 58,
+      "neither": 35
+    },
+    "success_alarms_alarm": {
+      "n": 190,
+      "bf16": 65,
+      "fp8": 57,
+      "bf16_only": 18,
+      "fp8_only": 10,
+      "both": 47,
+      "neither": 115
+    },
+    "success_alarms_early": {
+      "n": 190,
+      "bf16": 43,
+      "fp8": 38,
+      "bf16_only": 13,
+      "fp8_only": 8,
+      "both": 30,
+      "neither": 139
+    }
+  },
+  "F/asena/adaptive": {
+    "n": 150,
+    "sr": 0.6866666666666666,
+    "success": 103,
+    "spl": 0.6001480203150925,
+    "bf16_calls": 962,
+    "fp8_calls": 941,
+    "failure_detections_alarm": {
+      "n": 47,
+      "bf16": 36,
+      "fp8": 33,
+      "bf16_only": 6,
+      "fp8_only": 3,
+      "both": 30,
+      "neither": 8
+    },
+    "failure_detections_early": {
+      "n": 47,
+      "bf16": 17,
+      "fp8": 18,
+      "bf16_only": 2,
+      "fp8_only": 3,
+      "both": 15,
+      "neither": 27
+    },
+    "success_alarms_alarm": {
+      "n": 103,
+      "bf16": 20,
+      "fp8": 14,
+      "bf16_only": 8,
+      "fp8_only": 2,
+      "both": 12,
+      "neither": 81
+    },
+    "success_alarms_early": {
+      "n": 103,
+      "bf16": 9,
+      "fp8": 5,
+      "bf16_only": 4,
+      "fp8_only": 0,
+      "both": 5,
+      "neither": 94
+    }
+  },
+  "F/asena/fixed10": {
+    "n": 150,
+    "sr": 0.6866666666666666,
+    "success": 103,
+    "spl": 0.6001480203150925,
+    "bf16_calls": 1342,
+    "fp8_calls": 1324,
+    "failure_detections_alarm": {
+      "n": 47,
+      "bf16": 37,
+      "fp8": 36,
+      "bf16_only": 3,
+      "fp8_only": 2,
+      "both": 34,
+      "neither": 8
+    },
+    "failure_detections_early": {
+      "n": 47,
+      "bf16": 25,
+      "fp8": 19,
+      "bf16_only": 6,
+      "fp8_only": 0,
+      "both": 19,
+      "neither": 22
+    },
+    "success_alarms_alarm": {
+      "n": 103,
+      "bf16": 26,
+      "fp8": 25,
+      "bf16_only": 8,
+      "fp8_only": 7,
+      "both": 18,
+      "neither": 70
+    },
+    "success_alarms_early": {
+      "n": 103,
+      "bf16": 14,
+      "fp8": 16,
+      "bf16_only": 3,
+      "fp8_only": 5,
+      "both": 11,
+      "neither": 84
+    }
+  },
+  "F/streamvln/adaptive": {
+    "n": 150,
+    "sr": 0.58,
+    "success": 87,
+    "spl": 0.5007944615380914,
+    "bf16_calls": 1176,
+    "fp8_calls": 1169,
+    "failure_detections_alarm": {
+      "n": 63,
+      "bf16": 50,
+      "fp8": 45,
+      "bf16_only": 7,
+      "fp8_only": 2,
+      "both": 43,
+      "neither": 11
+    },
+    "failure_detections_early": {
+      "n": 63,
+      "bf16": 42,
+      "fp8": 30,
+      "bf16_only": 13,
+      "fp8_only": 1,
+      "both": 29,
+      "neither": 20
+    },
+    "success_alarms_alarm": {
+      "n": 87,
+      "bf16": 36,
+      "fp8": 30,
+      "bf16_only": 10,
+      "fp8_only": 4,
+      "both": 26,
+      "neither": 47
+    },
+    "success_alarms_early": {
+      "n": 87,
+      "bf16": 25,
+      "fp8": 17,
+      "bf16_only": 11,
+      "fp8_only": 3,
+      "both": 14,
+      "neither": 59
+    }
+  },
+  "F/streamvln/fixed10": {
+    "n": 150,
+    "sr": 0.58,
+    "success": 87,
+    "spl": 0.5007944615380914,
+    "bf16_calls": 1682,
+    "fp8_calls": 1668,
+    "failure_detections_alarm": {
+      "n": 63,
+      "bf16": 56,
+      "fp8": 48,
+      "bf16_only": 9,
+      "fp8_only": 1,
+      "both": 47,
+      "neither": 6
+    },
+    "failure_detections_early": {
+      "n": 63,
+      "bf16": 49,
+      "fp8": 40,
+      "bf16_only": 10,
+      "fp8_only": 1,
+      "both": 39,
+      "neither": 13
+    },
+    "success_alarms_alarm": {
+      "n": 87,
+      "bf16": 39,
+      "fp8": 32,
+      "bf16_only": 10,
+      "fp8_only": 3,
+      "both": 29,
+      "neither": 45
+    },
+    "success_alarms_early": {
+      "n": 87,
+      "bf16": 29,
+      "fp8": 22,
+      "bf16_only": 10,
+      "fp8_only": 3,
+      "both": 19,
+      "neither": 55
+    }
+  }
+}

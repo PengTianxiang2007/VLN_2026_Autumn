@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EvoRecoveryNav · OpenNav-100 交还复盘</title>
+<style>
+*{box-sizing:border-box}html{background:#f1f5f6;color:#152e40;font:15px/1.55 "Inter",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+:root{--ink:#152e40;--sub:#516a79;--teal:#007669;--navy:#13344c;--warm:#b14421;--blue:#225ea4;--edge:#d2dfe2;--pale:#f3f7f7}
+body{margin:0}header{background:#102e42;color:white;padding:15px max(calc((100% - 1290px)/2),22px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1,h2,h3,p{margin:0}h1{font-size:19px;font-weight:700;display:inline-block;margin-right:16px;letter-spacing:-.04em}header span{color:#9adfd4;font-size:12px;letter-spacing:.06em}header small{font-size:12px;color:#dfeff3}
+main{max-width:1328px;margin:auto;padding:19px}button,input,select{font:inherit;accent-color:var(--teal);color:inherit}button,select{background:white;border:1px solid #bdced4;border-radius:6px;line-height:1.5;padding:6px 10px;cursor:pointer}button:hover,select:hover{border-color:var(--teal);color:var(--teal)}button:disabled,label:has(input:disabled){opacity:.43;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1b92a5;outline-offset:2px}button.active{background:var(--teal);border-color:var(--teal);color:white}
+nav,.line,.summary,.filters,.transport,.strip,.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:15px}.filters{font-size:14px}#task{min-width:260px;font-weight:600}.summary{border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:white;margin-bottom:15px;align-items:stretch;gap:0}.summary>div{flex:1;padding:12px 19px;min-width:126px;border-right:1px solid var(--edge)}.summary>div:last-child{border:none}.summary .top{min-width:250px;flex:1.8;background:#e6f3ef}.summary span{color:var(--sub);font-size:12px;display:block}.summary b{font-size:19px;display:block;letter-spacing:-.015em}
+#count,#warning,.mute{font-size:12.5px;color:var(--sub)}.panel{background:white;border:1px solid var(--edge);border-radius:10px;padding:17px 20px;min-width:0}.grid{display:grid;grid-template-columns:minmax(391px,1.01fr) minmax(456px,1fr);gap:15px}.topline{justify-content:space-between;display:flex;align-items:center;gap:12px}.strip{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.panel h2{font-size:18px;font-weight:650}.panel h3{font-size:14px;font-weight:650}.panel .tag{font-size:12px;background:#e8f3ef;color:var(--teal);padding:4px 8px;border-radius:4px;letter-spacing:.02em}.mapbox{position:relative;background:white;max-width:536px;margin:14px auto 10px}svg{display:block;width:100%;height:auto;touch-action:manipulation}svg text{font-family:inherit;fill:var(--sub)}#map{border:1px solid var(--edge);background:#f7fafb}#map path,#map circle,#map polyline{stroke-linecap:round;stroke-linejoin:round}#layers{display:grid;grid-template-columns:repeat(3,1fr);row-gap:3px;font-size:13px;margin-top:10px}label{cursor:pointer}label i{display:inline-block;width:13px;height:3px;margin:0 6px 3px 1px;border-radius:6px;vertical-align:middle}input[type=checkbox]{vertical-align:middle;margin:0 4px 2px 0}#layers label{padding:4px 0}.caption{font-size:12px;color:var(--sub);margin:8px 0 0}
+small,.small{font-size:12px}.eng{font-size:15px;font-weight:560;margin:12px 0 6px;color:#143650}.cn{font-size:13.8px;color:var(--sub)}.good{color:var(--teal)}.bad{color:var(--warm)}.sep{border-top:1px solid var(--edge);margin:12px 0}.pair{gap:0;margin:9px 0 3px;align-items:flex-start}.pair div{width:33.33%;min-width:90px}.pair b{display:block;font-size:17px}.pair span{font-size:12px;color:var(--sub)}.pair strong{font-weight:650}#tag{font-size:18px}
+#scrub{width:100%;cursor:pointer;margin:8px 0}.transport{font-size:13px;gap:6px}.transport button,.transport select{padding:5px 9px}.transport label{margin-left:auto;color:var(--sub)}#frame{font-size:14px;color:var(--teal);font-weight:700}#slotlist{display:flex;gap:4px;margin:7px 0;flex-wrap:wrap}#slotlist button{font-size:12px;padding:3px 9px}#slotlist button.after{border-color:var(--blue);color:var(--blue)}#slotlist button[aria-current=true]{background:#153c51;color:white}#monitor{cursor:crosshair;margin:6px 0 5px}table{font-size:13px;border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}tbody tr:last-child{border-bottom:1px solid var(--edge)}th,td{padding:6px 5px}th:first-child,td:first-child{text-align:left}thead{color:var(--sub);font-size:12px;background:var(--pale)}tr.picked{background:#e6f5f0;font-weight:700;color:#006758}td button{font-size:12px;padding:2px 6px}#input{border:none;background:var(--pale);font-size:13px}details{margin:15px 0 0}summary{cursor:pointer;font-weight:650}details p{margin:8px 0;font-size:13.5px;color:var(--sub)}.source{padding:13px 0 5px;font-size:12.4px;color:var(--sub)}.mark{font-weight:600}.hide{display:none!important}.tableframe{overflow:auto}code{font-size:12px;overflow-wrap:anywhere}.col{display:flex;flex-direction:column;gap:12px}.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:11px;flex-wrap:wrap}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.panel{padding:14px}.summary .top{flex-basis:100%;border:none}.summary>div{padding:9px 14px;min-width:110px}.summary b{font-size:16px}main{padding:12px}.filters{width:100%}.summary{flex-wrap:wrap}.mapbox{max-width:488px}.filters select{flex-grow:1;max-width:100%}}
+@media(max-width:520px){header{padding:12px 14px}header small{display:none}.filters{gap:6px}nav{gap:9px}.summary>div{width:50%;flex:auto;min-width:0}.summary .top{width:100%}.summary>div:nth-child(even){border-right:1px solid var(--edge)}.summary>div:nth-child(odd){border:0}.topline{gap:8px;flex-wrap:wrap}#layers{grid-template-columns:repeat(2,1fr)}.pair b{font-size:15px}.transport{gap:5px}.transport button{padding:5px 6px}.transport label{margin-left:0}.panel h2{font-size:16px}#count{margin-left:auto}select{font-size:13px}.mapbox{margin-top:10px}th,td{padding:6px 4px}.strip{gap:4px}.mapbox{max-width:100%}.pair div{min-width:0}}
+@media print{header{background:white;color:var(--ink)}header span{color:var(--teal)}.transport,nav,.source,details,button{display:none}main{padding:0}.grid{grid-template-columns:1fr 1fr;gap:10px}.panel{padding:10px}.summary>div{min-width:80px}}
+</style>
+<header><div><h1>EvoRecoveryNav</h1><span>OPENNAV-100 &nbsp; / &nbsp; 交还复盘</span></div><small>StreamVLN &nbsp;·&nbsp; seed 100 &nbsp;·&nbsp; 500 步预算 &nbsp;·&nbsp; 本地离线</small></header>
+<main>
+<nav aria-label="任务选择"><div class="filters">
+<select id="filter" aria-label="筛选任务">
+<option value="all">全部任务</option><option value="alarm">有报警</option><option value="trigger">实际反走</option>
+<option value="eligible">回线后仍需导航</option><option value="flip">同点 C 与 H 结局不同</option><option value="saved">实走救回</option>
+<option value="hurt">实走损失</option><option value="miss">未报警且原生失败</option><option value="no">未报警</option><option value="multi">多层投影</option>
+</select><select id="task" aria-label="选择题号"></select><span id="count"></span></div>
+<div class="line"><button id="prev" title="上一题">上一题</button><button id="next" title="下一题">下一题</button><button id="export">下载本组逐题 CSV</button></div>
+</nav>
+<section id="summary" class="summary" aria-label="当前筛选汇总"></section>
+<div class="grid">
+<article class="panel">
+<div class="topline"><h2>实走与配对轨迹</h2><div class="line"><select id="input" aria-label="额外对照"></select></div></div>
+<div class="mapbox"><svg id="map" viewBox="0 0 640 640" role="img" aria-label="导航网格俯视轨迹"></svg></div>
+<div class="strip"><span class="mute" id="warning"></span><button id="reset" class="small">默认图层</button></div>
+<div id="layers"></div>
+<p class="caption">深点为起点，方框为目标，圆环表示当前位置。金色为报警前的实走段，蓝色为实际反走，箭头给出交还朝向。参考线与目标仅供离线核对。</p>
+<div class="sep"></div>
+<div class="strip"><h3 id="phase"></h3><span id="frame"></span></div>
+<input type="range" min="0" max="1" value="0" id="scrub" aria-label="实走动作步">
+<div class="transport"><button id="play" class="active">播放</button><button id="start">起点</button><button id="alarm">报警</button><button id="hand">交还</button><button id="end">末步</button>
+<label>每秒 <select id="speed" aria-label="每秒动作数"><option value="2">2 步</option><option selected value="6">6 步</option><option value="15">15 步</option><option value="30">30 步</option></select></label></div>
+<p class="caption" id="motion"></p>
+</article>
+<div class="stack">
+<article class="panel"><div class="topline"><h2 id="heading"></h2><span id="tag"></span></div><p class="eng" id="en"></p><p class="cn" id="zh"></p>
+<div class="sep"></div><div class="topline"><h3 id="intervene"></h3><span class="tag" id="chosen"></span></div>
+<div id="facts" class="pair"></div>
+</article>
+<article class="panel"><div class="topline"><h3>监控分与全程偏离</h3><span class="mute" id="mcount"></span></div>
+<svg id="monitor" viewBox="0 0 520 144" role="img" aria-label="监控分和真实偏离距离随动作步变化"></svg>
+<p class="caption">点击图表定位。上图灰线是单次分，蓝线是最近三次以内的均值。下图是实走到参考折线的三维距离。虚线分别为报警阈值 2.54 和离线参考线 1 米。</p>
+<div class="sep"></div><div class="topline"><h3>八个历史槽</h3><span class="mute" id="slotnote"></span></div><div id="slotlist"></div>
+<p id="why" class="caption"></p></article>
+<article class="panel"><div class="topline"><h3>同题终局</h3><span class="mute">从起点计步，余距按测地线计算</span></div>
+<div class="tableframe"><table id="results"><thead><tr><th>输入</th><th>成败</th><th>SPL</th><th>动作步</th><th>余距 m</th><th>停止</th></tr></thead><tbody></tbody></table></div>
+<p id="cost" class="caption"></p><p class="caption">Sol 完全接管缺少同题、同协议的独立评分。空值不计为失败。</p>
+<div id="fresh" class="hide">
+ <div class="sep"></div><h3>是否走到了之前没有到过的路段？</h3>
+ <p id="lag" class="caption"></p>
+ <div class="tableframe"><table><thead><tr><th>输入</th><th>就地推进 16</th><th>新进度 16</th><th>新进度 32</th><th>下一段 32</th></tr></thead><tbody id="frows"></tbody></table></div>
+ <p class="caption">数字为交还后的动作时限。就地推进从交还位置算，新进度从此前最远处算。两者都要求在参考线 1 米内，且投影至少向前 1 米。下一段要求实际到达此前没走到的首个适用标注段末 1 米内，横线表示无此标注。</p>
+</div></article>
+</div>
+</div>
+<details id="learning" class="panel">
+<summary>239 次实际反馈怎样改变下一批交还？</summary>
+<p>下方使用实验 42 的训练数据，和上面的评测任务分开。每次从一条已完成的物理纠偏中只观察一个输入的成败。拉动进度条看八个计数怎样改变。只有整批结束时才发布新选择。上方实走使用 G4，浏览中间状态不会修改它。</p>
+<div class="strip"><h3 id="turnReadout"></h3><div id="releases" class="line"></div></div>
+<input style="width:100%;margin:14px 0;cursor:pointer" type="range" min="0" max="239" value="239" id="feedback" aria-label="训练反馈数">
+<div id="ticket" class="mute"></div>
+<div class="tableframe"><table style="margin:11px 0">
+<thead><tr><th>末次转角</th><th>冷启成功 / 尝试</th><th>平滑值</th><th>历史成功 / 尝试</th><th>平滑值</th><th>如现在发布</th><th>已发布</th><th>最少失败数</th></tr></thead>
+<tbody id="trainingRows"></tbody></table></div>
+<p id="releaseNote" class="mark"></p>
+<p>平滑值为成功数加一再除以尝试数加二。两种选择都看过至少两次，且 H 的平滑值严格高于 C，才选 H。首批在同组内交替尝试，后续每三次改试一次。最后一列从已发布计数出发，假设停止探索、每次立刻更新且只收到失败，展示更改该组偏好的最少反馈数。破折号表示尚未同时满足两次观察。</p>
+</details>
+<details class="panel"><summary>如何解读本页的配对、地图和时间</summary>
+<p>左图从起点按动作步同步推进。最右端统一显示各分支终局。这一页使用真实模拟器运行存档，通过 CPU 导航网格重放并校验成功位与 SPL。平面投影的坐标轴为 x 向右、z 向下。若路径高度跨度超过 0.55 米，隐藏单层底图，二维交点不代表同一位置。</p>
+<p>A 为 36 的原生复跑。其余实走来自 55。原生、实际交还、同点改输入做的是不同对照。无报警时仍按同一题号、同一种子核对两条原生轨迹。数据为开发集，筛选到的子集仅用于诊断。</p>
+<p>实走最多报警一次。从全程实走动作取 t 为报警时刻，b 为回退选中的低风险锚点，h 为交还时刻。蓝线为 t 到 h 的实际纠偏动作，前进与转向都计步。该版本没有瞬移、去重节点链或另一个纠偏回合，因此没有跳转边或下一个评审节点。图上只画实际选中的锚点、实际报警点和交还点。监控检查与事后测得的偏离均不当作评审节点。偏离段显示终点离参考线超过 1 米的步。蓝色阴影是交由外部控制的时段。</p>
+<p>C 仅给当前观察，H 加入交还前的八张图，R 用当前图填充同一组槽。三者共用本次回退、交还画面、深度、方向、剩余预算和原指令。D 为无法反走时在原地重启。若实际没有反走，不生成额外输入对照。输入规则只看最后一次外部前进后的净转动量，不能读取图中的几何。</p>
+<p>回线后仍需导航要求报警时在线外超过 1 米，交还时回到 1 米内，且距目标至少 3 米。专家主动停止且目标测地距离小于 3 米算成功，SPL 平均包含全部失败。总秒含实走与监控，不含加载和诊断分支。首次接管到评分的时间含交还后专家接续。全部筛选结果均可按原题号、种子在 CSV 复查。</p>
+</details>
+<p class="source">EvoRecoveryNav  /  本地研究资料。英文是原指令，中文仅供阅读。本页不外连、不上传数据。</p>
+</main>
+<script id="records" type="application/json">__DATA__</script>
+
+<script>
+'use strict';
+const all=JSON.parse(document.getElementById('records').textContent);
+const el=id=>document.getElementById(id), text=(id,s)=>el(id).textContent=s;
+const num=(v,d=2)=>Number(v).toFixed(d), sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
+const labels={C:'冷启',H:'八帧历史',A:'原生',D:'原地冷启',R:'重复当前',N:'未干预'};
+const report=q=>q.success?'成功':'失败',live=r=>r.variants[r.selected],native=r=>r.variants.A;
+const strict=r=>!!r.plan&&r.at.route>1&&r.after.route<=1&&r.after.goal>=3;
+const cases={all:d=>true,alarm:r=>r.alarm,trigger:r=>!!r.plan,eligible:strict,
+ flip:r=>r.variants.C&&r.variants.H&&r.variants.C.success!==r.variants.H.success,
+ saved:r=>r.diff>0,hurt:r=>r.diff<0,miss:r=>!r.alarm&&!native(r).success,no:r=>!r.alarm,multi:r=>r.multiple};
+const c={A:'#526872',C:'#873caf',H:'#873caf',R:'#873caf',D:'#873caf',N:'#873caf',
+ actual:'#007a6a',pre:'#c48314',ref:'#293848',alarm:'#c34622',anchor:'#97670c',hand:'#2264a2',fix:'#225ea4',side:'#9d4824'};
+const layers=[
+ ['native','原生轨迹',c.A,true],['live','实走轨迹',c.actual,true],['ref','参考路线',c.ref,true],
+ ['correction','实际纠偏段',c.fix,true],['wrong','偏离段 > 1 m',c.side,false],['extra','额外对照',c.H,true],
+ ['anchor','有效锚点 b',c.anchor,true],['alarm','报警点 t',c.alarm,true],['hand','交还点 h',c.hand,true],
+ ['slot','历史槽位置',c.H,false],['floor','可行底图','#b6c4cd',true],['jump','物理跳转 0 次','#738a96',false]
+];
+let rows=all,r,q,k=0,timer=0;
+const boxes={},checked=id=>boxes[id].checked&&!boxes[id].disabled;
+for(const [id,title,col,def] of layers){
+ const lab=document.createElement('label');
+ lab.innerHTML='<input type="checkbox"><i style="background:'+col+'"></i>'+title;
+ const b=boxes[id]=lab.firstElementChild;b.checked=def;b.onchange=()=>drawMap();el('layers').appendChild(lab)
+}
+function totals(){
+ const n=rows.length,base=sum(rows,r=>native(r).success),yes=sum(rows,r=>live(r).success);
+ const val=f=>num(sum(rows,r=>f(r).spl)/n,4),out=y=>y+'/'+n+' · '+num(100*y/n,1)+'%';
+ const s=[['当前筛选内的实走 SR',out(yes)],['原生 SR',out(base)],['实走 / 原生 SPL',val(live)+' / '+val(native)],['救回 / 损失',sum(rows,r=>+(r.diff>0))+' / '+sum(rows,r=>+(r.diff<0))],['接管 / 实际反走',sum(rows,r=>+r.alarm)+' / '+sum(rows,r=>+!!r.plan)]];
+ el('summary').innerHTML=s.map(([name,v],i)=>'<div class="'+(!i?'top':'')+'"><span>'+name+'</span><b>'+v+'</b></div>').join('');
+}
+function filter(first){
+ pause();
+ const f=el('filter').value;rows=all.filter(cases[f]);
+ if(!rows.length){el('filter').value='all';rows=all}
+ const selector=el('task');selector.replaceChildren();
+ for(const d of rows){
+  const msg='#'+d.eid+'  ·  原生'+report(native(d))+'  /  实走'+report(live(d))+'  ·  '+d.selected;
+  selector.add(new Option(msg,d.eid));
+ }
+ if(rows.some(d=>d.eid===first))selector.value=first;
+ totals();loadCase()
+}
+for(const opt of el('filter').options){
+ const count=all.filter(cases[opt.value]).length;
+ opt.text+=' · '+count;opt.disabled=!count
+}
+function loadCase(){
+ pause();
+ const i=el('task').selectedIndex;
+ r=rows[i];q=live(r);
+ text('count',(i+1)+' / '+rows.length);el('prev').disabled=!i;el('next').disabled=i>=rows.length-1;
+ try{history.replaceState(null,'','#'+r.eid)}catch(_){}
+ text('heading','#'+r.eid+'    ·    '+r.scene);
+ text('tag',r.diff>0?'救回':r.diff<0?'损失':q.success?'均成功':'均失败');el('tag').className=r.diff>0?'good':r.diff<0?'bad':'';
+ text('en',r.game);text('zh',r.zh);
+ text('chosen',r.selected+'  '+labels[r.selected]+(r.plan?' · 转角 '+r.beta+'°':''));
+ text('intervene',strict(r)?'回线后仍需导航':(!r.alarm?'未报警':!r.plan?'原地重启':r.at.route<=1?'报警时在路线附近':r.after.route>1?'交还时仍在线外':'回到目标区'));
+ const facts=r.alarm?[
+ ['报警到交还',r.t+' → '+r.h+' 步'],['距参考线 m',num(r.at.route)+' → '+num(r.after.route)],['交还距目标',num(r.after.goal)+' m']]
+ :[['首次在线外',r.first_off===null?'从未':r.first_off+' 步'],['最近距目标',num(r.minimum)+' m'],['末步距目标',num(q.goal)+' m']];
+ el('facts').innerHTML=facts.map(([t,v])=>'<div><span>'+t+'</span><b>'+v+'</b></div>').join('');
+ text('warning',r.multiple?'多层平面投影，交叉可来自不同楼层':'俯视图  ·  导航网格切片');
+ text('mcount',r.checks.length+' 次检查 · '+num(r.monitor,1)+' 秒');
+ const alt=el('input');alt.replaceChildren();alt.add(new Option('仅看实走与原生',''));
+ for(const a of ['C','H','R'])if(a in r.variants&&r.selected!==a){
+   const z=r.variants[a];
+   alt.add(new Option('对照 '+a+' '+labels[a]+' · '+report(z),a))
+ }
+ alt.disabled=alt.options.length<2;alt.selectedIndex=alt.disabled?0:1;
+ el('alarm').disabled=el('hand').disabled=!r.alarm;
+ boxes.floor.disabled=r.multiple;
+ boxes.alarm.disabled=boxes.hand.disabled=!r.alarm;
+ boxes.correction.disabled=!r.plan;
+ boxes.anchor.disabled=!r.plan||r.b===null;
+ boxes.slot.disabled=!r.variants.H;
+ boxes.jump.disabled=true;boxes.extra.disabled=!alt.value;
+ const slots=r.variants.H?r.variants.H.slots:[];
+ el('slotlist').replaceChildren();
+ slots.forEach((s,j)=>{
+  const btn=document.createElement('button');
+  btn.textContent=s;btn.title='历史槽 '+(j+1)+' · 第 '+s+' 帧';btn.className=s>r.t?'after':'';
+  btn.onclick=()=>{pause();setStep(s)};btn.dataset.frame=s;el('slotlist').appendChild(btn);
+ });
+ text('slotnote',slots.length?(r.selected==='H'?'实走输入':'同点 H 对照'):'本题没有历史输入');
+ const why=!r.alarm?'保持原会话和动作队列。没有外部纠偏和交还。':!r.plan?'没有符合预算的反走目标。报警后清空会话，交给专家当前观察和原指令。':
+  '蓝框为反走中新采到的帧。点击帧号定位。H 使用这些时刻的真图，R 在相同时刻重复第 '+r.h+' 帧，C 没有旧图。';
+ text('why',why);
+ const table=document.querySelector('#results tbody');
+ const seq=Array.from(new Set(['A',r.selected,'C','H','R'])).filter(a=>a in r.variants);
+ table.innerHTML=seq.map(a=>{
+  const v=r.variants[a],on=a===r.selected;
+  return '<tr class="'+(on?'picked':'')+'"><td>'+a+' '+labels[a]+(on?' · 实走':'')+'</td><td>'+report(v)+'</td><td>'+num(v.spl,4)+'</td><td>'+v.steps+'</td><td>'+num(v.goal)+'</td><td>'+(v.stop?'是':'否')+'</td></tr>'
+ }).join('');
+ text('cost','实走总计 '+num(r.seconds,1)+' 秒，接管 '+Number(r.alarm)+' 次，外部动作 '+r.plan.length+' 步。'+(r.takeover!=null?'首次接管到终局 '+num(r.takeover,1)+' 秒。':'')+(!r.aligned?'原生与实走报警前有差异。':''));
+ el('fresh').classList.toggle('hide',!r.follow);
+ if(r.follow){
+  const f=r.follow;
+  text('lag','交还时落后此前最远处 '+num(f.backlog)+' 米。参考线上此前的最远进度是 '+num(f.furthest)+' 米，包含外部动作。');
+  el('frows').innerHTML=['C','H','R'].map(a=>'<tr class="'+(a===r.selected?'picked':'')+'"><td>'+a+' '+labels[a]+'</td>'+['local16','new16','new32','mark32'].map(key=>'<td>'+(f[a][key]==null?'—':f[a][key]?'是':'否')+'</td>').join('')+'</tr>').join('');
+ }
+ el('scrub').max=q.steps;
+ setStep(q.steps);if(el('learning').open)showRelease()
+}
+function drawMap(){
+ const [x0,z0,side]=r.box;
+ const scale=640/side,pt=a=>[(a[0]-x0)*scale,(a[2]-z0)*scale],fmt=p=>p.map(v=>num(v,1)).join(',');
+ let s=checked('floor')&&r.bg?'<image href="'+r.bg+'" width="640" height="640"/>':'<rect width="640" height="640" fill="#f4f8f9"/>';
+ const poly=(pts,col,w=2,dash='',alpha=1)=>{
+  if(pts.length<2)return;
+  s+='<polyline points="'+pts.map(a=>fmt(pt(a))).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'" opacity="'+alpha+'"/>'
+ };
+ const ring=(p,col,R=7,fill='#fff',w=3)=>{
+ if(!p)return;
+ const [a,b]=pt(p);
+ s+='<circle cx="'+a+'" cy="'+b+'" r="'+R+'" stroke="'+col+'" fill="'+fill+'" stroke-width="'+w+'"/>'
+ };
+ const upto=z=>k===q.steps?z.steps:Math.min(k,z.steps);
+ const line=(z,col,w,dashed)=>{
+   const p=z.xyz.slice(0,upto(z)+1);
+   poly(p,'white',w+3,dashed);poly(p,col,w,dashed)
+ };
+ const a=native(r),b=el('input').value&&r.variants[el('input').value],pos=q.xyz;
+ if(checked('native'))line(a,c.A,4.5,'11 8');
+ if(checked('extra')&&b)line(b,c.H,5.3,'5 6');
+ if(checked('live')){
+  if(!r.alarm){poly(pos.slice(0,k+1),'white',8);poly(pos.slice(0,k+1),c.actual,5.3)}
+  else{
+   poly(pos.slice(0,Math.min(r.t,k)+1),c.pre,8);
+   if(k>r.h){poly(pos.slice(r.h,k+1),'white',8);poly(pos.slice(r.h,k+1),c.actual,5.6)}
+  }
+ }
+ if(checked('correction')&&k>=r.t){const p=pos.slice(r.t,Math.min(k,r.h)+1);poly(p,'white',6);poly(p,c.fix,4.2)}
+ if(checked('wrong')){
+  for(let i=1;i<=k;i++)if(r.deviations[i]>1)poly(pos.slice(i-1,i+1),c.side,3.3)
+ }
+ if(checked('ref')){
+  poly(r.ref,'white',4,'5 7');poly(r.ref,c.ref,2.3,'5 7');
+  const [x,z]=pt(r.goal);
+  s+='<rect x="'+(x-8)+'" y="'+(z-8)+'" width="16" height="16" fill="white" stroke="'+c.ref+'" stroke-width="4"/>'
+ }
+ ring(pos[0],'white',6,c.ref,2);
+ if(checked('slot'))for(const i of r.variants.H.slots)if(i<=k)ring(pos[i],c.H,4.7,'white',2.5);
+ if(checked('anchor')&&k>=r.b)ring(pos[r.b],c.anchor,13,'none',3);
+ if(checked('alarm')&&k>=r.t)ring(pos[r.t],'white',8,c.alarm,2);
+ if(checked('hand')&&k>=r.h){
+   const [x,y]=pt(pos[r.h]),[u,v]=r.yaw;
+   s+='<polygon points="'+[[x+24*u,y+24*v],[x-12*u-11*v,y-12*v+11*u],[x-5*u,y-5*v],[x-12*u+11*v,y-12*v-11*u]].map(fmt).join(' ')+'" fill="'+c.hand+'" stroke="white" stroke-width="2.3"/>';
+ }
+ if(checked('native'))ring(a.xyz[upto(a)],c.A,10.2,'none',3.5);
+ if(checked('extra')&&b)ring(b.xyz[upto(b)],c.H,7.5,'none',3.2);
+ if(checked('live'))ring(pos[k],c.actual,5.8,'white',3.7);
+ const meters=side<10?1:side<23?2:5,size=scale*meters;
+ s+='<rect x="12" y="594" height="34" rx="5" width="'+(size+70)+'" fill="white" opacity=".94"/><path d="M25 605v11M25 611h'+size+'m0 -6v11" stroke="#1c3648" stroke-width="2.7"/><text x="'+(size+36)+'" y="617" font-size="16" font-weight="600">'+meters+' m</text>';
+ el('map').innerHTML=s
+}
+
+function drawChart(){
+ const n=q.steps,xx=i=>35+476*i/n;
+ let s='';
+ function graph(curves,y,lo,hi,gate,legend){
+ const yy=z=>y+48*(hi-z)/(hi-lo);
+ s+='<rect x="35" y="'+y+'" width="476" height="48" fill="#f2f6f7"/>';
+ s+='<line x1="35" y1="'+yy(gate)+'" x2="511" y2="'+yy(gate)+'" stroke="#b14421" stroke-dasharray="5 3"/>';
+ s+='<text x="1" font-size="11" y="'+(y+27)+'">'+legend+'</text>';
+ for(const [items,col] of curves){
+  const p=items.map(([i,v])=>num(xx(i),1)+','+num(yy(v),1));
+  s+='<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round"/>';
+  if(items.length<=24)for(const [i,v] of items)s+='<circle cx="'+xx(i)+'" cy="'+yy(v)+'" r="2" fill="'+col+'"/>'
+ }}
+ graph([[r.checks.map(a=>[a[0],a[1]]),'#91a5ae'],[r.checks.map(a=>[a[0],a[2]]),c.fix]],7,Math.min(-5,...r.checks.map(a=>a[1])),5,2.54,'监控');
+ graph([[r.deviations.map((a,i)=>[i,a]),c.actual]],69,0,Math.max(1.4,1.06*Math.max(...r.deviations)),1,'米');
+ if(r.alarm)s+='<rect x="'+xx(r.t)+'" width="'+Math.max(1,xx(r.h)-xx(r.t))+'" y="6" height="112" fill="#4078ca" opacity=".12"/>';
+ s+='<path d="M'+xx(k)+' 4v115" stroke="#102d41" stroke-width="1.6"/><text x="35" y="135" font-size="11">0</text><text x="511" y="135" text-anchor="end" font-size="11">'+n+' 步</text>';
+ const marks=r.alarm?[['t',r.t,c.alarm],['h',r.h,c.hand]]:[];
+ for(const [label,i,col] of marks)s+='<path d="M'+xx(i)+' 6v112" stroke="'+col+'" stroke-width="1" stroke-dasharray="2 2"/>';
+ s+='<text x="264" y="135" text-anchor="middle" font-size="11">第 '+k+' 步 · 距参考线 '+num(r.deviations[k])+' m</text>';
+ el('monitor').innerHTML=s
+}
+function setStep(j){
+ k=Math.max(0,Math.min(q.steps,Number(j)));el('scrub').value=k;
+ const a=!k?'起点观察':({L:'左转 15°',R:'右转 15°',F:'前进指令 0.25 m',S:'停止'})[q.actions[k-1]];
+ const phase=k===q.steps?'实走终局':!r.alarm?'原生导航':k<r.t?'报警前':k===r.t?(r.plan?'首次报警':'报警并原地交还'):k<r.h?'外部反走':k===r.h?'交还专家':'专家接续';
+ text('phase',phase);text('frame',k+' / '+q.steps+' 步');
+ text('motion',a+'  ·  实走高度 '+num(q.xyz[k][1])+' m  ·  '+(k===q.steps?'各分支显示自己的终局。':'各分支按动作序号同步。'));
+ for(const b of el('slotlist').children)b.setAttribute('aria-current',+b.dataset.frame===k);
+ drawMap();drawChart();
+}
+function pause(){clearInterval(timer);timer=0;text('play','播放')}
+function play(){
+ if(timer){pause();return}
+ if(k===q.steps)setStep(0);
+ text('play','暂停');
+ timer=setInterval(()=>{setStep(k+1);if(k===q.steps)pause()},1000/+el('speed').value)
+}
+el('play').onclick=play;
+el('filter').onchange=()=>filter(r.eid);
+el('task').onchange=loadCase;
+el('speed').onchange=()=>{if(timer){pause();play()}};
+el('scrub').oninput=e=>{pause();setStep(e.target.value)};
+el('input').onchange=()=>{boxes.extra.disabled=!el('input').value;boxes.extra.checked=true;drawMap()};
+el('reset').onclick=()=>{for(const [id,,,def]of layers)boxes[id].checked=def;drawMap()};
+el('monitor').onclick=e=>{const rect=el('monitor').getBoundingClientRect();pause();setStep(Math.round(((e.clientX-rect.left)*520/rect.width-35)/476*q.steps))};
+for(const [id,val] of [['start',()=>0],['alarm',()=>r.t],['hand',()=>r.h],['end',()=>q.steps]])el(id).onclick=()=>{pause();setStep(val())};
+for(const [id,di] of [['prev',-1],['next',1]])el(id).onclick=()=>{el('task').selectedIndex+=di;loadCase()};
+el('export').onclick=()=>{
+ const headers='id,seed,scene,live_arm,native_success,native_spl,live_success,live_spl,takeovers,moves,cumulative_moves,takeover_to_score_seconds,steps,elapsed_seconds,monitor_seconds,anchor,alarm_frame,handback,route_t,route_h,goal_h,sol_full_success,sol_full_spl,sol_full_moves,sol_full_seconds';
+ const vals=rows.map(v=>{
+ const a=native(v),z=live(v);
+ return [v.eid,v.seed,v.scene,v.selected,a.success,a.spl,z.success,z.spl,+v.alarm,v.plan.length,v.plan.length,v.takeover,z.steps,v.seconds,v.monitor,v.b,...(v.alarm?[v.t,v.h,v.at.route,v.after.route,v.after.goal]:Array(5).fill(null)),null,null,null,null].join(',')
+ });
+ const tmp=URL.createObjectURL(new Blob([[headers,...vals].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=tmp;a.download='OpenNav100_'+el('filter').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(tmp),3000)
+};
+const train=__LEARN__;
+const checkpoint=[0,...train.marks];
+for(let i=0;i<checkpoint.length;i++){
+ const b=document.createElement('button');b.textContent='G'+i;b.className='small';
+ b.onclick=()=>{el('feedback').value=checkpoint[i];showRelease()};
+ el('releases').appendChild(b)
+}
+function learningAt(n){
+ const rows=[[[0,0],[0,0]],[[0,0],[0,0]]];
+ for(const [angle,arm,y] of train.events.slice(0,n)){
+  const cell=rows[+(angle>45)][arm];cell[0]+=y;cell[1]++
+ }
+ return rows.map(([[cs,cn],[hs,hn]])=>{
+ const valid=cn>=2&&hn>=2;
+ const D=(hs+1)*(cn+2)-(cs+1)*(hn+2);
+ const isH=valid&&D>0;
+ const need=!valid?null:isH?Math.ceil(D/(cs+1)):Math.floor(-D/(hs+1))+1;
+ return {arm:isH?'H':'C',c:cs+' / '+cn,h:hs+' / '+hn,pc:num((cs+1)/(cn+2),3),ph:num((hs+1)/(hn+2),3),need}
+ });
+}
+function showRelease(){
+ const n=+el('feedback').value,k=checkpoint.filter(v=>v<=n).length-1;
+ const observed=learningAt(n),bank=learningAt(checkpoint[k]);
+ Array.from(el('releases').children).forEach((b,i)=>b.classList.toggle('active',i===k));
+ text('turnReadout','观察 '+n+' / 239 次    ·    当前发布 G'+k);
+ let evt='从空表开始，默认冷启。';
+ if(n){
+  const [angle,a,y,id,block]=train.events[n-1];
+  evt='第 '+block+' 批，训练题 #'+id+'。末次前进后净转动 '+angle+'°，实际使用 '+(a?'H 历史':'C 冷启')+'，'+(y?'成功。':'失败。')+(n===checkpoint[k]?'本批已发布。':'计数将留到本批结束发布。')
+ }
+ text('ticket',evt);
+ el('trainingRows').innerHTML=observed.map((v,i)=>{
+  const row=[i?'大于 45°':'不超过 45°',v.c,v.pc,v.h,v.ph,v.arm,bank[i].arm,bank[i].need??'—'];
+  return '<tr class="'+(r.plan&&+(r.beta>45)===i?'picked':'')+'">'+row.map(a=>'<td>'+a+'</td>').join('')+'</tr>'
+ }).join('');
+ const test=r.plan?bank[+(r.beta>45)].arm:null;
+ const cert=test&&r.variants[test]?' 已执行过的该输入'+report(r.variants[test])+'，SPL '+num(r.variants[test].spl,4)+'。':'';
+ text('releaseNote',!test?'当前评测题没有实际反走，不会调用这张表。':
+   '对当前评测题 #'+r.eid+' 的 '+r.beta+'° 交还，G'+k+' 会选 '+test+' '+labels[test]+'。'+cert)
+}
+el('feedback').oninput=showRelease;
+el('learning').ontoggle=()=>{if(el('learning').open)showRelease()};
+filter(location.hash.slice(1)||'447');
+</script>
+</html>

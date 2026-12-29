@@ -1,16 +1,20 @@
 import argparse
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from core.paths import CHECKPOINTS, VLNVERSE_METHODS, resource_root
+
 parser = argparse.ArgumentParser()
-parser.add_argument('--method', choices=['StreamVLN', 'JanusVLN'], required=True)
+parser.add_argument('--method', choices=VLNVERSE_METHODS.values(), required=True)
 parser.add_argument('--port', type=int, required=True)
 parser.add_argument('--task-name', required=True)
 parser.add_argument('--output', type=Path, required=True)
 a = parser.parse_args()
-model = 'streamvln_rgb' if a.method == 'StreamVLN' else 'janusvln'
-checkpoint = 'StreamVLN_R2R_v1_3' if a.method == 'StreamVLN' else 'JanusVLN_Extra'
+model = 'streamvln_rgb' if a.method == 'StreamVLN' else a.method.lower()
+checkpoint = CHECKPOINTS[a.method.lower()]
 a.output.write_text(f"""from vlnverse.configs.agent import AgentCfg
 from vlnverse.configs.evaluator import EnvCfg, EvalCfg, EvalDatasetCfg, SceneCfg, TaskCfg
-resource = '/mnt/nas/gezuhao/shared_dataset/Resource_Peng'
+resource = {str(resource_root())!r}
 eval_cfg = EvalCfg(
     agent=AgentCfg(server_host='127.0.0.1', server_port={a.port}, model_name='{model}', ckpt_path=resource+'/models/{checkpoint}', model_settings={{}}),
     env=EnvCfg(env_type='vln_pe', env_settings={{'headless': True, 'use_fabric': False}}),

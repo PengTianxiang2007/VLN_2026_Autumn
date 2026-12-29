@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('evaluation_launcher', ROOT / 'scripts/evaluate.py')
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
-from core.paths import model_environment, model_python, model_root
+from core.paths import model_environment, model_python, model_root, resource_root
 
 
 def arguments(**values):
@@ -47,8 +47,23 @@ class LaunchTests(unittest.TestCase):
         self.assertNotIn('--episode_limit', command)
         self.assertNotIn('--max_eval_episodes', command)
 
-    def test_both_vlnverse_routes_preserve_mode_and_complete_episode_subset(self):
-        for backbone, method in [('streamvln', 'StreamVLN'), ('janusvln', 'JanusVLN')]:
+    def test_asena_habitat_uses_local_model_and_original_dataset_configs(self):
+        for benchmark in ('r2r', 'rxr'):
+            with self.subTest(benchmark=benchmark):
+                command, env, cwd, _ = launcher.build_command(
+                    arguments(backbone='asenavln', benchmark=benchmark, gpu=2))
+                self.assertEqual(cwd, model_root('asenavln'))
+                self.assertEqual(command[:2], [str(model_python('asenavln')), 'evaluation.py'])
+                self.assertEqual(command[command.index('--benchmark')+1], benchmark)
+                self.assertEqual(command[command.index('--model_path')+1], str(resource_root()/'models/asenavln-4b'))
+                self.assertIn(str(model_root('streamvln')/'config'/f'vln_{benchmark}.yaml'), command)
+                self.assertEqual(command[command.index('--episode_limit')+1], '1')
+                self.assertEqual(env['CUDA_VISIBLE_DEVICES'], '2')
+                self.assertEqual(env['HF_HUB_OFFLINE'], '1')
+                self.assertIn(str(resource_root()/'software/asena/upstream'), env['PYTHONPATH'].split(os.pathsep))
+
+    def test_vlnverse_routes_preserve_mode_and_complete_episode_subset(self):
+        for backbone, method in [('streamvln', 'StreamVLN'), ('janusvln', 'JanusVLN'), ('asenavln', 'ASENAVLN')]:
             command, env, cwd, output = launcher.build_command(arguments(backbone=backbone, benchmark='vlnverse', mode='flash', sim_gpu=3))
             self.assertIn(method, command)
             self.assertEqual(command[command.index('--mode')+1], 'flash')

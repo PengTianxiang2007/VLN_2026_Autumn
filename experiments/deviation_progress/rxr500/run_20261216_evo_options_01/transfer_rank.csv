@@ -1,0 +1,445 @@
+id,expert,move,end,dev_hit,dev_alert,dev_early,dev_early_alert,hit,alert,early,early_alert,recall,rate,max_rate,min_recall,precision,features
+F58-1-1.5,asena,v62,staged,22,5,10,3,35,12,21,7,0.7,0.12,0.12,0.7,0.74468,global lazy_trail repeat stage_stop stop_trail
+F58-1-2,asena,v62,staged,22,5,10,3,35,12,21,7,0.7,0.12,0.12,0.7,0.74468,global lazy_trail repeat stage_stop stop_trail
+F61-1-1.5,asena,proactive,staged,22,5,12,3,35,13,21,8,0.7,0.13,0.13,0.7,0.72917,global repeat stage_stop trail
+F61-1-2,asena,proactive,staged,22,5,12,3,35,13,21,8,0.7,0.13,0.13,0.7,0.72917,global repeat stage_stop trail
+F59-1-1.5,asena,v62,ordered_review,22,5,10,3,34,12,21,7,0.68,0.12,0.12,0.68,0.73913,destination global lazy_trail repeat stop_trail
+F62-1-1.5,asena,proactive,ordered_review,22,5,12,3,34,13,21,8,0.68,0.13,0.13,0.68,0.7234,destination global repeat trail
+F59-1-2,asena,v62,ordered_review,22,5,10,3,33,11,21,7,0.66,0.11,0.11,0.66,0.75,destination global lazy_trail repeat stop_trail
+F62-1-2,asena,proactive,ordered_review,22,5,12,3,33,12,21,8,0.66,0.12,0.12,0.66,0.73333,destination global repeat trail
+F63-1.5-1.5,asena,joint,staged,22,4,11,2,31,10,17,2,0.62,0.1,0.1,0.62,0.7561,global repeat stage_stop trail
+F63-1.5-2,asena,joint,staged,22,4,11,2,31,10,17,2,0.62,0.1,0.1,0.62,0.7561,global repeat stage_stop trail
+F64-1.5-1.5,asena,joint,ordered_review,22,4,11,2,30,10,17,2,0.6,0.1,0.1,0.6,0.75,destination global repeat trail
+F64-1.5-2,asena,joint,ordered_review,22,4,11,2,29,9,17,2,0.58,0.09,0.09,0.58,0.76316,destination global repeat trail
+F55-1.5-1.5,asena,joint,doorway,22,4,11,2,28,10,17,2,0.56,0.1,0.1,0.56,0.73684,global repeat trail
+F63-2-1.5,asena,joint,staged,22,4,10,2,28,10,13,2,0.56,0.1,0.1,0.56,0.73684,global repeat stage_stop trail
+F63-2-2,asena,joint,staged,22,4,10,2,28,10,13,2,0.56,0.1,0.1,0.56,0.73684,global repeat stage_stop trail
+F54-1.5-1.5,asena,joint,remaining,22,4,11,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global repeat trail
+F56-1.5-1.5,asena,joint,approach,22,4,11,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global repeat trail
+F64-2-1.5,asena,joint,ordered_review,22,4,10,2,27,10,13,2,0.54,0.1,0.1,0.54,0.72973,destination global repeat trail
+F53-1.5-1.5,asena,patrol,remaining,22,4,10,2,26,8,16,2,0.52,0.08,0.08,0.52,0.76471,global repeat trail
+F54-1.5-2,asena,joint,remaining,22,4,11,2,26,8,17,2,0.52,0.08,0.08,0.52,0.76471,global repeat trail
+F47-1.5-1.5,asena,checkpoint,doorway,22,4,8,2,26,9,15,1,0.52,0.09,0.09,0.52,0.74286,conditional_trail global repeat stop_trail
+F55-1.5-2,asena,joint,doorway,22,4,11,2,26,9,17,2,0.52,0.09,0.09,0.52,0.74286,global repeat trail
+F64-2-2,asena,joint,ordered_review,22,4,10,2,26,9,13,2,0.52,0.09,0.09,0.52,0.74286,destination global repeat trail
+F46-1.5-1.5,asena,checkpoint,remaining,22,4,8,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat stop_trail
+F48-1.5-1.5,asena,checkpoint,approach,22,4,8,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat stop_trail
+F49-2-1.5,asena,renew,remaining,22,4,7,2,25,7,16,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat stop_trail
+F50-2-1.5,asena,renew,approach,22,4,7,2,25,7,16,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat stop_trail
+F51-1.5-1.5,asena,cross,remaining,22,4,7,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat stop_trail
+F52-1.5-1.5,asena,cross,approach,22,4,7,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat stop_trail
+F53-1.5-2,asena,patrol,remaining,22,4,10,2,25,8,16,2,0.5,0.08,0.08,0.5,0.75758,global repeat trail
+F56-1.5-2,asena,joint,approach,22,4,11,2,25,8,17,2,0.5,0.08,0.08,0.5,0.75758,global repeat trail
+F55-2-1.5,asena,joint,doorway,22,4,10,2,25,10,13,2,0.5,0.1,0.1,0.5,0.71429,global repeat trail
+F49-2.5-1.5,asena,renew,remaining,22,4,6,2,24,6,14,0,0.48,0.06,0.06,0.48,0.8,conditional_trail global repeat stop_trail
+F50-2.5-1.5,asena,renew,approach,22,4,6,2,24,6,14,0,0.48,0.06,0.06,0.48,0.8,conditional_trail global repeat stop_trail
+F46-1.5-2,asena,checkpoint,remaining,22,4,8,2,24,7,15,1,0.48,0.07,0.07,0.48,0.77419,conditional_trail global repeat stop_trail
+F49-2-2,asena,renew,remaining,22,4,7,2,24,7,16,1,0.48,0.07,0.07,0.48,0.77419,conditional_trail global repeat stop_trail
+F51-1.5-2,asena,cross,remaining,22,4,7,2,24,7,15,1,0.48,0.07,0.07,0.48,0.77419,global lazy_trail repeat stop_trail
+F47-1.5-2,asena,checkpoint,doorway,22,4,8,2,24,8,15,1,0.48,0.08,0.08,0.48,0.75,conditional_trail global repeat stop_trail
+F54-2-1.5,asena,joint,remaining,22,4,10,2,24,8,13,2,0.48,0.08,0.08,0.48,0.75,global repeat trail
+F56-2-1.5,asena,joint,approach,22,4,10,2,24,8,13,2,0.48,0.08,0.08,0.48,0.75,global repeat trail
+F49-2.5-2,asena,renew,remaining,22,4,6,2,23,6,14,0,0.46,0.06,0.06,0.46,0.7931,conditional_trail global repeat stop_trail
+F48-1.5-2,asena,checkpoint,approach,22,4,8,2,23,7,15,1,0.46,0.07,0.07,0.46,0.76667,conditional_trail global repeat stop_trail
+F50-2-2,asena,renew,approach,22,4,7,2,23,7,16,1,0.46,0.07,0.07,0.46,0.76667,conditional_trail global repeat stop_trail
+F52-1.5-2,asena,cross,approach,22,4,7,2,23,7,15,1,0.46,0.07,0.07,0.46,0.76667,global lazy_trail repeat stop_trail
+F53-2-1.5,asena,patrol,remaining,22,4,9,2,23,8,11,2,0.46,0.08,0.08,0.46,0.74194,global repeat trail
+F54-2-2,asena,joint,remaining,22,4,10,2,23,8,13,2,0.46,0.08,0.08,0.46,0.74194,global repeat trail
+F47-2-1.5,asena,checkpoint,doorway,22,4,7,2,23,9,10,1,0.46,0.09,0.09,0.46,0.71875,conditional_trail global repeat stop_trail
+F55-2-2,asena,joint,doorway,22,4,10,2,23,9,13,2,0.46,0.09,0.09,0.46,0.71875,global repeat trail
+F50-2.5-2,asena,renew,approach,22,4,6,2,22,6,14,0,0.44,0.06,0.06,0.44,0.78571,conditional_trail global repeat stop_trail
+F46-2-1.5,asena,checkpoint,remaining,22,4,7,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,conditional_trail global repeat stop_trail
+F48-2-1.5,asena,checkpoint,approach,22,4,7,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,conditional_trail global repeat stop_trail
+F51-2-1.5,asena,cross,remaining,22,4,6,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,global lazy_trail repeat stop_trail
+F52-2-1.5,asena,cross,approach,22,4,6,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,global lazy_trail repeat stop_trail
+F53-2-2,asena,patrol,remaining,22,4,9,2,22,8,11,2,0.44,0.08,0.08,0.44,0.73333,global repeat trail
+F56-2-2,asena,joint,approach,22,4,10,2,22,8,13,2,0.44,0.08,0.08,0.44,0.73333,global repeat trail
+F46-2-2,asena,checkpoint,remaining,22,4,7,2,21,7,10,1,0.42,0.07,0.07,0.42,0.75,conditional_trail global repeat stop_trail
+F51-2-2,asena,cross,remaining,22,4,6,2,21,7,10,1,0.42,0.07,0.07,0.42,0.75,global lazy_trail repeat stop_trail
+F47-2-2,asena,checkpoint,doorway,22,4,7,2,21,8,10,1,0.42,0.08,0.08,0.42,0.72414,conditional_trail global repeat stop_trail
+F48-2-2,asena,checkpoint,approach,22,4,7,2,20,7,10,1,0.4,0.07,0.07,0.4,0.74074,conditional_trail global repeat stop_trail
+F52-2-2,asena,cross,approach,22,4,6,2,20,7,10,1,0.4,0.07,0.07,0.4,0.74074,global lazy_trail repeat stop_trail
+F60-1-1.5,asena,v62,anchored,21,5,10,3,34,10,21,7,0.68,0.1,0.1,0.68,0.77273,destination global lazy_trail repeat stop_trail
+F60-1-2,asena,v62,anchored,21,5,10,3,32,10,21,7,0.64,0.1,0.1,0.64,0.7619,destination global lazy_trail repeat stop_trail
+F13-1-2,asena,v62,direct,20,4,10,3,33,16,21,7,0.66,0.16,0.16,0.66,0.67347,repeat
+v58,asena,v58,v58,20,4,9,3,33,18,18,9,0.66,0.18,0.18,0.66,0.64706,
+F27-1-1.5,asena,v62,stage,19,4,10,3,34,11,21,7,0.68,0.11,0.11,0.68,0.75556,global repeat stage_stop
+F26-1-1.5,asena,v62,ordered,19,4,10,3,33,9,21,7,0.66,0.09,0.09,0.66,0.78571,destination global repeat
+F27-1-2,asena,v62,stage,19,4,10,3,33,11,21,7,0.66,0.11,0.11,0.66,0.75,global repeat stage_stop
+F26-1-2,asena,v62,ordered,19,4,10,3,31,9,21,7,0.62,0.09,0.09,0.62,0.775,destination global repeat
+F25-1-1.5,asena,v62,short,19,4,10,3,31,11,21,7,0.62,0.11,0.11,0.62,0.7381,global repeat
+F57-1.5-1.5,asena,patrol,outside,19,3,10,2,25,5,16,2,0.5,0.05,0.05,0.5,0.83333,global repeat trail
+F57-1.5-2,asena,patrol,outside,19,3,10,2,24,5,16,2,0.48,0.05,0.05,0.48,0.82759,global repeat trail
+F57-2-1.5,asena,patrol,outside,19,3,9,2,22,5,11,2,0.44,0.05,0.05,0.44,0.81481,global repeat trail
+F57-2-2,asena,patrol,outside,19,3,9,2,21,5,11,2,0.42,0.05,0.05,0.42,0.80769,global repeat trail
+F03-1-0.5,asena,v63,global,18,3,6,2,31,12,18,5,0.62,0.12,0.12,0.62,0.72093,global repeat
+F25-1-2,asena,v62,short,18,4,10,3,29,10,21,7,0.58,0.1,0.1,0.58,0.74359,global repeat
+F14-1.5-2,asena,v82,direct,18,3,7,2,29,13,17,2,0.58,0.13,0.13,0.58,0.69048,lazy_trail repeat
+F30-1.5-2,asena,v65,direct,18,3,9,2,29,14,17,3,0.58,0.14,0.14,0.58,0.67442,repeat trail
+F24-1-1.5,asena,v63,short,18,3,6,2,28,10,18,5,0.56,0.1,0.1,0.56,0.73684,global repeat
+F01-2-2,asena,persistent,direct,18,4,5,3,28,12,15,2,0.56,0.12,0.12,0.56,0.7,repeat
+F01-3-2,asena,persistent,direct,18,4,4,3,27,12,14,2,0.54,0.12,0.12,0.54,0.69231,repeat
+F14-2-2,asena,v82,direct,18,3,6,2,26,12,13,1,0.52,0.12,0.12,0.52,0.68421,lazy_trail repeat
+F30-2-2,asena,v65,direct,18,3,7,2,26,12,13,1,0.52,0.12,0.12,0.52,0.68421,repeat trail
+F36-1.5-1.5,asena,checkpoint,pending,18,3,8,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat
+F37-2-1.5,asena,renew,pending,18,3,7,2,25,7,16,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat
+F38-1.5-1.5,asena,checkpoint,short,18,3,8,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat
+F37-2.5-1.5,asena,renew,pending,18,3,6,2,24,6,14,0,0.48,0.06,0.06,0.48,0.8,conditional_trail global repeat
+F36-2-1.5,asena,checkpoint,pending,18,3,7,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,conditional_trail global repeat
+F01-4-2,asena,persistent,direct,18,3,3,1,20,11,7,0,0.4,0.11,0.11,0.4,0.64516,repeat
+F11-1-1.5,asena,cross,stage,17,3,7,2,31,8,18,2,0.62,0.08,0.08,0.62,0.79487,global lazy_trail repeat stage_stop
+F10-1.5-1.5,asena,confirmed,ordered,17,3,7,2,30,6,18,2,0.6,0.06,0.06,0.6,0.83333,destination global lazy_trail repeat
+F06-1.5-1.5,asena,v82,stage,17,3,7,2,30,8,17,2,0.6,0.08,0.08,0.6,0.78947,global lazy_trail repeat stage_stop
+F11-1-2,asena,cross,stage,17,3,7,2,30,8,18,2,0.6,0.08,0.08,0.6,0.78947,global lazy_trail repeat stage_stop
+F04-1.5-0.5,asena,v82,global,17,3,7,2,30,10,17,2,0.6,0.1,0.1,0.6,0.75,global lazy_trail repeat
+F05-1.5-1.5,asena,v82,ordered,17,3,7,2,29,6,17,2,0.58,0.06,0.06,0.58,0.82857,destination global lazy_trail repeat
+F08-1.5-1,asena,v82,panel,17,3,7,2,29,7,17,2,0.58,0.07,0.07,0.58,0.80556,destination endpoint global lazy_trail near repeat stage_stop
+F12-1.5-1,asena,notes,panel,17,3,7,2,29,7,17,2,0.58,0.07,0.07,0.58,0.80556,destination endpoint global lazy_trail near progress repeat stage_stop
+F15-1.5-1.5,asena,v65,ordered,17,3,9,2,29,7,17,3,0.58,0.07,0.07,0.58,0.80556,destination global repeat trail
+F06-1.5-2,asena,v82,stage,17,3,7,2,29,8,17,2,0.58,0.08,0.08,0.58,0.78378,global lazy_trail repeat stage_stop
+F09-1.5-1,asena,v65,panel,17,3,9,2,29,8,17,3,0.58,0.08,0.08,0.58,0.78378,destination endpoint global near repeat stage_stop trail
+F02-2-0.5,asena,persistent,global,17,4,5,3,29,9,15,2,0.58,0.09,0.09,0.58,0.76316,global repeat
+F10-2-1.5,asena,confirmed,ordered,17,3,6,2,28,5,15,1,0.56,0.05,0.05,0.56,0.84848,destination global lazy_trail repeat
+F10-1.5-2,asena,confirmed,ordered,17,3,7,2,28,6,18,2,0.56,0.06,0.06,0.56,0.82353,destination global lazy_trail repeat
+F11-1.5-1.5,asena,cross,stage,17,3,7,2,28,7,15,1,0.56,0.07,0.07,0.56,0.8,global lazy_trail repeat stage_stop
+F02-3-0.5,asena,persistent,global,17,4,4,3,28,9,14,2,0.56,0.09,0.09,0.56,0.75676,global repeat
+F04-1.5-1,asena,v82,global,17,3,7,2,28,9,17,2,0.56,0.09,0.09,0.56,0.75676,global lazy_trail repeat
+F05-1.5-2,asena,v82,ordered,17,3,7,2,27,6,17,2,0.54,0.06,0.06,0.54,0.81818,destination global lazy_trail repeat
+F11-1.5-2,asena,cross,stage,17,3,7,2,27,7,15,1,0.54,0.07,0.07,0.54,0.79412,global lazy_trail repeat stage_stop
+F15-1.5-2,asena,v65,ordered,17,3,9,2,27,7,17,3,0.54,0.07,0.07,0.54,0.79412,destination global repeat trail
+F18-1.5-1.5,asena,v82,short,17,3,7,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global lazy_trail repeat
+F19-1.5-1.5,asena,v82,unfinished,17,3,7,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global lazy_trail repeat
+F29-1.5-1.5,asena,notes,short,17,3,7,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global lazy_trail progress repeat
+F33-1.5-1.5,asena,v82,pending,17,3,7,2,27,8,17,2,0.54,0.08,0.08,0.54,0.77143,global lazy_trail repeat
+F04-2-0.5,asena,v82,global,17,3,6,2,27,9,13,1,0.54,0.09,0.09,0.54,0.75,global lazy_trail repeat
+F21-1.5-1.5,asena,v65,short,17,3,9,2,27,9,17,3,0.54,0.09,0.09,0.54,0.75,global repeat trail
+F34-1.5-1.5,asena,v65,pending,17,3,9,2,27,9,17,3,0.54,0.09,0.09,0.54,0.75,global repeat trail
+F05-2-1.5,asena,v82,ordered,17,3,6,2,26,5,13,1,0.52,0.05,0.05,0.52,0.83871,destination global lazy_trail repeat
+F10-2-2,asena,confirmed,ordered,17,3,6,2,26,5,15,1,0.52,0.05,0.05,0.52,0.83871,destination global lazy_trail repeat
+F15-2-1.5,asena,v65,ordered,17,3,7,2,26,5,13,1,0.52,0.05,0.05,0.52,0.83871,destination global repeat trail
+F24-1-2,asena,v63,short,17,3,6,2,26,9,18,5,0.52,0.09,0.09,0.52,0.74286,global repeat
+F28-1.5-1.5,asena,cross,unfinished,17,3,7,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F31-2-1.5,asena,delayed,pending,17,3,6,2,25,7,14,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F35-1.5-1.5,asena,cross,pending,17,3,7,2,25,7,15,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F39-2-1.5,asena,renew,short,17,3,7,2,25,7,16,1,0.5,0.07,0.07,0.5,0.78125,conditional_trail global repeat
+F04-2-1,asena,v82,global,17,3,6,2,25,8,13,1,0.5,0.08,0.08,0.5,0.75758,global lazy_trail repeat
+F21-1.5-2,asena,v65,short,17,3,9,2,25,8,17,3,0.5,0.08,0.08,0.5,0.75758,global repeat trail
+F34-1.5-2,asena,v65,pending,17,3,9,2,25,8,17,3,0.5,0.08,0.08,0.5,0.75758,global repeat trail
+F40-1.5-1.5,asena,checkpoint,outside,17,3,8,2,24,4,15,1,0.48,0.04,0.04,0.48,0.85714,conditional_trail global repeat
+F41-2-1.5,asena,renew,outside,17,3,7,2,24,4,16,1,0.48,0.04,0.04,0.48,0.85714,conditional_trail global repeat
+F42-1.5-1.5,asena,cross,outside,17,3,7,2,24,4,15,1,0.48,0.04,0.04,0.48,0.85714,global lazy_trail repeat
+F43-1.5-1.5,asena,checkpoint,supported,17,3,8,2,24,4,15,1,0.48,0.04,0.04,0.48,0.85714,conditional_trail global repeat
+F44-2-1.5,asena,renew,supported,17,3,7,2,24,4,16,1,0.48,0.04,0.04,0.48,0.85714,conditional_trail global repeat
+F05-2-2,asena,v82,ordered,17,3,6,2,24,5,13,1,0.48,0.05,0.05,0.48,0.82759,destination global lazy_trail repeat
+F15-2-2,asena,v65,ordered,17,3,7,2,24,5,13,1,0.48,0.05,0.05,0.48,0.82759,destination global repeat trail
+F39-2.5-1.5,asena,renew,short,17,3,6,2,24,6,14,0,0.48,0.06,0.06,0.48,0.8,conditional_trail global repeat
+F33-2-1.5,asena,v82,pending,17,3,6,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global lazy_trail repeat
+F34-2-1.5,asena,v65,pending,17,3,7,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global repeat trail
+F41-2.5-1.5,asena,renew,outside,17,3,6,2,23,3,14,0,0.46,0.03,0.03,0.46,0.88462,conditional_trail global repeat
+F44-2.5-1.5,asena,renew,supported,17,3,6,2,23,3,14,0,0.46,0.03,0.03,0.46,0.88462,conditional_trail global repeat
+F40-1.5-2,asena,checkpoint,outside,17,3,8,2,23,4,15,1,0.46,0.04,0.04,0.46,0.85185,conditional_trail global repeat
+F41-2-2,asena,renew,outside,17,3,7,2,23,4,16,1,0.46,0.04,0.04,0.46,0.85185,conditional_trail global repeat
+F42-1.5-2,asena,cross,outside,17,3,7,2,23,4,15,1,0.46,0.04,0.04,0.46,0.85185,global lazy_trail repeat
+F36-1.5-2,asena,checkpoint,pending,17,3,8,2,23,6,15,1,0.46,0.06,0.06,0.46,0.7931,conditional_trail global repeat
+F37-2-2,asena,renew,pending,17,3,7,2,23,6,16,1,0.46,0.06,0.06,0.46,0.7931,conditional_trail global repeat
+F38-1.5-2,asena,checkpoint,short,17,3,8,2,23,6,15,1,0.46,0.06,0.06,0.46,0.7931,conditional_trail global repeat
+F41-2.5-2,asena,renew,outside,17,3,6,2,22,3,14,0,0.44,0.03,0.03,0.44,0.88,conditional_trail global repeat
+F43-1.5-2,asena,checkpoint,supported,17,3,8,2,22,4,15,1,0.44,0.04,0.04,0.44,0.84615,conditional_trail global repeat
+F44-2-2,asena,renew,supported,17,3,7,2,22,4,16,1,0.44,0.04,0.04,0.44,0.84615,conditional_trail global repeat
+F37-2.5-2,asena,renew,pending,17,3,6,2,22,5,14,0,0.44,0.05,0.05,0.44,0.81481,conditional_trail global repeat
+F31-2.5-1.5,asena,delayed,pending,17,3,5,2,22,6,10,0,0.44,0.06,0.06,0.44,0.78571,global lazy_trail repeat
+F35-2-1.5,asena,cross,pending,17,3,6,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,global lazy_trail repeat
+F38-2-1.5,asena,checkpoint,short,17,3,7,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,conditional_trail global repeat
+F02-4-0.5,asena,persistent,global,17,3,3,1,22,8,7,0,0.44,0.08,0.08,0.44,0.73333,global repeat
+F44-2.5-2,asena,renew,supported,17,3,6,2,21,3,14,0,0.42,0.03,0.03,0.42,0.875,conditional_trail global repeat
+F40-2-1.5,asena,checkpoint,outside,17,3,7,2,21,4,10,1,0.42,0.04,0.04,0.42,0.84,conditional_trail global repeat
+F42-2-1.5,asena,cross,outside,17,3,6,2,21,4,10,1,0.42,0.04,0.04,0.42,0.84,global lazy_trail repeat
+F43-2-1.5,asena,checkpoint,supported,17,3,7,2,21,4,10,1,0.42,0.04,0.04,0.42,0.84,conditional_trail global repeat
+F40-2-2,asena,checkpoint,outside,17,3,7,2,20,4,10,1,0.4,0.04,0.04,0.4,0.83333,conditional_trail global repeat
+F42-2-2,asena,cross,outside,17,3,6,2,20,4,10,1,0.4,0.04,0.04,0.4,0.83333,global lazy_trail repeat
+F36-2-2,asena,checkpoint,pending,17,3,7,2,20,6,10,1,0.4,0.06,0.06,0.4,0.76923,conditional_trail global repeat
+F43-2-2,asena,checkpoint,supported,17,3,7,2,19,4,10,1,0.38,0.04,0.04,0.38,0.82609,conditional_trail global repeat
+F27-1-2.5,asena,v62,stage,16,4,10,3,32,10,21,7,0.64,0.1,0.1,0.64,0.7619,global repeat stage_stop
+F07-1.5-1,asena,v82,near,16,3,7,2,31,8,17,2,0.62,0.08,0.08,0.62,0.79487,endpoint global lazy_trail repeat
+v62,asena,v62,global,16,4,10,3,30,10,21,7,0.6,0.1,0.1,0.6,0.75,global repeat
+F12-2-1,asena,notes,panel,16,3,6,2,28,6,16,1,0.56,0.06,0.06,0.56,0.82353,destination endpoint global lazy_trail near progress repeat stage_stop
+F07-2-1,asena,v82,near,16,3,6,2,28,7,13,1,0.56,0.07,0.07,0.56,0.8,endpoint global lazy_trail repeat
+F26-1-2.5,asena,v62,ordered,16,4,10,3,28,9,21,7,0.56,0.09,0.09,0.56,0.75676,destination global repeat
+F06-2-1.5,asena,v82,stage,16,3,6,2,27,7,13,1,0.54,0.07,0.07,0.54,0.79412,global lazy_trail repeat stage_stop
+F08-2-1,asena,v82,panel,16,3,6,2,26,6,13,1,0.52,0.06,0.06,0.52,0.8125,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-1,asena,v65,panel,16,3,7,2,26,6,13,1,0.52,0.06,0.06,0.52,0.8125,destination endpoint global near repeat stage_stop trail
+F06-2-2,asena,v82,stage,16,3,6,2,26,7,13,1,0.52,0.07,0.07,0.52,0.78788,global lazy_trail repeat stage_stop
+F29-2-1.5,asena,notes,short,16,3,6,2,26,7,16,1,0.52,0.07,0.07,0.52,0.78788,global lazy_trail progress repeat
+F11-2-1.5,asena,cross,stage,16,3,6,2,25,7,10,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat stage_stop
+F18-1.5-2,asena,v82,short,16,3,7,2,25,7,17,2,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F19-1.5-2,asena,v82,unfinished,16,3,7,2,25,7,17,2,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F29-1.5-2,asena,notes,short,16,3,7,2,25,7,17,2,0.5,0.07,0.07,0.5,0.78125,global lazy_trail progress repeat
+F32-2-1.5,asena,delayed,short,16,3,6,2,25,7,14,1,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F33-1.5-2,asena,v82,pending,16,3,7,2,25,7,17,2,0.5,0.07,0.07,0.5,0.78125,global lazy_trail repeat
+F45-1.5-1.5,asena,cross,supported,16,3,7,2,24,4,15,1,0.48,0.04,0.04,0.48,0.85714,global lazy_trail repeat
+F11-2-2,asena,cross,stage,16,3,6,2,24,7,10,1,0.48,0.07,0.07,0.48,0.77419,global lazy_trail repeat stage_stop
+F18-2-1.5,asena,v82,short,16,3,6,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global lazy_trail repeat
+F19-2-1.5,asena,v82,unfinished,16,3,6,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global lazy_trail repeat
+F21-2-1.5,asena,v65,short,16,3,7,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global repeat trail
+F22-3-1.5,asena,progress,short,16,3,4,2,24,7,13,1,0.48,0.07,0.07,0.48,0.77419,global repeat
+F22-4-1.5,asena,progress,short,16,3,4,1,23,6,12,0,0.46,0.06,0.06,0.46,0.7931,global repeat
+F28-1.5-2,asena,cross,unfinished,16,3,7,2,23,6,15,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F31-2-2,asena,delayed,pending,16,3,6,2,23,6,14,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F35-1.5-2,asena,cross,pending,16,3,7,2,23,6,15,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F39-2-2,asena,renew,short,16,3,7,2,23,6,16,1,0.46,0.06,0.06,0.46,0.7931,conditional_trail global repeat
+F23-2-1.5,asena,consecutive,short,16,3,4,2,23,7,12,1,0.46,0.07,0.07,0.46,0.76667,global repeat
+F45-1.5-2,asena,cross,supported,16,3,7,2,22,4,15,1,0.44,0.04,0.04,0.44,0.84615,global lazy_trail repeat
+F39-2.5-2,asena,renew,short,16,3,6,2,22,5,14,0,0.44,0.05,0.05,0.44,0.81481,conditional_trail global repeat
+F32-2.5-1.5,asena,delayed,short,16,3,5,2,22,6,10,0,0.44,0.06,0.06,0.44,0.78571,global lazy_trail repeat
+F33-2-2,asena,v82,pending,16,3,6,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global lazy_trail repeat
+F34-2-2,asena,v65,pending,16,3,7,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global repeat trail
+F23-3-1.5,asena,consecutive,short,16,3,3,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,global repeat
+F28-2-1.5,asena,cross,unfinished,16,3,6,2,22,7,10,1,0.44,0.07,0.07,0.44,0.75862,global lazy_trail repeat
+F45-2-1.5,asena,cross,supported,16,3,6,2,21,4,10,1,0.42,0.04,0.04,0.42,0.84,global lazy_trail repeat
+F31-2.5-2,asena,delayed,pending,16,3,5,2,20,5,10,0,0.4,0.05,0.05,0.4,0.8,global lazy_trail repeat
+F35-2-2,asena,cross,pending,16,3,6,2,20,6,10,1,0.4,0.06,0.06,0.4,0.76923,global lazy_trail repeat
+F38-2-2,asena,checkpoint,short,16,3,7,2,20,6,10,1,0.4,0.06,0.06,0.4,0.76923,conditional_trail global repeat
+F45-2-2,asena,cross,supported,16,3,6,2,19,4,10,1,0.38,0.04,0.04,0.38,0.82609,global lazy_trail repeat
+F09-1.5-1.5,asena,v65,panel,15,3,9,2,27,6,17,3,0.54,0.06,0.06,0.54,0.81818,destination endpoint global near repeat stage_stop trail
+F20-1.5-1.5,asena,v82,gap,15,3,7,2,26,7,17,2,0.52,0.07,0.07,0.52,0.78788,global lazy_trail repeat
+F29-2-2,asena,notes,short,15,3,6,2,24,6,16,1,0.48,0.06,0.06,0.48,0.8,global lazy_trail progress repeat
+F15-1.5-2.5,asena,v65,ordered,15,3,9,2,24,7,17,3,0.48,0.07,0.07,0.48,0.77419,destination global repeat trail
+F32-2-2,asena,delayed,short,15,3,6,2,23,6,14,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F18-2-2,asena,v82,short,15,3,6,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global lazy_trail repeat
+F19-2-2,asena,v82,unfinished,15,3,6,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global lazy_trail repeat
+F21-2-2,asena,v65,short,15,3,7,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global repeat trail
+F22-3-2,asena,progress,short,15,3,4,2,22,6,13,1,0.44,0.06,0.06,0.44,0.78571,global repeat
+F22-4-2,asena,progress,short,15,3,4,1,21,5,12,0,0.42,0.05,0.05,0.42,0.80769,global repeat
+F23-2-2,asena,consecutive,short,15,3,4,2,21,6,12,1,0.42,0.06,0.06,0.42,0.77778,global repeat
+F32-2.5-2,asena,delayed,short,15,3,5,2,20,5,10,0,0.4,0.05,0.05,0.4,0.8,global lazy_trail repeat
+F23-3-2,asena,consecutive,short,15,3,3,2,20,6,10,1,0.4,0.06,0.06,0.4,0.76923,global repeat
+F28-2-2,asena,cross,unfinished,15,3,6,2,20,6,10,1,0.4,0.06,0.06,0.4,0.76923,global lazy_trail repeat
+F07-1.5-1.5,asena,v82,near,14,3,7,2,30,6,17,2,0.6,0.06,0.06,0.6,0.83333,endpoint global lazy_trail repeat
+v72,asena,v72,global,14,3,8,2,30,10,21,6,0.6,0.1,0.1,0.6,0.75,global lazy_trail repeat
+F08-1.5-1.5,asena,v82,panel,14,3,7,2,27,5,17,2,0.54,0.05,0.05,0.54,0.84375,destination endpoint global lazy_trail near repeat stage_stop
+F12-1.5-1.5,asena,notes,panel,14,3,7,2,27,5,17,2,0.54,0.05,0.05,0.54,0.84375,destination endpoint global lazy_trail near progress repeat stage_stop
+F09-1.5-2,asena,v65,panel,14,3,9,2,25,5,17,3,0.5,0.05,0.05,0.5,0.83333,destination endpoint global near repeat stage_stop trail
+F10-1.5-2.5,asena,confirmed,ordered,14,3,7,2,25,6,18,2,0.5,0.06,0.06,0.5,0.80645,destination global lazy_trail repeat
+F05-1.5-2.5,asena,v82,ordered,14,3,7,2,24,6,17,2,0.48,0.06,0.06,0.48,0.8,destination global lazy_trail repeat
+F10-2-2.5,asena,confirmed,ordered,14,3,6,2,23,5,15,1,0.46,0.05,0.05,0.46,0.82143,destination global lazy_trail repeat
+F20-1.5-2,asena,v82,gap,14,3,7,2,23,5,17,2,0.46,0.05,0.05,0.46,0.82143,global lazy_trail repeat
+F20-2-1.5,asena,v82,gap,14,3,6,2,23,6,13,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F05-2-2.5,asena,v82,ordered,14,3,6,2,21,5,13,1,0.42,0.05,0.05,0.42,0.80769,destination global lazy_trail repeat
+F15-2-2.5,asena,v65,ordered,14,3,7,2,21,5,13,1,0.42,0.05,0.05,0.42,0.80769,destination global repeat trail
+F11-1-2.5,asena,cross,stage,13,3,7,2,29,7,18,2,0.58,0.07,0.07,0.58,0.80556,global lazy_trail repeat stage_stop
+F06-1.5-2.5,asena,v82,stage,13,3,7,2,28,7,17,2,0.56,0.07,0.07,0.56,0.8,global lazy_trail repeat stage_stop
+F07-2-1.5,asena,v82,near,13,3,6,2,27,5,13,1,0.54,0.05,0.05,0.54,0.84375,endpoint global lazy_trail repeat
+F03-1-1.5,asena,v63,global,13,3,6,2,27,9,18,5,0.54,0.09,0.09,0.54,0.75,global repeat
+F12-2-1.5,asena,notes,panel,13,3,6,2,26,4,16,1,0.52,0.04,0.04,0.52,0.86667,destination endpoint global lazy_trail near progress repeat stage_stop
+F07-1.5-2,asena,v82,near,13,3,7,2,26,5,17,2,0.52,0.05,0.05,0.52,0.83871,endpoint global lazy_trail repeat
+F11-1.5-2.5,asena,cross,stage,13,3,7,2,26,6,15,1,0.52,0.06,0.06,0.52,0.8125,global lazy_trail repeat stage_stop
+v82,asena,v82,global,13,3,7,2,26,7,17,2,0.52,0.07,0.07,0.52,0.78788,global lazy_trail repeat
+F08-1.5-2,asena,v82,panel,13,3,7,2,25,4,17,2,0.5,0.04,0.04,0.5,0.86207,destination endpoint global lazy_trail near repeat stage_stop
+F12-1.5-2,asena,notes,panel,13,3,7,2,25,4,17,2,0.5,0.04,0.04,0.5,0.86207,destination endpoint global lazy_trail near progress repeat stage_stop
+F08-2-1.5,asena,v82,panel,13,3,6,2,24,4,13,1,0.48,0.04,0.04,0.48,0.85714,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-1.5,asena,v65,panel,13,3,7,2,24,4,13,1,0.48,0.04,0.04,0.48,0.85714,destination endpoint global near repeat stage_stop trail
+F20-2-2,asena,v82,gap,13,3,6,2,20,4,13,1,0.4,0.04,0.04,0.4,0.83333,global lazy_trail repeat
+F06-2-2.5,asena,v82,stage,12,3,6,2,25,6,13,1,0.5,0.06,0.06,0.5,0.80645,global lazy_trail repeat stage_stop
+F12-2-2,asena,notes,panel,12,3,6,2,24,3,16,1,0.48,0.03,0.03,0.48,0.88889,destination endpoint global lazy_trail near progress repeat stage_stop
+F07-2-2,asena,v82,near,12,3,6,2,23,4,13,1,0.46,0.04,0.04,0.46,0.85185,endpoint global lazy_trail repeat
+F04-2-1.5,asena,v82,global,12,3,6,2,23,6,13,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat
+F11-2-2.5,asena,cross,stage,12,3,6,2,23,6,10,1,0.46,0.06,0.06,0.46,0.7931,global lazy_trail repeat stage_stop
+F08-2-2,asena,v82,panel,12,3,6,2,22,3,13,1,0.44,0.03,0.03,0.44,0.88,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-2,asena,v65,panel,12,3,7,2,22,3,13,1,0.44,0.03,0.03,0.44,0.88,destination endpoint global near repeat stage_stop trail
+F04-1.5-2,asena,v82,global,12,2,7,2,22,5,17,2,0.44,0.05,0.05,0.44,0.81481,global lazy_trail repeat
+F55-1.5-1.5,streamvln,joint,doorway,43,6,30,2,78,34,60,20,0.624,0.19429,0.1978,0.62121,0.69643,global repeat trail
+F54-1.5-1.5,streamvln,joint,remaining,42,7,30,2,79,31,60,20,0.632,0.17714,0.18681,0.61017,0.71818,global repeat trail
+F54-1.5-2,streamvln,joint,remaining,42,7,30,2,78,31,60,20,0.624,0.17714,0.18681,0.59322,0.7156,global repeat trail
+F47-1.5-1.5,streamvln,checkpoint,doorway,42,6,28,1,75,31,55,15,0.6,0.17714,0.1978,0.59091,0.70755,conditional_trail global repeat stop_trail
+F55-1.5-2,streamvln,joint,doorway,42,6,30,2,73,33,60,20,0.584,0.18857,0.1978,0.57627,0.68868,global repeat trail
+F53-1.5-1.5,streamvln,patrol,remaining,41,7,29,1,79,30,58,18,0.632,0.17143,0.18681,0.61017,0.72477,global repeat trail
+F54-2-1.5,streamvln,joint,remaining,41,7,27,2,78,27,56,15,0.624,0.15429,0.15476,0.59322,0.74286,global repeat trail
+F53-1.5-2,streamvln,patrol,remaining,41,7,29,1,78,30,58,18,0.624,0.17143,0.18681,0.59322,0.72222,global repeat trail
+F54-2-2,streamvln,joint,remaining,41,7,27,2,77,27,56,15,0.616,0.15429,0.15476,0.57627,0.74038,global repeat trail
+F46-1.5-1.5,streamvln,checkpoint,remaining,41,7,28,1,77,28,55,15,0.616,0.16,0.18681,0.59322,0.73333,conditional_trail global repeat stop_trail
+F55-2-1.5,streamvln,joint,doorway,41,6,27,2,77,30,56,15,0.616,0.17143,0.17857,0.61017,0.71963,global repeat trail
+F46-1.5-2,streamvln,checkpoint,remaining,41,7,28,1,76,28,55,15,0.608,0.16,0.18681,0.57627,0.73077,conditional_trail global repeat stop_trail
+F56-1.5-1.5,streamvln,joint,approach,41,5,30,2,76,29,60,20,0.608,0.16571,0.16667,0.60606,0.72381,global repeat trail
+F36-1.5-1.5,streamvln,checkpoint,pending,41,6,28,1,75,28,55,15,0.6,0.16,0.17582,0.59091,0.72816,conditional_trail global repeat
+F56-1.5-2,streamvln,joint,approach,41,5,30,2,72,29,60,20,0.576,0.16571,0.16667,0.55932,0.71287,global repeat trail
+F47-1.5-2,streamvln,checkpoint,doorway,41,5,28,1,70,30,55,15,0.56,0.17143,0.1978,0.55932,0.7,conditional_trail global repeat stop_trail
+F53-2-1.5,streamvln,patrol,remaining,40,7,26,1,78,24,48,11,0.624,0.13714,0.14286,0.59322,0.76471,global repeat trail
+F53-2-2,streamvln,patrol,remaining,40,7,26,1,77,24,48,11,0.616,0.13714,0.14286,0.57627,0.76238,global repeat trail
+F34-1.5-1.5,streamvln,v65,pending,40,6,29,1,76,30,58,17,0.608,0.17143,0.17582,0.59091,0.71698,global repeat trail
+F63-2-2,streamvln,joint,staged,40,7,27,2,76,32,56,15,0.608,0.18286,0.19048,0.60606,0.7037,global repeat stage_stop trail
+F46-2-1.5,streamvln,checkpoint,remaining,40,7,25,1,75,22,44,8,0.6,0.12571,0.14286,0.57627,0.7732,conditional_trail global repeat stop_trail
+F29-1.5-1.5,streamvln,notes,short,40,9,29,4,75,28,56,19,0.6,0.16,0.17857,0.59322,0.72816,global lazy_trail progress repeat
+F24-1-1.5,streamvln,v63,short,40,7,21,2,75,30,54,19,0.6,0.17143,0.19048,0.59322,0.71429,global repeat
+F46-2-2,streamvln,checkpoint,remaining,40,7,25,1,74,22,44,8,0.592,0.12571,0.14286,0.55932,0.77083,conditional_trail global repeat stop_trail
+F38-1.5-1.5,streamvln,checkpoint,short,40,7,28,1,74,27,55,15,0.592,0.15429,0.16484,0.59091,0.73267,conditional_trail global repeat
+F47-2-1.5,streamvln,checkpoint,doorway,40,6,25,1,73,25,44,8,0.584,0.14286,0.15385,0.57576,0.7449,conditional_trail global repeat stop_trail
+F48-1.5-1.5,streamvln,checkpoint,approach,40,5,28,1,73,26,55,15,0.584,0.14857,0.16484,0.57576,0.73737,conditional_trail global repeat stop_trail
+F51-1.5-1.5,streamvln,cross,remaining,40,7,26,1,73,26,51,13,0.584,0.14857,0.16484,0.55932,0.73737,global lazy_trail repeat stop_trail
+F33-1.5-1.5,streamvln,v82,pending,40,6,27,1,73,29,54,16,0.584,0.16571,0.16667,0.57576,0.71569,global lazy_trail repeat
+F51-1.5-2,streamvln,cross,remaining,40,7,26,1,72,26,51,13,0.576,0.14857,0.16484,0.54237,0.73469,global lazy_trail repeat stop_trail
+F19-1.5-1.5,streamvln,v82,unfinished,40,6,27,1,72,29,54,16,0.576,0.16571,0.16667,0.57576,0.71287,global lazy_trail repeat
+F55-2-2,streamvln,joint,doorway,40,6,27,2,72,29,56,15,0.576,0.16571,0.16667,0.55932,0.71287,global repeat trail
+F35-1.5-1.5,streamvln,cross,pending,40,6,26,1,71,26,51,13,0.568,0.14857,0.15385,0.56061,0.73196,global lazy_trail repeat
+F28-1.5-1.5,streamvln,cross,unfinished,40,6,26,1,70,26,51,13,0.56,0.14857,0.15385,0.55932,0.72917,global lazy_trail repeat
+F48-1.5-2,streamvln,checkpoint,approach,40,4,28,1,69,26,55,15,0.552,0.14857,0.16484,0.54237,0.72632,conditional_trail global repeat stop_trail
+F36-1.5-2,streamvln,checkpoint,pending,40,3,28,1,69,27,55,15,0.552,0.15429,0.17582,0.54237,0.71875,conditional_trail global repeat
+F56-2-1.5,streamvln,joint,approach,39,5,27,2,75,25,56,15,0.6,0.14286,0.15476,0.59322,0.75,global repeat trail
+F21-1.5-1.5,streamvln,v65,short,39,7,29,1,75,29,58,17,0.6,0.16571,0.16667,0.59091,0.72115,global repeat trail
+F49-2-1.5,streamvln,renew,remaining,39,7,25,1,74,24,50,11,0.592,0.13714,0.15385,0.57627,0.7551,conditional_trail global repeat stop_trail
+F36-2-1.5,streamvln,checkpoint,pending,39,6,25,1,73,22,44,8,0.584,0.12571,0.13187,0.57576,0.76842,conditional_trail global repeat
+F37-2-1.5,streamvln,renew,pending,39,6,25,1,73,23,50,11,0.584,0.13143,0.13187,0.57576,0.76042,conditional_trail global repeat
+F49-2-2,streamvln,renew,remaining,39,7,25,1,73,24,50,11,0.584,0.13714,0.15385,0.55932,0.75258,conditional_trail global repeat stop_trail
+F18-1.5-1.5,streamvln,v82,short,39,7,27,1,72,28,54,16,0.576,0.16,0.16667,0.57576,0.72,global lazy_trail repeat
+F56-2-2,streamvln,joint,approach,39,5,27,2,71,25,56,15,0.568,0.14286,0.15476,0.54237,0.73958,global repeat trail
+F34-1.5-2,streamvln,v65,pending,39,3,29,1,71,29,58,17,0.568,0.16571,0.17582,0.55932,0.71,global repeat trail
+F29-2-1.5,streamvln,notes,short,39,7,25,1,70,23,49,13,0.56,0.13143,0.14286,0.55932,0.75269,global lazy_trail progress repeat
+F31-2-1.5,streamvln,delayed,pending,39,6,23,1,70,23,47,10,0.56,0.13143,0.13187,0.55932,0.75269,global lazy_trail repeat
+F51-2-1.5,streamvln,cross,remaining,39,7,22,1,69,20,37,6,0.552,0.11429,0.12088,0.54237,0.77528,global lazy_trail repeat stop_trail
+F52-1.5-1.5,streamvln,cross,approach,39,5,26,1,69,24,51,13,0.552,0.13714,0.14286,0.54545,0.74194,global lazy_trail repeat stop_trail
+F51-2-2,streamvln,cross,remaining,39,7,22,1,68,20,37,6,0.544,0.11429,0.12088,0.52542,0.77273,global lazy_trail repeat stop_trail
+F33-2-1.5,streamvln,v82,pending,39,6,23,1,68,23,43,10,0.544,0.13143,0.13187,0.5303,0.74725,global lazy_trail repeat
+F34-2-1.5,streamvln,v65,pending,39,6,23,1,68,24,43,11,0.544,0.13714,0.14286,0.5303,0.73913,global repeat trail
+F33-1.5-2,streamvln,v82,pending,39,3,27,1,68,28,54,16,0.544,0.16,0.16484,0.52542,0.70833,global lazy_trail repeat
+F47-2-2,streamvln,checkpoint,doorway,39,5,25,1,67,24,44,8,0.536,0.13714,0.15385,0.5303,0.73626,conditional_trail global repeat stop_trail
+F19-1.5-2,streamvln,v82,unfinished,39,3,27,1,67,28,54,16,0.536,0.16,0.16484,0.50847,0.70526,global lazy_trail repeat
+F19-2-1.5,streamvln,v82,unfinished,39,6,23,1,66,23,43,10,0.528,0.13143,0.13187,0.51515,0.74157,global lazy_trail repeat
+F52-1.5-2,streamvln,cross,approach,39,4,26,1,65,24,51,13,0.52,0.13714,0.14286,0.50847,0.73034,global lazy_trail repeat stop_trail
+F35-1.5-2,streamvln,cross,pending,39,3,26,1,65,25,51,13,0.52,0.14286,0.15385,0.50847,0.72222,global lazy_trail repeat
+F28-1.5-2,streamvln,cross,unfinished,39,3,26,1,64,25,51,13,0.512,0.14286,0.15385,0.49153,0.7191,global lazy_trail repeat
+F43-1.5-1.5,streamvln,checkpoint,supported,38,4,28,1,73,22,55,15,0.584,0.12571,0.13187,0.57576,0.76842,conditional_trail global repeat
+F49-2.5-1.5,streamvln,renew,remaining,38,7,20,1,72,22,39,9,0.576,0.12571,0.13187,0.57576,0.76596,conditional_trail global repeat stop_trail
+F49-2.5-2,streamvln,renew,remaining,38,7,20,1,71,22,39,9,0.568,0.12571,0.13187,0.55932,0.76344,conditional_trail global repeat stop_trail
+F39-2-1.5,streamvln,renew,short,38,7,25,1,71,23,50,11,0.568,0.13143,0.13187,0.56061,0.75532,conditional_trail global repeat
+F04-1.5-1,streamvln,v82,global,38,9,27,1,71,32,54,16,0.568,0.18286,0.18681,0.55932,0.68932,global lazy_trail repeat
+F48-2-1.5,streamvln,checkpoint,approach,38,5,25,1,70,20,44,8,0.56,0.11429,0.12088,0.54545,0.77778,conditional_trail global repeat stop_trail
+F38-2-1.5,streamvln,checkpoint,short,38,7,25,1,70,21,44,8,0.56,0.12,0.12088,0.54545,0.76923,conditional_trail global repeat
+F50-2-1.5,streamvln,renew,approach,38,5,25,1,70,21,50,11,0.56,0.12,0.12088,0.54545,0.76923,conditional_trail global repeat stop_trail
+F32-2-1.5,streamvln,delayed,short,38,7,23,1,68,22,47,10,0.544,0.12571,0.13095,0.54237,0.75556,global lazy_trail repeat
+F43-1.5-2,streamvln,checkpoint,supported,38,2,28,1,68,22,55,15,0.544,0.12571,0.13187,0.52542,0.75556,conditional_trail global repeat
+F20-1.5-1.5,streamvln,v82,gap,38,7,27,1,68,27,54,16,0.544,0.15429,0.15476,0.54237,0.71579,global lazy_trail repeat
+F35-2-1.5,streamvln,cross,pending,38,6,22,1,67,20,37,6,0.536,0.11429,0.11905,0.51515,0.77011,global lazy_trail repeat
+F37-2-2,streamvln,renew,pending,38,3,25,1,67,22,50,11,0.536,0.12571,0.13187,0.52542,0.75281,conditional_trail global repeat
+F36-2-2,streamvln,checkpoint,pending,38,3,25,1,66,21,44,8,0.528,0.12,0.13187,0.52542,0.75862,conditional_trail global repeat
+F50-2-2,streamvln,renew,approach,38,4,25,1,66,21,50,11,0.528,0.12,0.12088,0.52542,0.75862,conditional_trail global repeat stop_trail
+F48-2-2,streamvln,checkpoint,approach,38,4,25,1,65,20,44,8,0.52,0.11429,0.12088,0.51515,0.76471,conditional_trail global repeat stop_trail
+F18-2-1.5,streamvln,v82,short,38,7,23,1,65,22,43,10,0.52,0.12571,0.13095,0.5,0.74713,global lazy_trail repeat
+F21-2-1.5,streamvln,v65,short,38,7,23,1,65,23,43,11,0.52,0.13143,0.13187,0.5,0.73864,global repeat trail
+F28-2-1.5,streamvln,cross,unfinished,38,6,22,1,64,20,37,6,0.512,0.11429,0.11905,0.48485,0.7619,global lazy_trail repeat
+F31-2-2,streamvln,delayed,pending,38,3,23,1,64,22,47,10,0.512,0.12571,0.13187,0.49153,0.74419,global lazy_trail repeat
+F33-2-2,streamvln,v82,pending,38,3,23,1,62,22,43,10,0.496,0.12571,0.13187,0.49153,0.7381,global lazy_trail repeat
+F34-2-2,streamvln,v65,pending,38,3,23,1,62,23,43,11,0.496,0.13143,0.14286,0.49153,0.72941,global repeat trail
+F19-2-2,streamvln,v82,unfinished,38,3,23,1,60,22,43,10,0.48,0.12571,0.13187,0.47458,0.73171,global lazy_trail repeat
+F57-1.5-1.5,streamvln,patrol,outside,37,6,29,1,79,27,58,18,0.632,0.15429,0.16484,0.61017,0.74528,global repeat trail
+F57-1.5-2,streamvln,patrol,outside,37,6,29,1,78,27,58,18,0.624,0.15429,0.16484,0.59322,0.74286,global repeat trail
+v72,streamvln,v72,global,37,8,29,5,78,31,67,26,0.624,0.17714,0.19048,0.57627,0.7156,global lazy_trail repeat
+F40-1.5-1.5,streamvln,checkpoint,outside,37,6,28,1,77,24,55,15,0.616,0.13714,0.15385,0.59322,0.76238,conditional_trail global repeat
+v62,streamvln,v62,global,37,9,29,7,77,31,65,26,0.616,0.17714,0.19048,0.57627,0.71296,global repeat
+F40-1.5-2,streamvln,checkpoint,outside,37,6,28,1,76,24,55,15,0.608,0.13714,0.15385,0.57627,0.76,conditional_trail global repeat
+F29-1.5-2,streamvln,notes,short,37,7,29,4,73,27,56,19,0.584,0.15429,0.16667,0.57627,0.73,global lazy_trail progress repeat
+F24-1-2,streamvln,v63,short,37,5,21,2,73,29,54,19,0.584,0.16571,0.17857,0.57627,0.71569,global repeat
+F03-1-1.5,streamvln,v63,global,37,6,21,2,72,27,54,19,0.576,0.15429,0.16667,0.55932,0.72727,global repeat
+F12-2-1,streamvln,notes,panel,37,9,25,1,72,29,49,13,0.576,0.16571,0.17857,0.57576,0.71287,destination endpoint global lazy_trail near progress repeat stage_stop
+F37-2.5-1.5,streamvln,renew,pending,37,6,20,1,71,21,39,9,0.568,0.12,0.13095,0.54545,0.77174,conditional_trail global repeat
+F38-1.5-2,streamvln,checkpoint,short,37,4,28,1,71,26,55,15,0.568,0.14857,0.16484,0.56061,0.73196,conditional_trail global repeat
+F45-1.5-1.5,streamvln,cross,supported,37,4,26,1,69,20,51,13,0.552,0.11429,0.11905,0.54545,0.77528,global lazy_trail repeat
+F08-2-1,streamvln,v82,panel,37,9,23,1,69,28,43,10,0.552,0.16,0.16667,0.54545,0.71134,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-1,streamvln,v65,panel,37,9,23,1,69,28,43,11,0.552,0.16,0.16667,0.54545,0.71134,destination endpoint global near repeat stage_stop trail
+F31-2.5-1.5,streamvln,delayed,pending,37,6,18,1,66,20,34,6,0.528,0.11429,0.11905,0.5,0.76744,global lazy_trail repeat
+F04-2-1,streamvln,v82,global,37,9,23,1,66,26,43,10,0.528,0.14857,0.15385,0.51515,0.71739,global lazy_trail repeat
+F52-2-1.5,streamvln,cross,approach,37,5,22,1,64,18,37,6,0.512,0.10286,0.10714,0.48485,0.78049,global lazy_trail repeat stop_trail
+F45-1.5-2,streamvln,cross,supported,37,2,26,1,64,20,51,13,0.512,0.11429,0.11905,0.49153,0.7619,global lazy_trail repeat
+F20-2-1.5,streamvln,v82,gap,37,7,23,1,61,21,43,10,0.488,0.12,0.12088,0.4697,0.7439,global lazy_trail repeat
+F35-2-2,streamvln,cross,pending,37,3,22,1,60,19,37,6,0.48,0.10857,0.10989,0.4697,0.75949,global lazy_trail repeat
+F52-2-2,streamvln,cross,approach,37,4,22,1,59,18,37,6,0.472,0.10286,0.10714,0.45455,0.76623,global lazy_trail repeat stop_trail
+F28-2-2,streamvln,cross,unfinished,37,3,22,1,56,19,37,6,0.448,0.10857,0.10989,0.43939,0.74667,global lazy_trail repeat
+F57-2-1.5,streamvln,patrol,outside,36,6,26,1,78,21,48,11,0.624,0.12,0.12088,0.59322,0.78788,global repeat trail
+F57-2-2,streamvln,patrol,outside,36,6,26,1,77,21,48,11,0.616,0.12,0.12088,0.57627,0.78571,global repeat trail
+F40-2-1.5,streamvln,checkpoint,outside,36,6,25,1,75,18,44,8,0.6,0.10286,0.10989,0.57627,0.80645,conditional_trail global repeat
+F40-2-2,streamvln,checkpoint,outside,36,6,25,1,74,18,44,8,0.592,0.10286,0.10989,0.55932,0.80435,conditional_trail global repeat
+F42-1.5-1.5,streamvln,cross,outside,36,6,26,1,73,22,51,13,0.584,0.12571,0.13187,0.55932,0.76842,global lazy_trail repeat
+F21-1.5-2,streamvln,v65,short,36,4,29,1,73,28,58,17,0.584,0.16,0.16484,0.57576,0.72277,global repeat trail
+F42-1.5-2,streamvln,cross,outside,36,6,26,1,72,22,51,13,0.576,0.12571,0.13187,0.54237,0.76596,global lazy_trail repeat
+F43-2-1.5,streamvln,checkpoint,supported,36,4,25,1,70,16,44,8,0.56,0.09143,0.09524,0.54545,0.81395,conditional_trail global repeat
+F44-2-1.5,streamvln,renew,supported,36,4,25,1,70,17,50,11,0.56,0.09714,0.10714,0.54545,0.8046,conditional_trail global repeat
+F18-1.5-2,streamvln,v82,short,36,4,27,1,70,27,54,16,0.56,0.15429,0.15476,0.55932,0.72165,global lazy_trail repeat
+F22-3-1.5,streamvln,progress,short,36,7,16,2,70,27,44,15,0.56,0.15429,0.16667,0.55932,0.72165,global repeat
+F23-2-1.5,streamvln,consecutive,short,36,7,15,1,69,24,37,11,0.552,0.13714,0.15476,0.54545,0.74194,global repeat
+F22-4-1.5,streamvln,progress,short,36,7,15,2,69,26,38,14,0.552,0.14857,0.16667,0.54237,0.72632,global repeat
+F50-2.5-1.5,streamvln,renew,approach,36,5,20,1,68,19,39,9,0.544,0.10857,0.11905,0.51515,0.78161,conditional_trail global repeat stop_trail
+F23-3-1.5,streamvln,consecutive,short,36,7,11,1,68,22,30,9,0.544,0.12571,0.15476,0.5303,0.75556,global repeat
+v82,streamvln,v82,global,36,6,27,1,68,25,54,16,0.544,0.14286,0.14286,0.54237,0.73118,global lazy_trail repeat
+F11-1.5-1.5,streamvln,cross,stage,36,7,26,1,68,31,51,13,0.544,0.17714,0.17857,0.5303,0.68687,global lazy_trail repeat stage_stop
+F39-2.5-1.5,streamvln,renew,short,36,7,20,1,67,21,39,9,0.536,0.12,0.13095,0.5,0.76136,conditional_trail global repeat
+F29-2-2,streamvln,notes,short,36,4,25,1,67,22,49,13,0.536,0.12571,0.13095,0.5303,0.75281,global lazy_trail progress repeat
+F44-2-2,streamvln,renew,supported,36,2,25,1,65,17,50,11,0.52,0.09714,0.10714,0.50847,0.79268,conditional_trail global repeat
+F37-2.5-2,streamvln,renew,pending,36,3,20,1,65,20,39,9,0.52,0.11429,0.11905,0.51515,0.76471,conditional_trail global repeat
+F43-2-2,streamvln,checkpoint,supported,36,2,25,1,64,16,44,8,0.512,0.09143,0.09524,0.50847,0.8,conditional_trail global repeat
+F50-2.5-2,streamvln,renew,approach,36,4,20,1,64,19,39,9,0.512,0.10857,0.11905,0.5,0.77108,conditional_trail global repeat stop_trail
+F32-2.5-1.5,streamvln,delayed,short,36,7,18,1,62,19,34,6,0.496,0.10857,0.11905,0.45455,0.76543,global lazy_trail repeat
+F31-2.5-2,streamvln,delayed,pending,36,3,18,1,60,19,34,6,0.48,0.10857,0.10989,0.4697,0.75949,global lazy_trail repeat
+F41-2-1.5,streamvln,renew,outside,35,6,25,1,74,20,50,11,0.592,0.11429,0.12088,0.57627,0.78723,conditional_trail global repeat
+F41-2-2,streamvln,renew,outside,35,6,25,1,73,20,50,11,0.584,0.11429,0.12088,0.55932,0.78495,conditional_trail global repeat
+F07-1.5-2,streamvln,v82,near,35,8,27,1,71,27,54,16,0.568,0.15429,0.15476,0.56061,0.72449,endpoint global lazy_trail repeat
+F42-2-1.5,streamvln,cross,outside,35,6,22,1,69,16,37,6,0.552,0.09143,0.09524,0.54237,0.81176,global lazy_trail repeat
+F42-2-2,streamvln,cross,outside,35,6,22,1,68,16,37,6,0.544,0.09143,0.09524,0.52542,0.80952,global lazy_trail repeat
+F39-2-2,streamvln,renew,short,35,4,25,1,68,22,50,11,0.544,0.12571,0.13187,0.5303,0.75556,conditional_trail global repeat
+F12-1.5-2,streamvln,notes,panel,35,8,29,4,66,22,56,19,0.528,0.12571,0.13095,0.52542,0.75,destination endpoint global lazy_trail near progress repeat stage_stop
+F12-2-1.5,streamvln,notes,panel,35,9,25,1,66,22,49,13,0.528,0.12571,0.14286,0.5,0.75,destination endpoint global lazy_trail near progress repeat stage_stop
+F38-2-2,streamvln,checkpoint,short,35,4,25,1,65,20,44,8,0.52,0.11429,0.12088,0.5,0.76471,conditional_trail global repeat
+F32-2-2,streamvln,delayed,short,35,4,23,1,65,21,47,10,0.52,0.12,0.12088,0.51515,0.75581,global lazy_trail repeat
+F45-2-1.5,streamvln,cross,supported,35,4,22,1,64,14,37,6,0.512,0.08,0.09524,0.48485,0.82051,global lazy_trail repeat
+F18-2-2,streamvln,v82,short,35,4,23,1,62,21,43,10,0.496,0.12,0.12088,0.4697,0.74699,global lazy_trail repeat
+F21-2-2,streamvln,v65,short,35,4,23,1,62,22,43,11,0.496,0.12571,0.13187,0.4697,0.7381,global repeat trail
+F06-2-1.5,streamvln,v82,stage,35,7,23,1,62,28,43,10,0.496,0.16,0.16667,0.45455,0.68889,global lazy_trail repeat stage_stop
+F04-2-1.5,streamvln,v82,global,35,6,23,1,61,19,43,10,0.488,0.10857,0.10989,0.4697,0.7625,global lazy_trail repeat
+F45-2-2,streamvln,cross,supported,35,2,22,1,58,14,37,6,0.464,0.08,0.09524,0.45455,0.80556,global lazy_trail repeat
+F09-1.5-1.5,streamvln,v65,panel,34,9,29,1,72,28,58,17,0.576,0.16,0.16667,0.56061,0.72,destination endpoint global near repeat stage_stop trail
+F08-1.5-1.5,streamvln,v82,panel,34,9,27,1,69,27,54,16,0.552,0.15429,0.16667,0.54545,0.71875,destination endpoint global lazy_trail near repeat stage_stop
+F11-1-2,streamvln,cross,stage,34,6,27,1,69,30,55,18,0.552,0.17143,0.17857,0.5303,0.69697,global lazy_trail repeat stage_stop
+F07-2-2,streamvln,v82,near,34,8,23,1,67,21,43,10,0.536,0.12,0.12088,0.51515,0.76136,endpoint global lazy_trail repeat
+F06-1.5-2,streamvln,v82,stage,34,6,27,1,67,29,54,16,0.536,0.16571,0.17857,0.51515,0.69792,global lazy_trail repeat stage_stop
+F11-1.5-2,streamvln,cross,stage,34,6,26,1,65,27,51,13,0.52,0.15429,0.15476,0.5,0.70652,global lazy_trail repeat stage_stop
+F08-2-1.5,streamvln,v82,panel,34,9,23,1,62,21,43,10,0.496,0.12,0.13095,0.45455,0.74699,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-1.5,streamvln,v65,panel,34,9,23,1,62,22,43,11,0.496,0.12571,0.13095,0.45455,0.7381,destination endpoint global near repeat stage_stop trail
+F20-1.5-2,streamvln,v82,gap,34,4,27,1,62,26,54,16,0.496,0.14857,0.15385,0.47458,0.70455,global lazy_trail repeat
+F12-2-2,streamvln,notes,panel,34,7,25,1,59,17,49,13,0.472,0.09714,0.0989,0.45455,0.77632,destination endpoint global lazy_trail near progress repeat stage_stop
+F11-2-1.5,streamvln,cross,stage,34,7,22,1,59,25,37,6,0.472,0.14286,0.15476,0.42424,0.70238,global lazy_trail repeat stage_stop
+F41-2.5-1.5,streamvln,renew,outside,33,6,20,1,72,18,39,9,0.576,0.10286,0.10714,0.57576,0.8,conditional_trail global repeat
+F41-2.5-2,streamvln,renew,outside,33,6,20,1,71,18,39,9,0.568,0.10286,0.10714,0.55932,0.79775,conditional_trail global repeat
+F02-2-1.5,streamvln,persistent,global,33,8,20,4,69,25,47,17,0.552,0.14286,0.15476,0.54237,0.73404,global repeat
+F44-2.5-1.5,streamvln,renew,supported,33,4,20,1,68,15,39,9,0.544,0.08571,0.10714,0.51515,0.81928,conditional_trail global repeat
+F09-1.5-2,streamvln,v65,panel,33,7,29,1,68,21,58,17,0.544,0.12,0.12088,0.5303,0.76404,destination endpoint global near repeat stage_stop trail
+F22-3-2,streamvln,progress,short,33,5,16,2,68,26,44,15,0.544,0.14857,0.15476,0.54237,0.7234,global repeat
+F23-2-2,streamvln,consecutive,short,33,4,15,1,67,23,37,11,0.536,0.13143,0.14286,0.5303,0.74444,global repeat
+F11-1-2.5,streamvln,cross,stage,33,6,27,1,66,24,55,18,0.528,0.13714,0.14286,0.51515,0.73333,global lazy_trail repeat stage_stop
+F22-4-2,streamvln,progress,short,33,5,15,2,66,25,38,14,0.528,0.14286,0.15476,0.52542,0.72527,global repeat
+F02-3-1.5,streamvln,persistent,global,33,8,18,3,65,21,40,12,0.52,0.12,0.14286,0.51515,0.75581,global repeat
+F23-3-2,streamvln,consecutive,short,33,4,11,1,65,21,30,9,0.52,0.12,0.14286,0.51515,0.75581,global repeat
+F08-1.5-2,streamvln,v82,panel,33,7,27,1,64,20,54,16,0.512,0.11429,0.11905,0.50847,0.7619,destination endpoint global lazy_trail near repeat stage_stop
+F39-2.5-2,streamvln,renew,short,33,4,20,1,64,20,39,9,0.512,0.11429,0.11905,0.4697,0.7619,conditional_trail global repeat
+F06-1.5-2.5,streamvln,v82,stage,33,6,27,1,64,22,54,16,0.512,0.12571,0.13095,0.5,0.74419,global lazy_trail repeat stage_stop
+F44-2.5-2,streamvln,renew,supported,33,2,20,1,63,15,39,9,0.504,0.08571,0.10714,0.5,0.80769,conditional_trail global repeat
+F11-1.5-2.5,streamvln,cross,stage,33,6,26,1,62,20,51,13,0.496,0.11429,0.12088,0.48485,0.7561,global lazy_trail repeat stage_stop
+F32-2.5-2,streamvln,delayed,short,33,4,18,1,59,18,34,6,0.472,0.10286,0.10714,0.42424,0.76623,global lazy_trail repeat
+F06-2-2,streamvln,v82,stage,33,6,23,1,59,24,43,10,0.472,0.13714,0.14286,0.42424,0.71084,global lazy_trail repeat stage_stop
+F08-2-2,streamvln,v82,panel,33,7,23,1,55,14,43,10,0.44,0.08,0.08333,0.40909,0.7971,destination endpoint global lazy_trail near repeat stage_stop
+F09-2-2,streamvln,v65,panel,33,7,23,1,55,15,43,11,0.44,0.08571,0.08791,0.40909,0.78571,destination endpoint global near repeat stage_stop trail
+F20-2-2,streamvln,v82,gap,33,4,23,1,54,20,43,10,0.432,0.11429,0.12088,0.42424,0.72973,global lazy_trail repeat
+F03-1-2.5,streamvln,v63,global,32,3,21,2,63,22,54,19,0.504,0.12571,0.14286,0.47458,0.74118,global repeat
+F04-1.5-2,streamvln,v82,global,32,3,27,1,61,24,54,16,0.488,0.13714,0.14286,0.47458,0.71765,global lazy_trail repeat
+F06-2-2.5,streamvln,v82,stage,32,6,23,1,56,17,43,10,0.448,0.09714,0.0989,0.40909,0.76712,global lazy_trail repeat stage_stop
+F11-2-2,streamvln,cross,stage,32,6,22,1,56,21,37,6,0.448,0.12,0.13095,0.39394,0.72727,global lazy_trail repeat stage_stop
+F02-4-1.5,streamvln,persistent,global,31,6,6,1,54,14,21,4,0.432,0.08,0.08333,0.39394,0.79412,global repeat
+F11-2-2.5,streamvln,cross,stage,31,6,22,1,53,14,37,6,0.424,0.08,0.08333,0.37879,0.79104,global lazy_trail repeat stage_stop
+F04-2-2,streamvln,v82,global,31,3,23,1,53,18,43,10,0.424,0.10286,0.10989,0.40909,0.74648,global lazy_trail repeat
+F02-2-2.5,streamvln,persistent,global,29,5,20,4,57,20,47,17,0.456,0.11429,0.13095,0.44068,0.74026,global repeat
+F02-3-2.5,streamvln,persistent,global,28,4,18,3,52,15,40,12,0.416,0.08571,0.11905,0.40909,0.77612,global repeat
+F63-1.5-1.5,streamvln,joint,staged,43,8,30,2,80,39,60,20,0.64,0.22286,0.22619,0.63636,0.67227,global repeat stage_stop trail
+F63-1.5-2,streamvln,joint,staged,42,7,30,2,77,36,60,20,0.616,0.20571,0.20879,0.60606,0.68142,global repeat stage_stop trail
+v58,streamvln,v58,v58,41,12,30,7,82,56,72,37,0.656,0.32,0.32967,0.62712,0.5942,
+F63-2-1.5,streamvln,joint,staged,41,8,27,2,79,35,56,15,0.632,0.2,0.21429,0.62712,0.69298,global repeat stage_stop trail
+F25-1-2,streamvln,v62,short,37,9,29,7,79,34,65,26,0.632,0.19429,0.21429,0.59322,0.69912,global repeat
+F09-1.5-1,streamvln,v65,panel,37,9,29,1,77,34,58,17,0.616,0.19429,0.20238,0.61017,0.69369,destination endpoint global near repeat stage_stop trail
+F08-1.5-1,streamvln,v82,panel,37,9,27,1,74,34,54,16,0.592,0.19429,0.20238,0.57627,0.68519,destination endpoint global lazy_trail near repeat stage_stop
+F11-1-1.5,streamvln,cross,stage,36,7,27,1,72,34,55,18,0.576,0.19429,0.20238,0.56061,0.67925,global lazy_trail repeat stage_stop
+F06-1.5-1.5,streamvln,v82,stage,36,7,27,1,70,33,54,16,0.56,0.18857,0.20238,0.54545,0.67961,global lazy_trail repeat stage_stop

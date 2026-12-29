@@ -128,6 +128,16 @@ def checkpoint_record(folder, frame, case, episode_id):
     raise RuntimeError("Supervisor alarm has no matching causal verdict.")
 
 
+def native_segment(policy, env, obs, instruction, seed):
+    """Start with fresh local history for an initial leg or a handback."""
+    if hasattr(policy, "start_segment"):
+        return policy.start_segment(env, obs, instruction)
+    policy.model.reset_for_env(0)
+    random.seed(f"{seed}:{env.current_episode.episode_id}")
+    intrinsic = policy.get_intrinsic_matrix(policy.sim_sensors_config.rgb_sensor)
+    return policy.policy_segment(env, obs, instruction, 0, intrinsic)
+
+
 def follow(robot, policy, instruction, folder, config, can_intervene, seed):
     from core.rxr_qwen_supervision import QwenSupervision
     from habitat_sim.utils.common import quat_to_coeffs
@@ -140,10 +150,7 @@ def follow(robot, policy, instruction, folder, config, can_intervene, seed):
     episode.start_rotation = quat_to_coeffs(state.rotation).tolist()
     save(folder / "episode.json", dict(instruction=instruction, origin_global_frame=origin,
          position=episode.start_position, rotation=episode.start_rotation, memory_reset=True))
-    policy.model.reset_for_env(0)
-    random.seed(f"{seed}:{episode.episode_id}")
-    intrinsic = policy.get_intrinsic_matrix(policy.sim_sensors_config.rgb_sensor)
-    native = policy.policy_segment(env, observations(env, episode), instruction, 0, intrinsic)
+    native = native_segment(policy, env, observations(env, episode), instruction, seed)
     frame = 0
     try:
         with QwenSupervision(folder, config) as monitor:
@@ -212,19 +219,28 @@ def replay_first_handoff(robot, folder, source, args, seed):
     return hand["remaining_instruction"], sum("assistant" in event for event in events)
 
 
-def run(robot, instruction, folder, args, key, seed):
+def setup_supervision(folder, config, snapshot_sources=True, backbone="streamvln"):
     import core
-    config = args.handoff_supervision
     runtime = config.parent / "source/runtime"
-    core.__path__.append(str(runtime / "core"))
-    sys.path.insert(0, str(runtime))
+    if str(runtime / "core") not in core.__path__:
+        core.__path__.append(str(runtime / "core"))
+    if str(runtime) not in sys.path:
+        sys.path.insert(0, str(runtime))
+    if not snapshot_sources:
+        return
     snapshot = folder / "source"
     shutil.copyfile(__file__, snapshot / "rxr_handoff.py")
-    shutil.copyfile(model_root("streamvln") / "streamvln/streamvln_eval_rxr.py", snapshot / "streamvln_eval_rxr.py")
+    sources = ("rsi.py", "evaluation.py", "vlnverse/adapter.py") if backbone == "asenavln" else ("streamvln/streamvln_eval_rxr.py",)
+    for name in sources:
+        shutil.copyfile(model_root(backbone) / name, snapshot / Path(name).name)
     shutil.copytree(runtime, snapshot / "supervision_runtime", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ["config.json", *json.loads(config.read_bytes())["prompts"].values()]:
         shutil.copyfile(config.parent / name, snapshot / name)
 
+
+def run(robot, instruction, folder, args, key, seed):
+    config = args.handoff_supervision
+    setup_supervision(folder, config)
     checkpoints, origin, turns = robot.checkpoints, 0, 0
     policy = getattr(args, "resident_policy", None)
     for number in range(1, MAX_INTERVENTIONS + 1):
@@ -237,8 +253,12 @@ def run(robot, instruction, folder, args, key, seed):
             view = SegmentView(robot, origin, checkpoints)
             save(intervention / "checkpoints.json", checkpoints)
             prompt = PROMPT.format(instruction=instruction, frame=view.frame, budget=view.remaining)
-            turns += recovery_harness.recover(view, prompt, intervention, key, args.model, args.effort,
-                                              ResponsesTools(args.responses_endpoint), handback=True)
+            controller = getattr(args, "handoff_controller", None)
+            if controller is None:
+                turns += recovery_harness.recover(view, prompt, intervention, key, args.model, args.effort,
+                                                  ResponsesTools(args.responses_endpoint), handback=True)
+            else:
+                turns += controller(view, prompt, intervention)
             if not view.next_instruction:
                 break
             origin, instruction = robot.frame, view.next_instruction

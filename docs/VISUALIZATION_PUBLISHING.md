@@ -1,6 +1,6 @@
 # HTML 可视化发布：新 Codex 窗口操作手册
 
-当前有效流程，2026-11-07。正常发布直接执行下方命令，不需要重新搭建服务器或寻找认证方式。
+2026-12-28 更新。用户已将同一台服务器重装为 Windows Server，确认新 ED25519 主机指纹并授权启用 IIS 静态站点。登录账户改为 Administrator。发布命令及 /vln/ 地址前缀保持不变。旧版 Linux 目录和链接仅作为历史记录，重装后不保证旧链接仍可访问。
 用户已持续授权发布本仓库新生成的 HTML；上传后必须在回复中给出完整网址。
 
 ## 页面内容：中文与英文两种选择
@@ -108,22 +108,21 @@ sys.argv.append('--verify-only')
 本地发布证据位于 `outputs/visualization_publishing/publish_<UTC时间>/publication.json`。
 同一方法新导出、新版本、新修订均用新的目录/网址；不覆盖、删除旧版本。需要查看旧版时，直接使用旧网址。
 
-## 服务器固定信息：已配置，无需重复部署
+## Windows Server 发布配置
 
 | 项目 | 已验证配置 |
 | --- | --- |
-| SSH | `ssh root@134.175.18.101`，默认 22 端口，直连 |
+| SSH | `ssh Administrator@134.175.18.101`，默认 22 端口，直连 |
 | 公网入口 | `http://134.175.18.101/vln/`，使用具体文件地址，根目录没有列表页 |
-| 远端文件根目录 | `/www/wwwroot/vln_2026_autumn` |
-| 网站目录映射 | `/www/server/nginx/html/vln` 软链接到上述根目录 |
-| Web 服务 | 已有宝塔 Nginx，`/www/server/nginx/sbin/nginx`，HTTP 80 |
-| Nginx 主配置 | `/www/server/nginx/conf/nginx.conf`；当前默认80端口主机在 `phpfpm_status.conf` |
+| 远端文件根目录 | C:/inetpub/wwwroot/vln |
+| Web 服务 | IIS 静态内容，HTTP 80，WebP 类型为 image/webp |
+| 上传与校验 | Windows OpenSSH、PowerShell、系统 tar.exe 和 SHA256 校验。每次发布先在登录账户的独立暂存目录中校验，再移动到新版本目录。 |
 | 发布配置 | [core/visualization_publish.json](../core/visualization_publish.json)，含服务器公开主机密钥 |
 | 认证文件 | 本机的 `core/visualization_publish_credentials.json`，权限 0600，通过私密渠道在新机配置；也可使用发布命令的 `--identity-file` |
 | 在线版生成 | [scripts/prepare_online_visualization.py](../scripts/prepare_online_visualization.py) |
 | 上传及检查 | [scripts/publish_visualization.py](../scripts/publish_visualization.py) |
 
-密码由脚本的临时 SSH askpass 助手读取，无需手工输入、再次索取或安装 sshpass。
+原发布工作树的本机凭据仍可用于用户确认的 Windows 账户，使用时保持文件私有。密码由脚本的临时 SSH askpass 助手读取，无需手工输入、再次索取或安装 sshpass。
 密码不能复制到公开 HTML、资源清单、URL 或日志。认证文件不属于要上传的静态资源。
 既有 SSH agent/密钥也可使用；`--identity-file` 指定已有密钥，`--ssh-control-path` 复用已有会话。
 
@@ -131,7 +130,7 @@ sys.argv.append('--verify-only')
 仅当确需使用用户代理时加 `--user-proxy`；它失败后自动绕过并直连，不使用他人的代理。
 `--full-http-check` 会完整下载，只有用户明确要求或诊断确需时使用。
 
-日常操作只向项目的新版本目录写入静态文件。不安装服务、不修改防火墙或其他网站、不重启 Nginx，
+日常操作只向项目的新版本目录写入静态文件。不安装服务、不修改防火墙或其他网站、不重启 IIS，
 也不启动临时 `python -m http.server` 代替已有站点。服务器配置发生实际变化时才重新核查路径映射。
 
 ## 常见故障：按现象处理

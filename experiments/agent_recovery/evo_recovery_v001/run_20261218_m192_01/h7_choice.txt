@@ -1,0 +1,8 @@
+    def choose(self, plan, reviews, target, moves, draft, proposals):
+        for label in ('D', 'C', 'B'):
+            if label in proposals and proposals[label]['actions'][0] in draft['needed']:
+                return label
+        # A disputed nonterminal plan may self-correct. A committed STOP cannot.
+        if draft['physical'] and (moves or plan['actions'][0] == 'stop'):
+            return 'E'
+        return 'B' if moves else 'A'

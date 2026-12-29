@@ -5,10 +5,10 @@ RUNNER = Path(__file__).resolve().parent
 ROOT = RUNNER.parent / "upstream"
 PROJECT = RUNNER.parents[2]
 sys.path.insert(0,str(PROJECT))
-from core.paths import output_root, model_python, resource_root, model_environment, isaac_root
+from core.paths import CHECKPOINTS, VLNVERSE_METHODS, output_root, model_python, resource_root, model_environment, isaac_root
 RESOURCE = resource_root()
 parser = argparse.ArgumentParser()
-parser.add_argument('--method', choices=['StreamVLN','JanusVLN'], required=True)
+parser.add_argument('--method', choices=VLNVERSE_METHODS.values(), required=True)
 parser.add_argument('--gpu', type=int, required=True)
 parser.add_argument('--steps', type=int, default=8)
 parser.add_argument('--backend', choices=['physical','camera'], default='physical')
@@ -26,7 +26,7 @@ free = {int(line.split(',')[0]): int(line.split(',')[1]) for line in query.strip
 required = 32000 if args.method == 'JanusVLN' else 25000
 if free.get(args.gpu,0) < required: raise SystemExit(f'GPU {args.gpu} needs {required} MiB free; no other process will be stopped')
 python = str(model_python(args.method.lower()))
-checkpoint = RESOURCE / 'models' / ('StreamVLN_R2R_v1_3' if args.method == 'StreamVLN' else 'JanusVLN_Extra')
+checkpoint = RESOURCE / 'models' / CHECKPOINTS[args.method.lower()]
 env = model_environment(args.method.lower(), args.gpu)
 env.update(CUDA_VISIBLE_DEVICES=str(args.gpu), OMP_NUM_THREADS='4', MKL_NUM_THREADS='4', OPENBLAS_NUM_THREADS='4', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', PYTHONDONTWRITEBYTECODE='1', NO_PROXY='127.0.0.1,localhost', no_proxy='127.0.0.1,localhost')
 server = evaluator = None

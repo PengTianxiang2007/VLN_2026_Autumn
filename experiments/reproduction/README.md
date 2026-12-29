@@ -1,5 +1,11 @@
 # 原模型复现
 
+- [ASENA-VLN-4B · Open-Nav100](asenavln_opennav100/README.md)，单卡独立导航。
+
+- [ASENA-VLN-4B 接入验证](initial_validation/asenavln_20261212/README.md)，R2R 与 RxR 各一条。
+
+- [NavGPT3-8B RxR 配对 300 例](navgpt3_rxr/run_20261207_paired300_01/README.md)，空闲单卡队列。
+
 - [R2R-CE 原版 StreamVLN，400 条与逐帧 RGB](streamvln_r2r/run_20261123_01/README.md)
 
 - [RxR-CE 原版 StreamVLN，400 条与逐帧 RGB](streamvln_rxr/run_20261123_01/README.md)

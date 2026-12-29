@@ -1,0 +1,24 @@
+{
+  "gpus": [
+    0,
+    4,
+    5,
+    6
+  ],
+  "model": "route53-qwen27b",
+  "model_seed": 2,
+  "navigation_seed": 100,
+  "strict": [
+    "conflict"
+  ],
+  "broad": [
+    "conflict",
+    "uncertain"
+  ],
+  "sampling": "local_transition",
+  "queue": "shared",
+  "min_mib": 35500,
+  "kv_bytes": 3221225472,
+  "version": "evo_v002",
+  "audit_raw": true
+}

@@ -1,0 +1,13 @@
+{
+  "settings": [
+    {"name": "v58", "version": 58, "early": 2, "terminal": 2},
+    {"name": "strict", "version": 82, "early": 1.5, "terminal": 1.5},
+    {"name": "primary", "version": 72, "early": 1, "terminal": 1.5}
+  ],
+  "features": ["repeat", "global", "lazy_trail"],
+  "evidence": ["repeat", "end", "trail"],
+  "eligibility": "Each validation batch must have less than 20 percent success alerts. Among eligible candidates, maximize pooled failure detection. Break ties by pre-STOP hits, fewer success alerts, then fewer queries.",
+  "strict_policy": "Use the same endpoint and recurrence tests and require corroboration for movement at the 1.5 checkpoint threshold. The alert set must be a subset of primary on each window.",
+  "independent": "Report both frozen settings regardless of outcome. Prefer primary if below 20 percent on new successes, otherwise strict if below 20 percent. No readjustment using independent episodes.",
+  "scope": "Frozen supervisor on existing front RGB, executed actions, instruction and proposed STOP. No intervention, recovery, RSI or training."
+}

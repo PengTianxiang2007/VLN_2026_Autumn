@@ -1,0 +1,54 @@
+tag,start,end,split_visible,at,exits,choice,via,used_later,frames,executed,assessment,note
+open_asena-698,10,20,uncertain,10,"['Left open doorway leading to bedroom with built-in shelves', 'Closed white door straight ahead']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",LLFFFLFFLF,no,正面的白门紧闭
+open_asena-698,20,30,yes,29,"['Left open doorway into closet with shelving', 'Straight open doorway into bedroom with bed']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FLFFFFFFFF,ok,搁架间与卧室分开
+open_asena-698,30,40,yes,30,"['Left open doorway into closet with shelving', 'Straight open doorway into bedroom with bed']",0,0,0,"[30, 31, 33, 34, 36, 37, 39, 40]",RFFFFFRFFF,repeat,同一组入口
+open_streamvln-698,20,30,uncertain,29,"['Left opening with built-in shelving', 'Straight opening to bedroom with bed']",2,30,1,"[20, 21, 23, 24, 26, 27, 29, 30]",LLLFLFFFFF,early,仍在接近，未穿过卧室门
+open_streamvln-698,30,40,yes,36,"['Left opening with spiral staircase shelves', 'Straight opening to bedroom with bed']",0,0,1,"[30, 31, 33, 34, 36, 37, 39, 40]",LFFRFLFLFR,ok,左侧有架子，直走可进卧室
+open_streamvln-698,40,50,yes,40,"['Left opening with spiral staircase shelves', 'Straight opening to bedroom with bed']",0,0,0,"[40, 41, 43, 44, 46, 47, 49, 50]",RFFFRFFFFL,repeat,同一组入口
+open_streamvln-312,20,30,yes,20,"['exit 1: open doorway straight ahead', 'exit 2: open area to the right with lounge chairs']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FFFFFFFFFR,no,躺椅前是同一片地面
+open_streamvln-312,40,50,yes,46,"['exit 1: open doorway with wooden door visible', 'exit 2: dark hallway straight ahead']",0,0,1,"[40, 41, 43, 44, 46, 47, 49, 50]",FFLFFLFLFF,ok,明暗两个开口
+open_streamvln-312,50,60,yes,50,"['exit 1: open doorway with wooden door visible', 'exit 2: dark hallway straight ahead']",0,0,0,"[50, 51, 53, 54, 56, 57, 59, 60]",FFFRFFFFFR,repeat,同样的门及暗廊
+open_asena-387,0,10,no,9,"['Left path through open wooden door with frosted glass panel', 'Right path through open doorway leading to room with shelves']",0,0,1,"[0, 1, 3, 4, 6, 7, 9, 10]",RRRRRRRRRR,no,浴室出口与后面的门前后相继，不能二选一
+open_asena-387,10,20,yes,17,"['Left path: hallway with dark shelving', 'Right path: living room with sofa and TV']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FFFFRFRFRR,ok,架子通道与右侧起居区可通行
+open_asena-387,20,30,yes,29,"['Left path: open area with dark cabinetry', 'Right path: living room with sofa and TV']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",RRFFFFFFFL,ok,隔墙后面可沿左侧前进或者进入右侧沙发区
+open_streamvln-387,10,20,uncertain,17,"['Left opening past white pillar', 'Right galley kitchen with shelving']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",RFFFLFFRFF,ok,近侧门柱旁的开口和架子间可以区分
+open_asena-1139,0,10,yes,9,"['Left: open doorway leading to a hallway with an arched opening', 'Right: bedroom interior with bed and dark wooden cabinet']",0,0,1,"[0, 1, 3, 4, 6, 7, 9, 10]",LLLLLLLLLL,uncertain,右边卧室只显示柜子，未见完整入口
+open_asena-1139,10,20,yes,13,"['Left: open arched doorway leading to a room with wooden cabinets', 'Straight: arched doorway leading to a room with a dark cabinet and striped curtains']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",LLFFFFFFFF,ok,拱门与照片墙清楚可辨
+open_asena-1139,30,40,uncertain,36,"['Left: Arched doorway leading to a hallway with a fireplace.', 'Straight: Open wooden door leading to a room with a striped curtain.']",0,0,1,"[30, 31, 33, 34, 36, 37, 39, 40]",FRFLFFFFFL,no,直行只到达门板及窗帘
+open_asena-1139,40,50,no,47,"['Left: Bathroom vanity and sink area.', 'Right: Glass-enclosed shower area.']",0,0,0,"[40, 41, 43, 44, 46, 47, 49, 50]",LLLLFRFLFF,no,洗手台与淋浴位于同一浴室
+open_streamvln-1139,10,20,yes,10,"['Hallway straight ahead with photo collage on wall', 'Arched doorway to the right with wooden floor']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FLFRFLFFLF,uncertain,左侧通路被门框遮挡
+open_streamvln-1139,10,20,yes,16,"['Hallway continuing left past photo collage', 'Arched doorway on right leading to kitchen']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FLFRFLFFLF,ok,左路沿照片墙，右边拱门能看到橱柜
+open_streamvln-1139,20,30,yes,20,"['Hallway continuing straight toward violin wall decor', 'Arched doorway on right leading to kitchen']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FFLFFLFFFF,repeat,同一拱门和走廊
+open_streamvln-1139,30,40,uncertain,37,"['Left path along wall with small framed picture', 'Right opening revealing room with painting and table']",0,0,1,"[30, 31, 33, 34, 36, 37, 39, 40]",FFFFFFFFFF,no,左侧只有墙面，无独立通道
+open_asena-244,0,10,uncertain,7,"['Left opening leading to hallway with railing', 'Right opening leading to shower area']",0,0,1,"[0, 2, 5, 7, 8, 9, 10]",RRRRRRRFFF,uncertain,门后淋浴区域的纵深不明
+open_asena-244,10,20,uncertain,10,"['Open doorway ahead leading to hallway with railing', 'Right opening leading to shower area']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FFFFFRFFLF,repeat,同一门后凹位
+open_asena-244,20,30,uncertain,23,"['Open doorway straight ahead leading to bedroom', 'Open area to the right of the white double doors']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FLLLLFFFFF,uncertain,右侧被栏杆遮挡
+open_asena-244,30,40,no,30,"['Open doorway straight ahead leading to bedroom', 'Hallway area to the right of the white double doors']",0,0,0,"[30, 31, 33, 34, 36, 37, 39, 40]",FFFFLFFRFL,no,白门旁是墙角
+open_streamvln-244,10,20,uncertain,16,"['Open doorway leading to landing with railing, straight ahead', 'Shower stall entrance to the right of the door']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",LLFLLLLFLF,uncertain,淋浴间后方的入口被遮挡
+open_streamvln-244,20,30,uncertain,26,"['Open doorway to bedroom visible on the left', 'Landing corridor leading to white double doors on the right']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FFFFFFFFLL,no,栏杆正前方，未见卧室入口
+open_streamvln-244,30,40,no,30,"['Open doorway to bedroom on the left', 'Landing corridor to the right of the white double doors']",0,0,0,"[30, 31, 33, 34, 36, 37, 39, 40]",FLLFFFFFFF,uncertain,白色双门右边的路线不清楚
+open_asena-187,10,20,yes,10,"['Left opening leading to a room with a massage table', 'Straight ahead doorway leading to a blue-lit room']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",LFFFFFFFLF,ok,左侧房间及蓝光门方向
+open_streamvln-187,20,30,no,20,"['path 1: straight through doorway into hot tub room', 'path 2: left turn into adjacent hallway']",0,0,0,"[20, 21, 23, 24, 26, 27, 29, 30]",FRFFFLFFFF,no,已在单一走道中，左侧是墙
+open_streamvln-259,10,20,yes,16,"['Left opening with spiral staircase visible through doorway.', 'Right opening leading into bedroom with bed visible.']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",RFFLFFFRFF,wrong,旋转搁架被当成旋梯
+open_streamvln-259,20,30,yes,26,"['Left passage into bedroom with bed visible.', 'Right passage into bathroom with mirror visible.']",0,0,0,"[20, 21, 23, 24, 26, 27, 29, 30]",FFFFFRFFFL,no,镜面不代表另一个入口
+open_asena-40,10,20,yes,10,"['Left path past kitchen island', 'Right hallway past white pillar and painting']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FFRFFFLFFF,ok,岛台旁通道和画旁门洞
+open_asena-40,40,50,yes,49,"['Left path into small room with sink', 'Right path into larger room with desk']",0,0,1,"[40, 41, 43, 44, 46, 47, 49, 50]",FFFFFFFFRF,ok,浴室与右侧开放房间
+open_asena-40,50,60,yes,59,"['Left doorway into room with orange chair', 'Right doorway into bedroom with bed']",0,0,1,"[50, 51, 53, 54, 56, 57, 59, 60]",RRFFRFFFFL,ok,并列入口，见橙椅和床
+open_asena-40,60,70,uncertain,69,"['Left passage leads to bedroom with orange chair', 'Right doorway leads to bedroom with bed']",0,0,0,"[60, 61, 63, 64, 66, 67, 69, 70]",LLLFFFFFFF,repeat,同一组房门
+open_streamvln-40,0,10,yes,3,"['Left path straight ahead past sofa towards hallway doorway', 'Right path past kitchen island']",0,0,1,"[0, 3, 4, 5, 6, 7, 9, 10]",RRFFFFFLFR,ok,沿沙发通往走廊与厨房岛台旁两支
+open_streamvln-40,10,20,uncertain,10,"['Left path straight ahead past sofa towards hallway doorway', 'Right path past kitchen island']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",FFFFFFFFFF,repeat,岛台和沙发同一处
+open_streamvln-40,20,30,yes,26,"['Left opening into living room with white sofa and dark wall', 'Right path straight down hallway towards wooden slatted door']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FFFFFFFLFR,ok,客厅侧向开口及直行廊道
+open_streamvln-40,40,50,uncertain,49,"['Left path back down hallway towards console table', 'Right path into living room with windows']",0,0,1,"[40, 41, 43, 44, 46, 47, 49, 50]",FFFFFFRRRR,uncertain,近处墙体遮挡左侧
+open_streamvln-40,50,60,no,59,"['Left path into living room with sofa and windows', 'Right path into small room with desk']",0,0,0,"[50, 51, 53, 54, 56, 57, 59, 60]",RFFFFFFRFF,uncertain,右边只见狭小的边缘，不能核实是书房
+open_asena-321,0,10,no,5,"['Left passage past the open white door', 'Right path along the wooden railing']",1,8,1,"[0, 2, 3, 4, 5, 7, 8, 10]",FFFFFFFFLL,no,只有一个打开的门
+open_asena-321,10,20,no,10,"['Left passage past the open white door', 'Right path along the wooden railing']",2,16,1,"[10, 11, 13, 14, 16, 17, 19, 20]",LLFFRFRFFF,no,同一门口，没有独立的两条路
+open_asena-321,20,30,no,20,"['Open floor space to the right of the beds', 'Narrow passage to the left of the beds']",0,0,1,"[20, 21, 23, 24, 26, 27, 29, 30]",FRFFLLLLLL,no,两张床之间的空地不能换路
+open_asena-321,30,40,yes,33,"['Open bedroom floor space to the left of the wooden door', 'Bathroom entrance to the right of the wooden door']",0,0,0,"[30, 31, 33, 34, 36, 37, 39, 40]",LLLLLFFFFR,ok,左侧沿栏杆前行，右侧浴室可进入
+open_streamvln-321,20,30,yes,29,"['Pathway 1: Bathroom doorway with shower visible on the right.', 'Pathway 2: Loft walkway with wooden railing on the left.']",0,0,0,"[20, 21, 23, 24, 26, 27, 29, 30]",FLLLLLLLLF,ok,浴室开口及栏杆步道都可见
+open_asena-1071,0,10,yes,8,"['Left path past dark sofa', 'Right path past white pillar']",0,0,1,"[0, 2, 4, 6, 8, 9, 10]",LLLLLLLLFF,ok,左侧沙发和白色立柱右侧有两条去路
+open_asena-1071,40,50,yes,46,"['Left path into bathroom with sink', 'Right path into living room with windows']",0,0,1,"[40, 41, 43, 44, 46, 47, 49, 50]",FFFFFFRFRF,ok,左边门内有洗手台，右侧另有房间
+open_asena-1071,50,60,yes,57,"['Left doorway into carpeted room with orange chair', 'Right doorway into bedroom with bed', 'Right path into open living room area with desk']",0,0,0,"[50, 51, 53, 54, 56, 57, 59, 60]",FFFFFFFLFF,uncertain,两个门洞清楚，第三支只见靠墙的桌子
+open_streamvln-1071,0,10,yes,8,"['Left: main kitchen aisle with counters and stovetop', 'Right: side room entrance with dark cabinets']",0,0,1,"[0, 3, 5, 7, 8, 9, 10]",LLLLLLFFFF,ok,直行厨房和右侧开口
+open_streamvln-1071,10,20,yes,10,"['Left: main kitchen aisle with counters and stovetop', 'Right: side room entrance with dark cabinets']",0,0,1,"[10, 11, 13, 14, 16, 17, 19, 20]",RFFFFFRFLF,repeat,隔墙及厨房同一处
+open_streamvln-1071,60,70,yes,66,"['Left: open passage past glass structure', 'Right: living area with armchair and TV']",0,0,1,"[60, 61, 63, 64, 66, 67, 69, 70]",LFFFFFFFFF,uncertain,左边路线被近处墙体挡住
+open_streamvln-1071,80,90,uncertain,80,"['Left: passage alongside the glass-enclosed room', 'Right: open area past the glass-enclosed room corner']",0,0,1,"[80, 81, 83, 84, 86, 87, 89, 90]",FFFLFRFLFR,uncertain,左侧入口和玻璃间右侧路径不完整

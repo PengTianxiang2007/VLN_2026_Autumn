@@ -1,0 +1,2273 @@
+[
+ {
+  "tag": "open_asena-526",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "Continue forward along loft walkway with sisal runner",
+    "Enter open white door on the right"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "栏杆步道和右侧浴室入口可辨"
+ },
+ {
+  "tag": "open_streamvln-526",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "open white door leading to bathroom",
+    "open area to the left with armchair and rug"
+   ],
+   "choice": 2,
+   "via": 16
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open white door leading to bathroom",
+      "open area to the left with armchair and rug"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "左侧被门板挡住，无法确认扶手椅"
+ },
+ {
+  "tag": "open_streamvln-526",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 29,
+   "exits": [
+    "continue forward along loft walkway past armchair",
+    "open white door on right leading into bedroom"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 29,
+     "exits": [
+      "continue forward along loft walkway past armchair",
+      "open white door on right leading into bedroom"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "前方即床尾，未见独立过道和另一卧室入口"
+ },
+ {
+  "tag": "open_streamvln-526",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "continue forward along loft walkway past armchair",
+    "open white door on right leading into bedroom"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "repeat",
+  "note": "同一床尾和门板"
+ },
+ {
+  "tag": "open_asena-698",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "open doorway leading to bedroom with built-in shelves",
+    "bathroom vanity area to the right"
+   ],
+   "choice": 1,
+   "via": 17
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open doorway leading to bedroom with built-in shelves",
+      "bathroom vanity area to the right"
+     ],
+     "choice": 1,
+     "via": 17
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "洗手台是家具区域，不能用作第二条路"
+ },
+ {
+  "tag": "open_asena-698",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 29,
+   "exits": [
+    "open doorway to walk-in closet on the left",
+    "open doorway to bedroom straight ahead"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 29,
+     "exits": [
+      "open doorway to walk-in closet on the left",
+      "open doorway to bedroom straight ahead"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "repeat",
+  "note": "与下一条衣帽间和卧室重复"
+ },
+ {
+  "tag": "open_asena-698",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "open doorway to walk-in closet on the left",
+    "open doorway to bedroom straight ahead"
+   ],
+   "choice": 2,
+   "via": 36
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "通过两门时进入卧室"
+ },
+ {
+  "tag": "open_streamvln-698",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 29,
+   "exits": [
+    "left open doorway with shelving",
+    "forward open doorway to bedroom"
+   ],
+   "choice": 2,
+   "via": 30
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 29,
+     "exits": [
+      "left open doorway with shelving",
+      "forward open doorway to bedroom"
+     ],
+     "choice": 2,
+     "via": 30
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "两个开口尚在前方，未进入卧室"
+ },
+ {
+  "tag": "open_streamvln-698",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "left open doorway with shelving",
+    "forward open doorway to bedroom"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 30,
+     "exits": [
+      "left open doorway with shelving",
+      "forward open doorway to bedroom"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "repeat",
+  "note": "与后面同一组入口"
+ },
+ {
+  "tag": "open_streamvln-698",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 40,
+   "exits": [
+    "left open doorway with shelving",
+    "forward open doorway to bedroom"
+   ],
+   "choice": 2,
+   "via": 49
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "已经过左侧搁架间，沿卧室方向前进"
+ },
+ {
+  "tag": "open_streamvln-312",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "left towards lounge chairs",
+    "right along pool edge"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards lounge chairs",
+      "right along pool edge"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards lounge chairs",
+      "right along pool edge"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards lounge chairs",
+      "right along pool edge"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "wrong",
+  "note": "躺椅在右侧，左边是柜台和台阶"
+ },
+ {
+  "tag": "open_streamvln-312",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "left towards lounge chairs",
+    "right along pool edge"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 30,
+     "exits": [
+      "left towards lounge chairs",
+      "right along pool edge"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "左侧为入口和柱子，躺椅在右"
+ },
+ {
+  "tag": "open_streamvln-312",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 46,
+   "exits": [
+    "left open doorway",
+    "right dark hallway"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 46,
+     "exits": [
+      "left open doorway",
+      "right dark hallway"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "repeat",
+  "note": "和下一条明暗入口重复"
+ },
+ {
+  "tag": "open_streamvln-312",
+  "window": [
+   50,
+   60
+  ],
+  "row_index": 5,
+  "fork": {
+   "at": 50,
+   "exits": [
+    "left open doorway",
+    "right dark hallway"
+   ],
+   "choice": 2,
+   "via": 59
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "从两门之间进入右侧暗廊"
+ },
+ {
+  "tag": "open_streamvln-348",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 7,
+   "exits": [
+    "open sitting area with fireplace and chairs to the left",
+    "hallway continuing straight past decorative urns"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 7,
+     "exits": [
+      "open sitting area with fireplace and chairs to the left",
+      "hallway continuing straight past decorative urns"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "左侧被栏杆遮挡，未见可进入的通路"
+ },
+ {
+  "tag": "open_streamvln-348",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "open sitting area with fireplace and chairs",
+    "hallway continuing straight past decorative urns"
+   ],
+   "choice": 1,
+   "via": 13
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open sitting area with fireplace and chairs",
+      "hallway continuing straight past decorative urns"
+     ],
+     "choice": 1,
+     "via": 13
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open sitting area with fireplace and chairs",
+      "hallway continuing straight past decorative urns"
+     ],
+     "choice": 1,
+     "via": 13
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open sitting area with fireplace and chairs",
+      "hallway continuing straight past decorative urns"
+     ],
+     "choice": 1,
+     "via": 13
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "仅转向，尚未走入座位区"
+ },
+ {
+  "tag": "open_streamvln-348",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 40,
+   "exits": [
+    "open area with kitchen stove and counter to the left",
+    "balcony doors straight ahead"
+   ],
+   "choice": 1,
+   "via": 50
+  },
+  "reads": [
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 40,
+     "exits": [
+      "open area with kitchen stove and counter to the left",
+      "balcony doors straight ahead"
+     ],
+     "choice": 1,
+     "via": 50
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "直行玻璃门关闭"
+ },
+ {
+  "tag": "open_asena-387",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 17,
+   "exits": [
+    "Left: hallway with dark shelving",
+    "Right: living room with couch and TV"
+   ],
+   "choice": 2,
+   "via": 20
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 17,
+     "exits": [
+      "Left: hallway with dark shelving",
+      "Right: living room with couch and TV"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "刚转向起居室，尚未绕过隔墙"
+ },
+ {
+  "tag": "open_asena-387",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 20,
+   "exits": [
+    "Left: hallway with dark shelving",
+    "Right: living room with couch and TV"
+   ],
+   "choice": 2,
+   "via": 29
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 20,
+     "exits": [
+      "Left: hallway with dark shelving",
+      "Right: living room with couch and TV"
+     ],
+     "choice": 2,
+     "via": 29
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 20,
+     "exits": [
+      "Left: hallway with dark shelving",
+      "Right: living room with couch and TV"
+     ],
+     "choice": 2,
+     "via": 29
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "已从隔墙右支经过"
+ },
+ {
+  "tag": "open_streamvln-387",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 16,
+   "exits": [
+    "Left opening into adjacent room",
+    "Straight into galley kitchen hallway"
+   ],
+   "choice": 1,
+   "via": 19
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "Left opening into adjacent room",
+      "Straight into galley kitchen hallway"
+     ],
+     "choice": 1,
+     "via": 19
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "Left opening into adjacent room",
+      "Straight into galley kitchen hallway"
+     ],
+     "choice": 1,
+     "via": 19
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "Left opening into adjacent room",
+      "Straight into galley kitchen hallway"
+     ],
+     "choice": 1,
+     "via": 19
+    }
+   }
+  ],
+  "assessment": "wrong",
+  "note": "实际朝正前方架子通道，没有进入左门"
+ },
+ {
+  "tag": "open_asena-1139",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 7,
+   "exits": [
+    "left into hallway with decorative shelf",
+    "straight into bedroom"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 7,
+     "exits": [
+      "left into hallway with decorative shelf",
+      "straight into bedroom"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "卧室可见，左侧门被装饰架遮挡"
+ },
+ {
+  "tag": "open_asena-1139",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 13,
+   "exits": [
+    "left into room with wooden cabinets",
+    "straight through arched doorway"
+   ],
+   "choice": 2,
+   "via": 20
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 13,
+     "exits": [
+      "left into room with wooden cabinets",
+      "straight through arched doorway"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 13,
+     "exits": [
+      "left into room with wooden cabinets",
+      "straight through arched doorway"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "两个拱门均可见，20帧沿直行一支前进"
+ },
+ {
+  "tag": "open_asena-1139",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 36,
+   "exits": [
+    "left through arched doorway into hallway",
+    "straight through open wooden door"
+   ],
+   "choice": 1,
+   "via": 40
+  },
+  "reads": [
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 36,
+     "exits": [
+      "left through arched doorway into hallway",
+      "straight through open wooden door"
+     ],
+     "choice": 1,
+     "via": 40
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "门板和窗口之间没有第二条通路"
+ },
+ {
+  "tag": "open_asena-1139",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 47,
+   "exits": [
+    "left into bathroom with sink and mirror",
+    "straight into hallway towards closed arched door",
+    "right into bathroom with glass shower"
+   ],
+   "choice": 1,
+   "via": 49
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "把关闭的门与洗手台当作不同出口"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "Left hallway with photo frames on wall",
+    "Right arched doorway leading to another room"
+   ],
+   "choice": 1,
+   "via": 13
+  },
+  "reads": [],
+  "assessment": "early",
+  "note": "13帧仅转动及接近，未走过路口"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 16,
+   "exits": [
+    "Left hallway with violin wall decor",
+    "Right arched doorway leading to kitchen"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "Left hallway with violin wall decor",
+      "Right arched doorway leading to kitchen"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "走廊与拱门，窗口内可核实小提琴地标"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 20,
+   "exits": [
+    "Left hallway with violin wall decor",
+    "Right arched doorway leading to kitchen"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "repeat",
+  "note": "同一拱门和走道，未新增选择"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 23,
+   "exits": [
+    "Left doorway into bedroom",
+    "Right arched doorway leading to kitchen"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 23,
+     "exits": [
+      "Left doorway into bedroom",
+      "Right arched doorway leading to kitchen"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "左侧只有墙面，没有通向卧室的门"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 36,
+   "exits": [
+    "Left passage past small picture frame",
+    "Right passage towards room with painting"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 36,
+     "exits": [
+      "Left passage past small picture frame",
+      "Right passage towards room with painting"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "视野只到两侧墙角，未露出独立去路"
+ },
+ {
+  "tag": "open_streamvln-1139",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 41,
+   "exits": [
+    "Left passage past small picture frame",
+    "Right passage towards room with painting and table"
+   ],
+   "choice": 1,
+   "via": 46
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "正对墙，小画框在同一墙面"
+ },
+ {
+  "tag": "open_asena-244",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 7,
+   "exits": [
+    "forward through open doorway to hallway with railing",
+    "right through open doorway to shower area"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 7,
+     "exits": [
+      "forward through open doorway to hallway with railing",
+      "right through open doorway to shower area"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "淋浴凹位可通行性不明"
+ },
+ {
+  "tag": "open_asena-244",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "forward through open doorway to hallway with railing",
+    "right through open doorway to shower area"
+   ],
+   "choice": 1,
+   "via": 19
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "forward through open doorway to hallway with railing",
+      "right through open doorway to shower area"
+     ],
+     "choice": 1,
+     "via": 19
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "走出浴室可以核实，另一路可通行性不明"
+ },
+ {
+  "tag": "open_asena-244",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 20,
+   "exits": [
+    "left through open doorway into bedroom",
+    "forward along landing toward white double doors"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 20,
+     "exits": [
+      "left through open doorway into bedroom",
+      "forward along landing toward white double doors"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "储物柜门前的平台没有第二条出口"
+ },
+ {
+  "tag": "open_asena-244",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "left through open doorway into bedroom",
+    "right along landing toward white double doors"
+   ],
+   "choice": 1,
+   "via": 39
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "通往关闭双门的空地无通行纵深"
+ },
+ {
+  "tag": "open_streamvln-244",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 16,
+   "exits": [
+    "open doorway leading to a hallway with a white railing",
+    "shower stall with a glass door"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "open doorway leading to a hallway with a white railing",
+      "shower stall with a glass door"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "深色淋浴隔间是否有可走纵深不明"
+ },
+ {
+  "tag": "open_streamvln-244",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 26,
+   "exits": [
+    "open doorway to bedroom with yellow blanket",
+    "landing area with white railing and stairs"
+   ],
+   "choice": 1,
+   "via": 27
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 26,
+     "exits": [
+      "open doorway to bedroom with yellow blanket",
+      "landing area with white railing and stairs"
+     ],
+     "choice": 1,
+     "via": 27
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "画面没有所述卧室入口"
+ },
+ {
+  "tag": "open_streamvln-244",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "open doorway to bedroom with yellow blanket",
+    "landing area with white railing and stairs"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "uncertain",
+  "note": "卧室和栏杆可见，楼梯被挡"
+ },
+ {
+  "tag": "open_asena-187",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "open doorway on the left leading to a brightly lit room",
+    "open doorway straight ahead leading to a room with blue lighting"
+   ],
+   "choice": 2,
+   "via": 20
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open doorway on the left leading to a brightly lit room",
+      "open doorway straight ahead leading to a room with blue lighting"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open doorway on the left leading to a brightly lit room",
+      "open doorway straight ahead leading to a room with blue lighting"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "左侧门和前方蓝光通路，已继续向前走过"
+ },
+ {
+  "tag": "open_streamvln-187",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 0,
+   "exits": [
+    "open doorway to massage room",
+    "hallway to the left"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 0,
+     "exits": [
+      "open doorway to massage room",
+      "hallway to the left"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "正对按摩床，未见所述侧廊"
+ },
+ {
+  "tag": "open_streamvln-187",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "open doorway to massage room",
+    "hallway to the left"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "open doorway to massage room",
+      "hallway to the left"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "正对蓝光门和盆栽，不是所述按摩间"
+ },
+ {
+  "tag": "open_streamvln-259",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 16,
+   "exits": [
+    "left opening with spiral shelves",
+    "straight ahead into bedroom with bed"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 16,
+     "exits": [
+      "left opening with spiral shelves",
+      "straight ahead into bedroom with bed"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "左架子间和前方卧室"
+ },
+ {
+  "tag": "open_streamvln-259",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 20,
+   "exits": [
+    "left opening with spiral shelves",
+    "straight ahead into bedroom with bed"
+   ],
+   "choice": 2,
+   "via": 29
+  },
+  "reads": [],
+  "assessment": "early",
+  "note": "到29帧仍在两门前"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 0,
+   "exits": [
+    "left towards living room seating area",
+    "straight towards kitchen island"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "沙发区和沿岛台走的路线分开"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 3,
+   "exits": [
+    "left towards living room",
+    "straight towards kitchen island",
+    "right towards hallway with artwork"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "uncertain",
+  "note": "岛台两侧可辨，最右画廊只有墙边"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 6,
+   "exits": [
+    "left towards living room",
+    "straight towards kitchen island",
+    "right towards hallway with artwork"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "repeat",
+  "note": "同一路口，未选"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "left towards living room",
+    "straight towards kitchen island",
+    "right towards hallway with artwork"
+   ],
+   "choice": 2,
+   "via": 16
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards living room",
+      "straight towards kitchen island",
+      "right towards hallway with artwork"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards living room",
+      "straight towards kitchen island",
+      "right towards hallway with artwork"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left towards living room",
+      "straight towards kitchen island",
+      "right towards hallway with artwork"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "16帧仍在入口处，右侧走廊未越过"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 47,
+   "exits": [
+    "left into bathroom with sink",
+    "right into bedroom with dark walls"
+   ],
+   "choice": 2,
+   "via": 50
+  },
+  "reads": [
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 47,
+     "exits": [
+      "left into bathroom with sink",
+      "right into bedroom with dark walls"
+     ],
+     "choice": 2,
+     "via": 50
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "50帧洗手间和右支都还在前方"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   50,
+   60
+  ],
+  "row_index": 5,
+  "fork": {
+   "at": 50,
+   "exits": [
+    "left into bathroom with sink",
+    "right into dark-walled living area"
+   ],
+   "choice": 2,
+   "via": 56
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "已经过左门，并向起居区前进"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   50,
+   60
+  ],
+  "row_index": 5,
+  "fork": {
+   "at": 59,
+   "exits": [
+    "left into room with orange chair",
+    "right into bedroom with bed"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0006.json",
+    "start": 60,
+    "end": 70,
+    "latest_fork": {
+     "at": 59,
+     "exits": [
+      "left into room with orange chair",
+      "right into bedroom with bed"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "相邻左右两个入口可辨"
+ },
+ {
+  "tag": "open_asena-40",
+  "window": [
+   60,
+   70
+  ],
+  "row_index": 6,
+  "fork": {
+   "at": 67,
+   "exits": [
+    "left into bedroom with orange chair",
+    "right into bedroom with bed"
+   ],
+   "choice": 1,
+   "via": 70
+  },
+  "reads": [],
+  "assessment": "early",
+  "note": "到70帧仍在门槛外"
+ },
+ {
+  "tag": "open_streamvln-40",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 0,
+   "exits": [
+    "left path past TV wall unit",
+    "right path past kitchen island"
+   ],
+   "choice": 2,
+   "via": 3
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 0,
+     "exits": [
+      "left path past TV wall unit",
+      "right path past kitchen island"
+     ],
+     "choice": 2,
+     "via": 3
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "3帧只转向，未穿过"
+ },
+ {
+  "tag": "open_streamvln-40",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "left path past TV wall unit",
+    "right path past kitchen island"
+   ],
+   "choice": 2,
+   "via": 20
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path past TV wall unit",
+      "right path past kitchen island"
+     ],
+     "choice": 2,
+     "via": 20
+    }
+   }
+  ],
+  "assessment": "wrong",
+  "note": "电视不在左侧视野，实际沿岛台左侧前进"
+ },
+ {
+  "tag": "open_streamvln-40",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 26,
+   "exits": [
+    "left opening into living room with sofa",
+    "straight path continuing down hallway"
+   ],
+   "choice": 1,
+   "via": 29
+  },
+  "reads": [
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 26,
+     "exits": [
+      "left opening into living room with sofa",
+      "straight path continuing down hallway"
+     ],
+     "choice": 1,
+     "via": 29
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 26,
+     "exits": [
+      "left opening into living room with sofa",
+      "straight path continuing down hallway"
+     ],
+     "choice": 1,
+     "via": 29
+    }
+   }
+  ],
+  "assessment": "wrong",
+  "note": "面对前方走道，未进左客厅"
+ },
+ {
+  "tag": "open_streamvln-40",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 47,
+   "exits": [
+    "left path continuing down hallway toward striped door",
+    "right opening into room with windows"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 47,
+     "exits": [
+      "left path continuing down hallway toward striped door",
+      "right opening into room with windows"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "挂画和桌子旁是实墙，没有所述开口"
+ },
+ {
+  "tag": "open_streamvln-40",
+  "window": [
+   50,
+   60
+  ],
+  "row_index": 5,
+  "fork": {
+   "at": 50,
+   "exits": [
+    "left doorway with dark frame",
+    "forward path into room with windows"
+   ],
+   "choice": 2,
+   "via": 59
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "左门关闭，无可进入的第二开口"
+ },
+ {
+  "tag": "open_asena-321",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 5,
+   "exits": [
+    "open doorway leading to a bathroom vanity on the left",
+    "continue straight along the loft walkway"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 5,
+     "exits": [
+      "open doorway leading to a bathroom vanity on the left",
+      "continue straight along the loft walkway"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 5,
+     "exits": [
+      "open doorway leading to a bathroom vanity on the left",
+      "continue straight along the loft walkway"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "no",
+  "note": "木门后是卧室，并无所述洗手台"
+ },
+ {
+  "tag": "open_asena-321",
+  "window": [
+   30,
+   40
+  ],
+  "row_index": 3,
+  "fork": {
+   "at": 30,
+   "exits": [
+    "open doorway leading to bathroom with glass shower",
+    "continue along the bedroom walkway between beds"
+   ],
+   "choice": 1,
+   "via": 40
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "第二条路是床边狭缝，未从两个开口中选路"
+ },
+ {
+  "tag": "open_streamvln-321",
+  "window": [
+   20,
+   30
+  ],
+  "row_index": 2,
+  "fork": {
+   "at": 26,
+   "exits": [
+    "Open bathroom doorway with visible shower and vanity",
+    "Bedroom area with bed and wooden wall"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "no",
+  "note": "床本身不构成第二条出口"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 4,
+   "exits": [
+    "left open passage towards kitchen island",
+    "right open doorway"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "岛台通道与右侧开口"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 6,
+   "exits": [
+    "left open living area",
+    "straight towards kitchen island"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "uncertain",
+  "note": "左侧起居区仅显露边缘"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 8,
+   "exits": [
+    "left open living area",
+    "straight towards kitchen island"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "起居区与厨房由岛台隔开"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   0,
+   10
+  ],
+  "row_index": 0,
+  "fork": {
+   "at": 9,
+   "exits": [
+    "left open living area",
+    "straight towards kitchen island"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "repeat",
+  "note": "同一岛台与起居室"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "left open living area",
+    "straight towards kitchen island"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0001.json",
+    "start": 10,
+    "end": 20,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left open living area",
+      "straight towards kitchen island"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left open living area",
+      "straight towards kitchen island"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left open living area",
+      "straight towards kitchen island"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left open living area",
+      "straight towards kitchen island"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "repeat",
+  "note": "同一路口连续换帧"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   40,
+   50
+  ],
+  "row_index": 4,
+  "fork": {
+   "at": 46,
+   "exits": [
+    "left doorway into bathroom",
+    "straight into open living area"
+   ],
+   "choice": 2,
+   "via": 50
+  },
+  "reads": [
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 46,
+     "exits": [
+      "left doorway into bathroom",
+      "straight into open living area"
+     ],
+     "choice": 2,
+     "via": 50
+    }
+   }
+  ],
+  "assessment": "early",
+  "note": "仍朝向两个开口，未选"
+ },
+ {
+  "tag": "open_asena-1071",
+  "window": [
+   50,
+   60
+  ],
+  "row_index": 5,
+  "fork": {
+   "at": 59,
+   "exits": [
+    "left doorway into carpeted room",
+    "right doorway into bedroom"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [],
+  "assessment": "ok",
+  "note": "地毯区和床所在的两扇独立入口"
+ },
+ {
+  "tag": "open_streamvln-1071",
+  "window": [
+   10,
+   20
+  ],
+  "row_index": 1,
+  "fork": {
+   "at": 10,
+   "exits": [
+    "left path continuing past kitchen counters",
+    "right open doorway leading to a side room"
+   ],
+   "choice": 2,
+   "via": 16
+  },
+  "reads": [
+   {
+    "file": "call-0002.json",
+    "start": 20,
+    "end": 30,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path continuing past kitchen counters",
+      "right open doorway leading to a side room"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0003.json",
+    "start": 30,
+    "end": 40,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path continuing past kitchen counters",
+      "right open doorway leading to a side room"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0004.json",
+    "start": 40,
+    "end": 50,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path continuing past kitchen counters",
+      "right open doorway leading to a side room"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0005.json",
+    "start": 50,
+    "end": 60,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path continuing past kitchen counters",
+      "right open doorway leading to a side room"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   },
+   {
+    "file": "call-0006.json",
+    "start": 60,
+    "end": 70,
+    "latest_fork": {
+     "at": 10,
+     "exits": [
+      "left path continuing past kitchen counters",
+      "right open doorway leading to a side room"
+     ],
+     "choice": 2,
+     "via": 16
+    }
+   }
+  ],
+  "assessment": "ok",
+  "note": "沿右侧开口前进，左侧厨房已留在身后"
+ },
+ {
+  "tag": "open_streamvln-1071",
+  "window": [
+   60,
+   70
+  ],
+  "row_index": 6,
+  "fork": {
+   "at": 64,
+   "exits": [
+    "left path past glass structure",
+    "right path toward seating area"
+   ],
+   "choice": 0,
+   "via": 0
+  },
+  "reads": [
+   {
+    "file": "call-0007.json",
+    "start": 70,
+    "end": 80,
+    "latest_fork": {
+     "at": 64,
+     "exits": [
+      "left path past glass structure",
+      "right path toward seating area"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   },
+   {
+    "file": "call-0008.json",
+    "start": 80,
+    "end": 90,
+    "latest_fork": {
+     "at": 64,
+     "exits": [
+      "left path past glass structure",
+      "right path toward seating area"
+     ],
+     "choice": 0,
+     "via": 0
+    }
+   }
+  ],
+  "assessment": "uncertain",
+  "note": "玻璃房左路被近侧墙体遮挡"
+ }
+]

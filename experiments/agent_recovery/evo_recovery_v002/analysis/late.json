@@ -1,0 +1,591 @@
+{
+  "all": {
+    "n": 86,
+    "early": {
+      "n": 86,
+      "control": "early_full_C",
+      "arm": "early_full_H",
+      "base": {
+        "n": 86,
+        "success": 39,
+        "sr": 0.45348837209302323,
+        "spl": 0.29592282624520017
+      },
+      "method": {
+        "n": 86,
+        "success": 36,
+        "sr": 0.4186046511627907,
+        "spl": 0.3051291130561788
+      },
+      "win": 16,
+      "loss": 19,
+      "delta_sr": -0.03488372093023256,
+      "delta_spl": 0.009206286810978627,
+      "p_episode": 0.7358788008568808,
+      "p_scene": 0.75,
+      "scenes": 9,
+      "mean_scene_delta": -0.009259259259259254,
+      "offset": 1.379256893911888,
+      "goal": 7.963091850280762,
+      "ahead": 49,
+      "farther_than_1": 47,
+      "behind_by_1": 29,
+      "middle": 86,
+      "H": {
+        "forward": 40,
+        "hits": 47
+      },
+      "C": {
+        "forward": 17,
+        "hits": 50
+      }
+    },
+    "late": {
+      "n": 86,
+      "control": "late_full_C",
+      "arm": "late_full_H",
+      "base": {
+        "n": 86,
+        "success": 26,
+        "sr": 0.3023255813953488,
+        "spl": 0.19966373871916362
+      },
+      "method": {
+        "n": 86,
+        "success": 50,
+        "sr": 0.5813953488372093,
+        "spl": 0.4558830418495806
+      },
+      "win": 32,
+      "loss": 8,
+      "delta_sr": 0.27906976744186046,
+      "delta_spl": 0.25621930313041696,
+      "p_episode": 0.0001821658297558315,
+      "p_scene": 0.03125,
+      "scenes": 9,
+      "mean_scene_delta": 0.24638447971781305,
+      "offset": 4.969574222001528,
+      "goal": 4.530562400817871,
+      "ahead": 69,
+      "farther_than_1": 67,
+      "behind_by_1": 13,
+      "middle": 53,
+      "H": {
+        "forward": 53,
+        "hits": 52
+      },
+      "C": {
+        "forward": 21,
+        "hits": 28
+      }
+    },
+    "interaction": {
+      "n": 86,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.313953488372093,
+      "delta_spl": 0.24701301631943834,
+      "wins": 34,
+      "losses": 15,
+      "ties": 37,
+      "p_episode": 0.0018928017496619987,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.2318840579710145,
+        0.37
+      ]
+    }
+  },
+  "old": {
+    "n": 57,
+    "early": {
+      "n": 57,
+      "control": "early_full_C",
+      "arm": "early_full_H",
+      "base": {
+        "n": 57,
+        "success": 26,
+        "sr": 0.45614035087719296,
+        "spl": 0.28627852728484127
+      },
+      "method": {
+        "n": 57,
+        "success": 26,
+        "sr": 0.45614035087719296,
+        "spl": 0.3265774394513716
+      },
+      "win": 12,
+      "loss": 12,
+      "delta_sr": 0,
+      "delta_spl": 0.04029891216653031,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 9,
+      "mean_scene_delta": 0.02314814814814815,
+      "offset": 1.4494267956748244,
+      "goal": 8.025870323181152,
+      "ahead": 33,
+      "farther_than_1": 31,
+      "behind_by_1": 20,
+      "middle": 57,
+      "H": {
+        "forward": 25,
+        "hits": 33
+      },
+      "C": {
+        "forward": 11,
+        "hits": 36
+      }
+    },
+    "late": {
+      "n": 57,
+      "control": "late_full_C",
+      "arm": "late_full_H",
+      "base": {
+        "n": 57,
+        "success": 19,
+        "sr": 0.3333333333333333,
+        "spl": 0.204634741078405
+      },
+      "method": {
+        "n": 57,
+        "success": 33,
+        "sr": 0.5789473684210527,
+        "spl": 0.4451838067348429
+      },
+      "win": 20,
+      "loss": 6,
+      "delta_sr": 0.24561403508771928,
+      "delta_spl": 0.24054906565643794,
+      "p_episode": 0.009355306625366211,
+      "p_scene": 0.09375,
+      "scenes": 9,
+      "mean_scene_delta": 0.18888888888888888,
+      "offset": 5.4452411418830415,
+      "goal": 4.304078102111816,
+      "ahead": 45,
+      "farther_than_1": 44,
+      "behind_by_1": 10,
+      "middle": 36,
+      "H": {
+        "forward": 39,
+        "hits": 37
+      },
+      "C": {
+        "forward": 16,
+        "hits": 19
+      }
+    },
+    "interaction": {
+      "n": 57,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.24561403508771928,
+      "delta_spl": 0.2002501534899076,
+      "wins": 23,
+      "losses": 13,
+      "ties": 21,
+      "p_episode": 0.05916966067161411,
+      "p_scene": 0.125,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.05405405405405406,
+        0.35294117647058826
+      ]
+    }
+  },
+  "other": {
+    "n": 29,
+    "early": {
+      "n": 29,
+      "control": "early_full_C",
+      "arm": "early_full_H",
+      "base": {
+        "n": 29,
+        "success": 13,
+        "sr": 0.4482758620689655,
+        "spl": 0.3148788621328021
+      },
+      "method": {
+        "n": 29,
+        "success": 10,
+        "sr": 0.3448275862068966,
+        "spl": 0.2629720577276964
+      },
+      "win": 4,
+      "loss": 7,
+      "delta_sr": -0.10344827586206896,
+      "delta_spl": -0.05190680440510572,
+      "p_episode": 0.548828125,
+      "p_scene": 0.75,
+      "scenes": 8,
+      "mean_scene_delta": -0.075,
+      "offset": 1.0784765699986192,
+      "goal": 7.908394813537598,
+      "ahead": 16,
+      "farther_than_1": 16,
+      "behind_by_1": 9,
+      "middle": 29,
+      "H": {
+        "forward": 15,
+        "hits": 14
+      },
+      "C": {
+        "forward": 6,
+        "hits": 14
+      }
+    },
+    "late": {
+      "n": 29,
+      "control": "late_full_C",
+      "arm": "late_full_H",
+      "base": {
+        "n": 29,
+        "success": 7,
+        "sr": 0.2413793103448276,
+        "spl": 0.18989314787513742
+      },
+      "method": {
+        "n": 29,
+        "success": 17,
+        "sr": 0.5862068965517241,
+        "spl": 0.4769125729371684
+      },
+      "win": 12,
+      "loss": 2,
+      "delta_sr": 0.3448275862068966,
+      "delta_spl": 0.287019425062031,
+      "p_episode": 0.012939453125,
+      "p_scene": 0.03125,
+      "scenes": 8,
+      "mean_scene_delta": 0.440625,
+      "offset": 3.873899721858538,
+      "goal": 4.587105751037598,
+      "ahead": 24,
+      "farther_than_1": 23,
+      "behind_by_1": 3,
+      "middle": 17,
+      "H": {
+        "forward": 14,
+        "hits": 15
+      },
+      "C": {
+        "forward": 5,
+        "hits": 9
+      }
+    },
+    "interaction": {
+      "n": 29,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.4482758620689655,
+      "delta_spl": 0.3389262294671367,
+      "wins": 11,
+      "losses": 2,
+      "ties": 16,
+      "p_episode": 0.01220703125,
+      "p_scene": 0.03125,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        0.2692307692307692,
+        0.7
+      ]
+    }
+  },
+  "middle": {
+    "n": 53,
+    "early": {
+      "n": 53,
+      "control": "early_full_C",
+      "arm": "early_full_H",
+      "base": {
+        "n": 53,
+        "success": 26,
+        "sr": 0.49056603773584906,
+        "spl": 0.3107418572961796
+      },
+      "method": {
+        "n": 53,
+        "success": 24,
+        "sr": 0.4528301886792453,
+        "spl": 0.33257295132494313
+      },
+      "win": 10,
+      "loss": 12,
+      "delta_sr": -0.03773584905660377,
+      "delta_spl": 0.02183109402876357,
+      "p_episode": 0.8318119049072266,
+      "p_scene": 0.8125,
+      "scenes": 9,
+      "mean_scene_delta": -0.00326278659611993,
+      "offset": 0.0,
+      "goal": 7.681565761566162,
+      "ahead": 24,
+      "farther_than_1": 23,
+      "behind_by_1": 21,
+      "middle": 53,
+      "H": {
+        "forward": 26,
+        "hits": 30
+      },
+      "C": {
+        "forward": 11,
+        "hits": 32
+      }
+    },
+    "late": {
+      "n": 53,
+      "control": "late_full_C",
+      "arm": "late_full_H",
+      "base": {
+        "n": 53,
+        "success": 16,
+        "sr": 0.3018867924528302,
+        "spl": 0.20328418466434206
+      },
+      "method": {
+        "n": 53,
+        "success": 30,
+        "sr": 0.5660377358490566,
+        "spl": 0.4388912215601832
+      },
+      "win": 19,
+      "loss": 5,
+      "delta_sr": 0.2641509433962264,
+      "delta_spl": 0.2356070368958411,
+      "p_episode": 0.006610751152038574,
+      "p_scene": 0.078125,
+      "scenes": 9,
+      "mean_scene_delta": 0.2595238095238095,
+      "offset": 3.9119242748225584,
+      "goal": 4.587105751037598,
+      "ahead": 39,
+      "farther_than_1": 37,
+      "behind_by_1": 11,
+      "middle": 53,
+      "H": {
+        "forward": 34,
+        "hits": 33
+      },
+      "C": {
+        "forward": 15,
+        "hits": 21
+      }
+    },
+    "interaction": {
+      "n": 53,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.3018867924528302,
+      "delta_spl": 0.21377594286707752,
+      "wins": 20,
+      "losses": 8,
+      "ties": 25,
+      "p_episode": 0.015726245939731598,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.16216216216216217,
+        0.4189189189189189
+      ]
+    }
+  },
+  "final": {
+    "n": 33,
+    "early": {
+      "n": 33,
+      "control": "early_full_C",
+      "arm": "early_full_H",
+      "base": {
+        "n": 33,
+        "success": 13,
+        "sr": 0.3939393939393939,
+        "spl": 0.2721225642542332
+      },
+      "method": {
+        "n": 33,
+        "success": 12,
+        "sr": 0.36363636363636365,
+        "spl": 0.26105264553361784
+      },
+      "win": 6,
+      "loss": 7,
+      "delta_sr": -0.030303030303030304,
+      "delta_spl": -0.011069918720615371,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 7,
+      "mean_scene_delta": -0.012987012987012983,
+      "offset": 2.1994896679668803,
+      "goal": 8.74565315246582,
+      "ahead": 25,
+      "farther_than_1": 24,
+      "behind_by_1": 8,
+      "middle": 33,
+      "H": {
+        "forward": 14,
+        "hits": 17
+      },
+      "C": {
+        "forward": 6,
+        "hits": 18
+      }
+    },
+    "late": {
+      "n": 33,
+      "control": "late_full_C",
+      "arm": "late_full_H",
+      "base": {
+        "n": 33,
+        "success": 10,
+        "sr": 0.30303030303030304,
+        "spl": 0.19384908311024066
+      },
+      "method": {
+        "n": 33,
+        "success": 20,
+        "sr": 0.6060606060606061,
+        "spl": 0.48317293504164316
+      },
+      "win": 13,
+      "loss": 3,
+      "delta_sr": 0.30303030303030304,
+      "delta_spl": 0.2893238519314025,
+      "p_episode": 0.021270751953125,
+      "p_scene": 0.03125,
+      "scenes": 7,
+      "mean_scene_delta": 0.3164502164502164,
+      "offset": 6.529818986793161,
+      "goal": 4.1538496017456055,
+      "ahead": 30,
+      "farther_than_1": 30,
+      "behind_by_1": 2,
+      "middle": 0,
+      "H": {
+        "forward": 19,
+        "hits": 19
+      },
+      "C": {
+        "forward": 6,
+        "hits": 7
+      }
+    },
+    "interaction": {
+      "n": 33,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.3333333333333333,
+      "delta_spl": 0.30039377065201783,
+      "wins": 14,
+      "losses": 7,
+      "ties": 12,
+      "p_episode": 0.08002281188964844,
+      "p_scene": 0.046875,
+      "scenes": 7,
+      "scene_bootstrap95": [
+        0.17073170731707318,
+        0.5185185185185185
+      ]
+    }
+  },
+  "fixed_commands": {
+    "full": {
+      "n": 86,
+      "contrast": "late_full - early_full",
+      "delta_sr": 0.313953488372093,
+      "delta_spl": 0.24701301631943834,
+      "wins": 34,
+      "losses": 15,
+      "ties": 37,
+      "p_episode": 0.0018928017496619987,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.2318840579710145,
+        0.37
+      ],
+      "p_episode_holm": 0.005151473655928385,
+      "p_scene_holm": 0.046875
+    },
+    "early": {
+      "n": 86,
+      "contrast": "late_early - early_early",
+      "delta_sr": 0.29069767441860467,
+      "delta_spl": 0.23449296989041563,
+      "wins": 35,
+      "losses": 14,
+      "ties": 37,
+      "p_episode": 0.0017171578853094616,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.15702479338842976,
+        0.47435897435897434
+      ],
+      "p_episode_holm": 0.005151473655928385,
+      "p_scene_holm": 0.046875
+    },
+    "late": {
+      "n": 86,
+      "contrast": "late_late - early_late",
+      "delta_sr": 0.16279069767441862,
+      "delta_spl": 0.15521055417092408,
+      "wins": 26,
+      "losses": 15,
+      "ties": 45,
+      "p_episode": 0.06474327417527093,
+      "p_scene": 0.0625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.05434782608695652,
+        0.3
+      ],
+      "p_episode_holm": 0.06474327417527093,
+      "p_scene_holm": 0.0625
+    }
+  },
+  "secondary": {
+    "common": {
+      "n": 86,
+      "contrast": "late_full_common - early_full_common",
+      "delta_sr": 0.313953488372093,
+      "delta_spl": 0.24701301631943834,
+      "wins": 34,
+      "losses": 15,
+      "ties": 37,
+      "p_episode": 0.0018928017496619987,
+      "p_scene": 0.015625,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.2318840579710145,
+        0.37
+      ]
+    },
+    "32": {
+      "n": 86,
+      "contrast": "late_full_32 - early_full_32",
+      "delta_sr": 0.313953488372093,
+      "wins": 38,
+      "losses": 15,
+      "ties": 33,
+      "p_episode": 0.000993702268332619,
+      "p_scene": 0.0078125,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.2077922077922078,
+        0.39090909090909093
+      ]
+    },
+    "first": {
+      "n": 86,
+      "contrast": "late_full_first - early_full_first",
+      "delta_sr": 0.10465116279069768,
+      "wins": 24,
+      "losses": 15,
+      "ties": 47,
+      "p_episode": 0.23347248175559798,
+      "p_scene": 0.125,
+      "scenes": 9,
+      "scene_bootstrap95": [
+        0.017699115044247787,
+        0.2542372881355932
+      ]
+    }
+  }
+}

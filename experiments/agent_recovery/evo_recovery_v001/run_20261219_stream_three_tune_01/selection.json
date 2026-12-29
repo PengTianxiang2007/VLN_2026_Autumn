@@ -1,0 +1,95 @@
+{
+  "variant": "t2",
+  "utc": "2026-12-19T07:51:57.388197+00:00",
+  "development_runs": 42,
+  "unique_ids": 17,
+  "change": "T1 将 V2 收敛为三种选择，增加返回分岔、走入正确支路后交还的建议。T2 在试读能做出有证据支持的纠偏时，优先让专家自己走。T3 额外提示临近终点时用单句描述停点，初筛仅 3/8，未救回促使改动的两个例子，未再扩展。",
+  "reason": "选择 T2。T1 和 T2 在另一批 9 条中均成功 2 条。合计 17 条，T2 成功 7 条，T1 成功 6 条，外部动作从 405 步降为 40 步，平均 SPL 从 0.2004 提升到 0.2074。T2 在扩展组没有选择物理纠偏，存在过度依赖改写的风险。历史 V2 在这 17 条成功 8 条，尚无依据说三选项版本更强。共完成 42 次开发运行，覆盖 17 个独立任务。",
+  "evidence": {
+    "t1_pilot": {
+      "n": 8,
+      "modes": {
+        "success": 4,
+        "sr": 0.5,
+        "spl": 0.3253334158693538
+      },
+      "alerts": 21,
+      "interventions": 15,
+      "external": 196,
+      "probes": 36
+    },
+    "t1_expand": {
+      "n": 9,
+      "modes": {
+        "success": 2,
+        "sr": 0.2222222222222222,
+        "spl": 0.0892928679271826
+      },
+      "alerts": 29,
+      "interventions": 18,
+      "external": 209,
+      "probes": 39
+    },
+    "t1_pilot+t1_expand": {
+      "n": 17,
+      "modes": {
+        "success": 6,
+        "sr": 0.35294117647058826,
+        "spl": 0.20037077284114552
+      },
+      "alerts": 50,
+      "interventions": 33,
+      "external": 405,
+      "probes": 75
+    },
+    "t2_pilot": {
+      "n": 8,
+      "modes": {
+        "success": 5,
+        "sr": 0.625,
+        "spl": 0.3252595133220999
+      },
+      "alerts": 23,
+      "interventions": 16,
+      "external": 40,
+      "probes": 28
+    },
+    "t2_expand": {
+      "n": 9,
+      "modes": {
+        "success": 2,
+        "sr": 0.2222222222222222,
+        "spl": 0.10272121761782799
+      },
+      "alerts": 35,
+      "interventions": 20,
+      "external": 0,
+      "probes": 25
+    },
+    "t2_pilot+t2_expand": {
+      "n": 17,
+      "modes": {
+        "success": 7,
+        "sr": 0.4117647058823529,
+        "spl": 0.20744512147866184
+      },
+      "alerts": 58,
+      "interventions": 36,
+      "external": 40,
+      "probes": 53
+    },
+    "t3_pilot": {
+      "n": 8,
+      "modes": {
+        "success": 3,
+        "sr": 0.375,
+        "spl": 0.20886437471950475
+      },
+      "alerts": 25,
+      "interventions": 17,
+      "external": 98,
+      "probes": 45
+    }
+  },
+  "policy_sha256": "bc6dd0895a9a32b4e1787774445f78f3c8bd6448668fd1c9ccc23dbfcf1e8534"
+}

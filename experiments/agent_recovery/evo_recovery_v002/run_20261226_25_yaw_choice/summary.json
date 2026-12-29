@@ -1,0 +1,224 @@
+{
+  "control": {
+    "counts": {
+      "original": 34,
+      "history": 39,
+      "repeat": 41
+    },
+    "fixed": "repeat",
+    "pooled": "original",
+    "policy": {
+      "straight": "original",
+      "turned": "original"
+    }
+  },
+  "native": {
+    "n": 41,
+    "success": 11,
+    "sr": 0.2682926829268293,
+    "spl": 0.20420750981466665
+  },
+  "training_observations": 41,
+  "chosen": {
+    "original": 82
+  },
+  "changed_vs_fixed": 82,
+  "states": {
+    "aligned": {
+      "original": {
+        "n": 41,
+        "success": 17,
+        "sr": 0.4146341463414634,
+        "spl": 0.28374142984531614
+      },
+      "history": {
+        "n": 41,
+        "success": 26,
+        "sr": 0.6341463414634146,
+        "spl": 0.5052037607385885
+      },
+      "repeat": {
+        "n": 41,
+        "success": 23,
+        "sr": 0.5609756097560976,
+        "spl": 0.4250076441827347
+      },
+      "fixed": {
+        "n": 41,
+        "success": 23,
+        "sr": 0.5609756097560976,
+        "spl": 0.4250076441827347
+      },
+      "pooled": {
+        "n": 41,
+        "success": 17,
+        "sr": 0.4146341463414634,
+        "spl": 0.28374142984531614
+      },
+      "chosen": {
+        "n": 41,
+        "success": 17,
+        "sr": 0.4146341463414634,
+        "spl": 0.28374142984531614
+      }
+    },
+    "side": {
+      "original": {
+        "n": 41,
+        "success": 18,
+        "sr": 0.43902439024390244,
+        "spl": 0.27503494952196184
+      },
+      "history": {
+        "n": 41,
+        "success": 8,
+        "sr": 0.1951219512195122,
+        "spl": 0.13778761950760512
+      },
+      "repeat": {
+        "n": 41,
+        "success": 17,
+        "sr": 0.4146341463414634,
+        "spl": 0.24379399376548028
+      },
+      "fixed": {
+        "n": 41,
+        "success": 17,
+        "sr": 0.4146341463414634,
+        "spl": 0.24379399376548028
+      },
+      "pooled": {
+        "n": 41,
+        "success": 18,
+        "sr": 0.43902439024390244,
+        "spl": 0.27503494952196184
+      },
+      "chosen": {
+        "n": 41,
+        "success": 18,
+        "sr": 0.43902439024390244,
+        "spl": 0.27503494952196184
+      }
+    }
+  },
+  "point_estimates": {
+    "original": {
+      "n": 82,
+      "success": 35,
+      "sr": 0.4268292682926829,
+      "spl": 0.279388189683639
+    },
+    "history": {
+      "n": 82,
+      "success": 34,
+      "sr": 0.4146341463414634,
+      "spl": 0.32149569012309687
+    },
+    "repeat": {
+      "n": 82,
+      "success": 40,
+      "sr": 0.4878048780487805,
+      "spl": 0.3344008189741075
+    },
+    "fixed": {
+      "n": 82,
+      "success": 40,
+      "sr": 0.4878048780487805,
+      "spl": 0.3344008189741075
+    },
+    "pooled": {
+      "n": 82,
+      "success": 35,
+      "sr": 0.4268292682926829,
+      "spl": 0.279388189683639
+    },
+    "chosen": {
+      "n": 82,
+      "success": 35,
+      "sr": 0.4268292682926829,
+      "spl": 0.279388189683639
+    }
+  },
+  "route_comparisons": {
+    "original": {
+      "n": 41,
+      "contrast": "chosen - original",
+      "delta_sr": 0.0,
+      "delta_spl": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 41,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "history": {
+      "n": 41,
+      "contrast": "chosen - history",
+      "delta_sr": 0.012195121951219513,
+      "delta_spl": -0.04210750043945787,
+      "wins": 10,
+      "losses": 8,
+      "ties": 23,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        -0.12903225806451613,
+        0.15714285714285714
+      ]
+    },
+    "repeat": {
+      "n": 41,
+      "contrast": "chosen - repeat",
+      "delta_sr": -0.06097560975609756,
+      "delta_spl": -0.055012629290468504,
+      "wins": 9,
+      "losses": 15,
+      "ties": 17,
+      "p_episode": 0.44383955001831055,
+      "p_scene": 0.3125,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        -0.140625,
+        0.022727272727272728
+      ]
+    },
+    "fixed": {
+      "n": 41,
+      "contrast": "chosen - fixed",
+      "delta_sr": -0.06097560975609756,
+      "delta_spl": -0.055012629290468504,
+      "wins": 9,
+      "losses": 15,
+      "ties": 17,
+      "p_episode": 0.44383955001831055,
+      "p_scene": 0.3125,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        -0.140625,
+        0.022727272727272728
+      ]
+    },
+    "pooled": {
+      "n": 41,
+      "contrast": "chosen - pooled",
+      "delta_sr": 0.0,
+      "delta_spl": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 41,
+      "p_episode": 1.0,
+      "p_scene": 1.0,
+      "scenes": 8,
+      "scene_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+Use the original English instruction and chronological front views. The LAST image is current.
+If the expert would commit a clear mistake, identify the first corrective motion BEFORE seeing
+any replacement. Otherwise leave it alone. Prior notes and proposed actions may be wrong.
+Give a concrete fact in at most 16 words and a shown frame ID in evidence.
+goal is the one-based index of the earliest remaining original requirement. Only mark a leading
+step complete with evidence it occurred. Preserve order, repeated objects and approach direction.
+Use goal 0 and action keep if already self-correcting, a turn is still viable, the route is
+ambiguous or the robot can stop near the correct destination. A turn is not a crossing.
+kind is route for any travel, stop only for stopping in place. test describes one required
+visible event from the original text: traverse a particular exit or reach the correct landmark
+instance and side. Seeing a landmark alone is not completion.
+action is the single next physical motion needed from the current camera. left and right
+rotate 15 degrees. turnaround means either turn direction to return along a known path.
+forward attempts 25 cm and can fail. Use keep when no evidence supports a particular motion.
+If an earlier external motion happened, check the new image. Don't repeat ineffective steps.
+effect describes the immediate visible result expected in at most 10 words. reference is -1
+unless a specific earlier image is essential to preserve a count, instance or approach.

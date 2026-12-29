@@ -1,0 +1,62 @@
+{
+  "locked": "2026-12-16T12:26:23+00:00",
+  "version": "v38",
+  "source_hashes": {
+    "experiments/deviation_progress/opennav100/run_20261216_evo_micro_01/methods.py": "b92a01ec779ba39614b5077679f3fa70f78ad0f94ba25ddfd2d53e3742f985eb",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v35.py": "6df85956ea449d5a708f0ebb2dd96ad888ea529d84366ee55368a30da5c46ecf",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v36.py": "197be9681debbb856b5e2f6c13096fa7fd32f30ec5de0363226a0917191b1b9d",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v37.py": "8dcbeeb52dddd81afb9d893b2ad84480680de94e8a4490e55f5216edbb7ec835",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v38.py": "0b9a6616c9d5fb65f01e70dc53f086d57010d69f1b7990427b405b2c6d4c1d03",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/replay.py": "11f547b4f6afb35195090000f0e02a83059642947a468e47afb460363c5e9489",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/rest.py": "f1a9ae768b9dc4b2b5d5468904051bca5c083f0b0bd9850946c503ab77ca3b5f",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/score.py": "a0a09e8a49d2d539ee3b3c5841ff5f1962a720bfa16d274879785819fe0c9d47",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/paired.py": "142a36ad56cc77c8ee7da67841b388c534c0cda0a1fdc4274a70b2ca9a2f5836",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/eligibility.py": "eae78445e54108c8dcc8a08d828f3b9fec6f0f7d76e803336bb95e3291d7ee8e",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/selection.md": "ae8cccdd09462270a1cfcc3d0353f992a5ca8e2f0b4e9e07d8e13bada486950f",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/plan.json": "2ec83ac0b1544b79629bd9387a32549a9c6a2e6c9a361dfeaeecd0169ea97a69",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/v38_selection.json": "0aa97ba99c293bc65178ed0bbeee736880611d7bf3a18d11c2e8c22ff63c2b93",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/audit.py": "2dead17dc6cb63bd51102f20e39effd0da9da32ef59cc1fbb7c8464ce8179dd3",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_waves_01/diagnostic.py": "2e1608a95373903582cbe538c97dbb87dc62f6e4406fcef8410f76edfe3f129a",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/reserved.json": "8f76c7b6590d837c77453fb2cf7d837af76311ccafb5b5c2a0733c4ebce34df5",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/reserve.py": "fa1277126d9934ee1aa7cb66a30f9414c078221136ee2461753f7d065b9957b8",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/lock.py": "7c1702bf290cbdac921431ec2bb5a63bfc23e9025fce0f362dc484a797b3494c",
+    "experiments/deviation_progress/opennav100/run_20261216_evo_locked_01/run_primary.py": "ec3e1fd4ba1b9f275e67fdbee0088102416a3b8e6fd57d2a5f09d8e38802cb18"
+  },
+  "model": "Qwen3.8-27B-FP8",
+  "temperature": 0,
+  "seed": 2,
+  "navigation_seed": 100,
+  "gpu": [
+    4,
+    6
+  ],
+  "clients_per_card": 3,
+  "cache_from": [],
+  "primary": "OpenNav100 C, same 25 paired routes, 50 captures, old aggregate disclosed",
+  "additional": "100 reserved RxR English Guide StreamVLN captures, separate",
+  "endpoints": [
+    "failure coverage",
+    "successful routes with an alert",
+    "first alarm before a proposed STOP"
+  ],
+  "levels": {
+    "strict": 2,
+    "broad": 1
+  },
+  "aggregation": "once per trajectory and threshold",
+  "diagnostic": "geodesic distance to closest route reference > 2m, only after replay",
+  "retries": "retry incomplete model calls, no repeated scored cases",
+  "development_checks": {
+    "strict_coverage": true,
+    "strict_success": true,
+    "strict_early": true,
+    "strict_early_success": true,
+    "broad_coverage": true,
+    "broad_success": true,
+    "cost": true,
+    "asena_coverage": true,
+    "asena_success": true,
+    "streamvln_coverage": true,
+    "streamvln_success": true
+  }
+}
