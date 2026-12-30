@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamVLN V3-B · 接管回放</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%2300786c'/%3E%3Cpath fill='white' d='M4 14L25 5L16 26L13 17Z'/%3E%3C/svg%3E"></head>
+<body>
+<header><button id="menu" aria-label="Cases"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" style="display:inline-block;vertical-align:middle"><path d="M3 5h18 M3 12h18 M3 19h18"/></svg></button><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#087969"/><path d="M8 25h8q3 0 3-3v-9" fill="none" stroke="white" stroke-width="2.7"/><circle cx="9" cy="25" r="3.5" fill="#95f5c9"/><path fill="white" d="M12 15l7-9 7 9-7-2Z"/></svg>
+<b>EvoRecoveryNav</b><span class="toptext" data-t="接管回放 · 30 条|Recovery replay · 30 episodes"></span><span class="grow"></span>
+<a id="download" href="StreamVLN_V3B_RxR_30.zip" download data-t="↓ 离线下载|↓ Offline ZIP"></a><div class="seg"><button id="zh">中文</button><button id="en">English</button></div></header>
+<div id="shade"></div>
+<aside><div class="filters"><div class="row"><strong data-t="接管案例|Episodes"></strong><small id="total"></small><button id="close">×</button></div>
+<div class="quick"><button id="all"></button><button id="win"></button><button id="loss"></button></div>
+<input type="search" id="search" inputmode="numeric" aria-label="Episode ID"><div class="row"><select id="type"></select><select id="result"></select></div></div>
+<div id="list"></div></aside>
+<main>
+<div class="row intro"><div><div class="eyebrow">RXR F &nbsp;/&nbsp; STREAMVLN &nbsp; V3-B</div><div class="title"><h1 id="episode"></h1><span id="out"></span><span id="scene"></span></div></div>
+<div class="seg versions"><button id="v3b"></button><button id="native"></button></div></div>
+<div class="instruction"><b data-t="原始指令|Original"></b><span id="original"></span></div>
+<section class="stage">
+<div class="views">
+<div class="panel"><div class="panelhead"><b><span class="led"></span><span data-t="第一人称观测|First-person view"></span></b><span id="actor"></span></div>
+<div id="photo"><img id="rgb" alt="RGB" width="640" height="480"><span id="loading" hidden></span><span id="action"></span></div></div>
+<div class="panel"><div class="panelhead"><b data-t="俯视地图|Top-down map"></b><small id="dist"></small><button id="layers" data-t="图层 ▾|Layers ▾"></button><div id="options" hidden></div></div>
+<div class="mapbox"><canvas id="map"></canvas>
+<div class="tools"><button id="plus">+</button><button id="minus">−</button><button id="reset"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" style="display:inline-block;vertical-align:middle"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button></div>
+<button id="level" hidden></button><div id="legend"></div></div></div>
+</div>
+<div class="transport"><div class="ctrl">
+<button id="start"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" style="display:inline-block;vertical-align:middle"><path d="M5 5v14 M19 6l-9 6 9 6z"/></svg></button><button id="prev">◀</button><button id="play">▶</button><button id="next">▶</button><button id="end"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" style="display:inline-block;vertical-align:middle"><path d="M19 5v14 M5 6l9 6-9 6z"/></svg></button>
+<div class="num" id="count"></div><span id="state"></span><span class="grow"></span>
+<select id="speed" aria-label="FPS"><option value="1">1 fps</option><option value="2">2 fps</option><option selected value="4">4 fps</option><option value="8">8 fps</option><option value="12">12 fps</option></select></div>
+<div id="timeline"><div id="bar"><div id="fill"></div><div id="marks"></div><div id="pin"></div></div><input id="seek" type="range" min="0" step="1" value="0"><output id="hover" hidden></output></div>
+<div class="row ticks"><span>0</span><span id="hint"></span><span id="max"></span></div></div></section>
+<div id="events"></div><section id="detail"></section><div id="foot"></div>
+</main>
+<script src="data.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>

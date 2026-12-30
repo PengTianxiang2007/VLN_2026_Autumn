@@ -1,5 +1,79 @@
 # 当前项目状态
 
+2026-12-30 11:01 UTC · [StreamVLN 三组记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)已完成 300/300。[V3-B 自建 Harness](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)在 Codebot 连接中断后按用户要求停止，保留 3/500 条正式评分。这三条均未触发 Recovery，不能据此评估恢复效果。8 张 GPU 已释放，自动续跑已关闭。RxR D、E 共 600 条仍取消。
+
+2026-12-30 08:27 UTC · [V3-B 自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)已登记并排队。三组记忆消融全部正式评分后自动启动。StreamVLN、ASENA 各跑 OpenNav 100 与 RxR F 150，完整 MDW，直连 Sol high，最多 15 个并发恢复会话。此前取消的 RxR D、E 600 条保持取消。
+
+2026-12-30 08:16 UTC · [Codebot 直连 15 并发测速](../experiments/agent_recovery/branch_recovery_v003/run_20261230_api_latency_02/README.md)完成。15 个同任务图文对照，单次均值从 13.30 秒增至 13.96 秒，整批从 199.55 秒降至 21.67 秒。30 次调用全部成功，未见 429。
+
+2026-12-30 08:08 UTC · [Codebot 直连与 Dove 复测](../experiments/agent_recovery/branch_recovery_v003/run_20261230_api_latency_01/README.md)完成。同凭据、同两条 18 图首报，直连平均从 72.83 秒降到 12.55 秒，本次代理为 33.39 秒。短文本各 5 次，图文各 2 次，全部成功。
+
+2026-12-30 07:55 UTC · [OpenNav-100 三组消融效率记录](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/efficiency/README.md)已从第一条回补。独立进程每分钟按复核、选路、执行统计工具、图像、Token 和耗时，Qwen 监督单列，附同任务和种子的完整 V3-B 对照。原实验配置不变。
+
+2026-12-30 07:45 UTC · 已取消 [RxR D、E 600 条](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_rxr_de_02/README.md)，未启动。当前 [StreamVLN 三组记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)继续运行。
+
+2026-12-30 07:38 UTC · [StreamVLN OpenNav-100 三组记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)已启动。首轮 8 张 GPU 组成 4 对，均已开始处理任务。
+
+2026-12-30 07:35 UTC · 更新调度顺序。[首批 400 条](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/README.md)全部评分后，先跑 [StreamVLN 三组记忆消融 300 条](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)，随后跑 [RxR D、E 两种专家共 600 条](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_rxr_de_02/README.md)。
+
+2026-12-30 07:15 UTC · [StreamVLN V3-B RxR F 接管回放](http://134.175.18.101/vln/streamvln_v3b_rxrf_recovery30_web_20261230_01/index.html)已发布。按最终结果选择 22 条成功、8 条失败，含 39 次原地改写、17 次物理接管。[样本、核验和离线包](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/stream_rxr150/exports/recovery30_01/README.md)。
+
+2026-12-30 06:45 UTC · [StreamVLN Recovery 记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)已登记，待 400 条与 600 条全量评分后，按禁读时空、禁读进度、两者均禁读各跑同一批 OpenNav-100。监督和记忆构建完整保留。
+
+2026-12-30 06:24 UTC · [V3-B 共享专家](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_02/README.md)按任务边界接续 400 条的未完成部分。[后续 D、E 两组共 600 条](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_rxr_de_02/README.md)使用相同调度，仍等待前批全量评分。Codex 并发上限 10，记录限流和分阶段耗时。
+
+2026-12-30 04:07 UTC · [V3-B RxR D、E 追加评测](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_rxr_de_01/README.md)已登记，等待前一批 400 条全部正式评分。ASENA 与 StreamVLN 各跑 300 条相同的 RxR D、E 任务，共 600 条。沿用 V3-B 普通速度与四对空闲 GPU 的并行上限。
+
+2026-12-30 03:00 UTC · [V3-B 双专家补充评测](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/README.md)已并行启动，4 对常驻进程。ASENA OpenNav-100、ASENA RxR F 150、StreamVLN RxR F 150 均已取得首条正式评分。
+
+2026-12-30 02:57 UTC · [V3-B 双专家补充评测](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/README.md)已登记。ASENA OpenNav-100 及两位专家各 150 条 RxR F，共 400 条。沿用 B 原提示、普通速度和完整 MDW。
+
+2026-12-30 02:41 UTC · [Codex V3 提示迭代](../experiments/agent_recovery/codex_branch_v002/run_20261229_v3_prompt_01/README.md)已完成。B 普通速度 68/100，平均 SPL 0.4998，救回 19 条，误伤 3 条。首轮 V3 Fast 64/100、0.4722，T2 67/100、0.5297，原版 52/100、0.4558。确认组 B 为 35/50。无技术中断，进程均已退出。本次仅冻结实验候选。
+
+2026-12-30 01:24 UTC · [Codex V3 提示迭代](../experiments/agent_recovery/codex_branch_v002/run_20261229_v3_prompt_01/README.md)开发筛选完毕，候选 B 在同批 31 条上为 19/31、SPL 0.3862，误伤 1 条。已冻结 B 并启动独立 100 条 OpenNav-100，普通速度，无开发轨迹复用。
+
+2026-12-30 00:53 UTC · [Codex V3 提示迭代](../experiments/agent_recovery/codex_branch_v002/run_20261229_v3_prompt_01/README.md)完成 B、C、D 三款提示的 31 条配对开发评测，分别成功 19、16、19 条。B 的误伤少于 D。已启动最后一个开发候选 E，之后冻结一版做全量评测。
+
+2026-12-29 23:51 UTC · [Codex V3 提示迭代](../experiments/agent_recovery/codex_branch_v002/run_20261229_v3_prompt_01/README.md)在 31 条开发样本上，B 成功 19 条，首轮 V3 和 T2 均为 17 条，原版 14 条。C 已登记并启动，使用同一批任务。
+
+2026-12-29 22:52 UTC · [Codex 首轮三组](../experiments/agent_recovery/codex_branch_v001/run_20261229_stream_three_01/README.md)已完成 300 条，V1、V2、V3 分别成功 66、64、64 条。[V3 提示迭代](../experiments/agent_recovery/codex_branch_v002/run_20261229_v3_prompt_01/README.md)已登记，普通速度，模型主动选帧，开发组和确认组分开。
+
+2026-12-29 18:47 UTC · [原生 Codex 三组 StreamVLN](../experiments/agent_recovery/codex_branch_v001/run_20261229_stream_three_01/README.md)已并行启动。OpenNav-100 每组 100 条，使用同一 Sol high Fast、MDW 和 v003 规则，分别采用独立会话、共享会话两轮和共享会话三轮。
+
+2026-12-29 18:42 UTC · [Recovery v003 双专家 200 条](../experiments/agent_recovery/branch_recovery_v003/run_20261229_opennav200_02/README.md)已按用户要求取消，保留 23 条正式评分和 4 条在途记录。
+
+2026-12-29 18:32 UTC · [Recovery v003 直连测速第二轮](../experiments/agent_recovery/branch_recovery_v003/run_20261229_api_latency_02/README.md)完成。新凭据的 5/5 次短文本和 2/2 次图文请求成功，图文平均 72.8 秒，其中 85.9% 用于发送。
+
+2026-12-29 18:17 UTC · [Recovery v003 双专家 200 条续跑](../experiments/agent_recovery/branch_recovery_v003/run_20261229_opennav200_02/README.md)已启动。放宽上传、读取超时及网络中断重试，继承已评分结果。
+
+2026-12-29 18:10 UTC · [Recovery v003 独立 API 测速](../experiments/agent_recovery/branch_recovery_v003/run_20261229_api_latency_01/README.md)完成。当前凭据短文本 5 次均成功，4 条原始图文请求中 2 条在发送阶段超时。未改动导航任务。
+
+2026-12-29 17:56 UTC · [Recovery v003 双专家 200 条](../experiments/agent_recovery/branch_recovery_v003/run_20261229_opennav200_01/README.md)已启动。StreamVLN、ASENA 各自从头运行 OpenNav-100，每个专家与 Qwen 并行，两组进程分担 100 条任务。
+
+2026-12-29 · [Recovery v003](../experiments/agent_recovery/branch_recovery_v003/README.md)已按 T2 对齐第二步取图与动作反馈。支持指定帧号或由 M192 挑选，动作逐步返回图片。V1 复核不变。离线验证通过，未恢复已停止的队列。
+
+2026-12-29 · [Recovery v002 主动选图](../experiments/agent_recovery/branch_recovery_v002/README.md)已接入。V1 复核不变，第二步从纯文字开始，由模型指定帧号取图。离线验证通过，未启动线上评测。v001 的 StreamVLN 与 ASENA 队列均已停止。
+
+2026-12-29 · [ASENA + MDW 并行监督 + Recovery 暂定版 v001 · OpenNav-100](../experiments/agent_recovery/branch_recovery_v001/run_20261229_asena_opennav100_01/README.md) 已新增一个 ASENA 工作进程的独立队列，10:33 UTC 启动本机排队。与 StreamVLN 共用同一实验协议，分别按各自原版配对。
+
+2026-12-29 · [StreamVLN + MDW 并行监督 + Recovery 暂定版 v001 · OpenNav-100](../experiments/agent_recovery/branch_recovery_v001/run_20261229_stream_opennav100_01/README.md) 已整合为单一入口，09:19 UTC 启动本机等待队列，按同 ID、seed 与原版 R2 配对。
+
+2026-12-29 · **[Recovery 暂定版 · v001](../experiments/agent_recovery/branch_recovery_v001/README.md)** 第一步保留固定 V1。仅误报放行，偏航和证据不足均进入恢复。单次接管不限动作数和工具调用次数。正确支路可见时优先原地改写，不可见或距离过远易混淆时物理回退，对准后重写并交还。10 项模拟测试通过，两条历史首报输入与 V1 一致。尚未进行在线导航评测。
+
+2026-12-29 · **[Recovery 第一步已固定为 V1](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/README.md)**。MDW 完整版首报快照，gpt-6.2-sol high 直连，最多 18 张图，单次调用只返回复核结论。121 条首报中，按原生导航最终成败衡量，成功判偏航 15/53，失败误放行 20/68。V2 与 Astra 保留作对照。
+
+2026-12-29 · [Recovery 复核 V2](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once24_v2_01/README.md) 已完成 121/121，Sol high 直连，10 个进程，每条最多 24 张图。按原生导航最终成败衡量，V1 和 V2 成功判偏航分别为 15/53、14/53，失败误放行分别为 20/68、19/68，判断正确数分别为 86 和 88。原版及两版离线复核 SR 均为 125/200（62.5%），平均 SPL 均为 0.572416。
+
+2026-12-29 · [Astra high 单次复核](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_astra_01/README.md) 完成 121/121，10 个进程直连，输入与 V1 一致。按原生成败衡量，成功判偏航从 Sol 的 15/53 降至 Astra 的 14/53，失败判误报从 20/68 增至 22/68。原版与两种离线复核 SR 均为 125/200（62.5%），平均 SPL 均为 0.572416。
+
+2026-12-29 · [MDW 仅提交结论的复核](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_verdict20_01/README.md) 20 个进程直连，121 条首报全部完成。按原生成败衡量，判断正确数从 87 增至 91，平均 token 用量减少 62.7%。原版与离线复核 SR 均为 125/200（62.5%），平均 SPL 均为 0.572416。
+
+2026-12-29 · [OpenNav-100 首报复核直连补齐](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_direct15_01/README.md) 已完成。保留 22 条原判，15 个进程直连补齐 99 条，79 条未报警。按原生成败衡量，首报判断正确数从 68/121 增至 87/121，拟停增加 20 条，途中减少 1 条。原版与离线复核 SR 均为 125/200（62.5%），平均 SPL 均为 0.572416。
+
+2026-12-29 · [MDW 首报复核直连测速](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_direct6_01/README.md) 已完成 6/6，6 个进程共用时 53.09 秒。相同首报的平均耗时从代理的 187.07 秒降至直连的 42.12 秒，6 条结论一致。
+
+2026-12-29 · [OpenNav-100 首次报警离线复核](../experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_01/README.md) 已按用户要求停止，MDW 完整版与 Codebot Sol high 完成 22/121 条首报，6 条中断，93 条未启动，另 79 条无报警。不续跑。
+
 2026-12-29 · **[Q4 偏航检测并列保留两个暂定版本](../experiments/deviation_progress/current_best.json)**。[AJ 完整版 · 暂定空间记忆简化版](../experiments/deviation_progress/rxr500/run_20261228_qwen4_junctions_01/final/README.md)只存岔路口帧号。[MDW 完整版 · 暂定空间记忆复杂版](../experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01/final/README.md)记录帧号、支路、实际选择和通过证据。两版均每 10 步监督，拟停优先。普通轮回读上一轮事实、拆分目标和进度证据，均不回读 forks。[T 读写版](../experiments/deviation_progress/rxr500/run_20261228_qwen4_forkst500_01/README.md)保留作历史对照。
 
 2026-12-29 · [MDW 三组记忆回读消融](../experiments/deviation_progress/rxr500/run_20261229_qwen4_mdw_memory_read_01/README.md) 已完成 1,500/1,500。按 MDW 完整版、去时空、去进度、两者都去的顺序，全程检出为 152、147、144、138 条（共 185 条失败），拟停前检出为 96、76、75、65 条，全程误报为 117、98、101、99 条（共 315 条成功）。原版与各组 SR 均为 315/500（63.0%），平均 SPL 均为 0.559249。
@@ -1195,3 +1269,11 @@ N=5/D=5时首峰F3已采样，节点为F3/F14/F20/F25/F49；12条轨迹约67个�
 http://134.175.18.101/vln/jev_noul_v004_vs_qwen4b_12cases_nodes_20261109_04/jev_noul_v004_vs_qwen4b.html)。
 
 2026-11-17：[JEV 偏航与语义进度 v003 / 34案例历史网页](http://134.175.18.101/vln/jev_deviation_progress_v003_34cases_web_20261117_01/index.html)按最新用户要求发布完成。199节点、33个红色模型偏航区间；原始判断不变，修复中文字体缺字。106份有效回答双语、34案例图片与红线/回退目标/双滑条通过本地浏览器；3288文件远端SHA256与公网HTTP200通过，无新模型或导航。[发布记录](../experiments/deviation_progress/v003/run_20261112_05/exports/web_20261117_01/README.md)。
+
+2026-12-30 06:29 UTC · [V3-B 双专家补充评测](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/README.md)退出，保留已评分记录，已评分 321/400。调度记录 1127987。
+
+2026-12-30 07:36 UTC · [V3-B 双专家补充评测](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_transfer_01/README.md)完成，已评分 400/400。调度记录 1152016。
+
+[StreamVLN Recovery 记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md) · 2026-12-30 11:01 UTC · 消融调度记录 1195240，完成，已评分 300/300。
+
+[自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md) · 2026-12-30 11:01 UTC · API V3-B 调度记录 1499635，已中断 3/500。

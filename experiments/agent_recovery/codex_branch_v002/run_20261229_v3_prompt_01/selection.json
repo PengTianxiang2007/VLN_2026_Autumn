@@ -1,0 +1,342 @@
+{
+  "utc": "2026-12-30T01:24:50.122897+00:00",
+  "criteria": [
+    "success descending",
+    "original successes lost ascending",
+    "SPL descending"
+  ],
+  "development": "development31.txt",
+  "confirmation": "confirm.txt",
+  "candidate_runs": {
+    "b": {
+      "runs": [
+        "b_pilot",
+        "b_expand"
+      ],
+      "config": {
+        "prompt": "b",
+        "prompt_sha256": "3df8b32eb9ab0cce9b46e733b5468c9fa530d5c0753cf6d1d319715703bbcb2f",
+        "tier": "default",
+        "pairs": 4
+      },
+      "summary": {
+        "n": 31,
+        "原版": {
+          "success": 14,
+          "sr": 0.45161,
+          "spl": 0.359435,
+          "gained": 6,
+          "lost": 1
+        },
+        "T2": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.407219
+        },
+        "T2_02b": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.467373
+        },
+        "首轮V3": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.357051,
+          "gained": 4,
+          "lost": 2
+        },
+        "当前": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.386179
+        },
+        "策略": {
+          "rewrite": 32,
+          "takeover": 5,
+          "release": 29
+        },
+        "触发任务": 29,
+        "接管任务": 19,
+        "动作": 710,
+        "中断": 0,
+        "档位": [
+          "default"
+        ],
+        "各次复核独立图片数": {
+          "n": 66,
+          "mean": 13.65,
+          "median": 12.0
+        },
+        "复核各次耗时秒数": {
+          "n": 66,
+          "mean": 32.97,
+          "median": 28.8
+        },
+        "复核各次工具数": {
+          "n": 66,
+          "mean": 2.3,
+          "median": 2.0
+        },
+        "选择各次耗时秒数": {
+          "n": 37,
+          "mean": 39.6,
+          "median": 35.89
+        },
+        "执行各次耗时秒数": {
+          "n": 37,
+          "mean": 36.33,
+          "median": 12.47
+        }
+      }
+    },
+    "c": {
+      "runs": [
+        "c_development"
+      ],
+      "config": {
+        "prompt": "c",
+        "prompt_sha256": "e78116a585f661b7dbea3b29b1e02be85112f8007705b70211d2a22f34f2d6be",
+        "tier": "default",
+        "pairs": 4
+      },
+      "summary": {
+        "n": 31,
+        "原版": {
+          "success": 14,
+          "sr": 0.45161,
+          "spl": 0.359435,
+          "gained": 4,
+          "lost": 2
+        },
+        "T2": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.407219
+        },
+        "T2_02b": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.467373
+        },
+        "首轮V3": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.357051,
+          "gained": 3,
+          "lost": 4
+        },
+        "当前": {
+          "success": 16,
+          "sr": 0.51613,
+          "spl": 0.352846
+        },
+        "策略": {
+          "takeover": 8,
+          "rewrite": 33,
+          "release": 19
+        },
+        "触发任务": 29,
+        "接管任务": 18,
+        "动作": 825,
+        "中断": 0,
+        "档位": [
+          "default"
+        ],
+        "各次复核独立图片数": {
+          "n": 60,
+          "mean": 17.78,
+          "median": 16.0
+        },
+        "复核各次耗时秒数": {
+          "n": 60,
+          "mean": 31.43,
+          "median": 24.82
+        },
+        "复核各次工具数": {
+          "n": 60,
+          "mean": 2.27,
+          "median": 2.0
+        },
+        "选择各次耗时秒数": {
+          "n": 41,
+          "mean": 36.32,
+          "median": 29.52
+        },
+        "执行各次耗时秒数": {
+          "n": 41,
+          "mean": 36.29,
+          "median": 16.43
+        }
+      }
+    },
+    "d": {
+      "runs": [
+        "d_development"
+      ],
+      "config": {
+        "prompt": "d",
+        "prompt_sha256": "a9d24ee15c477cd6faa926da985c524d4f7d15fd2f458e0ffdb8665fdda4be8b",
+        "tier": "default",
+        "pairs": 4
+      },
+      "summary": {
+        "n": 31,
+        "原版": {
+          "success": 14,
+          "sr": 0.45161,
+          "spl": 0.359435,
+          "gained": 7,
+          "lost": 2
+        },
+        "T2": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.407219
+        },
+        "T2_02b": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.467373
+        },
+        "首轮V3": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.357051,
+          "gained": 4,
+          "lost": 2
+        },
+        "当前": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.389543
+        },
+        "策略": {
+          "rewrite": 22,
+          "release": 42,
+          "takeover": 8
+        },
+        "触发任务": 29,
+        "接管任务": 19,
+        "动作": 873,
+        "中断": 0,
+        "档位": [
+          "default"
+        ],
+        "各次复核独立图片数": {
+          "n": 72,
+          "mean": 12.44,
+          "median": 12.0
+        },
+        "复核各次耗时秒数": {
+          "n": 72,
+          "mean": 24.85,
+          "median": 22.32
+        },
+        "复核各次工具数": {
+          "n": 72,
+          "mean": 2.24,
+          "median": 2.0
+        },
+        "选择各次耗时秒数": {
+          "n": 30,
+          "mean": 41.04,
+          "median": 41.15
+        },
+        "执行各次耗时秒数": {
+          "n": 30,
+          "mean": 50.06,
+          "median": 10.14
+        }
+      }
+    },
+    "e": {
+      "runs": [
+        "e_development"
+      ],
+      "config": {
+        "prompt": "e",
+        "prompt_sha256": "008235521de27b758f0d8148dd558e1c3633137ab503a42e57d115eaf816395a",
+        "tier": "default",
+        "pairs": 4
+      },
+      "summary": {
+        "n": 31,
+        "原版": {
+          "success": 14,
+          "sr": 0.45161,
+          "spl": 0.359435,
+          "gained": 4,
+          "lost": 2
+        },
+        "T2": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.407219
+        },
+        "T2_02b": {
+          "success": 19,
+          "sr": 0.6129,
+          "spl": 0.467373
+        },
+        "首轮V3": {
+          "success": 17,
+          "sr": 0.54839,
+          "spl": 0.357051,
+          "gained": 2,
+          "lost": 3
+        },
+        "当前": {
+          "success": 16,
+          "sr": 0.51613,
+          "spl": 0.345433
+        },
+        "策略": {
+          "rewrite": 29,
+          "takeover": 9,
+          "release": 22
+        },
+        "触发任务": 29,
+        "接管任务": 19,
+        "动作": 970,
+        "中断": 0,
+        "档位": [
+          "default"
+        ],
+        "各次复核独立图片数": {
+          "n": 60,
+          "mean": 13.77,
+          "median": 14.0
+        },
+        "复核各次耗时秒数": {
+          "n": 60,
+          "mean": 28.21,
+          "median": 24.48
+        },
+        "复核各次工具数": {
+          "n": 60,
+          "mean": 2.28,
+          "median": 2.0
+        },
+        "选择各次耗时秒数": {
+          "n": 38,
+          "mean": 45.24,
+          "median": 34.8
+        },
+        "执行各次耗时秒数": {
+          "n": 38,
+          "mean": 50.47,
+          "median": 13.9
+        }
+      }
+    }
+  },
+  "order": [
+    "b",
+    "d",
+    "c",
+    "e"
+  ],
+  "selected": "b",
+  "selection_scope": "this experiment only",
+  "fresh_run": "b_full"
+}

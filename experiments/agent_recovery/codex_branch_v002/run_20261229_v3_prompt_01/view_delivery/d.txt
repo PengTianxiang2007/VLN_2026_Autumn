@@ -1,0 +1,4 @@
+For JavaScript tool calls, display results in the same call. The pictures are embedded JPEG data URLs. Given the result r of one navigation tool, use:
+const s=JSON.stringify(r), re=/data:image[/]jpeg;base64,[A-Za-z0-9+/=]+/g;
+text(s.replace(re,"[image]")); for (const [url] of s.matchAll(re)) image(url);
+This shows the labels and images in order. Do not print base64 or repeat a movement to see its result.

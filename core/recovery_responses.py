@@ -5,23 +5,56 @@ from urllib.parse import urlsplit
 import requests
 
 
+TRANSIENT_HTTP = (408, 429, 500, 502, 503, 504)
+TRANSPORT_ERRORS = (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError)
+
+
+def post_response(session, endpoint, key, body, *, timeout, attempts, on_retry=None):
+    """Retry the same HTTP request before any tool or robot action is executed."""
+    for attempt in range(1, attempts + 1):
+        delay = 2 ** (attempt - 1)
+        try:
+            resp = session.post(endpoint, json=body, headers={"Authorization": "Bearer " + key},
+                                allow_redirects=False, timeout=timeout)
+        except TRANSPORT_ERRORS as exc:
+            if attempt == attempts:
+                raise
+            reason = type(exc).__name__
+        else:
+            if resp.status_code == 200:
+                return resp
+            reason = f"HTTP {resp.status_code}"
+            if resp.status_code not in TRANSIENT_HTTP or attempt == attempts:
+                raise RuntimeError(f"Responses {reason}")
+            retry_after = resp.headers.get("Retry-After", "")
+            if retry_after.isdigit():
+                delay = max(delay, int(retry_after))
+        if on_retry:
+            on_retry(attempt=attempt, reason=reason, delay_s=delay)
+        time.sleep(delay)
+    raise ValueError("At least one HTTP attempt is required")
+
+
 class ResponsesTools:
-    def __init__(self, endpoint, *, service_tier=None, timeout=600, rsi=False):
+    def __init__(self, endpoint, *, service_tier=None, timeout=600, rsi=False, sequential=False,
+                 connect_timeout=60, attempts=3, on_retry=None):
         parsed = urlsplit(endpoint)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError("The Responses endpoint must be an HTTPS URL.")
         self.endpoint = endpoint
         self.service_tier = service_tier
         self.timeout = timeout
+        self.connect_timeout, self.attempts, self.on_retry = connect_timeout, attempts, on_retry
         self.rsi = rsi
+        self.sequential = sequential
         self.history = []
         self.cursor = 0
 
     def __call__(self, session, key, model, messages, effort, tools):
         for msg in messages[self.cursor:]:
-            if msg["role"] == "user":
+            if msg["role"] == "user" and isinstance(msg["content"], str):
                 self.history.append({"role": "user", "content": [{"type": "input_text", "text": msg["content"]}]})
-            elif msg["role"] == "tool":
+            elif msg["role"] in ("user", "tool"):
                 parts = []
                 for part in msg["content"]:
                     if part["type"] == "text":
@@ -30,7 +63,10 @@ class ResponsesTools:
                         parts.append({"type": "input_image", "image_url": part["image_url"]["url"]})
                     else:
                         raise ValueError("Unsupported tool result part")
-                self.history.append({"type": "function_call_output", "call_id": msg["tool_call_id"], "output": parts})
+                if msg["role"] == "user":
+                    self.history.append({"role": "user", "content": parts})
+                else:
+                    self.history.append({"type": "function_call_output", "call_id": msg["tool_call_id"], "output": parts})
         self.cursor = len(messages)
         body = dict(model=model, instructions=messages[0]["content"], input=self.history,
                     tools=[dict(type="function", **t["function"]) for t in tools], tool_choice="required",
@@ -39,26 +75,12 @@ class ResponsesTools:
             body["service_tier"] = self.service_tier
         if self.rsi:
             body["tool_choice"] = "auto"
+        if self.rsi or self.sequential:
             body["parallel_tool_calls"] = False
         if effort:
             body["reasoning"] = {"effort": effort}
-        for attempt in range(3):
-            delay = 2 ** attempt
-            try:
-                resp = session.post(self.endpoint, json=body, headers={"Authorization": "Bearer " + key},
-                                    allow_redirects=False, timeout=(60, self.timeout))
-            except (requests.Timeout, requests.ConnectionError):
-                if attempt == 2:
-                    raise
-            else:
-                if resp.status_code == 200:
-                    break
-                if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
-                    raise RuntimeError(f"Responses HTTP {resp.status_code}: {resp.text.replace(key, '[redacted]')[:400]}")
-                retry_after = resp.headers.get("Retry-After", "")
-                if retry_after.isdigit():
-                    delay = max(delay, int(retry_after))
-            time.sleep(delay)
+        resp = post_response(session, self.endpoint, key, body, timeout=(self.connect_timeout, self.timeout),
+                             attempts=self.attempts, on_retry=self.on_retry)
         result = resp.json()
         if result.get("model") != model or result.get("status") != "completed":
             raise RuntimeError(f"Unexpected Responses model or status: {result.get('model')}, {result.get('status')}")

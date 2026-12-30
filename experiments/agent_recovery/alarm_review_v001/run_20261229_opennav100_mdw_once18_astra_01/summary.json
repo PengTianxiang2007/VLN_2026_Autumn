@@ -1,0 +1,179 @@
+{
+ "utc": "2026-12-29T08:08:55Z",
+ "model": "gpt-6.3-astra",
+ "baseline": "run_20261229_opennav100_mdw_once18_01",
+ "groups": {
+  "全体": {
+   "total": 200,
+   "success": 125,
+   "failure": 75,
+   "spl": 0.5724163456755147,
+   "alarms": 121,
+   "failures_alerted": 68,
+   "successes_alerted": 53,
+   "read_history": 0,
+   "reads": 0,
+   "technical_attempts": 0,
+   "deviation": {
+    "success": 14,
+    "failure": 46,
+    "total": 60
+   },
+   "false_alarm": {
+    "success": 39,
+    "failure": 22,
+    "total": 61
+   },
+   "uncertain": {
+    "success": 0,
+    "failure": 0,
+    "total": 0
+   },
+   "proxy_correct": 85,
+   "all_proxy_correct": 157
+  },
+  "ASENA": {
+   "total": 100,
+   "success": 76,
+   "failure": 24,
+   "spl": 0.70634715727287,
+   "alarms": 42,
+   "failures_alerted": 18,
+   "successes_alerted": 24,
+   "read_history": 0,
+   "reads": 0,
+   "technical_attempts": 0,
+   "deviation": {
+    "success": 5,
+    "failure": 12,
+    "total": 17
+   },
+   "false_alarm": {
+    "success": 19,
+    "failure": 6,
+    "total": 25
+   },
+   "uncertain": {
+    "success": 0,
+    "failure": 0,
+    "total": 0
+   },
+   "proxy_correct": 31,
+   "all_proxy_correct": 83
+  },
+  "StreamVLN": {
+   "total": 100,
+   "success": 49,
+   "failure": 51,
+   "spl": 0.43848553407815927,
+   "alarms": 79,
+   "failures_alerted": 50,
+   "successes_alerted": 29,
+   "read_history": 0,
+   "reads": 0,
+   "technical_attempts": 0,
+   "deviation": {
+    "success": 9,
+    "failure": 34,
+    "total": 43
+   },
+   "false_alarm": {
+    "success": 20,
+    "failure": 16,
+    "total": 36
+   },
+   "uncertain": {
+    "success": 0,
+    "failure": 0,
+    "total": 0
+   },
+   "proxy_correct": 54,
+   "all_proxy_correct": 74
+  },
+  "途中首报": {
+   "total": 72,
+   "success": 24,
+   "failure": 48,
+   "spl": 0.28412940225972494,
+   "alarms": 72,
+   "failures_alerted": 48,
+   "successes_alerted": 24,
+   "read_history": 0,
+   "reads": 0,
+   "technical_attempts": 0,
+   "deviation": {
+    "success": 7,
+    "failure": 30,
+    "total": 37
+   },
+   "false_alarm": {
+    "success": 17,
+    "failure": 18,
+    "total": 35
+   },
+   "uncertain": {
+    "success": 0,
+    "failure": 0,
+    "total": 0
+   },
+   "proxy_correct": 47,
+   "all_proxy_correct": 47
+  },
+  "拟停首报": {
+   "total": 49,
+   "success": 29,
+   "failure": 20,
+   "spl": 0.5435611727865433,
+   "alarms": 49,
+   "failures_alerted": 20,
+   "successes_alerted": 29,
+   "read_history": 0,
+   "reads": 0,
+   "technical_attempts": 0,
+   "deviation": {
+    "success": 7,
+    "failure": 16,
+    "total": 23
+   },
+   "false_alarm": {
+    "success": 22,
+    "failure": 4,
+    "total": 26
+   },
+   "uncertain": {
+    "success": 0,
+    "failure": 0,
+    "total": 0
+   },
+   "proxy_correct": 38,
+   "all_proxy_correct": 38
+  }
+ },
+ "transitions": {
+  "0": {
+   "deviation -> deviation": 43,
+   "false_alarm -> false_alarm": 17,
+   "false_alarm -> deviation": 3,
+   "deviation -> false_alarm": 5
+  },
+  "1": {
+   "deviation -> false_alarm": 3,
+   "deviation -> deviation": 12,
+   "false_alarm -> false_alarm": 36,
+   "false_alarm -> deviation": 2
+  }
+ },
+ "input_tokens": 1161720,
+ "output_tokens": 11878,
+ "usage_records": 121,
+ "elapsed": 297.054,
+ "technical": {
+  "errors": {},
+  "unused_responses": 0,
+  "worker_seconds": 0,
+  "recorded_tokens": 0
+ },
+ "mean_seconds": 21.024,
+ "median_seconds": 19.737,
+ "mean_api_seconds": 19.841
+}

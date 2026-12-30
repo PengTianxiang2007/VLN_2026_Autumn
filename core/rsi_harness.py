@@ -33,7 +33,8 @@ def run_responses(folder, prompt, specs, dispatch, done, *, endpoint, model, eff
 
 
 def run_tools(folder, prompt, specs, dispatch, done, *, key, model, effort, transport, backend,
-              service_tier, first_tool_timeout_s, next_tool_timeout_s, finish_on_done, https_proxy=None):
+              service_tier, first_tool_timeout_s, next_tool_timeout_s, finish_on_done, https_proxy=None,
+              instructions=INSTRUCTIONS, initial_images=(), max_calls=None):
     tools = [{"type": "function", "function": dict(name=s["name"], description=s["description"],
               parameters=s["inputSchema"], strict=False)} for s in specs]
     allowed = {s["name"] for s in specs}
@@ -43,7 +44,12 @@ def run_tools(folder, prompt, specs, dispatch, done, *, key, model, effort, tran
                     service_tier=service_tier, started=now(), first_tool_timeout_s=first_tool_timeout_s,
                     next_tool_timeout_s=next_tool_timeout_s)
     (folder / "session.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    messages = [dict(role="system", content=INSTRUCTIONS), dict(role="user", content=prompt)]
+    user_input = prompt
+    if initial_images:
+        user_input = [dict(type="text", text=prompt)]
+        for label, path in initial_images:
+            user_input.extend([dict(type="text", text=str(label)), image_part(path)])
+    messages = [dict(role="system", content=instructions), dict(role="user", content=user_input)]
     seen = set()
     with requests.Session() as session, (folder / "context.jsonl").open("a") as stream:
         session.trust_env = False
@@ -54,6 +60,8 @@ def run_tools(folder, prompt, specs, dispatch, done, *, key, model, effort, tran
             print(json.dumps(dict(at=now(), **fields), ensure_ascii=False), file=stream, flush=True)
 
         while True:
+            if max_calls is not None and len(seen) >= max_calls:
+                raise RuntimeError("Tool budget reached without submission")
             reply = transport(session, key, model, messages, effort, tools)
             if reply.get("usage") is not None:
                 with (folder / "usage.jsonl").open("a") as usage:

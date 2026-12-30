@@ -24,5 +24,27 @@
   },
   "navigation_validated": false,
   "known_limitation": "sample_34前进范围仍不明确。",
-  "automatic_run_authorized": false
+  "automatic_run_authorized": false,
+  "alarm_review": {
+    "label": "Recovery 第一步 · V1 首次报警复核",
+    "status": "fixed",
+    "selected_on": "2026-12-29",
+    "run": "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01",
+    "lock": "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/locked.json",
+    "lock_sha256": "9934c25c6cbc4dc2d2c3ad8a233f4d249512483f99bc4766dd8b3949da5a0901",
+    "stage": 1,
+    "version": "V1",
+    "implementation": "core/evo_recovery/alarm_review_once.py",
+    "selection_basis": "用户指定 V1 为 Recovery 第一步，固定历史回溯与偏航判断。V2 及 Astra 仅作对照。"
+  },
+  "branch_recovery": {
+    "label": "Recovery 暂定版 · v001",
+    "version": "branch_recovery_v001",
+    "status": "provisional",
+    "selected_on": "2026-12-29",
+    "run": "experiments/agent_recovery/branch_recovery_v001",
+    "selection_basis": "用户指定当前完整 Recovery 流程为暂定版。第一步仍使用固定 V1。",
+    "lock": "experiments/agent_recovery/branch_recovery_v001/locked.json",
+    "lock_sha256": "ae0f55fabbc5ccf803e353a0c750ae3fd6d17529705106ec4157e8542ad35319"
+  }
 }

@@ -1,0 +1,31 @@
+{
+ "utc": "2026-12-29T07:44:35Z",
+ "workers": 5,
+ "control": "run_20261229_opennav100_mdw_01",
+ "base": "97912868e306dab573976c3e703f0e7d714f5d62",
+ "policy": "e641cbfd9173d781eed3df1497f0d5cd5ce42a06c63981b15d43ea3ce7fe459c",
+ "verdicts": [
+  "deviation",
+  "false_alarm",
+  "uncertain"
+ ],
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "endpoint": "https://codebot.one/v1/responses",
+ "network": "direct",
+ "tools": [],
+ "max_images": 18,
+ "manifest": "d24f0b38b95a56481e247e4a41eddffd375fa07c8efe1a4da13b0ec4f5014b40",
+ "sources": {
+  "core/recovery_harness.py": "3b36d183dd90c1d76cab752f44336d9e57d7adedf07d991fe4db66233ae68d33",
+  "core/evo_recovery/alarm_review.py": "2585505c7fe404b12cd4231a0e4ecd70d2084a769530b222768ac7c33cfbb748",
+  "core/evo_recovery/m192_memory.py": "49c33915af1655eee9b0a4906e2e37712ff2e135aa657ada36a3a0d230f9f037",
+  "core/evo_recovery/route_review_interval.py": "38c7bd1cd5b57faccdb1f2e43ba385021c3bed01fc888c5ae3589322a72ae39e",
+  "core/evo_recovery/structured.py": "1c5936b88bf55bbf00091ba04ebbc6c6c102d32a92cb5ce2970124d7100c7f2c",
+  "core/evo_recovery/route_review_stop.py": "2a2aab61e79f9c2865bd4e5c7aad798a88e1e6992b83609c209d956ec27b4250",
+  "core/evo_recovery/simple.py": "1644b4da117fe8b66c6ff9e495f56eafb5887f956f38844ca2b67ffe360115d7",
+  "core/evo_recovery/alarm_review_once.py": "6a6217e612329e7eb980822d5ab775af84910402bfa672ae392726711b68c02b",
+  "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_01/common.py": "e345053f5518aaff38d1f71eca9afd69e08260631586beb9d7c3f1803515df66",
+  "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/evaluate.py": "a7479022d8c01ca77ad823372a7571298717f2b6f92335dd99e58609bf08e739"
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "label": "Recovery v002 · 主动选图",
+  "version": "branch_recovery_v002",
+  "status": "development",
+  "base": "97912868e306dab573976c3e703f0e7d714f5d62",
+  "previous": "experiments/agent_recovery/branch_recovery_v001/locked.json",
+  "entrypoint": "scripts/run_branch_recovery.py",
+  "parallel_entrypoint": "scripts/run_parallel_branch.py",
+  "stage1": {
+    "version": "V1",
+    "status": "fixed",
+    "lock": "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/locked.json",
+    "lock_sha256": "9934c25c6cbc4dc2d2c3ad8a233f4d249512483f99bc4766dd8b3949da5a0901"
+  },
+  "routing": {
+    "false_alarm": "release",
+    "deviation": "recover",
+    "uncertain": "recover"
+  },
+  "recovery": {
+    "single_loop": true,
+    "strategies": [
+      "rewrite",
+      "takeover"
+    ],
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "network": "direct",
+    "max_moves_per_recovery": null,
+    "max_tool_calls_per_recovery": null,
+    "initial_images": 0,
+    "observe": "explicit_frame_ids",
+    "automatic_frame_selection": false,
+    "motion_feedback": "final_view",
+    "history": "replay_session"
+  },
+  "episode_defaults": {
+    "budget": 500,
+    "max_interventions": 3,
+    "navigation_seed": 100,
+    "supervisor_seed": 2,
+    "memory": "MDW fixed10"
+  },
+  "sha256": {
+    "core/evo_recovery/alarm_review.py": "2585505c7fe404b12cd4231a0e4ecd70d2084a769530b222768ac7c33cfbb748",
+    "core/evo_recovery/alarm_review_once.py": "6a6217e612329e7eb980822d5ab775af84910402bfa672ae392726711b68c02b",
+    "core/evo_recovery/branch_episode.py": "fc91c69e4faefdd99efcff8cdbef26b25610746ad521a0e5891c5fcdfa4265aa",
+    "core/evo_recovery/branch_recovery.py": "9aafec3c677a0bdb2fe5cc052a0fa075b9c40f4879b3411532ccfbe3b38f03b8",
+    "core/evo_recovery/experts.py": "9897730ec7adeb7682a5e8c07bf6a0deba6ce44046ee579115c6fa65aa0aac05",
+    "core/evo_recovery/habitat.py": "09844edd42e69d0e5eb6ce070e13c5434700539b146bddb5deed72365304c4fa",
+    "core/evo_recovery/m192_memory.py": "49c33915af1655eee9b0a4906e2e37712ff2e135aa657ada36a3a0d230f9f037",
+    "core/evo_recovery/m192_online.py": "e1a79912458257e28fe2940bd82bd639884f356cd0f4a6262ae570580590f465",
+    "core/evo_recovery/mdw_reader.py": "df7f8376f46507950a9eaa258814043bf9055e0ae4e67e820ef9ad66a06432ef",
+    "core/evo_recovery/memory.py": "776267fa85798131739aceec5cd9a8aa2196263def6b489f346cd4a5e14eb4b4",
+    "core/evo_recovery/parallel_branch.py": "84c607e9d96912baa8929678904e9f4805e8e35d0c132d377a692ab2972b8d2d",
+    "core/evo_recovery/route_review_interval.py": "38c7bd1cd5b57faccdb1f2e43ba385021c3bed01fc888c5ae3589322a72ae39e",
+    "core/evo_recovery/route_review_stop.py": "2a2aab61e79f9c2865bd4e5c7aad798a88e1e6992b83609c209d956ec27b4250",
+    "core/evo_recovery/runtime.py": "608fcaaeae566c560923651a9b0ae2a68c1cf6237d862abe5de271694e3d3059",
+    "core/evo_recovery/service.py": "69de7147b659529813876a3c8137e8963833f1210675272e0bf93ee614f119f4",
+    "core/evo_recovery/simple.py": "1644b4da117fe8b66c6ff9e495f56eafb5887f956f38844ca2b67ffe360115d7",
+    "core/evo_recovery/structured.py": "1c5936b88bf55bbf00091ba04ebbc6c6c102d32a92cb5ce2970124d7100c7f2c",
+    "core/recovery_harness.py": "3b36d183dd90c1d76cab752f44336d9e57d7adedf07d991fe4db66233ae68d33",
+    "core/recovery_responses.py": "3c5eda26a2a99e5f9022cdece5e6e4ef8e10baa7a02a1bb556aab81e28937dbc",
+    "core/rsi_harness.py": "f082f177849ad7e2bc29113e8e2973b04afb242021c219e9d98f3885137783f8",
+    "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_01/common.py": "e345053f5518aaff38d1f71eca9afd69e08260631586beb9d7c3f1803515df66",
+    "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/evaluate.py": "a7479022d8c01ca77ad823372a7571298717f2b6f92335dd99e58609bf08e739",
+    "experiments/agent_recovery/alarm_review_v001/run_20261229_opennav100_mdw_once18_01/locked.json": "9934c25c6cbc4dc2d2c3ad8a233f4d249512483f99bc4766dd8b3949da5a0901",
+    "experiments/deviation_progress/rxr500/run_20261227_qwen4_gguf_01/llama_backend.py": "c0b1cb5b06d61941e73f9345c6b71767a743c32513639784c265d4c285da2f45",
+    "experiments/deviation_progress/rxr500/run_20261228_qwen4_detailed_01/final/candidate_MDW.json": "bf5498c401d16db5bc2ef3cb1929baa2f7e680fa42b1abf6b3126be4c1b1f8bb",
+    "scripts/evo_workers.py": "36c133e9eb3ed76cd50a95cd6329d28ba65355c15b65ca70f0f002562489b8b5",
+    "scripts/run_branch_recovery.py": "54dc2ea218aab051d5657e1f19095903ff3a96b8f51ecb8e95f7e74f6b4c134c",
+    "scripts/run_parallel_branch.py": "a3fe47ab90f7d34708e688d3f5d0acbcfb2c052e8a47d540c8b8092a9296727c",
+    "tests/test_branch_recovery.py": "22deb8dd2928b283180b410fa19861be6c59d7dceb548358ff1587705207005e",
+    "tests/test_parallel_branch.py": "6b4337ec7ff474be6d6377f80aacc66a96e26b05ae42de3b7f5ecc0e688ac3e2"
+  }
+}

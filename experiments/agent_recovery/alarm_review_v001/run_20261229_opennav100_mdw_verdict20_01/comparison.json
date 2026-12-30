@@ -1,0 +1,51 @@
+{
+ "seconds": 634.684,
+ "transitions": {
+  "deviation -> deviation": 62,
+  "deviation -> false_alarm": 6,
+  "false_alarm -> false_alarm": 47,
+  "uncertain -> false_alarm": 1,
+  "uncertain -> uncertain": 1,
+  "deviation -> uncertain": 1,
+  "false_alarm -> deviation": 3
+ },
+ "incomplete_attempts": {
+  "errors": {
+   "RuntimeError Responses HTTP 503": 5,
+   "RuntimeError Responses HTTP 502": 2
+  },
+  "summed_worker_seconds": 370.303,
+  "recorded_responses": 3,
+  "input_tokens": 8015,
+  "output_tokens": 126
+ },
+ "all_verdict_only": {
+  "n": 121,
+  "median_seconds": 54.824,
+  "seconds": 81.841,
+  "calls": 2.818,
+  "input_tokens": 20014.322,
+  "output_tokens": 233.926,
+  "final_output_tokens": 94.57
+ },
+ "matched_direct": {
+  "detailed": {
+   "n": 99,
+   "median_seconds": 57.013,
+   "seconds": 70.984,
+   "calls": 5.121,
+   "input_tokens": 56385.455,
+   "output_tokens": 738.02,
+   "final_output_tokens": 419.455
+  },
+  "verdict_only": {
+   "n": 99,
+   "median_seconds": 57.39,
+   "seconds": 88.848,
+   "calls": 2.798,
+   "input_tokens": 19580.182,
+   "output_tokens": 231.667,
+   "final_output_tokens": 100.212
+  }
+ }
+}

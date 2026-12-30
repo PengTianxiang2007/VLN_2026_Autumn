@@ -102,6 +102,9 @@ def resident(args, ids, out, *, seed=100, budget=500, benchmark='opennav100'):
             lookup={str(ep.episode_id): ep for ep in ds.episodes}
             expert=Experts(cfg.expert, seed)
             model=expert.policy.model
+            if cfg.expert == 'asenavln':
+                # The ASENA adapter wraps the actual torch module and its processor.
+                model = model.model
             devices={str(p.device) for p in model.parameters()}
             if devices!={'cuda:0'} or model.training:
                 raise RuntimeError(f'Expert is not frozen on GPU 0: {devices}')
