@@ -1,5 +1,7 @@
 # VLN_2026_Autumn
 
+**DualVLN**　[运行与安装](backbone/dualvln/README.md) · [接入验证](experiments/agent_recovery/dualvln_v001/run_20261230_integration_01/README.md)。可分别运行原生、重复偏航直接接管、V3-B 暂定版。
+
 **换服务器**　请从[新服务器安装与数据恢复](docs/NEW_SERVER.md)开始。按[下载 Matterport3D 场景](docs/NEW_SERVER.md#下载-matterport3d-场景)取得或复用场景包后，
 运行 `bash scripts/bootstrap_r2r.sh streamvln` 可下载 R2R-CE v1-3 和权重，重建 uv 环境并完成 CPU 检查。
 JanusVLN 使用同一入口，将参数换为 `janusvln`。RxR 的官方下载、解压与校验命令见[下载 RxR-CE](docs/NEW_SERVER.md#下载-rxr-ce)。[实验目录](experiments/README.md) 中的既有记录随仓库克隆。
