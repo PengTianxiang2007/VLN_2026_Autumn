@@ -1,5 +1,7 @@
 # 当前项目状态
 
+2026-12-30 17:12 UTC · **[Recovery 当前暂定版 · 自建 Harness V3-B（无 RSI）](../experiments/agent_recovery/api_branch_v001/README.md)** 已固定。[版本索引](../experiments/agent_recovery/current_provisional.json) · [锁定清单](../experiments/agent_recovery/api_branch_v001/locked.json)。完整 MDW，单会话三阶段，自主选图，最多 15 路并发恢复。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。
+
 2026-12-30 11:01 UTC · [StreamVLN 三组记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)已完成 300/300。[V3-B 自建 Harness](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)在 Codebot 连接中断后按用户要求停止，保留 3/500 条正式评分。这三条均未触发 Recovery，不能据此评估恢复效果。8 张 GPU 已释放，自动续跑已关闭。RxR D、E 共 600 条仍取消。
 
 2026-12-30 08:27 UTC · [V3-B 自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)已登记并排队。三组记忆消融全部正式评分后自动启动。StreamVLN、ASENA 各跑 OpenNav 100 与 RxR F 150，完整 MDW，直连 Sol high，最多 15 个并发恢复会话。此前取消的 RxR D、E 600 条保持取消。
