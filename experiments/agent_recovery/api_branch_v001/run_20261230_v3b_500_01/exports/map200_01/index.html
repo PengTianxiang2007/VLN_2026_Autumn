@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recovery · 俯视轨迹回放</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007971'/%3E%3Cpath d='M5 15L26 6 17 27 14 18Z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menu" class="icon" data-icon="menu"></button>
+  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#087e71"/><path d="M8 24h7q4 0 4-4v-8" stroke="#fff" stroke-width="2.7" fill="none"/><circle cx="9" cy="24" r="3.6" fill="#a5f4c4"/><path fill="#fff" d="M11 16l8-10 8 10-8-2.5Z"/></svg>
+  <strong>Recovery</strong><b class="version">V3-B</b><i class="divide"></i><span class="hdr" data-t="俯视轨迹回放|Overhead replay"></span>
+  <span class="spacer"></span>
+  <button id="about" class="plain" data-icon="info"><span data-t="样本说明|Sample"></span></button>
+  <a id="download" class="plain" href="V3B_Map200.zip" download data-icon="download"><span data-t="离线下载|Offline ZIP"></span></a>
+  <div class="seg"><button id="zh">中文</button><button id="en">English</button></div>
+</header>
+<div id="shade"></div>
+<aside>
+  <div class="filters">
+    <div class="row"><h2 data-t="任务列表|Episodes"></h2><span id="total"></span><span class="spacer"></span><button id="clear" class="link" data-t="重置筛选|Reset filters"></button><button id="close" data-icon="close" class="icon"></button></div>
+    <div class="searchbox" data-icon="search"><input type="search" id="search" autocomplete="off"></div>
+    <div class="pair"><select id="expert"></select><select id="dataset"></select></div>
+    <div class="pair"><select id="type"></select><select id="result"></select></div>
+  </div>
+  <div class="list-head"><span data-t="任务|Episode"></span><span data-t="原版|Baseline"></span><span>V3-B</span></div>
+  <nav id="list"></nav>
+</aside>
+<main>
+  <section class="intro">
+    <div>
+      <div class="eyebrow"><span id="group"></span><span id="scene"></span></div>
+      <div class="line"><h1 id="episode">…</h1><span id="kind"></span></div>
+    </div>
+    <div id="metrics"></div>
+    <div class="browse"><button id="prev" data-icon="up"></button><button id="next" data-icon="down"></button></div>
+  </section>
+  <section class="board">
+    <div class="top">
+      <div id="legend"></div>
+      <button id="layers" data-icon="layers"><span data-t="图层|Layers"></span></button>
+      <div id="options" hidden></div>
+    </div>
+    <div id="surface">
+      <canvas id="map"></canvas>
+      <button id="level" hidden></button>
+      <div class="zoom"><button id="plus" data-icon="plus"></button><button id="minus" data-icon="minus"></button><button id="reset" data-icon="fit"></button></div>
+      <div id="hint"></div>
+      <div id="busy" role="status" hidden></div>
+    </div>
+    <div id="events"></div>
+  </section>
+  <section class="player">
+    <div class="control">
+      <div class="seg versions"><button id="v3b">V3-B</button><button id="native" data-t="原版|Baseline"></button></div>
+      <div class="playgroup"><button id="back" data-icon="back"></button><button id="play"></button><button id="forward" data-icon="forward"></button></div>
+      <div class="track"><div id="ticks"></div><input id="seek" type="range" min="0" max="1" step="1" value="0"></div>
+      <output id="time"></output>
+      <select id="speed"><option value="2">0.5×</option><option value="4" selected>1×</option><option value="8">2×</option><option value="16">4×</option><option value="32">8×</option></select>
+    </div>
+    <div id="status"></div>
+  </section>
+</main>
+<dialog id="note"><button id="done" class="icon" data-icon="close"></button><h2 data-t="关于这 200 条回放|About these 200 replays"></h2>
+<p data-t="从自建 Harness V3-B 已评分的 500 条中选取。包含全部 146 条实际接管、21 条未接管但成败变化的任务，以及 33 条复核放行且成败不变的对照。样本经过筛选，不能用于估计整体成功率。|Selected from 500 scored Harness V3-B runs. All 146 interventions, 21 outcome changes without intervention, and 33 unchanged controls cleared at review are included. This sample does not estimate the overall success rate."></p>
+<p data-t="每条回放对齐相同专家、数据集、任务编号和种子。底图来自场景导航网格，白色区域可通行。路线根据实际动作重建，参考路线来自数据集。多层场景中，其他高度的轨迹以浅色显示。|Each pair shares the expert, dataset, episode ID and seed. White areas show navigable space from the scene mesh. Recorded actions reconstruct the tracks. The reference comes from the dataset. Paths at other heights are faded."></p>
+<p data-t="点击地图上的编号可跳到接管时刻。橙线是实际接管位移，原地转向仅改变箭头朝向。历史分叉锚点只表示决策中选定的历史位置。|Select a numbered marker to jump to an intervention. Orange segments show actual movement under external control. In-place turns rotate the arrow. A fork anchor marks the historical position selected by the agent."></p>
+<p data-t="空格播放或暂停，方向键 ← → 逐步回放，↑ ↓ 切换任务。拖动地图平移，滚动或双指缩放。|Space plays or pauses. Use ← → to step and ↑ ↓ to switch episodes. Drag to pan. Scroll or pinch to zoom."></p></dialog>
+<script src="catalog.js"></script><script src="map.js"></script><script src="app.js"></script>
+</body></html>

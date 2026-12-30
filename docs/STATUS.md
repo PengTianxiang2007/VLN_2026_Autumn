@@ -1,6 +1,22 @@
 # 当前项目状态
 
+2026-12-30 18:32 UTC · [新版 RxR-150 分组接续](../experiments/agent_recovery/api_branch_v002/run_20261230_repeat_rxr150_01/README.md)按每个专家自己的 OpenNav-100 完成时间交接。ASENA 已完成，18:32:36 UTC 使用原两对服务开始 RxR-150。StreamVLN 完成后接同一批 RxR，最后才归还给 RxR D/E。此前串行和整批交还安排已更新。[DualVLN 接入验证](../experiments/agent_recovery/dualvln_v001/run_20261230_integration_01/README.md)已跑通真实权重、双视角、局部动作和重置交还。
+
+2026-12-30 17:47 UTC · [OpenNav-100 双专家并行](../experiments/agent_recovery/api_branch_v002/run_20261230_repeat_open200_01/parallel/README.md)。用户已改为两组同时运行，StreamVLN 使用 4/7、6/1，ASENA 使用 0/2、5/3，全部模型保持常驻。ASENA 实际进度参看 parallel/status.json 和两组配对表。下文串行安排仅为历史记录。
+
+2026-12-30 17:25 UTC · [OpenNav-100 再次确认偏航直接物理接管](../experiments/agent_recovery/api_branch_v002/run_20261230_repeat_open200_01/README.md)已进入交接队列。仅同一任务的第二次及以后明确 deviation 省略恢复选择。复用全部八卡常驻服务，先 StreamVLN 100 条，全部评分后 ASENA 100 条，之后接续 RxR D、E。暂定版独立保留。
+
 2026-12-30 17:12 UTC · **[Recovery 当前暂定版 · 自建 Harness V3-B（无 RSI）](../experiments/agent_recovery/api_branch_v001/README.md)** 已固定。[版本索引](../experiments/agent_recovery/current_provisional.json) · [锁定清单](../experiments/agent_recovery/api_branch_v001/locked.json)。完整 MDW，单会话三阶段，自主选图，最多 15 路并发恢复。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。
+
+2026-12-30 17:00 UTC · [自建 Harness V3-B 俯视回放](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/exports/map200_01/README.md)已[发布 200 条](http://134.175.18.101/vln/v3b_api_recovery_map200_web_20261230_01/index.html)。从前批 500 条中选取 StreamVLN 120 条、ASENA 80 条，含全部 146 条接管。仅展示地图，支持原版与 V3-B 逐步对比。
+
+2026-12-30 16:33 UTC · [自建 Harness 600 条常驻交接](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/handover/README.md)。前批 500/500 已全部评分。GPU 2、3 及 0、5 随早结束的进程退出，剩余 GPU 6、1 和 4、7 的导航与监督模型均直接接续。已取得新批首条评分。StreamVLN 先跑，ASENA 等待可用卡对。
+
+2026-12-30 15:11 UTC · [自建 Harness V3-B 追加 600 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md)已排队。按最新要求等 500 条全部正式评分后再跑 StreamVLN、ASENA 各 300 条，沿用 RxR D、E 各 150 条。自建 API 直连 Sol high，最多 15 路 Recovery。旧版 Codex 队列保持停止。
+
+2026-12-30 12:36 UTC · [V3-B 500 条追加 GPU](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/scale_out/README.md)。保留 GPU 4、7 运行 StreamVLN OpenNav，GPU 1、6 加入 ASENA RxR F。两组共用原调度池，继续检查余下卡对。已注册的全部常驻服务见输出目录 `concurrency.json` 的 `residents`。
+
+2026-12-30 12:28 UTC · [V3-B 自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)按用户要求从 3/500 续跑。Codebot 直连已通过两次真实报警复核。先启动 StreamVLN OpenNav，其他组按空闲 GPU 对自动加入，最多并发 15 个恢复会话。RxR D、E 600 条仍取消。
 
 2026-12-30 11:01 UTC · [StreamVLN 三组记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)已完成 300/300。[V3-B 自建 Harness](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md)在 Codebot 连接中断后按用户要求停止，保留 3/500 条正式评分。这三条均未触发 Recovery，不能据此评估恢复效果。8 张 GPU 已释放，自动续跑已关闭。RxR D、E 共 600 条仍取消。
 

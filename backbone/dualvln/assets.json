@@ -1,0 +1,105 @@
+{
+  "source": "InternRobotics/InternNav",
+  "revision": "7a5c62400ac45b313d9b709c740b64191556a242",
+  "files": {
+    "LICENSE": "3c5c6be8ac601a9f46eee92b59ccf3213be5809acbe7da0d68ae747e5fbca073",
+    "README.md": "3d6ef36a51a0aca95296b179ac073c9da54886a0ceff543200d3b97534316179",
+    "internnav/habitat_extensions/vln/habitat_vln_evaluator.py": "2d539b0ca123c2920009dd71f9f55a09018a32fa0c1c9d7692864319136eda4b",
+    "internnav/model/basemodel/internvla_n1/internvla_n1.py": "d7fa4cc86d6761fde5c578eacb50129e1cb82629e46c0ffb159355578ba0d422",
+    "internnav/model/basemodel/internvla_n1/internvla_n1_arch.py": "e54fdd034ceb13be01e61d3dbff190ac87cf93e901c9acdda5d20f586b7655ed",
+    "internnav/model/basemodel/internvla_n1/internvla_n1_policy.py": "ac5b677e2c96f5759a62f551107cc9b403ee260581122c83102a22b429633755",
+    "internnav/model/basemodel/internvla_n1/navdp.py": "96015e9edf7e1d23ef1266290ee54b6cb3b50a28a497a7661abf08c4fd4fd84f",
+    "internnav/model/basemodel/internvla_n1/nextdit_crossattn_traj.py": "be6bdf6e35d76e9bb7824381fa8a35fb4b330ee5773334ecf4e09a8300d6318c",
+    "internnav/model/basemodel/internvla_n1/nextdit_traj.py": "bdc7d5a9af9253ce159452815ce3a11dc46c23ccb9997c81ea84b9cc928f74b3",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2.py": "cabda3c081dac01c0aede51cefd2a52f9122e430e4fc90f6a3d8c37650d4e3e7",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/__init__.py": "e3c28c7b775165b6844000eb69f44d104d6c3803ac7da5d59f6ac3ecfb46d9d8",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/attention.py": "0d2410ce8b8b4499a6b0cdab939ae2bceab8971efd8660d999b0f3088f28cbf7",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/block.py": "093266ea08084c7cce7b8ddd779ecfaaa13055735faa8a7d68b5924f385b395b",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/drop_path.py": "949100aac4d9c19c9d65319dbd362886c5d46a72d7586ba4fd500e9f1d51570c",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/layer_scale.py": "356817b5d1390737128cbcc03a5333fd3060b73beae478772282ccb851d0ef85",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/mlp.py": "c18c5b3f021408597a473bb710070ec3fb3b39f5a2e42e88ae83ced425a608b5",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/patch_embed.py": "b3f82e19926c9cfb63f10136aca5e8a723bde1ad62dae1d04f90d405f9439baf",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dinov2_layers/swiglu_ffn.py": "df81d9901240214edc1831ce1b77558dcd6227b29a2f000fc5f546df55d2d09a",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/dpt.py": "120698fd0ad9a4d169b4b9ef26035ad0cb11eed4089af53e07e38f5717024b1d",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/util/blocks.py": "351aa24b8af4bef923ebe3bed5e5e8503b08e39bf06ee045d6444a485a2036a8",
+    "internnav/model/encoder/depth_anything/depth_anything_v2/util/transform.py": "a97df1dbb687457a40c387fdc3482edee7ddc5c142c7d2735ca6235a8ae2885f",
+    "internnav/model/utils/vln_utils.py": "cf51aafbd49b833d0264f09ad4cd4e4bb1b1fc8b9159f2b8fd771237fb6a04ac",
+    "scripts/eval/configs/habitat_dual_system_cfg.py": "7682e89717038a7bfd5e06bb007f3780e620e02a62a33b6a739662c9a579a5f0",
+    "scripts/eval/configs/vln_r2r.yaml": "76ed17d5e84685b5c7157c70d84e6a9e3319b0b98e0c4221e5c80241778e3d92",
+    "scripts/eval/configs/vln_rxr.yaml": "90364cb39c01c281499eb0e0d39e32596b85898413ffea9d8be4a1a039ce0999"
+  },
+  "weights": {
+    "InternRobotics/InternVLA-N1-DualVLN": {
+      "README.md": {
+        "bytes": 4754,
+        "sha256": "ca0fbbc3602625e06f086d84047dfb30bb92d14808f46a951819d52df88be13a"
+      },
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.json": {
+        "bytes": 1050,
+        "sha256": "ad60d90252ed0b0705ba14e2d0ad0fec0beac1ea955642b54059b36052d8bc96"
+      },
+      "config.json": {
+        "bytes": 1548,
+        "sha256": "1fb077026fda624941d0bd7f426a567c7fc8e8ef187face2293da5e68910aa0a"
+      },
+      "generation_config.json": {
+        "bytes": 290,
+        "sha256": "38594b29b91105e5e6d29d5218ffec1542aa1929b533332fb040e7e5a7d0520c"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4968272072,
+        "sha256": "20568d171de945f90a639660269e95b683fa7d3bfbe0d289061def253bbf25fa"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4991495816,
+        "sha256": "5f428e520713b4e69127fd7bda6b1b2e102a49b3413c5b66a86cf7dd7ec33353"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4932751040,
+        "sha256": "065ccb104faf4dd6b5c408fd56d2a36e7ba91aa2d0165897cf2c9143b10144be"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1874713510,
+        "sha256": "0a841defcc20609d0bb12e8c5666edd016e7d4f180b55ed64eb71b27e9c850c0"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 112331,
+        "sha256": "da61b859ff81b93a63960d63acf17ec7396f38e8e334ef834e768e80c10119e4"
+      },
+      "preprocessor_config.json": {
+        "bytes": 575,
+        "sha256": "549c158011407dfb750d9ec578047cf76f5bfe365cd0aa069a50137d3f98d9dd"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7281,
+        "sha256": "f939294a8457b05bde6764ab3d5368140df309d4b69534943a9372c8aa901b32"
+      },
+      "vocab.json": {
+        "bytes": 3383407,
+        "sha256": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+      }
+    },
+    "depth-anything/Depth-Anything-V2-Metric-Hypersim-Small": {
+      "README.md": {
+        "bytes": 4266,
+        "sha256": "b1cbcdb1d81290c5a7c7bd78adc0c3759c4648f1234fe63f8b3bede4b8d7e832"
+      },
+      "depth_anything_v2_metric_hypersim_vits.pth": {
+        "bytes": 99222290,
+        "sha256": "b782898d8a3e8be1f639de33837ed85e9b4b73e40f8f5e5cd99067588d722545"
+      }
+    }
+  }
+}

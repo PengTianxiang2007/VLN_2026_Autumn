@@ -1,5 +1,21 @@
 # V3-B 自建 Harness · 两位专家 500 条
 
+2026-12-30 17:00 UTC · [自建 Harness V3-B 俯视回放](exports/map200_01/README.md)已[发布 200 条](http://134.175.18.101/vln/v3b_api_recovery_map200_web_20261230_01/index.html)。从前批 500 条中选取 StreamVLN 120 条、ASENA 80 条，含全部 146 条接管。仅展示地图，支持原版与 V3-B 逐步对比。
+
+2026-12-30 16:33 UTC · [自建 Harness 600 条常驻交接](../run_20261230_v3b_rxr_de_01/handover/README.md)。前批 500/500 已全部评分。GPU 2、3 及 0、5 随早结束的进程退出，剩余 GPU 6、1 和 4、7 的导航与监督模型均直接接续。已取得新批首条评分。StreamVLN 先跑，ASENA 等待可用卡对。
+
+2026-12-30 15:11 UTC · [自建 Harness V3-B 追加 600 条](../run_20261230_v3b_rxr_de_01/README.md)已排队。按最新要求等 500 条全部正式评分后再跑 StreamVLN、ASENA 各 300 条，沿用 RxR D、E 各 150 条。自建 API 直连 Sol high，最多 15 路 Recovery。旧版 Codex 队列保持停止。
+
+2026-12-30 12:36 UTC · [V3-B 500 条追加 GPU](scale_out/README.md)。保留 GPU 4、7 运行 StreamVLN OpenNav，GPU 1、6 加入 ASENA RxR F。两组共用原调度池，继续检查余下卡对。已注册的全部常驻服务见输出目录 `concurrency.json` 的 `residents`。
+
+## 2026-12-30 12:28 UTC 续跑
+
+Codebot 直连恢复后，按用户要求在原目录继续 497 条未评分任务。原有 3 条正式评分保留。断线时四条未完成的导航从各自起点重跑，旧尝试与效率日志保留。工作区基于 `95af2d640ed6d269068e0be307807153799e0e65`，启动前四组的代码快照和协议均通过原入口校验。三组消融已完成 300/300，沿用下方 `start.sh` 入口，不再连接旧的交接进程。
+
+调度器 1578823 于 12:28:48 UTC 派发，tmux 服务 `ptx-v3b-resume-1230-1228`，会话 `evaluate`。12:28:57 UTC 首对 GPU 4、7 启动 StreamVLN OpenNav。继续按空闲检查自动增加到最多四对，恢复会话合计上限 15。输出目录的 `restart_20261230_1228/` 保留中断状态和原停机标记。当前进度见 `status.json`，效率表由原统计进程入口自动刷新。
+
+续跑前直连 Sol high，短请求 3 次均值 2.90 秒。固定 18 图的两次 V1 请求分别耗时 10.29 和 8.83 秒。V3-B 用上次中断的 StreamVLN 11 和 ASENA 70 快照并发复核，各调用两次 observe、三次 API，分别用时 23.81 和 23.08 秒。全部 11 次请求均为 HTTP 200。测速仅用于确认连通性，记录在上述目录的 `diagnostics/`，不进入正式评分和效率统计。
+
 2026-12-30 11:01 UTC 已按用户要求停止。Codebot 直连和代理连通性检查均超时，四个在途任务停在首次复核，未计入评分。已完成的 3 条均未触发 Recovery，不能用于判断 API 恢复效果。8 张 GPU 已释放，断线监控和自动续跑已关闭。保留已评分结果、未完成的尝试记录和效率日志。下方命令记录历史启动过程。
 
 2026-12-30 UTC 登记。以自建 Responses Harness 接替原生 Codex，评估导航效果、效率和并发行为。基于 97912868e306dab573976c3e703f0e7d714f5d62 和当前工作区。仅在[三组记忆消融](../../codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md)各正式评分 100 条后开始。之前取消的 RxR D、E 600 条不在本轮内。
