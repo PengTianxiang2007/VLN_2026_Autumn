@@ -6,8 +6,7 @@ from pathlib import Path
 from statistics import mean
 
 import habitat
-from asena_vln.run_r2r_episode import (CAMERA_HEIGHT, FORWARD_M, MAX_ACTIONS,
-                                      SENSOR_HFOV, SENSOR_SIZE, TURN_DEG)
+from asena_vln.run_r2r_episode import CAMERA_HEIGHT, FORWARD_M, SENSOR_HFOV, SENSOR_SIZE, TURN_DEG
 from backbone.asenavln.vlnverse.adapter import NavigationAgent
 from backbone.streamvln.streamvln import rxr_dataset  # Register English Guide episodes.
 from backbone.streamvln.streamvln.habitat_extensions import measures  # Register oracle metrics.
@@ -20,7 +19,8 @@ def habitat_config(path, split="val_unseen"):
     config = habitat.get_config(str(path))
     with habitat.config.read_write(config):
         config.habitat.dataset.split = split
-        config.habitat.environment.max_episode_steps = MAX_ACTIONS
+        # Match the Habitat budget used by the other experts and by Recovery.
+        config.habitat.environment.max_episode_steps = 500
         sim = config.habitat.simulator
         sim.forward_step_size, sim.turn_angle = FORWARD_M, int(TURN_DEG)
         sim.habitat_sim_v0.allow_sliding = True
@@ -84,7 +84,6 @@ def main():
         with habitat.config.read_write(config):
             source.data_path = str(base / "rand100.json.gz")
             config.habitat.seed = 100
-            config.habitat.environment.max_episode_steps = 500
     data = habitat.make_dataset(source.type, config=source)
     keys = dict(sucs_all="success", spls_all="spl", oss_all="os", ones_all="ne")
     gt = None

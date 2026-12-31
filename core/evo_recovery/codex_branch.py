@@ -60,8 +60,20 @@ def review_input(review, trace):
     return parts
 
 
+# Only completed model outputs can fail the policy. Thread/transport errors
+# must never be inferred from a missing decision after an interrupted turn.
+POLICY_FAILURES = frozenset({
+    'invalid_verdict', 'missing_choice', 'missing_handoff',
+    'invalid_arguments', 'nonsequential_tools',
+})
+
+
 class CodexFailure(RuntimeError):
-    """An invalid or interrupted native turn is never a navigation verdict."""
+    """A sanitized reason from the native or Responses controller."""
+
+    @property
+    def policy_failure(self):
+        return str(self) in POLICY_FAILURES
 
 
 def failure(detail):
@@ -217,6 +229,14 @@ class CodexAgent:
             thread, self.thread = self.thread, None
             self.api.release(thread)
 
+    def _checked_turn(self, parts, stage, folder, dispatch, correction):
+        """Native threads need a follow-up turn. Responses can continue in place."""
+        reply = self.api.turn(self.thread, parts, stage, folder, dispatch)
+        reminder = correction(reply)
+        if reminder:
+            reply = self.api.turn(self.thread, [text_input(reminder)], stage, folder, dispatch)
+        return reply
+
     def review(self, review, trace):
         if self.thread is not None:
             raise CodexFailure('unclosed_alarm')
@@ -258,14 +278,32 @@ class CodexAgent:
 
     def _stage(self, loop, folder, stage, prompt, state, *, explicit_views=False):
         last = perf_counter()
+        required = 'choose_recovery' if stage == 'select' else 'handoff'
+        accepted = correcting = False
+
+        def correction(_reply):
+            nonlocal correcting
+            trace = loop.trace
+            if accepted or trace.left <= 1:
+                return None
+            correcting = True
+            trace.event('recovery_correction', stage=stage, frame=trace.frame, required=required)
+            return (f'No {required} was accepted. A rejected call does not count. '
+                    f'You are still at frame {trace.frame} with {trace.left - 1} motion steps left. '
+                    f'Use observe if needed, then submit a valid {required} here. '
+                    'Do not repeat movements or claim a return you cannot confirm.')
 
         def dispatch(name, args, call_id):
-            nonlocal last
+            nonlocal last, accepted
             trace = loop.trace
             trace.event('inference', job='recover', stage=stage, frame=trace.frame,
                         tool=name, elapsed=perf_counter()-last, thread=self.thread)
             call = dict(tool=name, arguments=args, call_id=call_id, stage=stage)
             try:
+                if not isinstance(args, dict):
+                    raise ValueError('Supply tool arguments as a valid JSON object.')
+                if correcting and name not in ('observe', required):
+                    raise ValueError(f'Correction is stationary. Use observe or {required}.')
                 if stage == 'select' and (loop.choice or name not in ('observe', 'turn', 'choose_recovery')):
                     raise ValueError('Only observe, turn and choose_recovery in this turn. End after choosing.')
                 if stage == 'execute' and name == 'choose_recovery':
@@ -275,8 +313,16 @@ class CodexAgent:
                 result, images = loop.dispatch(name, args)
             except (ValueError, KeyError, TypeError) as e:
                 log(folder/'context.jsonl', error=str(e), **call)
-                reply = dict(success=False, contentItems=[dict(type='inputText', text=str(e))])
+                feedback = str(e)
+                if explicit_views and name == required and not accepted:
+                    if trace.left <= 1:
+                        feedback += ' No motion remains. End the turn without claiming an unconfirmed return.'
+                    else:
+                        feedback += ' This submission was rejected. Correct it before ending the turn.'
+                reply = dict(success=False, contentItems=[dict(type='inputText', text=feedback)])
             else:
+                if name == required:
+                    accepted = True
                 data = [dict(type='inputText', text=compact(result))]
                 for label, path in images:
                     data.extend([dict(type='inputText', text=label),
@@ -286,5 +332,8 @@ class CodexAgent:
             last = perf_counter()
             return reply
 
-        self.api.turn(self.thread, [text_input(prompt), text_input(compact(state))],
-                      stage, folder.parent, dispatch)
+        parts = [text_input(prompt), text_input(compact(state))]
+        if explicit_views:
+            self._checked_turn(parts, stage, folder.parent, dispatch, correction)
+        else:
+            self.api.turn(self.thread, parts, stage, folder.parent, dispatch)

@@ -55,9 +55,16 @@ class MDWReader:
         if job == 'segment':
             # MDW writes complete forks, but does not feed latest_fork back to the detector.
             data = dict(data, prior={k: v for k, v in data['prior'].items() if k != 'latest_fork'})
+        schema = fmt.get('schema')
+        if job in ('initial', 'segment'):
+            # Only the current observation must cite a displayed view. The base
+            # integer schema is shared with cumulative proofs and fork fields.
+            fields = schema['properties']
+            evidence = dict(fields['evidence'], enum=list(frames))
+            schema = dict(schema, properties=dict(fields, evidence=evidence))
         kind = 'stage' if job == 'stop' else job
         req = dict(kind=kind, frames=frames, data=data, system=self.systems.get(kind, system),
-                   folder=str(trace.image(frames[-1]).parent), schema=fmt.get('schema'))
+                   folder=str(trace.image(frames[-1]).parent), schema=schema)
         started = perf_counter()
         print(json.dumps(req, ensure_ascii=False), file=self.proc.stdin, flush=True)
         line = self.proc.stdout.readline()

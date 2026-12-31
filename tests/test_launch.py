@@ -39,6 +39,8 @@ class LaunchTests(unittest.TestCase):
                     self.assertIn('config/vln_' + benchmark + '.yaml', command)
                     flag = '--max_eval_episodes' if backbone == 'streamvln' and benchmark == 'rxr' else '--episode_limit'
                     self.assertEqual(command[command.index(flag)+1], '1')
+                    if backbone == 'janusvln':
+                        self.assertEqual(command[command.index('--max_steps')+1], '500')
                     self.assertEqual(env['CUDA_VISIBLE_DEVICES'], '0')
                     self.assertFalse(output.exists())
 

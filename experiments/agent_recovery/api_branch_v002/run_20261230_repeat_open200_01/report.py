@@ -9,6 +9,8 @@ import time
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 RAW=ROOT/'outputs'/HERE.relative_to(ROOT/'experiments')
+sys.path.insert(0,str(ROOT))
+from core.evo_recovery.attempt_timing import interruption_durations
 
 
 def read(path):
@@ -42,16 +44,12 @@ def snapshot():
             assert eid not in seen and r['seed']=='100'
             seen.add(eid)
             d=RAW/k/'episodes'/eid
-            earlier=[read(p) for p in sorted(d.glob('attempt-*/failure.json'))]
-            elapsed=float(r['elapsed_s'])
-            total=elapsed
-            if earlier:
-                total=read(d/'scored.json')['finished']-earlier[0]['start']
+            total,segments=interruption_durations(d,float(r['elapsed_s']))
             rows.append(dict(identity(eid,'已评分'),当前成功=r['success'],当前SPL=r['spl'],总步数=r['steps'],
                              报警次数=r['alarms'],恢复序列=r['strategies'],接管次数=r['takeovers'],
                              每次接管步数=r['moves_each'],累计接管步数=r['moves'],
                              首次接管至评分或当前秒数=r['first_takeover_to_score_s'],本次运行秒数=r['elapsed_s'],
-                             含中断总历时秒数=round(total,3),此前中断分段秒数=' '.join(str(round(e['end']-e['start'],3))for e in earlier),
+                             含中断总历时秒数=total,此前中断分段秒数=segments,
                              Sol完全接管成功=r['sol_full_success'],Sol完全接管SPL=r['sol_full_spl'],
                              Sol完全接管步数=r['sol_full_moves'],Sol完全接管秒数=r['sol_full_s']))
         for a in summary['in_progress']:
@@ -74,11 +72,10 @@ def snapshot():
                         frame=v['frame']
                         if v.get('actor')=='external' and moves:moves[-1]+=1
             elapsed=now-a['start']
-            earlier=[read(f)for f in sorted(d.glob('attempt-*/failure.json'))]
+            total,segments=interruption_durations(d,elapsed,now=now)
             rows.append(dict(identity(eid,'进行中'),总步数=frame,接管次数=len(moves),每次接管步数=' '.join(map(str,moves)),
                              累计接管步数=sum(moves),首次接管至评分或当前秒数='' if t0 is None else round(elapsed-t0,2),
-                             本次运行秒数=round(elapsed,2),含中断总历时秒数=round(now-earlier[0]['start'],2)if earlier else round(elapsed,2),
-                             此前中断分段秒数=' '.join(str(round(e['end']-e['start'],3))for e in earlier),
+                             本次运行秒数=round(elapsed,2),含中断总历时秒数=total,此前中断分段秒数=segments,
                              Sol完全接管成功='NA',Sol完全接管SPL='NA',Sol完全接管步数='NA',Sol完全接管秒数='NA'))
         print(k,len(seen),s['total'],len(s['active']),'workers',
               [(summary[p]['success'],summary[p]['spl'])for p in ('baseline','recovery')],

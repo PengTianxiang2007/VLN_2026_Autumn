@@ -53,12 +53,13 @@ class ApiPoolTest(TestCase):
         replies = [observe(1,3),verdict]
         if physical:
             replies += [('turn',dict(direction='right',count=2)),choice('takeover','hidden',1),
-                        'chosen',('forward',dict(count=1)),handoff(6,True),'done']
+                        'chosen',('forward',dict(count=1)),handoff(6,True)]
         elif verdict!='false_alarm':
-            replies += [choice(),'chosen',handoff(3),'done']
+            replies += [choice(),'chosen',handoff(3)]
         pending = replies.copy()
         calls = []
         def send(session,url,**kw):
+            self.assertTrue(pending, 'Unexpected API request after the final verdict or accepted handoff')
             self.assertFalse(session.trust_env)
             self.assertFalse(kw['allow_redirects'])
             self.assertEqual(kw['timeout'],(600,1200))

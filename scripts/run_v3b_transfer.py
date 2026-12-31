@@ -19,7 +19,7 @@ from core.paths import model_environment, model_python, model_root
 from scripts import run_codex_branch as native
 from scripts import run_parallel_branch as shared
 from scripts.evo_workers import digest, freeze, save, utc
-from scripts.run_branch_recovery import configuration
+from scripts.run_branch_recovery import configuration, scoring_sources
 
 SCRIPT = Path(__file__).resolve()
 GROUPS = {'asena_open100': ('asenavln', 'opennav100', 100),
@@ -34,6 +34,7 @@ def register(run, out):
     expert, benchmark, size = GROUPS[run.name]
     ids = (run/'episodes.txt').read_text().split()
     ref = shared.read(run/'native.json')
+    shared.check_native_budget(ref)
     original = run.parent/'source_b.json'
     if digest(original) != SOURCE:
         raise ValueError('Unexpected B source manifest')
@@ -53,8 +54,9 @@ def register(run, out):
     if not (p['tools']==EXPLICIT and p['threads']==native.STAGES['v3'] and
             (p['model'],p['effort'],p['launcher_sha256'])==(MODEL,EFFORT,digest(LAUNCHER))):
         raise ValueError('Native model, tools or launcher changed')
+    scoring = scoring_sources()
     for rel, expected in src['snapshot'].items():
-        if rel.startswith('core/evo_recovery/') and digest(ROOT/rel)!=expected:
+        if rel.startswith('core/evo_recovery/') and digest(ROOT/rel)!=scoring.get(rel, expected):
             raise ValueError('V3-B runtime changed: '+rel)
     _, systems, files = configuration()
     files.extend([SCRIPT,native.SCRIPT,shared.SCRIPT,original,prompt_path,run.parent/'prepare.py',

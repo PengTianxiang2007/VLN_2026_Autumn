@@ -11,7 +11,7 @@ from unittest.mock import patch
 from PIL import Image
 import requests
 
-from core.evo_recovery import alarm_review_once as v1
+from core.evo_recovery import alarm_review_once as v1, structured
 from core.evo_recovery.branch_episode import BranchEpisode, MDWMonitor, SolAgent
 from core.evo_recovery.branch_recovery import LiveReview, alarm_snapshot, compose
 from core.evo_recovery.mdw_reader import MDWReader
@@ -265,6 +265,13 @@ class TestBranchRecovery(unittest.TestCase):
         self.assertEqual([c['kind'] for c in calls], ['initial', 'segment', 'segment', 'stage'])
         self.assertEqual([c['system'] for c in calls[:2]], ['MDW1', 'MDW2'])
         self.assertNotIn('latest_fork', calls[1]['data']['prior'])
+        for call in calls[:3]:
+            fields = call['schema']['properties']
+            self.assertEqual(fields['evidence'], dict(type='integer', enum=call['frames']))
+            self.assertEqual(fields['proof']['items'], dict(type='integer'))
+            self.assertEqual(fields['forks']['items']['properties']['choice'], dict(type='integer'))
+        self.assertEqual(structured.SCHEMA['properties']['evidence'], dict(type='integer'))
+        self.assertIsNone(calls[-1]['schema'])
 
 
 if __name__ == '__main__':

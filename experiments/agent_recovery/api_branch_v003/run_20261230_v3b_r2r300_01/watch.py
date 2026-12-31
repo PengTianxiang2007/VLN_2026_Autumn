@@ -104,6 +104,13 @@ def finished():
         if len(rows)!=300 or {(r['episode'],r['seed']) for r in rows}!={(i,'100') for i in ids}:return False
     return True
 
+def retries_exhausted():
+    s=read(OUT/'status.json')
+    if s['phase']!='interrupted' or s.get('reason')!='attempts_exhausted':return False
+    record('interrupted',reason=s['reason'],native=s['native_scored'],scored=s['scored'],groups=s['groups'])
+    log('R2R attempt limit reached', {g:v['exhausted'] for g,v in s['groups'].items()})
+    return True
+
 def run():
     log('monitor active',os.getpid())
     if not rxr():
@@ -111,7 +118,7 @@ def run():
         return
     while not (OUT/'stop').exists():
         proc=None
-        if finished():break
+        if finished() or retries_exhausted():break
         if not locked(OUT/'dispatcher.lock'):
             with (OUT/'dispatcher.log').open('ab') as log_file:
                 proc=subprocess.Popen([sys.executable,'-Bu',str(HERE/'runner.py')],stdin=subprocess.DEVNULL,
@@ -124,7 +131,7 @@ def run():
                 record('r2r',controller=s['pid'],native=s['native_scored'],scored=s['scored'],groups=s['groups'])
                 check_stale(OUT,s)
             time.sleep(10)
-        if finished():break
+        if finished() or retries_exhausted():break
         record('r2r_restart',exit_code=proc.returncode if proc else None)
         time.sleep(30)
     if finished():

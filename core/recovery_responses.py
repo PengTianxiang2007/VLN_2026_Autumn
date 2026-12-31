@@ -12,25 +12,31 @@ TRANSPORT_ERRORS = (requests.Timeout, requests.ConnectionError, requests.excepti
 def post_response(session, endpoint, key, body, *, timeout, attempts, on_retry=None):
     """Retry the same HTTP request before any tool or robot action is executed."""
     for attempt in range(1, attempts + 1):
-        delay = 2 ** (attempt - 1)
         try:
             resp = session.post(endpoint, json=body, headers={"Authorization": "Bearer " + key},
                                 allow_redirects=False, timeout=timeout)
         except TRANSPORT_ERRORS as exc:
-            if attempt == attempts:
-                raise
+            failure = exc
             reason = type(exc).__name__
+            retry_after = ""
         else:
             if resp.status_code == 200:
                 return resp
             reason = f"HTTP {resp.status_code}"
-            if resp.status_code not in TRANSIENT_HTTP or attempt == attempts:
-                raise RuntimeError(f"Responses {reason}")
+            failure = RuntimeError(f"Responses {reason}")
+            if resp.status_code not in TRANSIENT_HTTP:
+                raise failure
             retry_after = resp.headers.get("Retry-After", "")
-            if retry_after.isdigit():
-                delay = max(delay, int(retry_after))
+        # A routed session can send several requests inside one post(). Keep
+        # the last transport error or HTTP status when those sends use the budget.
+        used = max(attempt, getattr(session, "request_attempts", 0))
+        if used >= attempts:
+            raise failure
+        delay = 2 ** (attempt - 1)
+        if retry_after.isdigit():
+            delay = max(delay, int(retry_after))
         if on_retry:
-            on_retry(attempt=attempt, reason=reason, delay_s=delay)
+            on_retry(attempt=used, reason=reason, delay_s=delay)
         time.sleep(delay)
     raise ValueError("At least one HTTP attempt is required")
 

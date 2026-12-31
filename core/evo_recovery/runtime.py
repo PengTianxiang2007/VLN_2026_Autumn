@@ -18,6 +18,7 @@ class Episode:
         self.local, self.strong, self.cfg = local, strong, config
         self.trace = Trace(root, config.budget, thumbnails=self.thumbnails)
         self.session = self.monitor = None
+        self.policy_failure = None
         self.decisions = []
         self.probes = self.predictions = self.takeovers = self.external = self.native_calls = 0
         self.point = None
@@ -163,6 +164,10 @@ class Episode:
             locked, reviews, draft = point["locked"], point["reviews"], point["draft"]
         return self._decide(plan, reviews, locked, label, draft)
 
+    def _intervene(self, plan, reviews):
+        locked = self.control.lock(plan, reviews)
+        return self._decide(plan, reviews, locked)
+
     def run(self, label=None, point=None):
         """label is None online. A/B/C/D/E/F/U are one-shot development branches."""
         t, cfg = self.trace, self.cfg
@@ -185,9 +190,9 @@ class Episode:
                     if label and not acted and t.frame == cfg.at:
                         plan = self._branch(plan, reviews, label, point)
                         acted = True
-                    elif online and reviews and self.takeovers < cfg.max_interventions:
-                        locked = self.control.lock(plan, reviews)
-                        plan = self._decide(plan, reviews, locked)
+                    elif (online and reviews and self.takeovers < cfg.max_interventions
+                          and not (self.decisions and self.decisions[-1].get('budget_fallback'))):
+                        plan = self._intervene(plan, reviews)
                     else:
                         break
                     # A commits its EXACT outstanding action. A restart with an immediate
@@ -197,7 +202,7 @@ class Episode:
                     if self.decisions[-1]["option"] == "A":
                         break
                 if plan is None:
-                    reason = "recovery_abstained"
+                    reason = "policy_failure" if self.policy_failure else "recovery_abstained"
                     break
                 action = plan["actions"][0]
                 if label and not acted and action == "stop":
@@ -217,6 +222,8 @@ class Episode:
             row["until"] = next((later["effective_at"] for later in self.decisions[i+1:]
                                  if later["option"] != "A"), t.frame)
         score = self.world.score()
+        if self.policy_failure:
+            score.update(success=0, spl=0.0, policy_failure=self.policy_failure)
         jobs = {}
         for job, seconds in t.calls:
             group = jobs.setdefault(job, dict(count=0, seconds=0.0))

@@ -60,7 +60,9 @@ bash scripts/janusvln_eval.sh rxr GPU_ID extra
 
 脚本每次仅启动单张 GPU，检查至少 30000 MiB 可用显存、checkpoint 校验完成状态，并通过文件锁避免同一输出目录或同一 GPU 重复启动 JanusVLN。默认输出为 `results/val_unseen/r2r_extra/` 和 `rxr_extra/`，可通过 `JANUSVLN_OUTPUT_PATH` 指定其他目录。`result.json` 只保存逐 episode 结果，`summary.json` 独立保存汇总；单卡重启可跳过已有 episode。
 
-保留作者模型、RGB/深度 640×480、15° 转向、0.25m 前进、`num_history=8`、seed=42 和 `max_steps=400` 的默认设置；Habitat 配置 `max_episode_steps=500`。作者推理代码从 step_id=400 起强制 STOP，所以总步数最多 401，勿与 StreamVLN 的 500 步上限混淆。
+保留作者模型、RGB/深度 640×480、15° 转向、0.25m 前进、`num_history=8` 和 seed=42。
+当前 R2R 与 RxR 的 `--max_steps` 默认值为 500，直接设置 Habitat 的动作上限，STOP 也占一步。耗尽预算时由环境终止。
+旧版在 `step_id=400` 时强制发出 STOP，最多执行 401 步。历史成绩沿用当时的协议。
 
 独立单 episode 检查示例：
 

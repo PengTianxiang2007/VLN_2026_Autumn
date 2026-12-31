@@ -48,6 +48,11 @@ def enter(script, args):
 
 def freeze(out, files, protocol):
     """Refuse accidental code changes in a resumed or concurrent experiment."""
+    prompts = protocol.get('navigation_prompts')
+    if protocol.get('backend') == 'ResponsesTools' and prompts and 'base' in prompts:
+        # Record the same system prompt the API sends when inheriting a Codex run.
+        from core.v3b_responses import api_base_prompt
+        protocol = dict(protocol, navigation_prompts=dict(prompts, base=api_base_prompt(prompts['base'])))
     out.mkdir(parents=True, exist_ok=True)
     with (out/'freeze.lock').open('a') as f:
         fcntl.flock(f, fcntl.LOCK_EX)

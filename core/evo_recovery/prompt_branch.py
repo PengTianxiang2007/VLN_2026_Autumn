@@ -83,6 +83,8 @@ class PromptAgent(CodexAgent):
 
         def inspect(name, args, call):
             try:
+                if not isinstance(args, dict):
+                    raise ValueError('Supply tool arguments as a valid JSON object.')
                 images = review.inspect(name, args)
             except ValueError as e:
                 log(folder/'observations.jsonl', tool=name, arguments=args, error=str(e), call_id=call)
@@ -98,7 +100,12 @@ class PromptAgent(CodexAgent):
         if self.handbacks:
             review.state['earlier_handoffs'] = self.handbacks.copy()
         parts = [text_input(self.prompts['review'] + '\n\n' + FIELD_GUIDE), text_input(compact(review.state))]
-        verdict = self.api.turn(self.thread, parts, 'review', folder, inspect)
+        def correction(reply):
+            if reply not in VERDICTS:
+                trace.event('recovery_correction', stage='review', frame=trace.frame, required='verdict')
+                return 'Return exactly one verdict: false_alarm, deviation, or uncertain.'
+
+        verdict = self._checked_turn(parts, 'review', folder, inspect, correction)
         if verdict not in VERDICTS:
             raise CodexFailure('invalid_verdict')
         review.frames = [(i, 'requested') for i in sorted(review.seen)]

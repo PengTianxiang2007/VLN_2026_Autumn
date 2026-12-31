@@ -12,6 +12,18 @@ from core.evo_recovery.prompt_branch import EXPLICIT, PromptAgent
 from core.recovery_responses import ResponsesTools
 
 ENDPOINT = 'https://codebot.one/v1/responses'
+MAX_CONSECUTIVE_REJECTIONS = 3
+
+
+def api_base_prompt(base):
+    """Adapt archived Codex prompts to the API's native image delivery."""
+    before, marker, rest = base.partition('\nFor JavaScript tool calls, display results in the same call.')
+    if not marker:
+        return base
+    _, end, after = rest.partition('Do not print base64 or repeat a movement to see its result.')
+    if not end:
+        return base
+    return before + '\nDo not repeat a movement to see its result.' + after
 
 
 class Direct(requests.Session):
@@ -20,6 +32,11 @@ class Direct(requests.Session):
         super().__init__()
         self.trust_env = False
         self.owner = owner
+
+    @property
+    def request_attempts(self):
+        """HTTP sends in this exchange, including immediate route changes."""
+        return self.owner.attempt
 
     def post(self, url, **kwargs):
         owner = self.owner
@@ -65,7 +82,7 @@ def tool_content(items):
 class ResponsesThread:
     """Keep one ordered history through review, select and execute; reset at the next alarm."""
     def __init__(self, base, pool, lane):
-        self.base, self.pool, self.lane = base, pool, lane
+        self.base, self.pool, self.lane = api_base_prompt(base), pool, lane
         self.thread = None
         self.tools = [dict(type='function',function=dict(name=s['name'],description=s['description'],
                       parameters=s['inputSchema'],strict=False)) for s in EXPLICIT]
@@ -124,7 +141,7 @@ class ResponsesThread:
             attempts=self.attempt,usage=usage)
         return reply['choices'][0]['message']['tool_calls']
 
-    def turn(self, thread, parts, stage, folder, on_tool):
+    def turn(self, thread, parts, stage, folder, on_tool, *, correction=None):
         if not thread or thread!=self.thread or any(p['type']!='text' for p in parts):
             raise CodexFailure('invalid_turn')
         start = perf_counter()
@@ -135,14 +152,22 @@ class ResponsesThread:
         log(folder/'turns.jsonl',status='started',**info)
         self.messages.append(dict(role='user',content=parts))
         replies = {}
-        text = ''
+        rejected = 0
         try:
             while True:
                 calls = self.request()
+                text = ''
                 for item in self.transport.last_output:
                     if item['type']=='message':
                         text = ''.join(p['text'] for p in item['content'] if p['type']=='output_text').strip()
                 if not calls:
+                    # Stay in the same history, permit and call-ID cache. A network
+                    # exception never reaches this completed-response branch.
+                    reminder = correction(text) if correction else None
+                    if reminder:
+                        correction = None
+                        self.messages.append(dict(role='user', content=reminder))
+                        continue
                     break
                 if len(calls)!=1:
                     raise CodexFailure('nonsequential_tools')
@@ -151,17 +176,28 @@ class ResponsesThread:
                 if not cid:
                     raise CodexFailure('missing_call_id')
                 if cid in replies:
-                    old, content = replies[cid]
+                    old, content, success = replies[cid]
                     if old!=fn:
                         raise CodexFailure('conflicting_call_id')
                 else:
-                    args = json.loads(fn['arguments'])
-                    if not isinstance(args,dict):
-                        raise CodexFailure('invalid_arguments')
+                    try:
+                        args = json.loads(fn['arguments'])
+                    except (json.JSONDecodeError, TypeError):
+                        args = None
                     result = on_tool(fn['name'],args,cid)
+                    success = result['success']
+                    rejected = 0 if success else rejected + 1
                     content = tool_content(result['contentItems'])
-                    replies[cid] = (fn,content)
+                    replies[cid] = (fn,content,success)
                 self.messages.append(dict(role='tool',tool_call_id=cid,content=content))
+                # The controller has already validated and stored the handoff.
+                # Finish locally so a closing HTTP exchange cannot undo it.
+                if stage == 'execute' and fn['name'] == 'handoff' and success:
+                    break
+                if rejected >= MAX_CONSECUTIVE_REJECTIONS:
+                    # Leave the final acceptance check to the controller. Never
+                    # execute an unbounded sequence of rejected tool calls.
+                    break
         except BaseException:
             log(folder/'turns.jsonl',status='failed',calls=len(replies),
                 elapsed_s=round(perf_counter()-start,3),**info)
@@ -176,6 +212,9 @@ class ApiAgent(PromptAgent):
     """Only the thread backend changes. PromptAgent still owns every navigation decision."""
     def __init__(self, work, prompts, broker, lane):
         super().__init__(ResponsesThread(prompts['base'],broker,lane),prompts)
+
+    def _checked_turn(self, parts, stage, folder, dispatch, correction):
+        return self.api.turn(self.thread, parts, stage, folder, dispatch, correction=correction)
 
     def abort(self):
         self.close()

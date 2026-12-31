@@ -18,6 +18,15 @@ from core.paths import CHECKPOINTS, resource_root
 V1_INDEX = ROOT/'experiments/agent_recovery/current_best.json'
 MDW_INDEX = ROOT/'experiments/deviation_progress/current_best.json'
 SELECTION = ROOT/'experiments/agent_recovery'/BranchEpisode.version/'manifest.json'
+SCORING = SELECTION.with_name('scoring_v2.json')
+
+
+def scoring_sources():
+    """Pin the evaluation revision separately from the historical controller."""
+    revision = json.loads(SCORING.read_text())
+    if revision['base_sha256'] != digest(SELECTION):
+        raise ValueError('Scoring revision does not match the frozen recovery manifest')
+    return revision['sha256']
 
 
 def configuration():
@@ -44,8 +53,9 @@ def configuration():
     selected = json.loads(SELECTION.read_text())
     if selected['version'] != BranchEpisode.version or selected['stage1']['lock_sha256'] != pointer['lock_sha256']:
         raise ValueError('Recovery version or V1 lock mismatch')
-    files = [V1_INDEX, lock, MDW_INDEX, candidate, SELECTION]
-    for name, expected in selected['sha256'].items():
+    files = [V1_INDEX, lock, MDW_INDEX, candidate, SELECTION, SCORING]
+    sources = {**selected['sha256'], **scoring_sources()}
+    for name, expected in sources.items():
         if digest(ROOT/name) != expected:
             raise ValueError('Changed recovery source: ' + name)
         files.append(ROOT/name)

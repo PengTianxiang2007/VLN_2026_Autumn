@@ -13,6 +13,8 @@ sys.path.insert(0, str(PROJECT))
 from core.paths import (CHECKPOINTS, VLNVERSE_METHODS, ensure_data_links, model_environment,
                         model_python, model_root, output_root, resource_root)
 
+HABITAT_STEP_LIMIT = 500
+
 
 def build_command(args):
     env = model_environment(args.backbone, args.gpu)
@@ -64,6 +66,8 @@ def build_command(args):
         command += ['-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=1', evaluator]
     command += ['--model_path', str(checkpoint), '--habitat_config_path', config,
                 '--eval_split', 'val_unseen', '--output_path', str(output)]
+    if args.backbone == 'janusvln':
+        command += ['--max_steps', str(HABITAT_STEP_LIMIT)]
     if args.episodes:
         flag = '--max_eval_episodes' if args.backbone == 'streamvln' and args.benchmark == 'rxr' else '--episode_limit'
         command += [flag, str(args.episodes)]
@@ -90,6 +94,8 @@ def validate_result(output, expected):
     if not rows or summary['length'] != len(rows) or (expected and len(rows) != expected):
         raise RuntimeError('Unexpected completed episode count: ' + str(summary))
     for row in rows:
+        if 'steps' in row and not 1 <= row['steps'] <= HABITAT_STEP_LIMIT:
+            raise RuntimeError(f'Invalid Habitat episode length: {row["steps"]}')
         for key in ('success', 'spl', 'os', 'ne'):
             if not math.isfinite(float(row[key])):
                 raise RuntimeError('Nonfinite metric: ' + key)
@@ -119,6 +125,8 @@ def main():
     command, env, cwd, output = build_command(args)
     record = dict(arguments=vars(args), command=command, cwd=str(cwd), model_python=str(model_python(args.backbone)),
                   output=str(output) if output else str(output_root() / 'vlnverse'))
+    if args.benchmark != 'vlnverse':
+        record['max_episode_steps'] = HABITAT_STEP_LIMIT
     print(json.dumps(record, indent=2), flush=True)
     if args.dry_run:
         return

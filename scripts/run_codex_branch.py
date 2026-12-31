@@ -14,7 +14,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from core.evo_recovery.codex_branch import (CodexAgent, CodexFailure, server, LAUNCHER,
+from core.evo_recovery.codex_branch import (CodexAgent, server, LAUNCHER,
                                            MODEL, EFFORT, TIER, VARIANTS)
 from core.evo_recovery.mdw_reader import resident_mdw
 from core.evo_recovery.parallel_branch import ParallelBranchEpisode
@@ -83,7 +83,7 @@ def worker(args, run, out, ids, systems, *, open_server=server, make_agent=Codex
                 return
             folder = out/'episodes'/eid
             with claim(folder) as available:
-                if not available or len(list(folder.glob('attempt-*/failure.json'))) >= shared.EPISODE_ATTEMPTS:
+                if not available or not shared.can_attempt(out, folder):
                     continue
                 attempt = folder/f'attempt-{time.time_ns()}'
                 attempt.mkdir()
@@ -105,13 +105,10 @@ def worker(args, run, out, ids, systems, *, open_server=server, make_agent=Codex
                 except Exception as exc:
                     detail = dict(utc=utc(), error=type(exc).__name__, start=start, end=time.time(),
                                   worker=args.worker, frame=episode.trace.frame if episode is not None else None)
-                    if isinstance(exc, CodexFailure):
-                        detail['reason'] = str(exc)
-                    save(attempt/'failure.json', detail)
-                    if detail.get('reason') in ('login', 'quota', 'model'):
-                        save(out/'halt.json', detail)
-                    # Re-enter with a fresh world, worker and native server. Never replay a tool.
+                    shared.record_interruption(out, attempt, exc, detail)
                     raise
+                if row.get('policy_failure'):
+                    agent.close()
 
 
 def main():

@@ -89,6 +89,7 @@ class VLNEvaluator:
 
         with habitat.config.read_write(self.config):
             self.config.habitat.dataset.split = self.split
+            self.config.habitat.environment.max_episode_steps = args.max_steps
             self.config.habitat.task.measurements.update(
                 {
                     "top_down_map": TopDownMapMeasurementConfig(
@@ -222,9 +223,7 @@ class VLNEvaluator:
                         action = 0
 
 
-                    if step_id >= self.args.max_steps:
-                        action = 0
-
+                    # Habitat ends the episode at the budget without inventing a STOP.
                     observations = env.step(action)
                     position = env.sim.get_agent_state().position.tolist()
                     if position != locations[-1]:
@@ -432,13 +431,15 @@ def eval():
     parser.add_argument('--dist_url', default='env://', help='url used to set up distributed training')
     parser.add_argument('--device', default='cuda',
                         help='device to use for training / testing')
-    parser.add_argument('--max_steps', default=400, type=int,
-                        help='max_steps')
+    parser.add_argument('--max_steps', default=500, type=int,
+                        help='Maximum Habitat steps per episode, including STOP')
     parser.add_argument("--episode_limit", type=int, default=0, help="0 evaluates all episodes; positive values are smoke checks only")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
 
     
     args = parser.parse_args()
+    if args.max_steps <= 0:
+        parser.error('--max_steps must be positive')
     set_seed(args.seed)
     init_distributed_mode(args)
     local_rank = args.local_rank

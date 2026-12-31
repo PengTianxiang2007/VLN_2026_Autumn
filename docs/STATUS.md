@@ -1,5 +1,7 @@
 # 当前项目状态
 
+2026-12-31 07:14 UTC · **[当前暂定版 · 无 RSI 的 V3-B](../experiments/agent_recovery/api_branch_v004/README.md)** 已登记为 `api_branch_v004`。[版本索引](../experiments/agent_recovery/current_provisional.json) · [锁定清单](../experiments/agent_recovery/api_branch_v004/locked.json) · 本地 Git 标签 `recovery-v3b-api-provisional-20261231`。本次固定修复后的代码和评测协议，历史成绩仍归原版本。
+
 2026-12-31 02:19 UTC · [R2R 配对评测](../experiments/agent_recovery/api_branch_v003/run_20261230_v3b_r2r300_01/README.md)完成 600 对，StreamVLN 176→203，ASENA 200→221，各 300 条。加上 [RxR D、E](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md) 共 1,200 对。两条 RxR 中断均补评，R2R 无中断。两批交接时保留全部八张卡，最终队列清空后确认本轮进程已退出。R2R 使用逐任务随机状态修复，RxR 沿用旧快照。
 
 2026-12-30 21:56 UTC · [RxR D、E](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md) 完成 600/600。StreamVLN 168→224，ASENA 198→248，各 300 条。两条技术中断已补评。[R2R 配对评测](../experiments/agent_recovery/api_branch_v003/run_20261230_v3b_r2r300_01/README.md)已接续全部八张卡，使用逐任务随机状态，先测两组原版。
@@ -16,7 +18,7 @@
 
 2026-12-30 17:25 UTC · [OpenNav-100 再次确认偏航直接物理接管](../experiments/agent_recovery/api_branch_v002/run_20261230_repeat_open200_01/README.md)已进入交接队列。仅同一任务的第二次及以后明确 deviation 省略恢复选择。复用全部八卡常驻服务，先 StreamVLN 100 条，全部评分后 ASENA 100 条，之后接续 RxR D、E。暂定版独立保留。
 
-2026-12-30 17:12 UTC · **[Recovery 当前暂定版 · 自建 Harness V3-B（无 RSI）](../experiments/agent_recovery/api_branch_v001/README.md)** 已固定。[版本索引](../experiments/agent_recovery/current_provisional.json) · [锁定清单](../experiments/agent_recovery/api_branch_v001/locked.json)。完整 MDW，单会话三阶段，自主选图，最多 15 路并发恢复。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。
+2026-12-30 17:12 UTC · [上一版无 RSI 的 V3-B](../experiments/agent_recovery/api_branch_v001/README.md) 已固定。[历史锁定清单](../experiments/agent_recovery/api_branch_v001/locked.json)。完整 MDW，单会话三阶段，自主选图，最多 15 路并发恢复。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。
 
 2026-12-30 17:00 UTC · [自建 Harness V3-B 俯视回放](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/exports/map200_01/README.md)已[发布 200 条](http://134.175.18.101/vln/v3b_api_recovery_map200_web_20261230_01/index.html)。从前批 500 条中选取 StreamVLN 120 条、ASENA 80 条，含全部 146 条接管。仅展示地图，支持原版与 V3-B 逐步对比。
 

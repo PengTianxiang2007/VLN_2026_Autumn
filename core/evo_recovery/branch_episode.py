@@ -8,6 +8,7 @@ from core.recovery_responses import ResponsesTools, post_response
 from core.rsi_harness import run_tools
 from . import alarm_review_once as v1
 from .branch_recovery import BranchRecovery, LiveReview, SYSTEM, TOOLS, VERSION, alarm_snapshot
+from .codex_branch import CodexFailure
 from .m192_online import LiveMonitor
 from .memory import save
 from .runtime import Episode
@@ -33,6 +34,28 @@ def fixed10(actions):
 class MDWMonitor(LiveMonitor):
     def __init__(self, trace, instruction, ask):
         super().__init__(trace, instruction, ask, checkpoints=fixed10)
+        self._dismissed_through = -1
+
+    def dismiss_alarm(self):
+        # A delayed review can cover several completed windows. Keep their
+        # observations, then start counting again with the next Qwen verdict.
+        self._dismissed_through = self.memory['spatiotemporal'][-1]['end']
+
+    def _review(self, start, end, stop):
+        row = super()._review(start, end, stop)
+        if stop or not row['alarm']:
+            return row
+
+        # A route alarm needs two complete windows from the same expert leg.
+        # Keep Qwen's observations even when a window straddles a handoff.
+        previous = self.memory['spatiotemporal'][-2]
+        boundaries = self.memory['handoffs']
+        if (previous['end'] <= self._dismissed_through
+                or previous['stop'] or previous['during_recovery']
+                or self.trace.rows[end]['actor'] == 'external'
+                or (boundaries and previous['start'] < boundaries[-1]['frame'])):
+            row.update(alarm=False, reason=None)
+        return row
 
     def _due(self, stop):
         due = super()._due(stop)
@@ -120,6 +143,20 @@ class BranchEpisode(Episode):
         self.monitor = MDWMonitor(self.trace, self.world.instruction, self.local)
         self.control = ReviewGate(self.monitor, self.strong)
 
+    def _intervene(self, plan, reviews):
+        try:
+            return super()._intervene(plan, reviews)
+        except CodexFailure as exc:
+            if not exc.policy_failure:
+                raise
+            # The attempted intervention is terminal, even before the first move.
+            # Persist it before cleanup so an interrupted score write cannot earn a replay.
+            self.policy_failure = str(exc)
+            failure = dict(reason=str(exc), frame=self.trace.frame, alarm=self.control.count)
+            save(self.trace.root/'policy_failure.json', failure)
+            self.trace.event('policy_failure', **failure)
+            return None
+
     def _execute(self, action):
         # run_tools treats bad tool arguments as recoverable. A simulator/monitor failure
         # after a real action must instead terminate the attempt, never repeat that action.
@@ -140,7 +177,9 @@ class BranchEpisode(Episode):
                       prefix=self._prefix(plan), alarm=folder.name, verdict=verdict, option='A',
                       discarded=[], moves=[], strategy=None, handoff_at=None, next_actor='expert')
         result = plan
-        if verdict != 'false_alarm':
+        if verdict == 'false_alarm':
+            self.monitor.dismiss_alarm()
+        else:
             self.takeovers += 1
             self.monitor.boundary(t.frame, 'takeover')
             record['takeover_seconds'] = perf_counter() - t.start
@@ -150,23 +189,46 @@ class BranchEpisode(Episode):
             try:
                 self.strong.recover(loop, folder/'recovery')
                 if loop.result is None:
-                    raise RuntimeError('Recovery exited without handing back')
+                    raise CodexFailure('missing_handoff')
             except Exception as exc:
-                save(folder/'interrupted.json', dict(error=type(exc).__name__, frame=t.frame,
-                                                     choice=loop.choice, moves=loop.moves))
-                raise
-            command = loop.result['instruction']
-            save(folder/'handoff.json', dict(choice=loop.choice, moves=loop.moves, **loop.result))
+                if (isinstance(exc, CodexFailure) and str(exc) in ('missing_choice', 'missing_handoff')
+                        and t.left == 1 and loop.result is None):
+                    # The last action belongs to the expert. Keep the active instruction
+                    # and start from the actual view, without asserting a successful return.
+                    self.strong.close()
+                    record['budget_fallback'] = str(exc)
+                    handback = dict(instruction=plan['instruction'], frame=t.frame,
+                                    budget_fallback=str(exc))
+                    t.event('budget_fallback', frame=t.frame, reason=str(exc))
+                elif isinstance(exc, CodexFailure) and exc.policy_failure:
+                    # Turns can already have been executed before choose_recovery.
+                    record.update(option='E' if loop.moves else 'failed', choice=loop.choice,
+                                  strategy=loop.choice['mode'] if loop.choice else None,
+                                  moves=loop.moves, discarded=plan['actions'], next_actor='none',
+                                  policy_failure=str(exc), control_seconds=perf_counter()-start,
+                                  evidence_end=t.frame)
+                    self.decisions.append(record)
+                    t.event('decision', **record)
+                    raise
+                else:
+                    save(folder/'interrupted.json', dict(error=type(exc).__name__, frame=t.frame,
+                                                         choice=loop.choice, moves=loop.moves))
+                    raise
+            else:
+                handback = loop.result
+            command = handback['instruction']
+            strategy = loop.choice['mode'] if loop.choice else None
+            save(folder/'handoff.json', dict(choice=loop.choice, moves=loop.moves, **handback))
             self.session.close()
             self.session = None
             self.session = self.expert.open(command, [], t)
             self.monitor.boundary(t.frame, 'handoff')
             t.event('adopt', frame=t.frame, option='C', history=[], discarded=plan['actions'],
-                    instruction=command, strategy=loop.choice['mode'])
+                    instruction=command, strategy=strategy)
             result = self._predict(self.session, 'native')
             # E is the runtime's movement accounting label, including in-place rotations.
             # The agent's actual choice lives in strategy, independently of step count.
-            record.update(option='E' if loop.moves else 'C', strategy=loop.choice['mode'],
+            record.update(option='E' if loop.moves else 'C', strategy=strategy,
                           choice=loop.choice, moves=loop.moves, discarded=plan['actions'],
                           handoff_at=t.frame, handoff_option='C', predicted_chunk=result['actions'],
                           expert_input=dict(instruction=command, history=[]))

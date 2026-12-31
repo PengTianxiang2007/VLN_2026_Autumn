@@ -1,5 +1,6 @@
 """Execute matched native and V3-B R2R episodes after the last official D/E score."""
 import csv,fcntl,os,signal,subprocess,sys,tempfile,time,traceback
+from collections import Counter
 from pathlib import Path
 
 from prepare import HERE,ROOT,OUT,PREV,CTL,GROUPS,CAP,read,save,utc,signature,prepare
@@ -115,9 +116,14 @@ class Scores:
         dest=OUT/'native'/g/'episodes'
         index=self.refs[g]
         old=len(index)
+        failures={}
         for d in dest.iterdir():
             i=d.name
-            if i in index or not (d/'scored.json').exists():continue
+            if i in index:continue
+            if not (d/'scored.json').exists():
+                if i in self.rows:
+                    failures[i]=len(list(d.glob('attempt-*/failure.json')))
+                continue
             r=read(d/'scored.json')['result']
             meta=self.rows[i]
             assert (r['expert'],r['mode'],r['seed'],r['episode_id'],r['scene'],signature(r['instruction']))==(
@@ -127,7 +133,7 @@ class Scores:
         if old!=len(index):
             save(HERE/g/'native.json',dict(expert=GROUPS[g][0],benchmark='r2r',seed=100,budget=500,
                  source='same-run native',episodes={i:index[i] for i in self.ids if i in index}))
-        return len(index)
+        return len(index),failures
     def rendered(self,g):
         for ep in (OUT/'native'/g/'episodes').iterdir():
             for start in ep.glob('attempt-*/start.json'):
@@ -135,12 +141,23 @@ class Scores:
                     self.seen.add(read(start)['worker'])
         return self.seen
     def summary(self,g,pairs):
-        n=self.native(g)
+        n,failures=self.native(g)
         shared.BASE=HERE/g/'native.json'
         row=shared.report(HERE/g,OUT/g,self.ids)
         done=row['scored']
-        stage='native' if n<300 else ('complete' if done==300 else 'recovery')
-        return dict(phase=stage,scored=done,native=n,total=300,active={p.tag:p.proc.pid for p in pairs if p.g==g and p.proc},
+        total=len(self.ids)
+        mode='native' if n<total else 'recovery'
+        base=OUT/'native' if mode=='native' else OUT
+        if mode=='recovery':
+            failures=Counter(f['episode'] for f in row['technical_interruptions'])
+        # Only finished failures consume the retry allowance here. The sixth
+        # attempt may still be running and must be allowed to produce a score.
+        exhausted=sorted(i for i,count in failures.items() if count>=shared.EPISODE_ATTEMPTS
+                         and not (base/g/'episodes'/i/'scored.json').exists())
+        left=total-(n if mode=='native' else done)-len(exhausted)
+        stage=mode if left else ('interrupted' if exhausted else 'complete')
+        return dict(phase=stage,mode=mode,remaining=left,exhausted=exhausted,
+                    scored=done,native=n,total=total,active={p.tag:p.proc.pid for p in pairs if p.g==g and p.proc},
                     in_progress=len(row['in_progress']),interruptions=len(row['technical_interruptions']),
                     baseline=row['baseline'],recovery=row['recovery'])
 
@@ -186,13 +203,16 @@ def dispatch(ids,temp,pool):
             n=sum(s['scored'] for s in status.values())
             total_native=sum(s['native'] for s in status.values())
             phase='complete' if n==600 else ('running' if any(s['native']==300 for s in status.values()) else 'native')
+            if n<600 and not any(s['remaining'] for s in status.values()):
+                phase='interrupted'
             state=dict(utc=utc(),pid=os.getpid(),phase=phase,total=600,scored=n,native_scored=total_native,
                        groups=status,services={p.tag:p.state() for p in pairs},max_recovery=CAP)
+            if phase=='interrupted':state['reason']='attempts_exhausted'
             save(OUT/'status.json',state)
             for g,s in status.items():save(OUT/g/'status.json',dict(utc=utc(),**s))
             if last!=(total_native,n):
                 last=(total_native,n);log('official scores: native, recovery',last)
-            if n==600:return
+            if phase in ('complete','interrupted'):return
             if not ledger or ledger.poll() is not None:
                 with (OUT/'efficiency.log').open('ab') as f:
                     ledger=subprocess.Popen([sys.executable,'-Bu',str(HERE/'efficiency/ledger.py'),'--watch',str(os.getpid())],
@@ -211,7 +231,7 @@ def dispatch(ids,temp,pool):
             for k,p in enumerate(pairs):
                 if status[p.g]['phase']!='complete' or p.clients:continue
                 target=next(g for g in GROUPS if g!=p.g)
-                if 300-status[target]['scored']<=sum(len(z.clients) for z in pairs if z.g==target):continue
+                if status[target]['remaining']<=sum(len(z.clients) for z in pairs if z.g==target):continue
                 if p.tag in pool.leases or any(z.clients for z in pairs if z.g==p.g):continue
                 pool.retire(p.tag)
                 new=Pair(target,p.n,p.q,pool,temp)
@@ -221,19 +241,19 @@ def dispatch(ids,temp,pool):
                 pairs[k]=new;donors.append(p)
                 log('rebalance',p.tag,new.tag,target)
             for p in pairs:
-                if status[p.g]['phase']=='complete':continue
+                if not status[p.g]['remaining']:continue
                 if not p.proc:
                     allowed=allow_prior()|{v.pid for x in pairs for v,_ in x.clients.values()}
                     p.launch(cards,allowed)
             for g,s in status.items():
-                if s['phase']=='complete':continue
+                if not s['remaining']:continue
                 if not all(p.online for p in pairs if p.g==g):continue
-                target='native' if s['native']<300 else 'recovery'
+                target=s['mode']
                 base=OUT/'native' if target=='native' else OUT
                 halt=base/g/'halt.json'
                 if halt.exists() and read(halt).get('reason') in ('login','quota','model') and time.time()-halt.stat().st_mtime>180:
                     halt.replace(halt.with_name('retry-'+str(time.time_ns())+'.json'))
-                left=300-(s['native'] if target=='native' else s['scored'])
+                left=s['remaining']
                 matched=[p for p in pairs if p.g==g]
                 for p in matched:
                     needed=left-sum(len(x.clients) for x in matched)
@@ -241,7 +261,7 @@ def dispatch(ids,temp,pool):
             time.sleep(6)
     finally:
         retire(pairs+donors)
-        if ledger and ledger.poll() is None and (OUT/'status.json').exists() and read(OUT/'status.json')['phase']=='complete':
+        if ledger and ledger.poll() is None and (OUT/'status.json').exists() and read(OUT/'status.json')['phase'] in ('complete','interrupted'):
             ledger.wait(timeout=120)
 
 def main():

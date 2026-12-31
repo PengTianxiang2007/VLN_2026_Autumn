@@ -32,7 +32,8 @@ python3 scripts/evaluate.py --backbone asenavln --benchmark opennav100 --gpu 0 -
 官方控制器每次执行至多 4 次移动，随后可执行 STOP。
 
 Habitat 使用 720×720、水平视场 120°、相机高度 0.88 米、前进 0.25 米、转向 15°。
-R2R 与英语 Guide RxR 均沿用官方 R2R 示例的 200 步上限与停滞规则。
+R2R、英语 Guide RxR 和 OpenNav-100 每条任务最多执行 500 步，保留官方停滞规则。
+旧版独立评测的 R2R 和 RxR 使用 200 步上限，比较结果时需标明预算。
 位置仅用于检测停滞和计分。评分复用项目的 Habitat 指标，RxR 另计 nDTW。
 Open-Nav100 使用 `resources/assets/StreamVLN/opennav100` 下的 `episodes.json`、`rand100.json.gz` 和 `rand100_gt.json.gz`，
 启动前核对 100 个唯一任务 ID，采用项目原有 seed 100 和 500 步预算。额外保存逐步 RGB、动作、位姿和 nDTW。

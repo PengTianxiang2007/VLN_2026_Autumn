@@ -2,7 +2,9 @@
 
 2026-12-30 21:55 UTC · [RxR D、E](run_20261230_v3b_rxr_de_01/README.md) 完成 600/600。StreamVLN 成功数从 168 增至 224，ASENA 从 198 增至 248，各 300 条。两条中断已补评。后续 R2R 转入 [api_branch_v003](../api_branch_v003/README.md)。
 
-## 当前暂定版 · 自建 Harness V3-B（无 RSI）
+## 2026-12-30 暂定版 · 自建 Harness V3-B（无 RSI）
+
+2026-12-31 起，当前暂定版为 [api_branch_v004](../api_branch_v004/README.md)。本页保留首次固定的版本及其评测记录。
 
 2026-12-30 17:12 UTC 依用户指定固定。[当前版本索引](../current_provisional.json) · [锁定清单](locked.json) · [实际提示词](run_20261230_v3b_rxr_de_01/b.md)。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。后续改动单独登记新版本，保留这份基线。
 

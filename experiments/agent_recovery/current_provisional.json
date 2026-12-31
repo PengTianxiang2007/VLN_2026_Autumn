@@ -1,13 +1,14 @@
 {
   "label": "Recovery 暂定版 · 自建 Harness V3-B（无 RSI）",
-  "version": "api_branch_v001",
+  "version": "api_branch_v004",
   "variant": "V3-B",
   "status": "provisional",
-  "selected_on": "2026-12-30",
-  "selected_at": "2026-12-30T17:12:45Z",
-  "git_tag": "recovery-v3b-api-provisional-20261230",
-  "run": "experiments/agent_recovery/api_branch_v001",
-  "selection_basis": "用户指定固定当前自建 API 版，作为后续迭代基线。追加评测仍在进行，不代表最终定版或最优结果。",
-  "lock": "experiments/agent_recovery/api_branch_v001/locked.json",
-  "lock_sha256": "35e4e5101021c72bb83cb7ecaf6cc8d2c287161bf1c7e28388573ce099b8794c"
+  "rsi": false,
+  "selected_on": "2026-12-31",
+  "selected_at": "2026-12-31T07:14:21Z",
+  "git_tag": "recovery-v3b-api-provisional-20261231",
+  "run": "experiments/agent_recovery/api_branch_v004",
+  "selection_basis": "用户指定将修复后的无 RSI 版本作为后续迭代基线。历史评测成绩保留原运行版本。",
+  "lock": "experiments/agent_recovery/api_branch_v004/locked.json",
+  "lock_sha256": "ae67c1d479852f3ce461ea85d39717c65e60419a3834f385360185db846eca3b"
 }

@@ -18,12 +18,15 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from core.evo_recovery.attempt_timing import failure_times
 from core.evo_recovery.branch_episode import SolAgent
+from core.evo_recovery.codex_branch import CodexFailure, POLICY_FAILURES
 from core.evo_recovery.parallel_branch import ParallelBranchEpisode
 from core.evo_recovery.mdw_reader import BACKEND, resident_mdw
 from core.evo_recovery.service import terminate
 from core.recovery_responses import TRANSIENT_HTTP, TRANSPORT_ERRORS
 from core.paths import model_environment, model_python, model_root, resource_root
+from scripts.evaluate import HABITAT_STEP_LIMIT
 from scripts.evo_workers import claim, digest, freeze, resident, save, utc
 from scripts.run_branch_recovery import SELECTION, configuration
 
@@ -35,6 +38,68 @@ MAX_STALLED_EXITS = 10
 
 def read(p):
     return json.loads(p.read_bytes())
+
+
+def retryable(exc):
+    """Only identified, transient infrastructure faults allow a fresh episode."""
+    if isinstance(exc, CodexFailure):
+        return str(exc) in {'network', '429', 'app_server_closed'}
+    if isinstance(exc, TRANSPORT_ERRORS + (ConnectionError, TimeoutError)):
+        return True
+    return isinstance(exc, RuntimeError) and str(exc) in {
+        f'Responses HTTP {code}' for code in TRANSIENT_HTTP}
+
+
+def record_interruption(out, attempt, exc, detail):
+    detail['retryable'] = retryable(exc) and not (attempt/'policy_failure.json').exists()
+    if isinstance(exc, CodexFailure):
+        detail['reason'] = str(exc)
+    save(attempt/'failure.json', detail)
+    if not detail['retryable']:
+        # A supervisor may automatically clear login/quota/model halts.
+        save(out/'halt.json', dict(reason='manual_review', attempt=str(attempt), failure=detail))
+    return detail['retryable']
+
+
+def interrupted_request(attempt):
+    """An outage can stop the process before the worker writes failure.json."""
+    alarm = max(attempt.glob('alarm-*'), default=None)
+    if not alarm or not (alarm/'http.jsonl').exists() or not (alarm/'turns.jsonl').exists():
+        return False
+    try:
+        request = json.loads((alarm/'http.jsonl').read_text().splitlines()[-1])
+        turn = json.loads((alarm/'turns.jsonl').read_text().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError):
+        return False
+    # Earlier 502s that already recovered say nothing about the final turn.
+    return (turn['status'] == 'failed' and turn['stage'] == request['stage']
+            and (request.get('http') in TRANSIENT_HTTP or request.get('error') in {
+                'ConnectionError', 'SSLError', 'Timeout', 'ConnectTimeout', 'ReadTimeout', 'ChunkedEncodingError'}))
+
+
+def can_attempt(out, folder):
+    """Called under claim(), only for an unscored ID. Fail closed on partial writes."""
+    attempts = list(folder.glob('attempt-*'))
+    for attempt in attempts:
+        failure = attempt/'failure.json'
+        if not (attempt/'policy_failure.json').exists() and not (attempt/'result.json').exists():
+            if failure.exists():
+                detail = read(failure)
+                if detail.get('reason') not in POLICY_FAILURES and detail.get('retryable') is True:
+                    continue
+            elif interrupted_request(attempt):
+                detail = dict(utc=utc(), error='InterruptedRequest', retryable=True,
+                              reason='network', recovered_from_logs=True)
+                start, end = failure_times(attempt, detail)
+                if start is not None:
+                    detail['start'] = start
+                if end is not None:
+                    detail['end'] = end
+                save(failure, detail)
+                continue
+        save(out/'halt.json', dict(reason='manual_review', attempt=str(attempt)))
+        return False
+    return len(attempts) < EPISODE_ATTEMPTS
 
 
 def register(run, out, ids, files):
@@ -77,7 +142,7 @@ def run_worker(args, run, out, ids, *, prepare=register):
                         continue
                     if (out/'halt.json').exists():
                         return
-                    if len(list(folder.glob('attempt-*/failure.json'))) >= EPISODE_ATTEMPTS:
+                    if not can_attempt(out, folder):
                         continue
                     attempt = folder/f'attempt-{time.time_ns()}'
                     attempt.mkdir()
@@ -100,25 +165,40 @@ def run_worker(args, run, out, ids, *, prepare=register):
                         msg = str(exc)
                         if 'HTTP ' in msg:
                             detail['http'] = msg.split('HTTP ', 1)[1][:3]
-                        save(attempt/'failure.json', detail)
-                        if detail.get('http') in ('401', '402', '403', '404'):
-                            save(out/'halt.json', detail)
-                        if isinstance(exc, TRANSPORT_ERRORS) or detail.get('http') in map(str, TRANSIENT_HTTP):
+                        if record_interruption(out, attempt, exc, detail):
                             print(utc(), 'network interruption', eid, detail['error'], detail.get('http'), flush=True)
                             continue
                         raise
 
 
+def check_native_budget(native):
+    # These mixed-expert exports used 200 steps for ASENA only. Their imported
+    # native.json files mistakenly declare 500. Preserve the historical files.
+    if native.get('expert') == 'asenavln' and native.get('source') in {
+        'experiments/deviation_progress/rxr500/run_20261217_memory_04/rxr_pairs.csv',
+        'experiments/deviation_progress/rxr500/run_20261218_m192_de_01/M192_DE_cases.csv',
+    }:
+        raise ValueError('Historical ASENA RxR baseline used 200 steps, not 500')
+    if native.get('budget') != HABITAT_STEP_LIMIT:
+        raise ValueError(f'Expected a {HABITAT_STEP_LIMIT}-step native baseline')
+
+
 def report(run, out, ids):
-    reference = read(BASE)['episodes']
-    scores, active, failures = [], [], []
+    native = read(BASE)
+    check_native_budget(native)
+    reference = native['episodes']
+    scores, active, failures, blocked, policy_failures = [], [], [], [], []
     for folder in (out/'episodes').iterdir():
         eid = folder.name
         if eid not in reference:
             raise RuntimeError('Unknown episode ' + eid)
         failed = sorted(folder.glob('attempt-*/failure.json'))
         for path in failed:
-            failures.append(dict(episode=eid, **read(path)))
+            detail = read(path)
+            if detail.get('reason') in POLICY_FAILURES:
+                raise ValueError('Historical policy failure recorded as a technical interruption: ' + eid)
+            target = blocked if detail.get('retryable') is False else failures
+            target.append(dict(episode=eid, **detail))
         if not (folder/'scored.json').is_file():
             for path in folder.glob('attempt-*/start.json'):
                 if not (path.parent/'failure.json').exists():
@@ -128,6 +208,15 @@ def report(run, out, ids):
             continue
         done = read(folder/'scored.json')
         x, b = done['result'], reference[eid]
+        failure = x.get('policy_failure')
+        if failure is not None or x.get('stop_reason') == 'policy_failure':
+            if (failure not in POLICY_FAILURES or x.get('stop_reason') != 'policy_failure'
+                    or x['success'] != 0 or x['spl'] != 0):
+                raise RuntimeError('Invalid policy failure score for episode ' + eid)
+            policy_failures.append(dict(episode=eid, reason=failure, frame=x['steps']))
+        minimum = 0 if failure else 1
+        if x.get('budget') != native['budget'] or not minimum <= x['steps'] <= native['budget']:
+            raise RuntimeError('Invalid recovery action budget for episode ' + eid)
         if (x['seed'] != 100 or eid != x['episode_id'] or b['scene'] != x['scene'] or
                 b['instruction'] != hashlib.sha256(x['instruction'].encode()).hexdigest()):
             raise RuntimeError('Pairing mismatch ' + eid)
@@ -139,7 +228,12 @@ def report(run, out, ids):
                            success=x['success'], spl=x['spl'], steps=x['steps'], alarms=len(x['decisions']),
                            takeovers=len(moves), moves_each=' '.join(map(str,moves)), moves=sum(moves),
                            first_takeover_to_score_s=round(x['seconds']-starts[0],3) if starts else '',
-                           strategies=' '.join(d['strategy'] or 'release' for d in x['decisions']),
+                           strategies=' '.join(d['strategy'] or ('failed' if d.get('policy_failure') else
+                                                'budget_fallback' if d.get('budget_fallback') else 'release')
+                                               for d in x['decisions']),
+                           budget_fallback=' '.join(d['budget_fallback'] for d in x['decisions']
+                                                    if d.get('budget_fallback')),
+                           policy_failure=failure or '',
                            delay_steps=' '.join(str(d['effective_at']-d['observed_at']) for d in x['decisions']),
                            sol_full_success='NA', sol_full_spl='NA', sol_full_moves='NA', sol_full_s='NA',
                            elapsed_s=round(x['seconds'],3), worker=done['worker'], attempt=done['attempt']))
@@ -159,7 +253,8 @@ def report(run, out, ids):
     result = dict(utc=utc(), scored=n, total=len(ids), baseline=stats('before','base_spl'),
                   recovery=stats('success','spl'), rescued=sum(r['success']>r['before'] for r in scores),
                   harmed=sum(r['success']<r['before'] for r in scores), in_progress=active,
-                  technical_interruptions=failures, takeovers=sum(r['takeovers'] for r in scores),
+                  technical_interruptions=failures, blocked_interruptions=blocked, policy_failures=policy_failures,
+                  takeovers=sum(r['takeovers'] for r in scores),
                   external_moves=sum(r['moves'] for r in scores))
     save(run/'summary.json', result)
     return result

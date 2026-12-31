@@ -17,6 +17,10 @@ sys.path.insert(0,str(HERE.parent))
 from prepare import ABL, GROUPS, HERE as RUN, OUT, ROOT, read
 sys.path.insert(0,str(ABL/'efficiency'))
 import collect as c
+sys.path.insert(0,str(ROOT))
+from core.evo_recovery.attempt_timing import timed_attempt
+
+c.parse_attempt = timed_attempt(c.parse_attempt)
 
 DEST = OUT/'efficiency'
 METRICS = ('success','spl','steps','alarms','takeovers','rewrites','physical_takeovers',

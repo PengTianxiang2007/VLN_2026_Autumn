@@ -7,7 +7,6 @@ import tempfile
 import time
 from types import SimpleNamespace
 
-from core.evo_recovery.codex_branch import CodexFailure
 from core.evo_recovery.experts import Experts
 from core.evo_recovery.habitat import World, cohort
 from core.evo_recovery.mdw_reader import resident_mdw
@@ -36,7 +35,7 @@ def drive(args, out, cfg, prompts, pool, directory):
                 return 0
             folder = out/'episodes'/eid
             with claim(folder) as available:
-                if not available or len(list(folder.glob('attempt-*/failure.json')))>=shared.EPISODE_ATTEMPTS:
+                if not available or not shared.can_attempt(out, folder):
                     continue
                 nav = Navigation(cfg.expert, pool, args.lane, directory, eid, seed=cfg.seed)
                 nav.reserve(False)
@@ -65,13 +64,7 @@ def drive(args, out, cfg, prompts, pool, directory):
                         detail = dict(utc=utc(), error=type(exc).__name__, start=start, end=time.time(),
                                       worker=args.worker, lane=args.lane,
                                       frame=episode.trace.frame if episode else None)
-                        if isinstance(exc,CodexFailure):
-                            detail['reason'] = str(exc)
-                        save(attempt/'failure.json', detail)
-                        if detail.get('reason') in ('login','quota','model'):
-                            save(out/'halt.json',detail)
-                        # Never replay a physical tool after failure. The dispatcher
-                        # retries unscored IDs only, from a fresh official start.
+                        shared.record_interruption(out, attempt, exc, detail)
                         raise
                 finally:
                     try:
