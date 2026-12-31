@@ -12,6 +12,7 @@ import itertools
 import quaternion
 import transformers
 import numpy as np
+from core.seeding import episode_rng
 
 from typing import Any
 from omegaconf import OmegaConf
@@ -235,6 +236,7 @@ class VLNEvaluator:
                 if [scene_id, episode_id, episode_instruction] in done_res:
                     continue
                 self.model.reset_for_env(idx)
+                prompt_rng = episode_rng(self.config.habitat.seed, episode_id)
                 env.current_episode = episode
                 observations = env.reset()
                 capture = None
@@ -317,7 +319,8 @@ class VLNEvaluator:
                             sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
                             add_system = False
                             
-                        input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
+                        input_ids, conversations = self.preprocess_qwen(
+                            [sources], self.tokenizer, True, add_system=add_system, prompt_rng=prompt_rng)
                         if output_ids is not None:
                             input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
 
@@ -410,7 +413,7 @@ class VLNEvaluator:
 
 
 
-    def preprocess_qwen(self, sources, tokenizer: transformers.PreTrainedTokenizer, has_image: bool = False, max_len=2048, system_message: str = "You are a helpful assistant.",add_system: bool = False):
+    def preprocess_qwen(self, sources, tokenizer: transformers.PreTrainedTokenizer, has_image: bool = False, max_len=2048, system_message: str = "You are a helpful assistant.",add_system: bool = False, *, prompt_rng=random):
         # roles = {"human": "<|im_start|>user", "gpt": "<|im_start|>assistant"}
         roles = {"human": "user", "gpt": "assistant"}
         # import ipdb; ipdb.set_trace()
@@ -441,7 +444,7 @@ class VLNEvaluator:
         conversations = []
         input_ids = []
         for i, source in enumerate(sources):
-            prompt = random.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
+            prompt = prompt_rng.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
             if len(source[0]["value"]) != 0:
                 source[0]["value"] += f" {prompt}."
             else: 

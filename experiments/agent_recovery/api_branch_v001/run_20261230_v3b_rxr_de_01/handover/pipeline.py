@@ -9,6 +9,27 @@ import subprocess
 import sys
 import time
 
+# This dispatcher can add workers long after its launch. Keep replacements on
+# the same verified D/E sources as the resident services during development.
+resuming = '--resume-pinned' in sys.argv
+if resuming:
+    sys.argv.remove('--resume-pinned')
+if '--worker' in sys.argv or resuming:
+    run = Path(__file__).resolve().parents[1]
+    repo = run.parents[3]
+    pinned = repo/'outputs'/run.relative_to(repo/'experiments')/'handover/worker_source'
+    if pinned.is_dir() and '--root' in sys.argv:
+        frozen_run = pinned/run.relative_to(repo)
+        index = sys.argv.index('--root') + 1
+        if Path(sys.argv[index]).resolve() not in (run, frozen_run):
+            raise ValueError('Unexpected D/E worker root')
+        sys.path[:0] = [str(frozen_run/'handover'), str(pinned)]
+        if 'stream_rxr300' in sys.argv:
+            sys.path.insert(0, str(pinned/'backbone/streamvln/streamvln'))
+        sys.argv[index] = str(frozen_run)
+        import retain
+        retain.PREVIOUS = retain.PREVIOUS.resolve()  # The donor PID uses the original path.
+
 from retain import CTL,DIR,GROUP,HERE,MEMBER,OUT,OWNER,PAIRS,PREV,PREVIOUS,PRIOR,RUNTIME,live,read
 from prepare import GROUPS, sha
 import runner as job
@@ -17,6 +38,17 @@ from scripts import run_v3b_transfer as transfer
 from scripts.v3b_pool import workers,sessions
 from scripts.v3b_pool.broker import connect
 from core.evo_recovery import service
+
+if job.ROOT.name == 'worker_source':
+    # The immutable mirror sits under outputs. Resolve machine-local paths
+    # from the real checkout, verifying both reader sources before use.
+    from core.evo_recovery import mdw_reader
+    for source in (Path(mdw_reader.__file__), mdw_reader.BACKEND):
+        if sha(source) != sha(repo/source.relative_to(pinned)):
+            raise RuntimeError('Different supervision source in worker mirror')
+    mdw_reader.__file__ = str(repo/'core/evo_recovery/mdw_reader.py')
+    mdw_reader.QWEN_PYTHON = repo.parents[2]/'envs/qwen4-gguf/bin/python'
+    job.routes.ROOT = repo
 
 SCRIPT=Path(__file__).resolve()
 standard_ready=job.ready

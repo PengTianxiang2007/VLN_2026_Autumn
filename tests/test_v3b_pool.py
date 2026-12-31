@@ -2,6 +2,7 @@
 from contextlib import contextmanager, ExitStack
 import json
 import os
+import random
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -10,6 +11,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from core.evo_recovery.experts import StreamSession, proposal
+from core.seeding import episode_seed
 from scripts.v3b_pool.agents import PooledAgent, rate_signal
 from scripts.v3b_pool.broker import Broker, connect, publish, MAX_CODEX
 from scripts.v3b_pool.sessions import Navigation, PooledEpisode, Resident, reader as remote_reader
@@ -132,6 +134,46 @@ class TestPool(TestCase):
 
     def test_live_world_resumes_on_another_resident(self):
         self.exercise('uncertain')
+
+    def test_stream_prompt_rng_follows_episode_through_rpc_and_retry(self):
+        class Stream:
+            name = 'streamvln'
+
+            def open(self, *args):
+                def propose(obs, frame):
+                    return self.env.stream_prompt_rng.choice(range(7))
+                return SimpleNamespace(propose=propose, close=lambda:None)
+
+        for tag in ('one', 'two'):
+            self.stack.enter_context(publish(self.tmp, tag, Resident(Stream(), ask)))
+            self.pool.join(tag, 'stream')
+        trace = SimpleNamespace(frame=0, root=self.tmp, event=lambda *a, **kw:None)
+        obs = dict(rgb=None, depth=None, gps=None, compass=None)
+        state = SimpleNamespace(position=None, rotation=None)
+        def start(eid, lane):
+            nav = Navigation('streamvln', self.pool, lane, self.tmp, eid, seed=23)
+            nav.env = SimpleNamespace(sim=SimpleNamespace(get_agent_state=lambda:state))
+            nav.reserve(False)
+            return nav, nav.open('go', [], trace)
+
+        nav, first = start('A', 'one.0')
+        draws = [first.propose(obs, i) for i in range(3)]
+        first.close(recovery=True)
+        _, other = start('B', 'one.1')
+        self.assertEqual(first.tag, other.tag)
+        for i in range(11):
+            other.propose(obs, i)
+        resumed = nav.open('new instruction', [], trace)
+        self.assertNotEqual(first.tag, resumed.tag)
+        draws.extend(resumed.propose(obs, i) for i in range(3, 10))
+        resumed.close()
+        other.close()
+
+        expected = random.Random(episode_seed(23, 'A'))
+        self.assertEqual(draws, [expected.choice(range(7)) for _ in draws])
+        _, retry = start('A', 'two.0')
+        self.assertEqual(draws, [retry.propose(obs, i) for i in range(10)])
+        retry.close()
 
     def test_stream_handback_reanchors_sensors_and_preserves_global_frames(self):
         import numpy as np

@@ -1,5 +1,7 @@
 # 自建 Responses Harness 的 V3-B Recovery
 
+2026-12-30 21:55 UTC · [RxR D、E](run_20261230_v3b_rxr_de_01/README.md) 完成 600/600。StreamVLN 成功数从 168 增至 224，ASENA 从 198 增至 248，各 300 条。两条中断已补评。后续 R2R 转入 [api_branch_v003](../api_branch_v003/README.md)。
+
 ## 当前暂定版 · 自建 Harness V3-B（无 RSI）
 
 2026-12-30 17:12 UTC 依用户指定固定。[当前版本索引](../current_provisional.json) · [锁定清单](locked.json) · [实际提示词](run_20261230_v3b_rxr_de_01/b.md)。本地 Git 标签为 `recovery-v3b-api-provisional-20261230`。后续改动单独登记新版本，保留这份基线。
@@ -22,3 +24,7 @@
 [首轮 500 条](run_20261230_v3b_500_01/README.md)沿用完整 V3-B 的提示、记忆、导航工具、控制器与异步调度。每次报警创建一个独立的 API 会话，按复核、选路、执行三次输入，最多并行 15 个会话。
 
 [自建 Harness 500 条](run_20261230_v3b_500_01/README.md) · 2026-12-30 11:01 UTC · API V3-B 调度记录 1499635，已中断 3/500。
+
+2026-12-30 21:55 UTC · [自建 Harness V3-B RxR D、E 追加评测](run_20261230_v3b_rxr_de_01/README.md)完成，已评分 600/600。调度记录 1609470。
+
+[自建 Harness 500 条](run_20261230_v3b_500_01/README.md) · 2026-12-30 21:56 UTC · API V3-B 调度记录 1578823，已完成 500/500。

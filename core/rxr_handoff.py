@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from core import recovery_harness
 from core.paths import model_root, resource_root
 from core.recovery_responses import ResponsesTools
+from core.seeding import episode_rng
 
 
 MAX_INTERVENTIONS = 3
@@ -88,7 +89,7 @@ def load_policy(gpu, seed):
     model.reset(1)
     cfg = str(model_root("streamvln") / "config/vln_rxr.yaml")
     return VLNEvaluator(cfg, split="val_unseen", model=model, tokenizer=tokenizer,
-                        args=SimpleNamespace(save_video=False, num_history=8, num_future_steps=4, num_frames=32))
+                        args=SimpleNamespace(save_video=False, num_history=8, num_future_steps=4, num_frames=32, seed=seed))
 
 
 def observations(env, episode):
@@ -128,17 +129,18 @@ def checkpoint_record(folder, frame, case, episode_id):
     raise RuntimeError("Supervisor alarm has no matching causal verdict.")
 
 
-def native_segment(policy, env, obs, instruction, seed):
+def native_segment(policy, env, obs, instruction, seed, *, prompt_rng=None):
     """Start with fresh local history for an initial leg or a handback."""
     if hasattr(policy, "start_segment"):
         return policy.start_segment(env, obs, instruction)
     policy.model.reset_for_env(0)
-    random.seed(f"{seed}:{env.current_episode.episode_id}")
+    if prompt_rng is None:
+        prompt_rng = episode_rng(seed, env.current_episode.episode_id)
     intrinsic = policy.get_intrinsic_matrix(policy.sim_sensors_config.rgb_sensor)
-    return policy.policy_segment(env, obs, instruction, 0, intrinsic)
+    return policy.policy_segment(env, obs, instruction, 0, intrinsic, prompt_rng=prompt_rng)
 
 
-def follow(robot, policy, instruction, folder, config, can_intervene, seed):
+def follow(robot, policy, instruction, folder, config, can_intervene, seed, *, prompt_rng=None):
     from core.rxr_qwen_supervision import QwenSupervision
     from habitat_sim.utils.common import quat_to_coeffs
 
@@ -150,7 +152,7 @@ def follow(robot, policy, instruction, folder, config, can_intervene, seed):
     episode.start_rotation = quat_to_coeffs(state.rotation).tolist()
     save(folder / "episode.json", dict(instruction=instruction, origin_global_frame=origin,
          position=episode.start_position, rotation=episode.start_rotation, memory_reset=True))
-    native = native_segment(policy, env, observations(env, episode), instruction, seed)
+    native = native_segment(policy, env, observations(env, episode), instruction, seed, prompt_rng=prompt_rng)
     frame = 0
     try:
         with QwenSupervision(folder, config) as monitor:
@@ -243,6 +245,7 @@ def run(robot, instruction, folder, args, key, seed):
     setup_supervision(folder, config)
     checkpoints, origin, turns = robot.checkpoints, 0, 0
     policy = getattr(args, "resident_policy", None)
+    prompt_rng = None
     for number in range(1, MAX_INTERVENTIONS + 1):
         if number == 1 and args.resume_first_handoff:
             instruction, turns = replay_first_handoff(robot, folder, args.resume_first_handoff, args, seed)
@@ -270,7 +273,10 @@ def run(robot, instruction, folder, args, key, seed):
                 args.resident_policy = policy
         segment = folder / f"streamvln_{number:02d}"
         segment.mkdir()
-        checkpoints = follow(robot, policy, instruction, segment, config, number < MAX_INTERVENTIONS, seed)
+        if prompt_rng is None and not hasattr(policy, "start_segment"):
+            prompt_rng = episode_rng(seed, robot.env.current_episode.episode_id)
+        checkpoints = follow(robot, policy, instruction, segment, config, number < MAX_INTERVENTIONS,
+                             seed, prompt_rng=prompt_rng)
         if checkpoints is None:
             break
     return turns

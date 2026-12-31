@@ -1,5 +1,13 @@
 # 当前项目状态
 
+2026-12-31 02:19 UTC · [R2R 配对评测](../experiments/agent_recovery/api_branch_v003/run_20261230_v3b_r2r300_01/README.md)完成 600 对，StreamVLN 176→203，ASENA 200→221，各 300 条。加上 [RxR D、E](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md) 共 1,200 对。两条 RxR 中断均补评，R2R 无中断。两批交接时保留全部八张卡，最终队列清空后确认本轮进程已退出。R2R 使用逐任务随机状态修复，RxR 沿用旧快照。
+
+2026-12-30 21:56 UTC · [RxR D、E](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md) 完成 600/600。StreamVLN 168→224，ASENA 198→248，各 300 条。两条技术中断已补评。[R2R 配对评测](../experiments/agent_recovery/api_branch_v003/run_20261230_v3b_r2r300_01/README.md)已接续全部八张卡，使用逐任务随机状态，先测两组原版。
+
+2026-12-30 19:38 UTC · [StreamVLN 与 ASENA 的 R2R-300 配对评测](../experiments/agent_recovery/api_branch_v003/run_20261230_v3b_r2r300_01/README.md)已在本机排队。RxR D、E 共 600 条全部评分后启动，保持四组 GPU 交接。两个专家使用相同 300 条新轨迹，先测无干预原版，再用 V3-B。StreamVLN 提示词按任务隔离。本机监护每 10 秒检查任务。
+
+2026-12-30 19:18 UTC · StreamVLN 的原版 R2R、RxR 评测和 V3-B 并行恢复已改用[逐任务独立的提示词随机序列](../scripts/v3b_pool/sessions.py)。控制权交还后继续原序列，重试从头开始。已启动的 [RxR D、E 600 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/handover/README.md)保持原始快照。后续比较恢复收益需要用修复版重新配对原版和恢复版。
+
 2026-12-30 18:38 UTC · [DualVLN 已接入三种运行模式](../backbone/dualvln/README.md)。完整双系统通过真实 GPU 交还测试，任务 824 的原生和并行监督动作逐步一致。[验证记录](../experiments/agent_recovery/dualvln_v001/run_20261230_integration_01/README.md)。尚未进行该专家的批量评测。
 
 2026-12-30 18:32 UTC · [新版 RxR-150 分组接续](../experiments/agent_recovery/api_branch_v002/run_20261230_repeat_rxr150_01/README.md)按每个专家自己的 OpenNav-100 完成时间交接。ASENA 已完成，18:32:36 UTC 使用原两对服务开始 RxR-150。StreamVLN 完成后接同一批 RxR，最后才归还给 RxR D/E。此前串行和整批交还安排已更新。[DualVLN 接入验证](../experiments/agent_recovery/dualvln_v001/run_20261230_integration_01/README.md)已跑通真实权重、双视角、局部动作和重置交还。
@@ -1297,3 +1305,7 @@ http://134.175.18.101/vln/jev_noul_v004_vs_qwen4b_12cases_nodes_20261109_04/jev_
 [StreamVLN Recovery 记忆消融](../experiments/agent_recovery/codex_branch_v002/run_20261230_v3b_opennav_memory_01/README.md) · 2026-12-30 11:01 UTC · 消融调度记录 1195240，完成，已评分 300/300。
 
 [自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md) · 2026-12-30 11:01 UTC · API V3-B 调度记录 1499635，已中断 3/500。
+
+2026-12-30 21:55 UTC · [自建 Harness V3-B RxR D、E 追加评测](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_rxr_de_01/README.md)完成，已评分 600/600。调度记录 1609470。
+
+[自建 Harness 500 条](../experiments/agent_recovery/api_branch_v001/run_20261230_v3b_500_01/README.md) · 2026-12-30 21:56 UTC · API V3-B 调度记录 1578823，已完成 500/500。

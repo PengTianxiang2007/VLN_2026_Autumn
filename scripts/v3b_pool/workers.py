@@ -38,7 +38,7 @@ def drive(args, out, cfg, prompts, pool, directory):
             with claim(folder) as available:
                 if not available or len(list(folder.glob('attempt-*/failure.json')))>=shared.EPISODE_ATTEMPTS:
                     continue
-                nav = Navigation(cfg.expert, pool, args.lane, directory, eid)
+                nav = Navigation(cfg.expert, pool, args.lane, directory, eid, seed=cfg.seed)
                 nav.reserve(False)
                 agent = PooledAgent(work, prompts, pool, args.lane)
                 episode = None
@@ -134,7 +134,7 @@ def worker(args, run, out):
         protocol = shared.read(out/'launch.json')['protocol']
         if (protocol['expert'],protocol['benchmark'])!=(expert,benchmark):
             raise ValueError('Foreign experiment')
-        cfg = SimpleNamespace(mode='online', seed=100, budget=500, max_interventions=3,
+        cfg = SimpleNamespace(mode='online', seed=protocol['seed'], budget=500, max_interventions=3,
                               ids=protocol['ids'], expert=expert, benchmark=benchmark)
         return drive(args,out,cfg,protocol['navigation_prompts'],pool,directory)
     if sys.stdin.readline().strip()!=run.name:
@@ -143,7 +143,7 @@ def worker(args, run, out):
     work = out/'workers'/args.worker
     with reserve(args.gpu, 28000 if expert=='streamvln' else 18000):
         import torch
-        policy = Experts(expert,100)
+        policy = Experts(expert, shared.read(out/'launch.json')['protocol']['seed'])
         model = policy.policy.model
         if expert=='asenavln':
             model = model.model

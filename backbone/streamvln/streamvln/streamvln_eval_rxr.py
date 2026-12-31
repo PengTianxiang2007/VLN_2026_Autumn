@@ -7,7 +7,6 @@ import torch
 import copy
 import json
 import gzip
-import random
 import argparse
 import itertools
 import quaternion
@@ -41,6 +40,7 @@ from utils.dist import *
 from utils.utils import DEFAULT_IMAGE_TOKEN, IMAGE_TOKEN_INDEX, DEFAULT_MEMORY_TOKEN, MEMORY_TOKEN_INDEX, DEFAULT_VIDEO_TOKEN
 import rxr_dataset  # registers the RxR Guide dataset with Habitat
 from rxr_metrics import normalized_dtw
+from core.seeding import episode_rng
 
 class VLNEvaluator:
     def __init__(
@@ -197,8 +197,15 @@ class VLNEvaluator:
         # env.episodes = env.episodes[0:1]
         return env
 
-    def policy_segment(self, env, observations, instruction, idx, intrinsic_matrix, *, on_plan=None):
+    def policy_segment(self, env, observations, instruction, idx, intrinsic_matrix, *, on_plan=None, prompt_rng=None):
         """Yield native RxR actions. A new generator starts with empty policy history."""
+        # The pool transfers this episode's generator with each navigation lease.
+        # Standalone evaluation starts one generator for the whole episode.
+        if prompt_rng is None:
+            prompt_rng = getattr(env, 'stream_prompt_rng', None)
+        if prompt_rng is None:
+            seed = getattr(self.args, 'seed', self.config.habitat.seed)
+            prompt_rng = episode_rng(seed, env.current_episode.episode_id)
         step_id = 0
         initial_height = env.sim.get_agent_state().position[1]
 
@@ -263,7 +270,8 @@ class VLNEvaluator:
                     sources = [{"from": "human", "value": ""}, {"from": "gpt", "value": ""}]
                     add_system = False
 
-                input_ids, conversations = self.preprocess_qwen([sources], self.tokenizer, True, add_system=add_system)
+                input_ids, conversations = self.preprocess_qwen(
+                    [sources], self.tokenizer, True, add_system=add_system, prompt_rng=prompt_rng)
                 if output_ids is not None:
                     input_ids = torch.cat([output_ids,input_ids.to(output_ids.device)], dim=1)
 
@@ -452,7 +460,7 @@ class VLNEvaluator:
 
 
 
-    def preprocess_qwen(self, sources, tokenizer: transformers.PreTrainedTokenizer, has_image: bool = False, max_len=2048, system_message: str = "You are a helpful assistant.",add_system: bool = False):
+    def preprocess_qwen(self, sources, tokenizer: transformers.PreTrainedTokenizer, has_image: bool = False, max_len=2048, system_message: str = "You are a helpful assistant.",add_system: bool = False, *, prompt_rng):
         # roles = {"human": "<|im_start|>user", "gpt": "<|im_start|>assistant"}
         roles = {"human": "user", "gpt": "assistant"}
         # import ipdb; ipdb.set_trace()
@@ -483,7 +491,7 @@ class VLNEvaluator:
         conversations = []
         input_ids = []
         for i, source in enumerate(sources):
-            prompt = random.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
+            prompt = prompt_rng.choice(self.conjunctions) + DEFAULT_IMAGE_TOKEN
             if len(source[0]["value"]) != 0:
                 source[0]["value"] += f" {prompt}."
             else: 

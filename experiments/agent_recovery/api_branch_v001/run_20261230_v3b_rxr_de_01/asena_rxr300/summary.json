@@ -1,21 +1,33 @@
 {
- "utc": "2026-12-30T18:33:49Z",
- "scored": 14,
+ "utc": "2026-12-30T21:55:37Z",
+ "scored": 300,
  "total": 300,
  "baseline": {
-  "success": 11,
-  "sr": 0.7857142857142857,
-  "spl": 0.630111919117496
+  "success": 198,
+  "sr": 0.66,
+  "spl": 0.5736495492590646
  },
  "recovery": {
-  "success": 12,
-  "sr": 0.8571428571428571,
-  "spl": 0.6844450848791942
+  "success": 248,
+  "sr": 0.8266666666666667,
+  "spl": 0.6603669026116061
  },
- "rescued": 1,
- "harmed": 0,
+ "rescued": 52,
+ "harmed": 2,
  "in_progress": [],
- "technical_interruptions": [],
- "takeovers": 3,
- "external_moves": 112
+ "technical_interruptions": [
+  {
+   "episode": "7021",
+   "utc": "2026-12-30T19:14:26Z",
+   "error": "CodexFailure",
+   "start": 1798657100.6743686,
+   "end": 1798658066.6463864,
+   "worker": "0-2-1798650990433943979",
+   "lane": "0-2-1798650990433943979.1",
+   "frame": 153,
+   "reason": "missing_choice"
+  }
+ ],
+ "takeovers": 97,
+ "external_moves": 2309
 }

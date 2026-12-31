@@ -6,6 +6,7 @@ from time import perf_counter
 from types import SimpleNamespace
 
 from core.evo_recovery.prompt_branch import PromptEpisode
+from core.seeding import episode_rng
 from .broker import connect
 
 
@@ -17,6 +18,7 @@ class Sensors:
         self.sim = self
         self.current_episode = SimpleNamespace()
         self.state = None
+        self.stream_prompt_rng = None
 
     def get_agent_state(self):
         return self.state
@@ -30,15 +32,18 @@ class Resident:
         self.factory.env = Sensors()
         self.session = self.owner = None
 
-    def open(self, owner, expert, instruction):
+    def open(self, owner, expert, instruction, prompt_rng=None):
         with self.nav_lock:
             if expert != self.factory.name:
                 raise ValueError('Wrong navigation backbone')
+            if (expert == 'streamvln') != (prompt_rng is not None):
+                raise ValueError('StreamVLN requires its episode prompt RNG')
             if self.session is not None:
                 # The broker never reassigns a live lease. This can be an orphan
                 # left behind by a crashed simulation process.
                 self.session.close()
                 self.session = None
+            self.factory.env.stream_prompt_rng = prompt_rng
             self.session = self.factory.open(instruction, [], None)
             self.owner = owner
 
@@ -55,6 +60,9 @@ class Resident:
                 raise RuntimeError('Stale navigation close')
             self.session.close()
             self.owner = self.session = None
+            rng = self.factory.env.stream_prompt_rng
+            self.factory.env.stream_prompt_rng = None
+            return rng
 
     def review(self, directory, frame, job, frames, data, system, options):
         event = {}
@@ -88,7 +96,11 @@ class RemoteSession:
         self.reference = None
         self.closed = False
         self.remote = factory.lookup(tag)
-        self.remote.open(self.token, factory.name, instruction)
+        # Manager RPC copies the generator once per leg. No RNG data per frame.
+        if factory.name == 'streamvln':
+            self.remote.open(self.token, factory.name, instruction, factory.prompt_rng)
+        else:
+            self.remote.open(self.token, factory.name, instruction)
 
     def propose(self, obs, frame):
         if self.closed:
@@ -123,7 +135,9 @@ class RemoteSession:
             return
         self.closed = True
         try:
-            self.remote.close(self.token)
+            rng = self.remote.close(self.token)
+            if self.factory.name == 'streamvln':
+                self.factory.prompt_rng = rng
         finally:
             self.factory.release(recovery)
         self.trace.event('expert_released', frame=self.trace.frame,
@@ -131,10 +145,13 @@ class RemoteSession:
 
 
 class Navigation:
-    def __init__(self, name, broker, lane, directory, eid):
+    def __init__(self, name, broker, lane, directory, eid, *, seed=100):
         self.name, self.broker, self.lane = name, broker, lane
         self.eid, self.directory = eid, directory
         self.env = self.tag = None
+        # Navigation outlives all leases of this episode, including handbacks
+        # on a different resident. A retry constructs a fresh Navigation.
+        self.prompt_rng = episode_rng(seed, eid) if name == 'streamvln' else None
 
     def lookup(self, tag):
         return connect(self.directory, tag)

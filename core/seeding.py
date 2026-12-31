@@ -1,6 +1,7 @@
 """Stable run/episode seeds, shared by the model service and the simulator."""
 import hashlib
 import os
+import random
 
 SEED_SCHEME = 'sha256-episode-v1'
 
@@ -22,8 +23,12 @@ def episode_seed(seed, episode_id):
     return int.from_bytes(hashlib.sha256(value).digest()[:4], 'big') % (2**31 - 1)
 
 
+def episode_rng(seed, episode_id):
+    """A private Python RNG, reproducible across workers and fresh attempts."""
+    return random.Random(episode_seed(seed, str(episode_id)))
+
+
 def seed_model_libraries(seed):
-    import random
     import numpy as np
     import torch
 
