@@ -1,5 +1,7 @@
 # 外部 Agent 独立 R2R 纠错
 
+2026-12-31 07:23 UTC · [无 RSI 暂定版 v004 两阶段评测](api_branch_v004/run_20261231_open200_r2r600_01/README.md) 已登记并启动后台调度，登记时等待空闲 GPU 对。先跑 OpenNav-100，StreamVLN 和 ASENA 各 100 条，全部评分并通过验收后接续 R2R 各 300 条。
+
 2026-12-31 07:14 UTC · **[当前暂定版 · 无 RSI 的 V3-B](api_branch_v004/README.md)** 已登记为 `api_branch_v004`。[版本索引](current_provisional.json) · [锁定清单](api_branch_v004/locked.json) · 本地 Git 标签 `recovery-v3b-api-provisional-20261231`。本次固定修复后的代码和评测协议，历史成绩仍归原版本。
 
 2026-12-31 02:19 UTC · [R2R 配对评测](api_branch_v003/run_20261230_v3b_r2r300_01/README.md)完成 600 对，StreamVLN 176→203，ASENA 200→221，各 300 条。加上 [RxR D、E](api_branch_v001/run_20261230_v3b_rxr_de_01/README.md) 共 1,200 对。两条 RxR 中断均补评，R2R 无中断。两批交接时保留全部八张卡，最终队列清空后确认本轮进程已退出。R2R 使用逐任务随机状态修复，RxR 沿用旧快照。

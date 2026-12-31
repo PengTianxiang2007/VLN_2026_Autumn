@@ -1,5 +1,7 @@
 # 无 RSI 的 V3-B 暂定版
 
+2026-12-31 07:23 UTC · [首次两阶段评测](run_20261231_open200_r2r600_01/README.md) 已进入后台队列。两个专家先跑完整 OpenNav-100，验收后接续 R2R-300。运行状态与成绩独立记录。
+
 2026-12-31 07:14 UTC 固定 `api_branch_v004`，供后续 RSI 迭代对照。Git 标签为 `recovery-v3b-api-provisional-20261231`。
 
 [当前版本索引](../current_provisional.json) · [锁定清单](locked.json) · [API 提示词](b.md) · [评分修订](../branch_recovery_v003/scoring_v2.json) · [上一暂定版](../api_branch_v001/README.md)
@@ -13,6 +15,6 @@
 
 ## 版本与成绩
 
-本次固定源码和协议，尚未用这个版本开展导航评测。已有 R2R、RxR 和 OpenNav 成绩仍对应各自运行时的代码与配置。历史运行目录中的启动脚本保留原任务清单和交接条件。
+固定源码和协议时尚未用这个版本开展导航评测。此前的 R2R、RxR 和 OpenNav 成绩仍对应各自运行时的代码与配置。历史运行目录中的启动脚本保留原任务清单和交接条件。
 
 用 `git show recovery-v3b-api-provisional-20261231:experiments/agent_recovery/api_branch_v004/locked.json` 查看本次清单。源码快照位于 `outputs/agent_recovery/api_branch_v004/selection_20261231_01/source/`。
