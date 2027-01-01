@@ -1,5 +1,7 @@
 # VLN_2026_Autumn
 
+**[OpenNav 与 RxR 配对结果](experiments/agent_recovery/api_branch_v004/run_20270101_repair_01/README.md)** · [800 对逐题评分](experiments/agent_recovery/api_branch_v004/run_20270101_repair_01/paired.csv)
+
 **[V3-B 无 RSI 固定版](V3B_NoRSI/README.md)**　`api_branch_v004` · [方法源码](V3B_NoRSI/src/) · [提示词](V3B_NoRSI/prompts/) · [评测清单](V3B_NoRSI/evaluation/cohort.csv)
 
 **DualVLN**　[运行与安装](backbone/dualvln/README.md) · [接入验证](experiments/agent_recovery/dualvln_v001/run_20261230_integration_01/README.md)。可分别运行原生、重复偏航直接接管、V3-B 暂定版。

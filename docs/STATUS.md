@@ -1,6 +1,6 @@
 # 当前项目状态
 
-[双模型 OpenNav、RxR 补跑](../experiments/agent_recovery/api_branch_v004/run_20270101_repair_01/README.md) 已登记，v004 无 RSI 800 条、原版 700 条，单独保存。
+[双模型 OpenNav、RxR 补跑](../experiments/agent_recovery/api_branch_v004/run_20270101_repair_01/README.md) 已完成，新增 1,500 条评分，复用 100 条。RxR-300 的 SR 在 StreamVLN 上从 58.00% 提升至 73.33%，在 ASENA 上从 68.67% 提升至 83.00%。RxR 名单为重建版本。
 
 [ASENA × GPT-6.2-Sol 无 RSI 消融](../experiments/agent_recovery/api_branch_v004/run_20270101_asena_sol150_01/README.md)已完成。R2R-CE val_unseen 固定 150 条，七组消融共 1,050 条，29 个干预点共 145 条接续。
 
