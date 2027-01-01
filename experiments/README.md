@@ -1,6 +1,8 @@
 # 实验总目录
 
-2026-12-31 07:23 UTC · [无 RSI 暂定版 v004 两阶段评测](agent_recovery/api_branch_v004/run_20261231_open200_r2r600_01/README.md) 已登记并启动后台调度，登记时等待空闲 GPU 对。先跑 OpenNav-100，StreamVLN 和 ASENA 各 100 条，全部评分并通过验收后接续 R2R 各 300 条。
+[双模型 OpenNav、RxR 补跑](agent_recovery/api_branch_v004/run_20270101_repair_01/README.md) 已登记，v004 无 RSI 800 条、原版 700 条，单独保存。
+
+[ASENA × GPT-6.2-Sol 无 RSI 消融](agent_recovery/api_branch_v004/run_20270101_asena_sol150_01/README.md)已完成。R2R-CE val_unseen 固定 150 条，七组消融共 1,050 条，29 个干预点共 145 条接续。
 
 2026-12-31 07:14 UTC · **[当前暂定版 · 无 RSI 的 V3-B](agent_recovery/api_branch_v004/README.md)** 已登记为 `api_branch_v004`。[版本索引](agent_recovery/current_provisional.json) · [锁定清单](agent_recovery/api_branch_v004/locked.json) · 本地 Git 标签 `recovery-v3b-api-provisional-20261231`。本次固定修复后的代码和评测协议，历史成绩仍归原版本。
 

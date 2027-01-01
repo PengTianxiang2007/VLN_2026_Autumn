@@ -1,0 +1,74 @@
+{
+ "arm": "V",
+ "total": 150,
+ "in_progress": [],
+ "technical_interruptions": [
+  {
+   "utc": "2026-12-31T10:08:39Z",
+   "error": "RuntimeError",
+   "start": 1798711695.8334901,
+   "end": 1798711719.9701133,
+   "worker": "5-6-1798702845441490519",
+   "lane": "5-6-1798702845441490519.1",
+   "frame": 45,
+   "retryable": true,
+   "reason": "transient_provider_tier_mismatch",
+   "manual_review": "manual_review/asena_r2r300_953_1/decision.json",
+   "episode": "953",
+   "attempt": "attempt-1798711695832375662"
+  },
+  {
+   "utc": "2026-12-31T10:20:23Z",
+   "error": "RuntimeError",
+   "start": 1798712386.6259165,
+   "end": 1798712423.6568997,
+   "worker": "1-2-1798712334902697836",
+   "lane": "1-2-1798712334902697836.1",
+   "frame": 45,
+   "retryable": true,
+   "reason": "transient_provider_tier_mismatch",
+   "review": "outputs/agent_recovery/api_branch_v004/run_20261231_rxr300_01/resilience/legacy-asena_r2r300-953-1798712435826842541",
+   "episode": "953",
+   "attempt": "attempt-1798712386625552446"
+  },
+  {
+   "utc": "2026-12-31T10:22:24Z",
+   "error": "RuntimeError",
+   "start": 1798712508.1258488,
+   "end": 1798712544.8576956,
+   "worker": "1-2-1798712334902697836",
+   "lane": "1-2-1798712334902697836.0",
+   "frame": 45,
+   "retryable": true,
+   "reason": "transient_provider_tier_mismatch",
+   "review": "outputs/agent_recovery/api_branch_v004/run_20261231_rxr300_01/resilience/legacy-asena_r2r300-953-1798712544955224455",
+   "episode": "953",
+   "attempt": "attempt-1798712508124347017"
+  }
+ ],
+ "blocked_interruptions": [],
+ "policy_failures": [],
+ "review": [],
+ "exhausted": [],
+ "scored": 150,
+ "baseline": {
+  "success": 97,
+  "sr": 0.6466666666666666,
+  "spl": 0.6020096124825677
+ },
+ "recovery": {
+  "success": 115,
+  "sr": 0.7666666666666667,
+  "spl": 0.6580469949133099
+ },
+ "v004": {
+  "success": 115,
+  "sr": 0.7666666666666667,
+  "spl": 0.6580469949133099
+ },
+ "rescued": 18,
+ "harmed": 0,
+ "takeovers": 47,
+ "external_moves": 764,
+ "utc": "2027-01-01T09:44:41+00:00"
+}

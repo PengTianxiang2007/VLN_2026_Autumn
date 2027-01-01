@@ -1,6 +1,8 @@
 # 无 RSI 的 V3-B 暂定版
 
-2026-12-31 07:23 UTC · [首次两阶段评测](run_20261231_open200_r2r600_01/README.md) 已进入后台队列。两个专家先跑完整 OpenNav-100，验收后接续 R2R-300。运行状态与成绩独立记录。
+[双模型 OpenNav、RxR 补跑](run_20270101_repair_01/README.md) 已登记，v004 无 RSI 800 条、原版 700 条，单独保存。
+
+[ASENA × GPT-6.2-Sol 无 RSI 消融](run_20270101_asena_sol150_01/README.md)已完成。R2R-CE val_unseen 固定 150 条，七组消融共 1,050 条，29 个干预点共 145 条接续。
 
 2026-12-31 07:14 UTC 固定 `api_branch_v004`，供后续 RSI 迭代对照。Git 标签为 `recovery-v3b-api-provisional-20261231`。
 
